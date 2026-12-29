@@ -3,6 +3,8 @@ import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { PERSON as P, FIELDS, FEATURED, PROJECTS, BRAND } from './src/content.mjs';
 import { LOGO } from './src/logo.mjs';
 
+// Change this if the site moves to its own domain.
+const SITE = 'https://white-glacier-0aed41510.3.azurestaticapps.net';
 const SIZES = JSON.parse(readFileSync('src/image-sizes.json', 'utf8'));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -43,7 +45,7 @@ const MENU = [
   ['#contact', 'Contact', null, 'wine'],
 ];
 
-const page = ({ file, name, desc, skin, body, image = 'an-bui' }) => {
+const page = ({ file, name, desc, skin, body }) => {
   const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -53,7 +55,12 @@ const page = ({ file, name, desc, skin, body, image = 'an-bui' }) => {
 <meta name="description" content="${esc(desc)}">
 <meta property="og:title" content="${esc(name || "An Bui's portfolio")}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="img/${image}.webp">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${SITE}/${file === 'index.html' ? '' : file.replace('.html', '')}">
+<link rel="canonical" href="${SITE}/${file === 'index.html' ? '' : file.replace('.html', '')}">
+<meta property="og:image" content="${SITE}/img/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#792447">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -229,6 +236,6 @@ page({ file: 'index.html', desc: `${P.name}, ${P.role}. ${P.motto}`, skin: 'butt
 page({ file: 'about.html', name: 'About', desc: P.bio, skin: 'coral', body: about() });
 FIELDS.forEach((f) => page({ file: `${f.slug}.html`, name: f.title, desc: `${f.title}: ${f.projects.map((s) => PROJECTS[s].title).join(', ')}`, skin: f.skin, body: field(f) }));
 page({ file: `${BRAND.slug}.html`, name: BRAND.title, desc: BRAND.concept, skin: BRAND.skin, body: brand() });
-Object.entries(PROJECTS).forEach(([slug, p]) => page({ file: `${slug}.html`, name: p.title, desc: p.desc, skin: p.skin, image: p.cover, body: project(slug, p) }));
+Object.entries(PROJECTS).forEach(([slug, p]) => page({ file: `${slug}.html`, name: p.title, desc: p.desc, skin: p.skin, body: project(slug, p) }));
 page({ file: '404.html', name: 'Page not found', desc: 'Page not found', skin: 'butter', body: `<section class="hero skin-butter" data-skin>${logo('hero-cham', { glossy: true })}${title(['Page', ['camouflaged']], 'h1')}<p class="lede">This page doesn't exist, or it blended in too well.</p>${btn('index.html', 'Back to Home Page')}</section>` });
 console.log(`Built ${6 + Object.keys(PROJECTS).length + 1} pages into dist/`);
