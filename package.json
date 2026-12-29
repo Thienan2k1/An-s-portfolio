@@ -1,0 +1,12 @@
+{
+  "name": "an-bui-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "images": "node scripts/image-sizes.mjs",
+    "start": "npm run build && node scripts/serve.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
