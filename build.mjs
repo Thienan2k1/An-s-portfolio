@@ -205,7 +205,7 @@ const project = (slug, p) => {
   const facts = [...(p.facts || []), ...(p.team ? [['Team', p.team]] : [])];
   return `
 <section class="project-hero ${!p.cut ? 'split' : p.title.length > 15 ? 'long' : ''} skin-${p.skin}" data-skin>
-<h1 class="project-title title"><span class="line">${esc(p.title)}</span></h1>
+<h1 class="project-title title"><span class="line">${esc(p.title).replace(/\S+-\S+/g, '<span class="wd">$&</span>')}</span></h1>
 <div class="project-art">${p.cut ? img(p.cut, '', { eager: true, cls: p.cut }) : img(p.cover, '', { eager: true })}</div>
 <p class="project-kind"><strong>${esc(p.role)}</strong>${esc(p.kind)}</p>
 <p class="project-desc">${esc(p.desc)}</p>

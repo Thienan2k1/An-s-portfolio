@@ -221,7 +221,7 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
 /* Marquee */
 .marquee{overflow:clip;padding:clamp(50px,9vw,150px) 0}
 .marquee p{width:max-content;white-space:nowrap;font:400 clamp(5rem,20vw,22rem)/1.1 Anton,Impact,sans-serif;text-transform:uppercase;color:var(--fg)}
-.marquee .alt{color:color-mix(in srgb,var(--fg) 45%,var(--bg))}
+.marquee .alt{color:color-mix(in srgb,var(--fg) 62%,var(--bg))}
 
 /* Project */
 .project-hero{position:relative;height:100svh;min-height:540px;overflow:clip;display:flex;flex-direction:column;align-items:center}
@@ -295,11 +295,11 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
   .about-hero .title{height:auto;flex-direction:column;padding:104px 0 0;font-size:28vw}.about-art{left:50%;height:62%}
   .about-note{bottom:18px;font-size:.9rem;padding:8px 12px;border-radius:10px;background:var(--butter);max-width:45vw}
   .field-hero .title,.field-hero .line{font-size:21vw}.field-hero .title.long .label{font-size:15vw}.field-hero .line{margin-left:0}.field-art{height:auto;width:74vw}.field-art img,.field-art .cham{width:100%;height:auto;max-height:62vh;object-fit:contain}
-  .project-hero{height:auto;min-height:100svh;display:flex;flex-direction:column;align-items:center;gap:20px;padding:104px var(--pad) 40px}
-  .project-hero.split{display:flex;padding:104px var(--pad) 40px}.project-hero.split>*{justify-self:auto;text-align:center}
+  .project-hero{height:auto;min-height:100svh;display:flex;flex-direction:column;align-items:center;gap:14px;padding:84px var(--pad) 40px}
+  .project-hero.split{display:flex;justify-content:flex-start;row-gap:14px;padding:84px var(--pad) 40px}.project-hero .project-desc{order:2}.project-hero.split>*{justify-self:auto;text-align:center}
   .project-hero .title,.project-hero.long .title,.project-hero.split .title{padding:0;font-size:13.4vw;align-items:center;text-align:center}
-  .project-art{flex:none;height:42svh;margin:-8px 0 0}
-  .project-hero.split .project-art{margin:12px 0;width:80vw}.project-hero.split .project-art img{max-height:46svh}
+  .project-art{flex:none;height:min(38svh,82vw);margin:-4px 0 0}
+  .project-hero.split .project-art{margin:12px 0;width:80vw}.project-hero.split .project-art img{max-height:min(33svh,70vw);width:auto;max-width:100%}
   .adapt-cham{max-width:74vw}
   .project-art .cut-sofa,.project-art .cut-shoe,.project-art .cut-bunker{width:76vw;margin:0}
   .project-art:has(.cut-sofa),.project-art:has(.cut-shoe),.project-art:has(.cut-bunker){height:auto;margin:10px 0}
