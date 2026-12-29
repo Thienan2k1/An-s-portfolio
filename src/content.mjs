@@ -24,9 +24,9 @@ export const CV = {
   soft: ['Research', 'Planning', 'Problem Solving', 'Communication'],
   languages: ['Vietnamese (native)', 'English (proficient)'],
   timeline: [
-    { what: 'Bronze winner, Vietnam Young Lions 2023', role: 'Art Director', text: 'Developed an idea for the advertisement, and then did a 60-second commercial. Presented to sell the campaign.', project: 'close-up' },
+    { what: 'Bronze winner, Vietnam Young Lions 2023', role: 'Art Director', text: 'Developed the idea, made a 60-second commercial and presented the campaign.', project: 'close-up' },
     { what: 'JK Technologies', role: 'Team intern', text: '3D, UX and ideation for the PC/VR Experience: Central Perk.', project: 'central-perk' },
-    { what: 'Film Clinic Post House', role: 'Trainee', when: 'February 2020 and June 2020', text: 'Edited the draft version as a demo of an advertisement (of a drinking product) to show to the customer, using Adobe After Effects.' },
+    { what: 'Film Clinic Post House', role: 'Trainee', when: 'February 2020 and June 2020', text: 'Edited a draft demo of a drinks advertisement in Adobe After Effects to show the customer.' },
     { what: 'Developer Club', role: 'Core member and Chief of Design', when: 'Semester 3 2020 - Semester 1 2021', text: "Designed posters for Club Day, took photos during the Linux workshop of ~20 members, and joined core members' meetings to develop the club." },
     { what: 'RMIT University Vietnam', role: 'Bachelor of Design (Digital Media)', when: 'Feb 2020 - Apr 2024', text: '' },
   ],
@@ -99,7 +99,7 @@ export const PROJECTS = {
   },
   'womens-aid': {
     title: "Women's Aid Campaign", role: 'Carousel ads and bumper ad', kind: 'Creative Advertising (school project) - Digital Postcard Campaign - The Ocean Team', skin: 'plum', cover: 'womens-aid-1', cut: 'cut-lego',
-    desc: "Women's Aid mentions the awareness of children towards domestic violence to emphasize the greatest risk of normalising this social issue, which emotionally compels individuals to donate that could change this situation.",
+    desc: "This campaign for Women's Aid shows how children can come to see domestic violence as normal. It makes that risk visible and moves people to donate to help change it.",
     facts: [['Big idea', "'Don't let children normalise domestic violence'"], ['My design tasks', 'Create 5 carousel ads on Facebook with 1 bumper ad on Youtube'], ['Lecturer', 'Soumik Parida']],
     team: ['Hua Huynh Thy', 'Bui Vu Thien An', 'Le Vo Huong Huyen', 'Vu Phuong Nhung'],
     marquee: ["Don't let children", 'normalise it'],
@@ -115,7 +115,7 @@ export const PROJECTS = {
   },
   'post-apocalyptic': {
     title: 'Post-Apocalyptic World', role: '3D Modeller, VFX Artist', kind: 'Digital Media Studio 5 (school project) - A VFX scene - The Powerpuff Girls team', skin: 'rose', cover: 'apocalypse-cover', cut: 'cut-bunker',
-    desc: 'A 3D Modeller and VFX artist for The VFX project: The environment of the destruction landscape - Post-Apocalyptic World.',
+    desc: 'I was a 3D modeller and VFX artist on this scene of a destroyed, post-apocalyptic landscape.',
     marquee: ['VFX scene', 'The Powerpuff Girls'],
     blocks: [
       ['h', 'The scene'],
@@ -144,7 +144,7 @@ export const PROJECTS = {
   },
   'rozy-walks': {
     title: 'Rozy Walks', role: '3D character design and animation', kind: 'Digital Media Studio 3 (school individual project) - 3D Character Design', skin: 'butter', cover: 'rozy-cover', cut: 'cut-rozy',
-    desc: 'I design a character and make it walk by using Blender, Illustrator and 3D Substance Painter.',
+    desc: 'I designed a character and made her walk, using Blender, Illustrator and Substance Painter.',
     facts: [['Tools', 'Blender, Illustrator, 3D Substance Painter']],
     marquee: ['Rozy walks', 'and walks'],
     blocks: [
@@ -170,7 +170,7 @@ export const PROJECTS = {
   'central-perk': {
     title: 'Central Perk - The Experience', role: '3D, UX, Ideation', kind: 'The PC/VR Experience - Team intern - JK Technologies', skin: 'apricot', cover: 'central-perk-cover', cut: 'cut-sofa',
     cta: ['View on Behance', 'https://www.behance.net/gallery/187436979/Central-Perk-The-PCVR-Experience'],
-    desc: 'A 3D, UX, and Idea Creator for the PC/VR Experience: Central Perk.',
+    desc: 'I worked on 3D, UX and ideas for Central Perk, a PC/VR experience.',
     team: ['An Bui - 3D, UX, Ideation', 'Nhi Tran - UI/ UX, sound, 2D graphic', 'Quan Nguyen - UX, Interaction, 2D graphic', 'An Phan - 3D, visual, DX (Digital experience)'],
     marquee: ['Central Perk', 'PC/VR'],
     blocks: [
