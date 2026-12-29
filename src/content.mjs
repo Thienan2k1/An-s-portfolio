@@ -7,7 +7,7 @@ export const PERSON = {
   school: 'Royal Melbourne Institute of Technology (RMIT)',
   period: 'Feb 2020 - Apr 2024',
   email: 'thienan.buivu@gmail.com',
-  phone: '0707818618',
+  phone: '+84 707 818 618',
   place: 'District 7, HCMC, Viet Nam',
   behance: 'https://www.behance.net/thienanbuivu',
   linkedin: 'https://www.linkedin.com/in/an-bui-932877198/',
@@ -85,7 +85,7 @@ export const PROJECTS = {
   },
   'creative-concepts': {
     title: 'Creative Concepts for Advertising', role: 'Print ads, Illustrator', kind: 'School individual project', skin: 'coral', cover: 'concept-north-face', cut: 'cut-shoe',
-    desc: "Women's Aid highlights the issue of female suicides in the UK, highlighting the rise of social media and women's voices. The North Face promotes Vietnamese culture through shoes, encouraging young people to explore Vietnam's stunning scenery.",
+    desc: "Women's Aid highlights the issue of female suicides in the UK, and the rise of social media and women's voices. The North Face promotes Vietnamese culture through shoes, encouraging young people to explore Vietnam's stunning scenery.",
     facts: [['Design tool', 'Adobe Illustrator'], ['Brands', "The North Face, Women's Aid"]],
     marquee: ['The North Face', "Women's Aid"],
     blocks: [
@@ -169,11 +169,14 @@ export const PROJECTS = {
   },
   'central-perk': {
     title: 'Central Perk - The Experience', role: '3D, UX, Ideation', kind: 'The PC/VR Experience - Team intern - JK Technologies', skin: 'apricot', cover: 'central-perk-cover', cut: 'cut-sofa',
+    cta: ['View on Behance', 'https://www.behance.net/gallery/187436979/Central-Perk-The-PCVR-Experience'],
     desc: 'A 3D, UX, and Idea Creator for the PC/VR Experience: Central Perk.',
     team: ['An Bui - 3D, UX, Ideation', 'Nhi Tran - UI/ UX, sound, 2D graphic', 'Quan Nguyen - UX, Interaction, 2D graphic', 'An Phan - 3D, visual, DX (Digital experience)'],
     marquee: ['Central Perk', 'PC/VR'],
     blocks: [
       ['h', 'The experience'],
+      ['p', "Forget your ordinary latte. Grab your VR headset or PC and dive into Central Perk, where Gunther's cryptic notes and hidden scrapbooks whisper secrets waiting to be unraveled."],
+      ['p', "Become a new waiter, guided by Gunther's wit and wisdom. Decipher his clues, navigate hidden pathways, and unlock exclusive content tailored for the most dedicated Friends fanatics. This isn't just a virtual hangout; it's a community of fellow sleuths, debating theories, uncovering Easter eggs, and living the Friends dream."],
       ['img', 'central-perk-1', '', 'Central Perk project overview'],
       ['img', 'central-perk-2', '', 'Central Perk project detail'],
       ['img', 'central-perk-3', 'The project description & testing user experience during implementation.', 'User testing during implementation'],
@@ -230,9 +233,10 @@ export const BRAND = {
     ['B', 'The chameleon\'s body, reflected in the letter B, is "Bui."'],
   ],
   pattern: "Since this type of animal's lifestyle involves shifting skin color and patterns, I produce the trippy patterns for the Chameleon, which also demonstrates my adaptability.",
+  note: 'The slides below show my personal branding from 2023, in its original colors.',
   slides: [
     ['brand-1', 'Personal branding'], ['brand-2', 'About me and concept'], ['brand-3', 'Color palette and font'],
-    ['brand-4', 'Logo structure'], ['brand-5', 'Pattern assets'], ['brand-6', 'CV'],
+    ['brand-4', 'Logo structure'], ['brand-5', 'Pattern assets'], ['brand-6', 'CV design, 2023 edition'],
     ['brand-8', 'Business card'], ['brand-9', 'CV and letterhead'], ['brand-11', 'Website'],
   ],
 };

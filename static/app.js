@@ -215,7 +215,7 @@
     G.from(el, { y: 90, rotate: el.matches('.card') ? 10 : 0, opacity: 0, duration: 1, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: el, start: 'top 92%' } }));
   $$('.more-track').forEach((t) => G.from($$('.card', t), { x: 260, rotate: 16, stagger: 0.07, duration: 1.1, ease: 'expo.out', clearProps: 'transform', scrollTrigger: { trigger: t, start: 'top 85%' } }));
 
-  $$('img[loading=lazy]').forEach((i) => i.complete || i.addEventListener('load', () => { clearTimeout(window.__r); window.__r = setTimeout(() => ST.refresh(), 200); }, { once: true }));
+  // Every image has a width and height, so nothing shifts when it loads and the pin never needs re-measuring.
 
   // Show the page once the fonts are in, after a short look at the chameleon
   let first = true;

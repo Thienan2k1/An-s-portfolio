@@ -1,5 +1,5 @@
 // Builds the static site into dist/. No dependencies: `npm run build`.
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { PERSON as P, FIELDS, FEATURED, PROJECTS, BRAND, AWARD, CV } from './src/content.mjs';
 import { LOGO } from './src/logo.mjs';
 
@@ -88,7 +88,7 @@ ${title(['Any new', ['challenge?']], 'h2')}
 <div class="socials">${btn(P.behance, 'Behance', 'round')}${btn(P.linkedin, 'LinkedIn', 'round')}</div>
 <div class="footer-grid">
 <ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="index.html#abilities">All projects</a></li></ul>
-<ul><li><a href="tel:${P.phone}">${P.phone}</a></li><li>${esc(P.place)}</li></ul>
+<ul><li><a href="tel:${P.phone.replace(/ /g, '')}">${P.phone}</a></li><li>${esc(P.place)}</li></ul>
 </div>
 ${logo('footer-cham', { glossy: true })}
 <p class="copy">&copy; Copyright ${new Date().getFullYear()} AN BUI. All rights reserved</p>
@@ -149,7 +149,7 @@ const about = () => `
 <section class="about-hero skin-coral" data-skin>
 ${title(['About', ['An Bui']], 'h1')}
 <div class="about-art">${img('cut-an', 'Portrait of An Bui', { eager: true })}</div>
-<p class="about-note left">Fresh graduate from RMIT</p>
+<p class="about-note left">RMIT graduate</p>
 <p class="about-note right">Bachelor of Digital Media<br>${esc(P.period)}</p>
 </section>
 <section class="fill skin-wine" data-skin><p class="fill-text" data-fill>${words(BRAND.about)}</p></section>
@@ -204,12 +204,12 @@ const project = (slug, p) => {
   const more = [...f.projects, ...FEATURED].filter((s, i, a) => s !== slug && a.indexOf(s) === i).slice(0, 6);
   const facts = [...(p.facts || []), ...(p.team ? [['Team', p.team]] : [])];
   return `
-<section class="project-hero ${!p.cut ? 'split' : p.title.length > 18 ? 'long' : ''} skin-${p.skin}" data-skin>
+<section class="project-hero ${!p.cut ? 'split' : p.title.length > 15 ? 'long' : ''} skin-${p.skin}" data-skin>
 <h1 class="project-title title"><span class="line">${esc(p.title)}</span></h1>
 <div class="project-art">${p.cut ? img(p.cut, '', { eager: true, cls: p.cut }) : img(p.cover, '', { eager: true })}</div>
 <p class="project-kind"><strong>${esc(p.role)}</strong>${esc(p.kind)}</p>
 <p class="project-desc">${esc(p.desc)}</p>
-${cta ? btn('#watch', cta[3], 'project-cta') : ''}
+${cta ? btn('#watch', cta[3], 'project-cta') : p.cta ? btn(p.cta[1], p.cta[0], 'project-cta') : ''}
 </section>
 <section class="story skin-cream" data-skin>
 ${facts.length ? `<dl class="facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt>${[].concat(v).map((x) => `<dd>${esc(x)}</dd>`).join('')}</div>`).join('')}</dl>` : ''}
@@ -229,11 +229,10 @@ ${title(['The', ['Creative Assets']], 'h1', 'long')}
 <div class="field-art" aria-hidden="true">${logo('', { glossy: true })}</div>
 </section>
 <section class="fill skin-plum" data-skin><p class="fill-text" data-fill>${words(BRAND.pattern)}</p></section>
-<section class="story skin-cream" data-skin>${BRAND.slides.map(([f, alt]) => block(['img', f, '', alt])).join('\n')}
+<section class="story skin-cream" data-skin><p class="copytext">${esc(BRAND.note)}</p>${BRAND.slides.map(([f, alt]) => block(['img', f, alt, alt])).join('\n')}
 <p class="center">${btn('index.html', 'Back to Home Page')}</p></section>`;
 
-rmSync('dist', { recursive: true, force: true });
-mkdirSync('dist');
+mkdirSync('dist', { recursive: true });
 cpSync('static', 'dist', { recursive: true });
 cpSync('staticwebapp.config.json', 'dist/staticwebapp.config.json');
 writeFileSync('dist/icon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="90 100 860 870"><rect x="90" y="100" width="860" height="870" rx="190" fill="#FADE65"/><path fill="#792447" d="${LOGO.head}"/><path fill="#D05755" d="${LOGO.body}"/><path fill="#D05755" d="${LOGO.eye}"/></svg>`);
