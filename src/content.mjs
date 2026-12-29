@@ -15,6 +15,23 @@ export const PERSON = {
   bio: 'An Idea Creator and Artist with 4 years of academic and practical experience. My interest is to work in the Advertising field. I believe that I can contribute proficiency to the company.',
 };
 
+export const AWARD = { text: 'Bronze winner, Vietnam Young Lions 2023', project: 'close-up' };
+
+// The CV section on the About page.
+export const CV = {
+  specialization: ['Video Production', '2D/3D Design', 'Content Creation', 'Art Direction'],
+  software: ['Illustrator', 'Photoshop', 'Premiere', 'After Effects', 'Blender', 'Substance Painter', 'Resolume'],
+  soft: ['Research', 'Planning', 'Problem Solving', 'Communication'],
+  languages: ['Vietnamese (native)', 'English (proficient)'],
+  timeline: [
+    { what: 'Bronze winner, Vietnam Young Lions 2023', role: 'Art Director', text: 'Developed an idea for the advertisement, and then did a 60-second commercial. Presented to sell the campaign.', project: 'close-up' },
+    { what: 'JK Technologies', role: 'Team intern', text: '3D, UX and ideation for the PC/VR Experience: Central Perk.', project: 'central-perk' },
+    { what: 'Film Clinic Post House', role: 'Trainee', when: 'February 2020 and June 2020', text: 'Edited the draft version as a demo of an advertisement (of a drinking product) to show to the customer, using Adobe After Effects.' },
+    { what: 'Developer Club', role: 'Core member and Chief of Design', when: 'Semester 3 2020 - Semester 1 2021', text: "Designed posters for Club Day, took photos during the Linux workshop of ~20 members, and joined core members' meetings to develop the club." },
+    { what: 'RMIT University Vietnam', role: 'Bachelor of Design (Digital Media)', when: 'Feb 2020 - Apr 2024', text: '' },
+  ],
+};
+
 // skin: butter | coral | wine | rose | apricot | plum (see "skins" in static/style.css)
 // cut: transparent cut-out in static/img. Without one, the cover photo fills the card.
 // blocks: ['p', text] ['h', text] ['img', file, caption, alt] ['video', url, poster, label] ['book', url, poster, label] ['link', label, url]
@@ -34,11 +51,11 @@ export const FIELDS = [
 ];
 
 // The horizontal scroll on the home page, in this order.
-export const FEATURED = ['tinder-passport', 'close-up', 'creative-concepts', 'rozy-walks', 'central-perk', 'mushroom-mapping', 'rabbit-vj'];
+export const FEATURED = ['close-up', 'tinder-passport', 'creative-concepts', 'rozy-walks', 'central-perk', 'mushroom-mapping', 'rabbit-vj'];
 
 export const PROJECTS = {
   'tinder-passport': {
-    title: 'Tinder Passport in Space', kind: 'Personal project', skin: 'wine', cover: 'tinder-cover', cut: 'cut-astronaut',
+    title: 'Tinder Passport in Space', role: 'Creative concept', kind: 'Personal project', skin: 'wine', cover: 'tinder-cover', cut: 'cut-astronaut',
     desc: 'This campaign connects young Vietnamese adults with astronauts using Tinder Passport, highlighting how real connections can bridge even the greatest distances.',
     marquee: ['Tinder Passport', 'in space'],
     blocks: [
@@ -48,7 +65,7 @@ export const PROJECTS = {
     ],
   },
   'close-up': {
-    title: 'Let Close-Up Be Your Second Chance', kind: 'Vietnam Young Lions 2023 - RAY team - Bronze winners', skin: 'butter', cover: 'closeup-cover',
+    title: 'Let Close-Up Be Your Second Chance', role: 'Art Director, Video Creator', kind: 'Vietnam Young Lions 2023 - RAY team - Bronze winners', skin: 'butter', cover: 'closeup-cover',
     desc: 'The campaign, "Let Close-Up Be Your Second Chance," aims to encourage Generation Z to overcome their lack of confidence and seize their moment.',
     facts: [['Competition', 'Vietnam Young Lions 2023'], ['Category', 'Film & Integrated'], ['Award', 'Bronze']],
     team: ['Bui Vu Thien An (Design - Digital Media major) - Art Director, Video Creator', 'Vu Phuong Nhung (Professional Communication major) - Copywriter, Illustrator'],
@@ -58,16 +75,16 @@ export const PROJECTS = {
       ['video', 'https://player.vimeo.com/video/864795318', 'closeup-cover', 'Play the film'],
       ['h', 'The campaign book'],
       ['book', 'https://online.fliphtml5.com/adgbw/rrzi/', 'closeup-cover', 'Open the campaign book'],
+      ['h', 'The award'],
+      ['img', 'closeup-award', 'The achievement announcement was uploaded to the RMIT University Vietnam Facebook page.', 'Award announcement'],
       ['h', 'The juries'],
       ['img', 'closeup-jury-1', 'Here is the list of the Preliminary Round Juries. Our team was selected to present at the Grand Finale because the hand coming out of the mouth metaphor was commented on as very interesting and unique.', 'Preliminary round juries'],
       ['img', 'closeup-jury-2', 'And here are the Final Round Juries.', 'Final round juries'],
-      ['h', 'The award'],
-      ['img', 'closeup-award', 'The achievement announcement was uploaded to the RMIT University Vietnam Facebook page.', 'Award announcement'],
       ['link', 'View this project on the RMIT Student Online Showcase', 'https://www.rmitvn-showcase.com/scd/student-award/en/let-close-up-be-your-second-chance'],
     ],
   },
   'creative-concepts': {
-    title: 'Creative Concepts for Advertising', kind: 'School individual project', skin: 'coral', cover: 'concept-north-face', cut: 'cut-shoe',
+    title: 'Creative Concepts for Advertising', role: 'Print ads, Illustrator', kind: 'School individual project', skin: 'coral', cover: 'concept-north-face', cut: 'cut-shoe',
     desc: "Women's Aid highlights the issue of female suicides in the UK, highlighting the rise of social media and women's voices. The North Face promotes Vietnamese culture through shoes, encouraging young people to explore Vietnam's stunning scenery.",
     facts: [['Design tool', 'Adobe Illustrator'], ['Brands', "The North Face, Women's Aid"]],
     marquee: ['The North Face', "Women's Aid"],
@@ -81,7 +98,7 @@ export const PROJECTS = {
     ],
   },
   'womens-aid': {
-    title: "Women's Aid Campaign", kind: 'Creative Advertising (school project) - Digital Postcard Campaign - The Ocean Team', skin: 'plum', cover: 'womens-aid-1', cut: 'cut-lego',
+    title: "Women's Aid Campaign", role: 'Carousel ads and bumper ad', kind: 'Creative Advertising (school project) - Digital Postcard Campaign - The Ocean Team', skin: 'plum', cover: 'womens-aid-1', cut: 'cut-lego',
     desc: "Women's Aid mentions the awareness of children towards domestic violence to emphasize the greatest risk of normalising this social issue, which emotionally compels individuals to donate that could change this situation.",
     facts: [['Big idea', "'Don't let children normalise domestic violence'"], ['My design tasks', 'Create 5 carousel ads on Facebook with 1 bumper ad on Youtube'], ['Lecturer', 'Soumik Parida']],
     team: ['Hua Huynh Thy', 'Bui Vu Thien An', 'Le Vo Huong Huyen', 'Vu Phuong Nhung'],
@@ -97,7 +114,7 @@ export const PROJECTS = {
     ],
   },
   'post-apocalyptic': {
-    title: 'Post-Apocalyptic World', kind: 'Digital Media Studio 5 (school project) - A VFX scene - The Powerpuff Girls team', skin: 'rose', cover: 'apocalypse-cover', cut: 'cut-bunker',
+    title: 'Post-Apocalyptic World', role: '3D Modeller, VFX Artist', kind: 'Digital Media Studio 5 (school project) - A VFX scene - The Powerpuff Girls team', skin: 'rose', cover: 'apocalypse-cover', cut: 'cut-bunker',
     desc: 'A 3D Modeller and VFX artist for The VFX project: The environment of the destruction landscape - Post-Apocalyptic World.',
     marquee: ['VFX scene', 'The Powerpuff Girls'],
     blocks: [
@@ -111,7 +128,7 @@ export const PROJECTS = {
     ],
   },
   'space-love-story': {
-    title: '3D Assets', kind: 'Realtime Events (school individual project) - VJ assets', skin: 'plum', cover: 'space-cover',
+    title: '3D Assets', role: 'VJ visuals, Blender and Resolume', kind: 'Realtime Events (school individual project) - VJ assets', skin: 'plum', cover: 'space-cover',
     desc: 'A story theme about Space. Inspiration taken from the character Cuội, who always misses his wife Hằng Nga who lives on the moon.',
     facts: [['Tools', 'Blender and Resolume'], ['Music', '"LoveSigns" by Makaih Beats']],
     marquee: ['Chú Cuội', 'and Hằng Nga'],
@@ -126,7 +143,7 @@ export const PROJECTS = {
     ],
   },
   'rozy-walks': {
-    title: 'Rozy Walks', kind: 'Digital Media Studio 3 (school individual project) - 3D Character Design', skin: 'butter', cover: 'rozy-cover', cut: 'cut-rozy',
+    title: 'Rozy Walks', role: '3D character design and animation', kind: 'Digital Media Studio 3 (school individual project) - 3D Character Design', skin: 'butter', cover: 'rozy-cover', cut: 'cut-rozy',
     desc: 'I design a character and make it walk by using Blender, Illustrator and 3D Substance Painter.',
     facts: [['Tools', 'Blender, Illustrator, 3D Substance Painter']],
     marquee: ['Rozy walks', 'and walks'],
@@ -138,7 +155,7 @@ export const PROJECTS = {
     ],
   },
   'throne-room': {
-    title: '3D Room Design', kind: 'Digital Media Studio 1 (school individual project) - Room design', skin: 'apricot', cover: 'throne-cover', cut: 'cut-throne',
+    title: '3D Room Design', role: '3D room design, Blender and Photoshop', kind: 'Digital Media Studio 1 (school individual project) - Room design', skin: 'apricot', cover: 'throne-cover', cut: 'cut-throne',
     desc: 'I came up with an idea of the throne room, drew it using Blender, then Photoshopped myself sitting on the chair.',
     facts: [['Tools', 'Blender, Photoshop']],
     marquee: ['The throne', 'room'],
@@ -151,7 +168,7 @@ export const PROJECTS = {
     ],
   },
   'central-perk': {
-    title: 'Central Perk - The Experience', kind: 'The PC/VR Experience - Team intern - JK Technologies', skin: 'apricot', cover: 'central-perk-cover', cut: 'cut-sofa',
+    title: 'Central Perk - The Experience', role: '3D, UX, Ideation', kind: 'The PC/VR Experience - Team intern - JK Technologies', skin: 'apricot', cover: 'central-perk-cover', cut: 'cut-sofa',
     desc: 'A 3D, UX, and Idea Creator for the PC/VR Experience: Central Perk.',
     team: ['An Bui - 3D, UX, Ideation', 'Nhi Tran - UI/ UX, sound, 2D graphic', 'Quan Nguyen - UX, Interaction, 2D graphic', 'An Phan - 3D, visual, DX (Digital experience)'],
     marquee: ['Central Perk', 'PC/VR'],
@@ -164,7 +181,7 @@ export const PROJECTS = {
     ],
   },
   'glitch-vj': {
-    title: 'VJ Performance - Team CMCBC', kind: 'Live VJ performance (school project - 26min) - Team Cá mòi ba con cú', skin: 'rose', cover: 'glitch-cover',
+    title: 'VJ Performance - Team CMCBC', role: 'VJ effects player', kind: 'Live VJ performance (school project - 26min) - Team Cá mòi ba con cú', skin: 'rose', cover: 'glitch-cover',
     desc: 'A VJ player from the collaboration between DJ Kiim (in charge of the music) and the VJ team Cá mòi ba con cú (in charge of the visuals) - including me, Linh, and Quang.',
     facts: [['My role', 'VJ effects player, using Resolume'], ['Length', '26 minutes']],
     marquee: ['Glitch art', 'live'],
@@ -178,7 +195,7 @@ export const PROJECTS = {
     ],
   },
   'mushroom-mapping': {
-    title: 'Projection Mapping', kind: 'School project - The Smurfs team', skin: 'butter', cover: 'mushroom-cover', cut: 'cut-mushroom',
+    title: 'Projection Mapping', role: '3D animation, VJ, model making', kind: 'School project - The Smurfs team', skin: 'butter', cover: 'mushroom-cover', cut: 'cut-mushroom',
     desc: 'A 3D animator and VJ player of a marketing campaign for a mushroom gummy product - using VJ assets and projection mapping on a handmade model - a mushroom.',
     facts: [['My role', 'Building the mushroom, playing VJ and doing 3D assets'], ['Tools', 'Blender, After Effects and Resolume'], ['Music', 'PARADIGM - Finally Free (Linn Friberg)']],
     team: ['An Bui', 'Yen Linh', 'Hoai Nga'],
@@ -189,7 +206,7 @@ export const PROJECTS = {
     ],
   },
   'rabbit-vj': {
-    title: 'VJ Performance - The Heli Team', kind: 'Live VJ performance (school project - 5min)', skin: 'coral', cover: 'rabbit-cover', cut: 'cut-bunny',
+    title: 'VJ Performance - The Heli Team', role: 'VJ player', kind: 'Live VJ performance (school project - 5min)', skin: 'coral', cover: 'rabbit-cover', cut: 'cut-bunny',
     desc: 'A VJ player in a team of five to do the live VJ performance. The story revolves around a rabbit trapped in a capsule, who uses his superpowers to escape and return to his motherland.',
     facts: [['Tool', 'Resolume Arena'], ['Length', '5 minutes']],
     marquee: ['The rabbit', 'escapes'],
@@ -205,8 +222,8 @@ export const PROJECTS = {
 };
 
 export const BRAND = {
-  slug: 'creative-assets', title: 'The Creative Assets', short: 'In This Website', skin: 'apricot',
-  about: "I am An Bui, a digital media designer who has experimented with many aesthetics styles, including psychedelic and y2k. I've also worked with a variety of design forms, including developing images, sound, and even concepts for promotional content.",
+  slug: 'creative-assets', title: 'The Creative Assets', short: 'Personal branding', skin: 'apricot',
+  about: "I am An Bui, a digital media designer who has experimented with many aesthetic styles, including psychedelic and y2k. I've also worked with a variety of design forms, including developing images, sound, and even concepts for promotional content.",
   concept: 'The chameleon was picked for becoming my logo since I have no limitations to my imaginative thought, which allows me to adapt to any creative notion and aesthetic style depending on the particular work scenario while learning and working.',
   parts: [
     ['A', 'A is the letter for "An," and it also represents the chameleon\'s head.'],

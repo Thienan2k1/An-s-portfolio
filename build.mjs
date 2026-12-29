@@ -1,6 +1,6 @@
 // Builds the static site into dist/. No dependencies: `npm run build`.
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { PERSON as P, FIELDS, FEATURED, PROJECTS, BRAND } from './src/content.mjs';
+import { PERSON as P, FIELDS, FEATURED, PROJECTS, BRAND, AWARD, CV } from './src/content.mjs';
 import { LOGO } from './src/logo.mjs';
 
 // Change this if the site moves to its own domain.
@@ -34,7 +34,7 @@ const card = (slug, i) => {
   return `<a class="card skin-${p.skin}" href="${slug}.html" style="--tilt:${i % 2 ? 4 : -4}deg">
 <span class="card-face">${p.cut ? logo('card-gem') : img(p.cover, '', { cls: 'card-photo' })}</span>
 ${p.cut ? img(p.cut, '', { cls: `card-cut ${p.cut}` }) : ''}
-<span class="card-text"><strong>${esc(p.title)}</strong><small>${esc(p.kind)}</small></span></a>`;
+<span class="card-text"><strong>${esc(p.title)}</strong><small>${esc(p.role)}</small></span></a>`;
 };
 
 const MENU = [
@@ -84,11 +84,11 @@ ${body}
 </main>
 <footer class="footer skin-plum" id="contact" data-skin>
 ${title(['Any new', ['challenge?']], 'h2')}
+<a class="btn mail" href="mailto:${P.email}">${P.email}</a>
 <div class="socials">${btn(P.behance, 'Behance', 'round')}${btn(P.linkedin, 'LinkedIn', 'round')}</div>
 <div class="footer-grid">
-<ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="index.html#abilities">My transformed abilities</a></li></ul>
+<ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="index.html#abilities">All projects</a></li></ul>
 <ul><li><a href="tel:${P.phone}">${P.phone}</a></li><li>${esc(P.place)}</li></ul>
-<a class="mail" href="mailto:${P.email}">${P.email}</a>
 </div>
 ${logo('footer-cham', { glossy: true })}
 <p class="copy">&copy; Copyright ${new Date().getFullYear()} AN BUI. All rights reserved</p>
@@ -110,7 +110,8 @@ const home = () => `
 ${logo('hero-cham', { glossy: true })}
 ${title(["I'm An Bui", ['Creative Designer']], 'h1')}
 <p class="lede">${esc(P.degree)}<br>${esc(P.school)}</p>
-${btn('#abilities', 'Discover my transformed abilities')}
+<a class="award" href="${AWARD.project}.html">${esc(AWARD.text)}</a>
+${btn('#work', 'See my work')}
 <div class="floats" aria-hidden="true">
 ${['cut-rozy', 'cut-astronaut', 'cut-mushroom', 'cut-bunny', 'cut-sofa'].map((c, i) => `<div class="float f${i + 1}" data-depth="${[1.1, 1.3, 0.6, 0.5, 0.8][i]}">${img(c, '', { eager: true })}</div>`).join('\n')}
 </div>
@@ -124,7 +125,7 @@ ${logo('adapt-cham', { glossy: true })}
 </div>
 </section>
 
-<section class="habitat skin-cream" data-skin data-habitat>
+<section class="habitat skin-cream" id="work" data-skin data-habitat>
 <div class="habitat-track">
 <div class="habitat-title">${title(['Appealing', ['Design'], 'Habitat'])}</div>
 ${FEATURED.map(card).join('\n')}
@@ -135,7 +136,7 @@ ${FEATURED.map(card).join('\n')}
 ${title(['My', ['transformed'], 'abilities'])}
 <ul class="rows">
 ${FIELDS.map((f) => `<li><a href="${f.slug}.html"><span class="row-name">${esc(f.short)}</span><span class="row-count">${f.projects.length} projects</span><span class="row-art skin-${f.skin === 'wine' ? 'rose' : f.skin}">${img(f.cut)}</span></a></li>`).join('\n')}
-<li><a href="${BRAND.slug}.html"><span class="row-name">${esc(BRAND.short)}</span><span class="row-count">${esc(BRAND.title)}</span><span class="row-art skin-${BRAND.skin}">${logo('', { glossy: true })}</span></a></li>
+<li><a href="${BRAND.slug}.html"><span class="row-name">${esc(BRAND.short)}</span><span class="row-count">Logo, CV, stationery</span><span class="row-art skin-${BRAND.skin}">${logo('', { glossy: true })}</span></a></li>
 </ul>
 </section>
 
@@ -152,6 +153,11 @@ ${title(['About', ['An Bui']], 'h1')}
 <p class="about-note right">Bachelor of Digital Media<br>${esc(P.period)}</p>
 </section>
 <section class="fill skin-wine" data-skin><p class="fill-text" data-fill>${words(BRAND.about)}</p></section>
+<section class="cv skin-cream" id="cv" data-skin>
+${title(['What', ['I bring']])}
+<dl class="cv-skills">${[['Specialization', CV.specialization], ['Software', CV.software], ['Soft skills', CV.soft], ['Languages', CV.languages]].map(([k, v]) => `<div><dt>${k}</dt><dd><ul>${v.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></dd></div>`).join('')}</dl>
+<ol class="cv-line">${CV.timeline.map((t) => `<li><h3>${esc(t.what)}</h3><div><p class="cv-role">${esc(t.role)}${t.when ? `<span>${esc(t.when)}</span>` : ''}</p>${t.text ? `<p>${esc(t.text)}</p>` : ''}${t.project ? `<a href="${t.project}.html">See the project</a>` : ''}</div></li>`).join('')}</ol>
+</section>
 <section class="why skin-butter" data-skin>
 ${title(['Why a', ['chameleon?']])}
 <p class="lede">${esc(BRAND.concept)}</p>
@@ -161,7 +167,7 @@ ${title(['Why a', ['chameleon?']])}
 </div>
 ${btn(`${BRAND.slug}.html`, BRAND.title)}
 </section>
-<section class="teaser skin-cream" data-skin><div class="teaser-text">${title([P.role])}<p>${esc(P.bio)}</p>${btn('index.html#abilities', 'My transformed abilities')}</div>
+<section class="teaser skin-cream" data-skin><div class="teaser-text">${title([P.role])}<p>${esc(P.bio)}</p>${btn('index.html#abilities', 'See my projects')}</div>
 <div class="teaser-art teaser-cham">${logo('', { glossy: true })}</div></section>`;
 
 const field = (f) => `
@@ -201,7 +207,7 @@ const project = (slug, p) => {
 <section class="project-hero ${!p.cut ? 'split' : p.title.length > 18 ? 'long' : ''} skin-${p.skin}" data-skin>
 <h1 class="project-title title"><span class="line">${esc(p.title)}</span></h1>
 <div class="project-art">${p.cut ? img(p.cut, '', { eager: true, cls: p.cut }) : img(p.cover, '', { eager: true })}</div>
-<p class="project-kind">${esc(p.kind)}</p>
+<p class="project-kind"><strong>${esc(p.role)}</strong>${esc(p.kind)}</p>
 <p class="project-desc">${esc(p.desc)}</p>
 ${cta ? btn('#watch', cta[3], 'project-cta') : ''}
 </section>
