@@ -1,5 +1,5 @@
 // Builds the static site into dist/. No dependencies: `npm run build`.
-import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { PERSON as P, FIELDS, FEATURED, PROJECTS, BRAND, AWARD, CV } from './src/content.mjs';
 import { LOGO } from './src/logo.mjs';
 
@@ -45,6 +45,12 @@ const MENU = [
   ['#contact', 'Contact', null, 'wine'],
 ];
 
+// Link preview pictures: static/share/<page>.jpg, or img/share.jpg when a page has none.
+const shareImage = (file) => {
+  const f = `share/${file.replace('.html', '.jpg')}`;
+  return existsSync(`static/${f}`) ? f : 'img/share.jpg';
+};
+
 const page = ({ file, name, desc, skin, body }) => {
   const html = `<!doctype html>
 <html lang="en">
@@ -53,12 +59,12 @@ const page = ({ file, name, desc, skin, body }) => {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(name ? `${name} | An Bui` : "An Bui's portfolio")}</title>
 <meta name="description" content="${esc(desc)}">
-<meta property="og:title" content="${esc(name || "An Bui's portfolio")}">
+<meta property="og:title" content="${esc(name ? `${name} | An Bui` : "An Bui's portfolio")}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${SITE}/${file === 'index.html' ? '' : file.replace('.html', '')}">
 <link rel="canonical" href="${SITE}/${file === 'index.html' ? '' : file.replace('.html', '')}">
-<meta property="og:image" content="${SITE}/img/share.jpg">
+<meta property="og:image" content="${SITE}/${shareImage(file)}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#792447">
@@ -205,6 +211,7 @@ const project = (slug, p) => {
   const facts = [...(p.facts || []), ...(p.team ? [['Team', p.team]] : [])];
   return `
 <section class="project-hero ${!p.cut ? 'split' : p.title.length > 15 ? 'long' : ''} skin-${p.skin}" data-skin>
+<a class="byline" href="about.html"><strong>${esc(P.name)}</strong>${esc(P.role)}</a>
 <h1 class="project-title title"><span class="line">${esc(p.title).replace(/\S+-\S+/g, '<span class="wd">$&</span>')}</span></h1>
 <div class="project-art">${p.cut ? img(p.cut, '', { eager: true, cls: p.cut }) : img(p.cover, '', { eager: true })}</div>
 <p class="project-kind"><strong>${esc(p.role)}</strong>${esc(p.kind)}</p>

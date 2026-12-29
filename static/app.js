@@ -60,8 +60,11 @@
     const f = Object.assign(document.createElement('iframe'), { src: url.href, title: el.dataset.title, allowFullscreen: true });
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.referrerPolicy = 'strict-origin-when-cross-origin';
-    box.append(f); el.replaceWith(box); f.focus();
+    box.append(f); el.replaceWith(box); f.focus({ preventScroll: true });
   }));
+
+  // The button in a project's hero scrolls to the first video or book and opens it too
+  $$('.project-cta[href="#watch"]').forEach((a) => a.addEventListener('click', () => { const m = $('#watch .media:not(.live)'); if (m) m.click(); }));
 
   /* ---------- Drag to scroll ---------- */
   $$('[data-drag]').forEach((el) => {
