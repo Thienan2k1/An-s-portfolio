@@ -34,7 +34,7 @@ const card = (slug, i) => {
   return `<a class="card skin-${p.skin}" href="${slug}.html" style="--tilt:${i % 2 ? 4 : -4}deg">
 <span class="card-face">${p.cut ? logo('card-gem') : img(p.cover, '', { cls: 'card-photo' })}</span>
 ${p.cut ? img(p.cut, '', { cls: `card-cut ${p.cut}` }) : ''}
-<span class="card-text"><strong>${esc(p.title)}</strong><small>${esc(p.role)}</small></span></a>`;
+<span class="card-text"><strong>${esc(p.title)}</strong><small>${esc(p.role)}${p.badge ? `<b>${esc(p.badge)}</b>` : ''}</small></span></a>`;
 };
 
 const MENU = [
@@ -199,7 +199,7 @@ const block = (b) => {
 };
 
 const project = (slug, p) => {
-  const f = FIELDS.find((x) => x.projects.includes(slug));
+  const f = FIELDS.findLast((x) => x.projects.includes(slug));
   const cta = p.blocks.find((b) => b[0] === 'video' || b[0] === 'book');
   const more = [...f.projects, ...FEATURED].filter((s, i, a) => s !== slug && a.indexOf(s) === i).slice(0, 6);
   const facts = [...(p.facts || []), ...(p.team ? [['Team', p.team]] : [])];

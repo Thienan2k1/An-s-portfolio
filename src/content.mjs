@@ -38,11 +38,11 @@ export const CV = {
 export const FIELDS = [
   {
     slug: 'advertising', title: 'The Advertising Field', short: 'In Advertising Field', skin: 'coral', cut: 'cut-astronaut',
-    projects: ['tinder-passport', 'close-up', 'creative-concepts', 'womens-aid'],
+    projects: ['close-up', 'tinder-passport', 'creative-concepts', 'womens-aid'],
   },
   {
     slug: '3d', title: 'The 3D Field', short: 'In 3D Field', skin: 'butter', cut: 'cut-rozy',
-    projects: ['post-apocalyptic', 'space-love-story', 'rozy-walks', 'throne-room'],
+    projects: ['post-apocalyptic', 'central-perk', 'space-love-story', 'rozy-walks', 'throne-room'],
   },
   {
     slug: 'experimental', title: 'The Experimental Field', short: 'In Experimental Field', skin: 'wine', cut: 'cut-bunny',
@@ -51,7 +51,7 @@ export const FIELDS = [
 ];
 
 // The horizontal scroll on the home page, in this order.
-export const FEATURED = ['close-up', 'tinder-passport', 'creative-concepts', 'rozy-walks', 'central-perk', 'mushroom-mapping', 'rabbit-vj'];
+export const FEATURED = ['close-up', 'tinder-passport', 'post-apocalyptic', 'central-perk', 'rozy-walks', 'creative-concepts', 'mushroom-mapping', 'rabbit-vj'];
 
 export const PROJECTS = {
   'tinder-passport': {
@@ -65,7 +65,7 @@ export const PROJECTS = {
     ],
   },
   'close-up': {
-    title: 'Let Close-Up Be Your Second Chance', role: 'Art Director, Video Creator', kind: 'Vietnam Young Lions 2023 - RAY team - Bronze winners', skin: 'butter', cover: 'closeup-cover',
+    title: 'Let Close-Up Be Your Second Chance', role: 'Art Director, Video Creator', badge: 'Bronze, Young Lions 2023', kind: 'Vietnam Young Lions 2023 - RAY team - Bronze winners', skin: 'butter', cover: 'closeup-cover',
     desc: 'The campaign, "Let Close-Up Be Your Second Chance," aims to encourage Generation Z to overcome their lack of confidence and seize their moment.',
     facts: [['Competition', 'Vietnam Young Lions 2023'], ['Category', 'Film & Integrated'], ['Award', 'Bronze']],
     team: ['Bui Vu Thien An (Design - Digital Media major) - Art Director, Video Creator', 'Vu Phuong Nhung (Professional Communication major) - Copywriter, Illustrator'],
@@ -74,7 +74,7 @@ export const PROJECTS = {
       ['h', 'The film'],
       ['video', 'https://player.vimeo.com/video/864795318', 'closeup-cover', 'Play the film'],
       ['h', 'The campaign book'],
-      ['book', 'https://online.fliphtml5.com/adgbw/rrzi/', 'closeup-cover', 'Open the campaign book'],
+      ['book', 'https://online.fliphtml5.com/adgbw/rrzi/', 'closeup-summary', 'Open the campaign book'],
       ['h', 'The award'],
       ['img', 'closeup-award', 'The achievement announcement was uploaded to the RMIT University Vietnam Facebook page.', 'Award announcement'],
       ['h', 'The juries'],
@@ -122,9 +122,9 @@ export const PROJECTS = {
       ['p', 'The wide camera perspectives create the scene and highlight the extent of the damage. The audience is drawn to the ruined house, which serves as the focal point, by the structures in the background.'],
       ['video', 'https://www.youtube-nocookie.com/embed/cWa69Viu-vE', 'apocalypse-cover', 'Play the scene'],
       ['h', 'The VFX breakdown'],
-      ['video', 'https://www.youtube-nocookie.com/embed/78Nmq3ADzuY', 'apocalypse-cover', 'Play the breakdown'],
+      ['video', 'https://www.youtube-nocookie.com/embed/78Nmq3ADzuY', 'apocalypse-model', 'Play the breakdown'],
       ['h', 'The process document'],
-      ['book', 'https://online.fliphtml5.com/cfbdi/yary/', 'apocalypse-cover', 'Open the process document'],
+      ['book', 'https://online.fliphtml5.com/cfbdi/yary/', 'apocalypse-compositing', 'Open the process document'],
     ],
   },
   'space-love-story': {
@@ -151,7 +151,7 @@ export const PROJECTS = {
       ['h', 'Watch her walk'],
       ['video', 'https://www.youtube-nocookie.com/embed/-Ax4t2Oh_8I', 'rozy-cover', 'Play the walk'],
       ['h', 'The process'],
-      ['book', 'https://online.fliphtml5.com/cfbdi/hfxt/', 'rozy-cover', 'Open the process book'],
+      ['book', 'https://online.fliphtml5.com/cfbdi/hfxt/', 'rozy-rig', 'Open the process book'],
     ],
   },
   'throne-room': {

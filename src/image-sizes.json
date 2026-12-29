@@ -3,9 +3,17 @@
   1600,
   1600
  ],
+ "apocalypse-compositing": [
+  1600,
+  970
+ ],
  "apocalypse-cover": [
   1600,
   900
+ ],
+ "apocalypse-model": [
+  1498,
+  845
  ],
  "brand-1": [
   1600,
@@ -75,6 +83,10 @@
   1600,
   1600
  ],
+ "closeup-summary": [
+  1600,
+  900
+ ],
  "concept-north-face": [
   596,
   842
@@ -142,6 +154,10 @@
  "rozy-cover": [
   1600,
   899
+ ],
+ "rozy-rig": [
+  1600,
+  1100
  ],
  "space-cover": [
   1600,
