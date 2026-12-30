@@ -81,9 +81,9 @@ const intro = ({ desc, slogan }) => (slogan ? `${slogan.match(/[^.]+\./g).map((s
 const made = (p, tag = 'span') => `<${tag} class="made">${esc(p.made)}</${tag}>`;
 const card = (slug, skin, eager = false) => {
   const p = PROJECTS[slug];
-  return `<a class="card skin-${skin}${p.award ? ' won' : ''}${p.low ? ' low' : ''}" href="${slug}.html" data-slug="${slug}"${p.camo ? ` data-camo="${p.camo}"` : ''}>
+  return `<a class="card skin-${skin}${p.award ? ' won' : ''}${p.pair ? ' paired' : ''}" href="${slug}.html" data-slug="${slug}"${p.camo ? ` data-camo="${p.camo}"` : ''}>
 <span class="card-face"></span>
-<span class="card-pic"${p.whole ? ` style="--whole:contain;background:${p.whole}"` : ''}>${p.frames ? `<span class="frames">${p.frames.map((f) => img(f, '')).join('')}</span>` : img(p.cover, '', { cls: 'card-photo', focus: p.focus })}${p.award ? img(p.award, p.badge, { cls: 'card-award' }) : ''}</span>
+<span class="card-pic"${p.whole ? ` style="--whole:contain;background:${p.whole}"` : ''}>${p.frames ? `<span class="frames">${p.frames.map((f) => img(f, '')).join('')}</span>` : img(p.cover, '', { cls: 'card-photo', focus: p.focus })}${p.pair ? img(p.pair, '', { cls: 'card-photo card-pair' }) : ''}${p.award ? img(p.award, p.badge, { cls: 'card-award' }) : ''}</span>
 <span class="card-text">${p.badge ? `<span class="medal">${esc(p.badge)}</span>` : ''}<strong>${esc(p.title)}</strong><small>${esc(p.role)}</small>${made(p)}</span></a>`;
 };
 
@@ -340,7 +340,7 @@ const kinds = {
   grid: ([, list, label]) => `<div class="grid6" tabindex="0" role="region" aria-label="${esc(label)}s" data-drag>${list.map((f, i) => `<figure>${img(f, `${label} ${i + 1}`)}</figure>`).join('')}</div>`,
   lead: ([, { media: m, focus, h, p, flip, button }]) => `<div class="lead${flip ? ' flip' : ''}${m[0] === 'book' ? ' booked' : ''}"><div class="lead-pic">${m[0] === 'img' ? `<figure>${img(m[1], m[2])}</figure>` : media(m[1], m[2], m[3], m[0], focus, m[0] === 'book')}</div><div class="lead-text">${title([h], 'h2', 'small')}<p>${esc(p)}</p>${m[0] === 'book' ? `<button class="btn" type="button" data-opens>${esc(m[3])}</button>` : button ? btn(button[1], button[0]) : ''}</div></div>`,
   // A book that waits closed, in a jacket of the project's own lines. It opens in the same place.
-  jacket: ([, url, h, label, skin]) => `<a class="media book jacket skin-${skin}" href="${url}" target="_blank" rel="noopener" data-embed="${url}" data-title="${esc(label)}">${title([h], 'h2', 'small')}<span class="btn">${esc(label)}</span></a>`,
+  jacket: ([, url, h, label, skin, say]) => `<a class="media book jacket skin-${skin}" href="${url}" target="_blank" rel="noopener" data-embed="${url}" data-title="${esc(label)}"><span class="jacket-name">${esc(h)}</span><b>${say.match(/[^.?]+[.?]/g).map((x) => `<span>${esc(x.trim())}</span>`).join(' ')}</b><span class="btn">${esc(label)}</span></a>`,
   notes: ([, list]) => `<dl class="notes">${list.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`,
   ads: ([, list]) => `<div class="ads">${list.map(([f, cap, alt, say]) => `<figure>${img(f, alt)}<figcaption>${say ? `<b>${esc(say)}</b>` : ''}${esc(cap)}</figcaption></figure>`).join('')}</div>`,
   jump: ([, list]) => `<nav class="jump" aria-label="Brands">${list.map(([t, id]) => `<a class="chip" href="#${id}">${esc(t)}</a>`).join('')}</nav>`,
@@ -376,7 +376,7 @@ const project = (slug, p) => {
 ${BYLINE}
 <div class="project-text">${made(p, 'p')}
 <h1 class="project-title title"><span class="line">${esc(p.title).replace(/\S+-\S+/g, '<span class="wd">$&</span>')}</span></h1>
-<p class="project-kind"><strong>${esc(p.role)}</strong>${esc(p.kind).replaceAll(' - ', `${NB}- `)}</p>
+<p class="project-kind"><strong>${esc(p.role)}</strong>${p.kind === p.made ? '' : esc(p.kind).replaceAll(' - ', `${NB}- `)}</p>
 <p class="project-desc">${intro(p)}</p>
 ${p.cta ? btn(p.cta[1], p.cta[0], 'project-cta') : btn('#watch', label, 'project-cta')}</div>
 <div class="project-art">${img(p.cover, p.alt || '', { eager: true, focus: p.heroFocus }).replace(/>$/, p.heroRatio ? ` data-cut style="--cut:${p.heroRatio}">` : '>')}</div>

@@ -364,9 +364,10 @@
   // The next project follows the visitor's need
   const turn = $(`template[data-next="${root.dataset.need}"]`);
   if (turn) {
+    const was = $('.next-one .card'); // the project that would have been next moves to the small ones
     $('.next-one').replaceChildren(turn.content.cloneNode(true));
     const to = $('.next-one .card')?.dataset.slug;
-    $$('.next-more .card').forEach((c) => { if (c.dataset.slug === to) c.remove(); });
+    $$('.next-more .card').forEach((c) => { if (c.dataset.slug === to && was) c.replaceWith(was); });
   }
 
   // Every chameleon changes colour each time the pointer or a finger lands on it, or its button is pressed.
@@ -418,7 +419,7 @@
   const chat = $('.chat'), sound = $('.sound'), opening = $('main>section');
   if (chat) {
     const busy = [$('.note'), $('.btn.mail')].filter(Boolean);
-    const facts = $$('.about-hero .glance, .room-cards .card-text'); // on a phone these need the whole width
+    const facts = $$('.about-hero .glance, .room-cards .card-text, .strip, .next-big .card-text, .next-big .work-text'); // on a phone these need the whole width
     const tidy = () => {
       const y = scrollY, gone = y > opening.offsetHeight * 0.6;
       const wide = innerWidth > 820;
@@ -429,7 +430,8 @@
       if (sound) sound.classList.toggle('aside', aside && innerWidth <= 820 && sound !== document.activeElement);
     };
     let due = 0; const soon = () => { due ||= requestAnimationFrame(() => { due = 0; tidy(); }); };
-    addEventListener('scroll', soon, { passive: true }); addEventListener('resize', soon); chat.addEventListener('focusout', soon); soon();
+    addEventListener('scroll', soon, { passive: true }); addEventListener('resize', soon); chat.addEventListener('focusout', soon);
+    document.addEventListener('need', () => setTimeout(soon, 700)); $$('.tab').forEach((t) => t.addEventListener('click', () => setTimeout(soon, 700))); soon();
   }
 
   if (!moves) { lift(); if (!comeBack() && location.hash) { const g = document.getElementById(location.hash.slice(1)); if (g) setTimeout(() => arrive(g)); } return; }

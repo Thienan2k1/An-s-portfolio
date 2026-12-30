@@ -106,12 +106,12 @@ export const WALK = ['close-up', 'adidas-custom', 'brand-screens', 'tinder-passp
 // made: what kind of work it is, said honestly on every card. go: the button on the room's page. cta: the main button, when it is not the first film or book
 // camo: five colours from the work itself. The chameleon hides in it: they colour the lines, the stripes and the curtain of the project's page
 // strip: the case in four lines: brief, idea, part (An's own), proof. Leave a line out when there is no fact for it. credits: the small row under it
-// whole: show the whole cover on this colour, never cropped. low: the short, wide card on Home shows the foot of the cover, where its line stands. alt: describes the cover at the top of the project's page.
+// whole: show the whole cover on this colour, never cropped. pair: a second drawing beside the cover on the short, wide card on Home. alt: describes the cover at the top of the project's page.
 // focus: which part of the cover stays in view when it is cropped, as 'x y'
 // blocks: ['h', heading, sentence] ['p', text] ['film', file, phone file, poster] ['video', url, poster, label] ['site', url, name, pictures] ['link', label, url]
 //   ['row', [[file, alt]]] pictures of one height   ['banner', file, alt] a web banner with its phone version   ['phones', [[file, alt]], name] phone banners
 //   ['grid', [files], label]   ['lead', { media, h, p, flip }] a picture, film or book with words beside it; media is ['img', file, alt], ['video', ...] or ['book', url, poster, label]
-//   ['notes', [[title, text]]]   ['proof', {...}] the award   ['jump', [[label, id]]]   ['ads', [[file, caption, alt, line]]]   ['jacket', url, title, label, skin] a book that waits closed   ['skin', skin] starts a new section
+//   ['notes', [[title, text]]]   ['proof', {...}] the award   ['jump', [[label, id]]]   ['ads', [[file, caption, alt, line]]]   ['jacket', url, title, label, skin, line] a book that waits closed   ['skin', skin] starts a new section
 export const PROJECTS = {
   'adidas-custom': {
     camo: '#FF8A3D #FFB27A #4FD0C8 #F7D9B0 #FF6B6B',
@@ -159,8 +159,8 @@ export const PROJECTS = {
       ['skin', 'lilac'],
       ['h', 'Motorsport Outlet Store', '', 'mos'],
       ['banner', 'mos-cooler', 'Motorsport Outlet Store web banner: Free Red Bull Ampol Racing can cooler with any order'],
-      ['row', [['mos-new-products', 'Motorsport Outlet Store web banner: 60+ new products added to site, up to 70% off']], 'second'],
       ['phones', [['mos-cooler', 'Free can cooler with any order']], 'Motorsport Outlet Store'],
+      ['row', [['mos-new-products', 'Motorsport Outlet Store web banner: 60+ new products added to site, up to 70% off']], 'second'],
     ],
   },
   'tinder-passport': {
@@ -169,7 +169,7 @@ export const PROJECTS = {
     desc: 'Long distance? Try 400 kilometres, straight up. Tinder Passport matches young Vietnamese adults with astronauts.',
     strip: { idea: 'Long distance, taken literally: young Vietnamese adults match with astronauts.', part: 'My idea, my presentation.' },
     blocks: [
-      ['jacket', 'https://online.fliphtml5.com/cfbdi/ptsr/', 'The Creative Concept', 'Open the concept book', 'cobalt'],
+      ['jacket', 'https://online.fliphtml5.com/cfbdi/ptsr/', 'The Creative Concept', 'Open the concept book', 'cobalt', 'Long distance? Try 400 kilometres, straight up.'],
     ],
   },
   'close-up': {
@@ -191,14 +191,14 @@ export const PROJECTS = {
   },
   'creative-concepts': {
     camo: '#FF5FA8 #FFB4D2 #FF6B6B #DDB6FF #8FC7FF',
-    title: 'Creative Concepts for Advertising', role: 'Both ideas are mine', kind: 'School individual project', made: 'School project', go: 'See both print ads', skin: 'haze', story: 'cream', cover: 'haven', low: true, whole: '#FFDDEB', alt: "Print ad for Women's Aid: one shoe on an empty chair, one on the floor. Home is not always haven.",
+    title: 'Creative Concepts for Advertising', role: 'Both ideas are mine', kind: 'School individual project', made: 'School project', go: 'See both print ads', skin: 'haze', story: 'cream', cover: 'haven', pair: 'north-face-drawing', whole: '#FFDDEB', alt: "Print ad for Women's Aid: one shoe on an empty chair, one on the floor. Home is not always haven.",
     desc: 'Two brands, two print ads, drawn in Illustrator.',
     cta: ['See both print ads', '#ads'],
     strip: { brief: 'Two brands, one print ad each.', idea: "The North Face: shoe as skyline. Women's Aid: home is not always haven.", part: 'Both ideas are mine, drawn in Illustrator.' },
     blocks: [ // Women's Aid is about abuse: calm colours, no lines
       ['h', 'The final outcome', '', 'ads'],
       ['ads', [['concept-north-face', 'The North Face, print ad.', 'The North Face print ad: a shoe drawn as the Saigon skyline', "Don't just wear the shoes. Wear the view."], ['concept-womens-aid', "Women's Aid, print ad.", "Women's Aid print ad: Home is not always haven"]]],
-      ['jacket', 'https://online.fliphtml5.com/cfbdi/deyf/', 'The execution', 'Open the concept book', 'haze'],
+      ['jacket', 'https://online.fliphtml5.com/cfbdi/deyf/', 'The execution', 'Open the concept book', 'haze', 'Two brands, two print ads.'],
     ],
   },
   'womens-aid': {

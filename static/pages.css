@@ -79,7 +79,7 @@ main:focus{outline:none}
   .best .won:not(:first-child) .frames{grid-template:1fr/1fr;inset:0 32% 0 0}.best .won:not(:first-child) .frames img{grid-column:1;object-position:50% 60%}.best .won:not(:first-child) .frames img+img,.best .won:not(:first-child) small{display:none!important}
   .best .won:not(:first-child) .card-award{right:6%}.best .won:not(:first-child) .medal{margin:0 0 .5em;max-width:none;font-size:clamp(10.5px,.8vw,.9rem);white-space:nowrap;padding-inline:.7em}
   .best .won:not(:first-child) .card-text{padding-inline:18px 12px}
-  .best .low:not(:first-child) .card-photo{object-fit:cover;object-position:50% 100%!important}
+  .best .paired .card-photo:first-child{flex:0 0 auto;width:auto;aspect-ratio:1.52}.best .paired .card-pair{object-fit:contain;padding:6px 10px 6px 0}
   .room .best .card:nth-child(-n+3) .card-text small{display:block;font-size:.9rem;font-weight:500}
 }
 @media (max-width:820px){
@@ -105,7 +105,7 @@ main:focus{outline:none}
 .works{padding:clamp(56px,7vw,104px) var(--pad) clamp(64px,8vw,120px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(44px,5vw,76px) clamp(18px,2vw,32px);max-width:none}
 .works>*{grid-column:span 12}
 .sell{font-size:clamp(1.1rem,1.5vw,1.4rem);line-height:1.4;font-weight:600;text-wrap:balance;max-width:27em}
-@media (min-width:821px){.pic-hero .sell{position:absolute;left:var(--pad);bottom:clamp(92px,13vh,130px);max-width:min(27em,46vw);z-index:3}.field-hero.pic-hero .title{padding-bottom:8vh}}
+@media (min-width:821px){.pic-hero .sell{position:absolute;left:var(--pad);bottom:clamp(30px,6vh,64px);max-width:min(27em,38vw);z-index:3}.field-hero.pic-hero .title{padding-bottom:clamp(40px,9vh,96px)}.field-hero.pic-hero .title.wordy .line{font-size:min(12vw,22vh)}.field-hero.pic-hero .title.wordy .label{font-size:min(6vw,11vh)}}
 .work{display:grid;gap:18px;align-content:start}
 .work .card-pic{aspect-ratio:1.76}
 .work-text{display:grid;gap:16px;justify-items:start;align-content:start;font-size:1.05em}.work-text .btn{min-height:48px;padding:10px 24px}
@@ -170,9 +170,9 @@ figcaption{margin-top:12px;font-size:1rem;line-height:1.4}
 .second{width:66%;margin-left:auto}
 .row.second:not(.banner)>figure{flex:1}
 .phones{display:flex;gap:calc(var(--row) + 6px);padding:6px}.phones .phone{flex:1 1 0;min-width:0;max-width:170px}
-.jacket{aspect-ratio:auto;min-height:clamp(260px,24vw,360px);display:grid;align-content:space-between;justify-items:start;gap:30px;padding:clamp(24px,3vw,44px);box-shadow:0 18px 50px rgb(31 21 82/.2)}.jacket.live{padding:0;aspect-ratio:5/3}.jacket .btn{position:static}.jacket:hover .btn{background:var(--text);color:var(--bg)}.jacket .title.small{font-size:clamp(2.4rem,5vw,4.8rem)}
+.jacket{aspect-ratio:auto;min-height:clamp(260px,24vw,360px);display:grid;align-content:space-between;justify-items:start;gap:30px;padding:clamp(24px,3vw,44px);box-shadow:0 18px 50px rgb(31 21 82/.2)}.jacket.live{padding:0;aspect-ratio:5/3}.jacket .btn{position:static}.jacket:hover .btn{background:var(--text);color:var(--bg)}.jacket b{font:400 clamp(2.2rem,4.2vw,4rem)/1.04 Anton,Impact,sans-serif;text-transform:uppercase;color:var(--fg)}.jacket b span{display:block}.jacket-name{font-weight:700;font-size:1.1em;color:var(--accent)}
 .jacket:not(.live){background:var(--g),var(--bg)}
-.jacket:is(.skin-violet,.skin-cobalt,.skin-ink):not(.live){background:linear-gradient(90deg,var(--bg) 42%,transparent 78%),var(--lines) 60% 20%/1300px auto,var(--bg)}
+.jacket:is(.skin-violet,.skin-cobalt,.skin-ink):not(.live){background:linear-gradient(90deg,var(--bg) 66%,transparent 96%),var(--lines) 60% 20%/1300px auto,var(--bg)}
 .jump{display:flex;flex-wrap:wrap;gap:10px}
 .grid6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--row)}.grid6 img{border-radius:20px}
 
@@ -255,3 +255,13 @@ figcaption{margin-top:12px;font-size:1rem;line-height:1.4}
   .field-hero.pic-hero{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:16px;min-height:0;padding:92px var(--pad) 70px}
   .field-hero.pic-hero .title{align-self:flex-start!important;width:auto}.pic-hero .field-art{position:static;translate:none;width:100%;height:min(40svh,86vw);order:2}
 }
+.card-pair{display:none;mix-blend-mode:multiply}
+@media (min-width:821px){.best .card-pair{display:block}}
+@media (max-width:820px){.jacket.jacket.jacket:not(.live){background:var(--g),var(--bg)}}
+/* Short laptops: the first screen and the folder both end above the round buttons */
+@media (min-width:821px) and (max-height:820px){.room-cards.best.n6{width:min(100%,(100svh - var(--row) - 19vh)*1.42)}}
+@media (min-width:821px) and (max-height:720px){.hero{padding-top:68px;gap:5px}.hero .hero-cham{width:16vh}.hero .title{font-size:min(8vw,13.6vh)}.hero .lede{margin-top:.4em}.need{min-height:46px}
+  .room-body{padding-block:24px}.asks{gap:8px}.answer h3{font-size:min(4vw,7.4vh)}.answer>p{font-size:1.02rem}.js[data-need=designer] .asks .room-go>.btn:first-child{display:none}}
+/* After the first screen the round buttons slip into the margin, so nothing sits on the words */
+.chat{transition:left .35s var(--ease)}.sound{transition:translate .35s var(--ease),scale .3s var(--ease),right .35s var(--ease)}
+@media (min-width:1100px){.chat.small:not(.on){left:4px}.chat.small .chat-open{min-height:46px;padding:3px}body:has(.chat.small:not(.on)) .sound{right:4px;width:46px;height:46px}}

@@ -20,7 +20,7 @@
   --kd:#3A2BE0;                               /* label + button + accent on every soft section */
   --h-loud:0deg; --h-soft:0deg;               /* the chameleon */
   --l1:#FF8A3D; --l2:#FF5FA8; --l3:#FFC23D; --l4:#5FE0F0; --l5:#C8F04A; --lines:url(lines.svg)}
-[data-need="concept"]{--k1:#C8F04A;--k2:#C8F04A;--k3:#C8F04A;--ka:#C8F04A;--kd:#AE2012;--h-loud:320deg;--h-soft:0deg;
+[data-need="concept"]{--k1:#C8F04A;--k2:#C8F04A;--k3:#C8F04A;--ka:#C8F04A;--kd:#7A1FD0;--h-loud:320deg;--h-soft:0deg;
   --l1:#C8F04A;--l2:#FF8A3D;--l3:#5FE0F0;--l4:#FFC23D;--l5:#FF5FA8;--lines:url(lines-concept.svg)}
 [data-need="visuals"]{--k1:#FF5FA8;--k2:#DDB6FF;--k3:#FF5FA8;--ka:#DDB6FF;--kd:#A8176F;--h-loud:160deg;--h-soft:320deg;
   --l1:#FF5FA8;--l2:#DDB6FF;--l3:#5FE0F0;--l4:#FF8A3D;--l5:#FFC23D;--lines:url(lines-visuals.svg)}

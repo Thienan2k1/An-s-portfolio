@@ -37,4 +37,4 @@
 
 
 
-.chat.aside,.sound.aside{visibility:hidden}
+.chat.aside,.sound.aside[aria-pressed=false]{visibility:hidden} /* playing music always keeps its off button in reach */
