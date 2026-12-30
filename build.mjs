@@ -1,5 +1,6 @@
 // Builds the static site into dist/. No dependencies: `npm run build`.
-import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { PERSON as P, FIELDS, FEATURED, PROJECTS, BRAND, AWARD, CV } from './src/content.mjs';
 
 // Change this if the site moves to its own domain.
@@ -8,11 +9,11 @@ const SIZES = JSON.parse(readFileSync('src/image-sizes.json', 'utf8'));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const used = new Set(['share.jpg']); // pictures the pages show; only these are published
-const img = (file, alt = '', { cls = '', eager = false } = {}) => {
+const img = (file, alt = '', { cls = '', eager = false, focus = '' } = {}) => {
   used.add(`${file}.webp`);
   if (!SIZES[file]) throw new Error(`Missing image: static/img/${file}.webp (run "npm run images" after adding it)`);
   const [w, h] = SIZES[file];
-  return `<img${cls ? ` class="${cls}"` : ''} src="img/${file}.webp" width="${w}" height="${h}" alt="${esc(alt)}"${eager ? '' : ' loading="lazy"'} decoding="async">`;
+  return `<img${cls ? ` class="${cls}"` : ''} src="img/${file}.webp" width="${w}" height="${h}" alt="${esc(alt)}"${eager ? '' : ' loading="lazy"'} decoding="async"${focus ? ` style="object-position:${focus}"` : ''}>`;
 };
 
 // The chameleon keeps the 3D finish of An's original render: three picture layers, so the eye can move on its own.
@@ -65,7 +66,7 @@ const btn = (href, text, cls = '') => `<a class="btn ${cls}" href="${href}"${/^h
 const card = (slug, i) => {
   const p = PROJECTS[slug];
   return `<a class="card skin-${p.skin}" href="${slug}.html" style="--tilt:${i % 2 ? 4 : -4}deg">
-<span class="card-face">${p.cut ? '' : img(p.cover, '', { cls: 'card-photo' })}</span>
+<span class="card-face">${p.cut ? '' : img(p.cover, '', { cls: 'card-photo', focus: p.focus })}</span>
 ${p.cut ? img(p.cut, '', { cls: `card-cut ${p.cut}` }) : ''}
 <span class="card-text"><strong>${esc(p.title)}</strong><small>${esc(p.role)}${p.badge ? `<b>${esc(p.badge)}</b>` : ''}</small></span></a>`;
 };
@@ -73,8 +74,7 @@ ${p.cut ? img(p.cut, '', { cls: `card-cut ${p.cut}` }) : ''}
 const MENU = [
   ['index.html', 'Home', null, 'violet'],
   ['about.html', 'About', null, 'haze'],
-  ...FIELDS.map((f) => [`${f.slug}.html`, f.short, f.cut, f.skin]),
-  [`${BRAND.slug}.html`, 'Creative assets', null, 'lilac'],
+  ...FIELDS.map((f) => [`${f.slug}.html`, f.short, f.pic, f.skin]),
   ['#contact', 'Contact', null, 'ink'],
 ];
 
@@ -122,13 +122,13 @@ const page = ({ file, name, desc, skin, body }) => {
 <main id="main">
 ${body}
 </main>
-<div class="to-footer" aria-hidden="true">${waves('#1F1552')}</div>
+<div class="to-footer" aria-hidden="true">${waves('#3A1585')}</div>
 <footer class="footer skin-ink" id="contact" data-skin>
 ${title(['Any new', ['challenge?']], 'h2')}
 <a class="btn mail" href="mailto:${P.email}">${P.email}</a>
 <div class="socials">${btn(P.behance, 'Behance', 'round')}${btn(P.linkedin, 'LinkedIn', 'round')}</div>
 <div class="footer-grid">
-<ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="index.html#abilities">All projects</a></li></ul>
+<ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="index.html#work">All projects</a></li></ul>
 <ul><li><a href="tel:${P.phone.replace(/ /g, '')}">${P.phone}</a></li><li>${esc(P.place)}</li></ul>
 </div>
 ${logo('footer-cham', { eye: true })}
@@ -143,6 +143,10 @@ ${logo('footer-cham', { eye: true })}
 `;
   writeFileSync(`dist/${file}`, html);
 };
+
+// Numbered dividers, like the tabs of a folder: they show how many rooms there are and which one is open.
+const tab = (f, href, skin, cls = '') => `<a class="tab skin-${skin} ${cls}" href="${href}" style="--n:${FIELDS.indexOf(f)}"><b>${FIELDS.indexOf(f) + 1}</b>${esc(f.short)}</a>`;
+const tabs = (open, href, skin) => `<nav class="tabs" aria-label="Rooms">${FIELDS.map((x) => tab(x, href(x), x === open ? skin : x.skin, x === open ? 'open' : 'shut')).join('')}</nav>`;
 
 const words = (s) => s.split(' ').map((w) => `<span class="w">${esc(w)}</span>`).join(' ');
 
@@ -163,20 +167,20 @@ ${logo('adapt-cham', { eye: true })}
 </div>
 </section>
 
-<section class="habitat skin-haze" id="work" data-skin data-habitat>
-<div class="habitat-track">
-<div class="habitat-title">${title(['Welcome to', ['my habitat']])}</div>
-${FEATURED.map(card).join('\n')}
-</div>
+<section class="habitat skin-haze" id="work" data-skin>
+${title(['Welcome to', ['my habitat']])}
+<p>${FIELDS.reduce((n, f) => n + f.projects.length, 0)} projects in ${FIELDS.length} rooms.</p>
+<div class="habitat-doors">${FIELDS.map((f) => `<a class="door skin-${f.skin}" href="#room-${f.slug}"><b>${FIELDS.indexOf(f) + 1}</b><span>${esc(f.short)}</span><small>${f.projects.length} projects</small></a>`).join('')}</div>
 </section>
 
-<section class="abilities skin-cobalt" id="abilities" data-skin>
-${title(['Pick a', ['colour'], 'of me'])}
-<ul class="rows">
-${FIELDS.map((f) => `<li><a href="${f.slug}.html"><span class="row-name">${esc(f.short)}</span><span class="row-count">${esc(f.line)}</span><span class="row-art skin-${f.skin}">${img(f.cut)}</span></a></li>`).join('\n')}
-<li><a href="${BRAND.slug}.html"><span class="row-name">${esc(BRAND.short)}</span><span class="row-count">${esc(BRAND.line)}</span><span class="row-art skin-${BRAND.skin}">${logo('', { eye: true })}</span></a></li>
-</ul>
-</section>
+<div class="rooms skin-haze" data-skin>
+${FIELDS.map((f, i) => `<section class="room" id="room-${f.slug}" aria-label="${esc(f.short)}">
+<div class="tabs">${tab(f, `#room-${f.slug}`, f.skin, 'open')}${i ? '' : FIELDS.slice(1).map((x) => tab(x, `#room-${x.slug}`, x.skin, 'shut')).join('')}</div>
+<div class="room-body skin-${f.skin}">
+<div class="room-head"><span class="room-n">${i + 1}<i>/${FIELDS.length}</i></span><h2>${esc(f.short)}</h2><p>${esc(f.line)}</p>${btn(`${f.slug}.html`, `See all ${f.projects.length}`)}</div>
+<div class="room-cards n${f.projects.length}" tabindex="0" role="region" aria-label="${esc(f.short)} projects" data-drag>${f.projects.map(card).join('\n')}</div>
+</div></section>`).join('\n')}
+</div>
 
 <section class="teaser solo skin-cream" data-skin>
 <div class="teaser-text">${title(['Art is my', ['first language.']])}<p>${esc(P.bio)}</p>${btn('about.html', 'About An')}</div>
@@ -204,23 +208,33 @@ ${title(['Why a', ['chameleon?']])}
 </div>
 ${btn(`${BRAND.slug}.html`, BRAND.title)}
 </section>
-<section class="teaser skin-blush" data-skin><div class="teaser-text">${title([P.role])}<p>${esc(P.closing)}</p>${btn('index.html#abilities', 'See my projects')}</div>
+<section class="teaser skin-blush" data-skin><div class="teaser-text">${title([P.role])}<p>${esc(P.closing)}</p>${btn('index.html#work', 'See my projects')}</div>
 <div class="teaser-art teaser-cham">${logo('', { eye: true })}</div></section>`;
 
 const field = (f) => `
-<section class="field-hero skin-${f.skin}" data-skin>
-${title(['The', [f.title.replace(/^The /, '')]], 'h1', f.title.length > 14 ? 'long' : '')}
-<div class="field-art" aria-hidden="true">${img(f.cut, '', { eager: true })}</div>
+<section class="field-hero pic-hero skin-${f.skin}" data-skin>
+${title([f.short, [f.tag]], 'h1', f.tag.length > 9 ? 'long' : '')}
+<div class="field-art" aria-hidden="true">${img(f.pic, '', { eager: true })}</div>
+${tabs(f, (x) => `${x.slug}.html`, against(f.skin, 'haze', 'violet'))}
 </section>
 <section class="works skin-${against(f.skin, 'haze', 'violet')}" data-skin>
 ${f.projects.map((s, i) => `<article class="work">${card(s, i)}<div class="work-text"><p>${esc(PROJECTS[s].desc)}</p>${btn(`${s}.html`, 'Discover this project')}</div></article>`).join('\n')}
 </section>
 ${marquee(FIELDS.filter((x) => x !== f).map((x) => x.line), against(f.skin, 'violet', 'cream'))}
-<section class="others skin-${against(f.skin, 'cream', 'cobalt')}" data-skin><div class="others-links">${FIELDS.filter((x) => x !== f).map((x) => btn(`${x.slug}.html`, x.title)).join('')}${btn('index.html', 'Back to Home Page', 'ghost')}</div></section>`;
+<section class="others skin-${against(f.skin, 'cream', 'cobalt')}" data-skin><div class="others-links">${FIELDS.filter((x) => x !== f).map((x) => btn(`${x.slug}.html`, x.short)).join('')}${btn('index.html', 'Back to Home Page', 'ghost')}</div></section>`;
 
 const marquee = (parts, skin) => `<section class="marquee skin-${skin}" data-skin data-marquee aria-hidden="true"><p>${[0, 1].map(() => parts.map((t, i) => `<span class="${i % 2 ? 'alt' : ''}">${esc(t)}</span>`).join(' ')).join(' ')}</p></section>`;
 
 const media = (url, poster, label, kind) => `<a class="media ${kind}" href="${url}" target="_blank" rel="noopener" data-embed="${url}" data-title="${esc(label)}">${img(poster)}<span class="btn">${esc(label)}</span></a>`;
+
+// Someone else's page in a window that scrolls. Live where the site allows it; pictures of the page where it does not.
+const site = (url, name, still) => `<div class="site" data-site>
+<div class="site-bar"><i></i><i></i><i></i><span>${esc(url.replace(/^https:\/\//, '').replace(/\/$/, ''))}</span><a href="${url}" target="_blank" rel="noopener">Open page</a></div>
+<div class="site-view">${still
+  ? `<div class="site-page" tabindex="-1" role="region" aria-label="${esc(name)} page" data-lenis-prevent>${img(still.top, `Top of the ${name} site`)}<video muted loop playsinline preload="none" src="video/${still.loop}.mp4" poster="img/adidas-cover.webp" data-loop aria-hidden="true"></video>${img(still.rest, `The rest of the ${name} home page`)}</div>`
+  : `<iframe src="${url}" title="${esc(name)} page" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin allow-popups" referrerpolicy="strict-origin-when-cross-origin"></iframe>`}
+<button class="site-go" type="button" aria-label="Scroll the ${esc(name)} page"><span class="btn">Scroll this page</span></button></div>
+${still ? `<p class="site-note">${esc(still.note)}</p>` : ''}</div>`;
 
 const block = (b) => {
   switch (b[0]) {
@@ -232,6 +246,13 @@ const block = (b) => {
     case 'strip': return `<div class="strip" tabindex="0" role="region" aria-label="${esc(b[2])}s" data-drag>${b[1].map((f, i) => `<figure>${img(f, `${b[2]} ${i + 1}`)}<figcaption>#${i + 1}</figcaption></figure>`).join('')}</div>`;
     // Starts a new section in another skin, for work that needs a different mood.
     case 'skin': return `</section>\n<section class="story skin-${b[1]}" data-skin>`;
+    // The film plays on the page. Phones get the tall cut (see app.js).
+    case 'film': used.add(`${b[3]}-phone.webp`); return `<div class="film"><video controls playsinline preload="none" src="video/${b[1]}.mp4" data-phone="video/${b[2]}.mp4" poster="img/${b[3]}.webp" data-phone-poster="img/${b[3]}-phone.webp" aria-label="The film"></video></div>`;
+    case 'wall': return `<div class="wall"${b[1][0][0] === 'rb-eofy' ? ' id="banners"' : ''}>${b[1].map(([f, alt]) => `<figure class="shot">${img(f, alt)}</figure>`).join('')}</div>`;
+    case 'phones': return `<div class="strip phones" tabindex="0" role="region" aria-label="Phone banners" data-drag>${b[1].map(([f, alt]) => `<figure>${img(`${f}-phone`, `Phone banner: ${alt}`)}</figure>`).join('')}</div>`;
+    case 'pair': return `<div class="pair"><figure class="shot">${img(b[1], b[2])}</figure><figure class="shot phone">${img(`${b[1]}-phone`, 'The same banner on a phone')}</figure></div>`;
+    case 'trio': return `<div class="trio">${b[1].map(([f, alt]) => `<figure class="shot">${img(f, alt)}</figure>`).join('')}</div>`;
+    case 'site': return site(b[1], b[2], b[3]);
     case 'link': return `<p class="center">${btn(b[2], b[1])}</p>`;
     default: throw new Error(`Unknown block type: ${b[0]}`);
   }
@@ -239,17 +260,17 @@ const block = (b) => {
 
 const project = (slug, p) => {
   const f = FIELDS.findLast((x) => x.projects.includes(slug));
-  const cta = p.blocks.find((b) => b[0] === 'video' || b[0] === 'book');
+  const cta = p.blocks.find((b) => ['video', 'book', 'film'].includes(b[0]));
   const more = [...f.projects, ...FEATURED].filter((s, i, a) => s !== slug && a.indexOf(s) === i).slice(0, 6);
   const facts = [...(p.facts || []), ...(p.team ? [['Team', p.team]] : [])];
   return `
 <section class="project-hero ${!p.cut ? 'split' : p.title.length > 15 ? 'long' : ''} skin-${p.skin}" data-skin>
 <a class="byline" href="about.html"><strong>${esc(P.name)}</strong>${esc(P.role)}</a>
 <h1 class="project-title title"><span class="line">${esc(p.title).replace(/\S+-\S+/g, '<span class="wd">$&</span>')}</span></h1>
-<div class="project-art">${p.cut ? img(p.cut, '', { eager: true, cls: p.cut }) : img(p.cover, '', { eager: true })}</div>
+<div class="project-art">${p.cut ? img(p.cut, '', { eager: true, cls: p.cut }) : img(p.cover, '', { eager: true, focus: p.heroFocus })}</div>
 <p class="project-kind"><strong>${esc(p.role)}</strong>${esc(p.kind)}</p>
 <p class="project-desc">${esc(p.desc)}</p>
-${cta ? btn('#watch', cta[3], 'project-cta') : p.cta ? btn(p.cta[1], p.cta[0], 'project-cta') : ''}
+${cta ? btn('#watch', cta[0] === 'film' ? 'Play the film' : cta[3], 'project-cta') : p.cta ? btn(p.cta[1], p.cta[0], 'project-cta') : ''}
 </section>
 <section class="story skin-${p.story || against(p.skin, 'haze', 'violet')}" data-skin>
 ${facts.length ? `<dl class="facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt>${[].concat(v).map((x) => `<dd>${esc(x)}</dd>`).join('')}</div>`).join('')}</dl>` : ''}
@@ -259,7 +280,7 @@ ${marquee(p.marquee, p.skin)}
 <section class="more skin-${against(p.skin, 'cream', 'cobalt')}" data-skin>
 ${title(['More', ['projects']])}
 <div class="more-track" tabindex="0" role="region" aria-label="More projects" data-drag>${more.map(card).join('\n')}</div>
-<p class="center">${btn(`${f.slug}.html`, `Back to ${f.title.replace(/^The/, 'the')}`)}</p>
+<p class="center">${btn(`${f.slug}.html`, `Back to ${f.short}`)}</p>
 </section>`;
 };
 
@@ -278,10 +299,16 @@ cpSync('staticwebapp.config.json', 'dist/staticwebapp.config.json');
 
 page({ file: 'index.html', desc: `${P.name}, ${P.role}. ${P.motto}`, skin: 'violet', body: home() });
 page({ file: 'about.html', name: 'About', desc: BRAND.about, skin: 'haze', body: about() });
-FIELDS.forEach((f) => page({ file: `${f.slug}.html`, name: f.title, desc: `${f.title}: ${f.projects.map((s) => PROJECTS[s].title).join(', ')}`, skin: f.skin, body: field(f) }));
+FIELDS.forEach((f) => page({ file: `${f.slug}.html`, name: f.short, desc: `${f.line}: ${f.projects.map((s) => PROJECTS[s].title).join(', ')}`, skin: f.skin, body: field(f) }));
 page({ file: `${BRAND.slug}.html`, name: BRAND.title, desc: BRAND.concept, skin: BRAND.skin, body: brand() });
 Object.entries(PROJECTS).forEach(([slug, p]) => page({ file: `${slug}.html`, name: p.title, desc: p.desc, skin: p.skin, body: project(slug, p) }));
 page({ file: '404.html', name: 'Page not found', desc: 'Page not found', skin: 'violet', body: `<section class="hero skin-violet" data-skin>${logo('hero-cham', { eye: true })}${title(['Page', ['camouflaged']], 'h1')}<p class="lede">This page doesn't exist, or it blended in too well.</p>${btn('index.html', 'Back to Home Page')}</section>` });
 // Copied last, so a picture that no page shows stays in the repository and off the site.
 cpSync('static', 'dist', { recursive: true, filter: (src) => !/^static[\\/]img[\\/]./.test(src) || used.has(src.slice('static/img/'.length)) });
+
+// Every file address carries a mark of its contents, so a browser can never pair an old page with a new stylesheet or picture.
+const mark = (path) => `${path}?v=${createHash('sha256').update(readFileSync(`dist/${path}`)).digest('hex').slice(0, 8)}`;
+const stamp = (file, pattern) => writeFileSync(`dist/${file}`, readFileSync(`dist/${file}`, 'utf8').replace(pattern, (all, before, path) => (existsSync(`dist/${path}`) ? before + mark(path) : all)));
+stamp('style.css', /(url\()((?:lines|grain)\.\w+)/g);
+for (const f of readdirSync('dist').filter((x) => x.endsWith('.html'))) stamp(f, new RegExp(`(="(?:${SITE}/)?)((?:(?:img|logo|video|share|vendor)/)?[\\w.-]+\\.(?:webp|png|jpg|mp4|css|js))(?=")`, 'g'));
 console.log(`Built ${6 + Object.keys(PROJECTS).length + 1} pages into dist/`);

@@ -1,4 +1,20 @@
 {
+ "adidas-cover-phone": [
+  900,
+  1600
+ ],
+ "adidas-cover": [
+  1600,
+  887
+ ],
+ "adidas-page-top": [
+  1538,
+  110
+ ],
+ "adidas-page": [
+  1538,
+  3861
+ ],
  "an-bui": [
   1600,
   1600
@@ -119,6 +135,10 @@
   514,
   723
  ],
+ "cut-phones": [
+  1440,
+  941
+ ],
  "cut-rozy": [
   514,
   900
@@ -143,13 +163,121 @@
   1600,
   1200
  ],
+ "holden-range-phone": [
+  640,
+  1050
+ ],
+ "holden-range": [
+  1600,
+  726
+ ],
+ "holden-tradie-phone": [
+  640,
+  1050
+ ],
+ "holden-tradie": [
+  1600,
+  874
+ ],
+ "holden-wallet-phone": [
+  640,
+  1050
+ ],
+ "holden-wallet": [
+  1600,
+  880
+ ],
+ "holden-watch-phone": [
+  640,
+  1050
+ ],
+ "holden-watch": [
+  1216,
+  592
+ ],
  "mushroom-cover": [
   1110,
   1304
  ],
+ "penrite-bundle-phone": [
+  640,
+  1050
+ ],
+ "penrite-bundle": [
+  1600,
+  685
+ ],
  "rabbit-cover": [
   1600,
   1000
+ ],
+ "rb-bathurst-phone": [
+  640,
+  1050
+ ],
+ "rb-cooler-phone": [
+  640,
+  1050
+ ],
+ "rb-cooler": [
+  1600,
+  595
+ ],
+ "rb-eofy-phone": [
+  640,
+  1050
+ ],
+ "rb-eofy": [
+  1600,
+  509
+ ],
+ "rb-flannel-phone": [
+  640,
+  1050
+ ],
+ "rb-flannel": [
+  1600,
+  512
+ ],
+ "rb-legacy-phone": [
+  640,
+  1050
+ ],
+ "rb-outfit-phone": [
+  640,
+  1050
+ ],
+ "rb-polo-phone": [
+  640,
+  1050
+ ],
+ "rb-store-1": [
+  1600,
+  1066
+ ],
+ "rb-store-2": [
+  1600,
+  1067
+ ],
+ "rb-store-3": [
+  1600,
+  1067
+ ],
+ "rb-trackside-phone": [
+  640,
+  1050
+ ],
+ "rb-trackside": [
+  1600,
+  509
+ ],
+ "rb-truefans-phone": [
+  640,
+  1050
+ ],
+ "rb-truefans": [
+  1600,
+  512
  ],
  "rozy-cover": [
   1600,
@@ -186,6 +314,22 @@
  "tinder-cover": [
   995,
   900
+ ],
+ "wau-movement-phone": [
+  640,
+  1050
+ ],
+ "wau-movement": [
+  1600,
+  804
+ ],
+ "wau-style-phone": [
+  640,
+  1050
+ ],
+ "wau-style": [
+  1600,
+  637
  ],
  "womens-aid-1": [
   1597,

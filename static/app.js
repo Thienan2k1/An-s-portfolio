@@ -8,6 +8,13 @@
   const G = window.gsap, ST = window.ScrollTrigger;
   let lenis;
 
+  // Where something sits on the page. The rooms stick to the top, so they are counted from their shared parent.
+  const topOf = (el) => {
+    const room = el.matches('.room') && getComputedStyle(el).position === 'sticky';
+    const from = room ? el.parentElement : el;
+    return from.getBoundingClientRect().top + scrollY + (room ? [...from.children].indexOf(el) * el.offsetHeight : 0);
+  };
+
   /* ---------- Menu ---------- */
   const menu = $('.menu'), burger = $('.burger');
   const setMenu = (open) => {
@@ -39,7 +46,8 @@
       if (!goal) return;
       e.preventDefault(); setMenu(false);
       if (url.hash) history.pushState(null, '', url.hash);
-      if (lenis) lenis.scrollTo(goal, { duration: 1.4 }); else goal.scrollIntoView();
+      const y = topOf(goal);
+      if (lenis) lenis.scrollTo(y, { duration: 1.4 }); else scrollTo({ top: y, behavior: calm ? 'auto' : 'smooth' });
       return;
     }
     if (!moves) return;
@@ -64,7 +72,24 @@
   }));
 
   // The button in a project's hero scrolls to the first video or book and opens it too
-  $$('.project-cta[href="#watch"]').forEach((a) => a.addEventListener('click', () => { const m = $('#watch .media:not(.live)'); if (m) m.click(); }));
+  $$('.project-cta[href="#watch"]').forEach((a) => a.addEventListener('click', () => {
+    const m = $('#watch .media:not(.live)'), v = $('#watch video');
+    if (m) m.click(); else if (v) v.play().catch(() => { /* the person can press play */ });
+  }));
+  if (innerWidth <= 820) $$('video[data-phone]').forEach((v) => { v.src = v.dataset.phone; v.poster = v.dataset.phonePoster; });
+
+  /* ---------- Other sites in a window: a tap lets them scroll, leaving gives the scroll back to this page ---------- */
+  $$('[data-site]').forEach((el) => {
+    const go = $('.site-go', el), view = $('iframe, .site-page', el);
+    const set = (on) => { el.classList.toggle('on', on); view.tabIndex = on ? 0 : -1; };
+    go.addEventListener('click', () => { set(true); view.focus({ preventScroll: true }); });
+    el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') set(false); });
+    new IntersectionObserver(([x]) => {
+      if (!x.isIntersecting) set(false);
+      const v = $('[data-loop]', el);
+      if (v && !calm) { if (x.isIntersecting) v.play().catch(() => {}); else v.pause(); }
+    }).observe(el);
+  });
 
   /* ---------- Drag to scroll ---------- */
   $$('[data-drag]').forEach((el) => {
@@ -137,8 +162,7 @@
   const heroTitle = $('main>section:first-child .title');
   const intro = heroTitle && riseTitle(heroTitle, { paused: true });
   $$('.title').filter((t) => t !== heroTitle).forEach((t) => {
-    if (t.closest('.habitat')) riseTitle(t, { scrollTrigger: { trigger: t.closest('.habitat'), start: 'top 55%' } });
-    else riseTitle(t, { scrollTrigger: { trigger: t, start: 'top 82%' } });
+    riseTitle(t, { scrollTrigger: { trigger: t, start: 'top 82%' } });
   });
 
   if ($('.hero-cham')) intro.from('.hero-cham', { scale: 0, rotate: -120, duration: 1.1, ease: 'back.out(1.5)' }, 0);
@@ -176,31 +200,11 @@
   // Text that fills in word by word
   $$('[data-fill]').forEach((p) => G.fromTo($$('.w', p), { opacity: 0.16 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: p, start: 'top 78%', end: 'bottom 55%', scrub: true } }));
 
-  // Sideways walk through the habitat
-  const mm = G.matchMedia();
-  mm.add('(min-width: 821px)', () => {
-    const track = $('.habitat-track');
-    if (!track) return;
-    const dist = () => track.scrollWidth - innerWidth;
-    const walk = G.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '[data-habitat]', start: 'top top', end: () => `+=${dist()}`, pin: true, scrub: 0.6, invalidateOnRefresh: true } });
-    $$('.card-cut', track).forEach((c) => G.fromTo(c, { rotate: 10, y: 50 }, { rotate: -4, y: -14, ease: 'none', scrollTrigger: { trigger: c.parentElement, containerAnimation: walk, start: 'left right', end: 'right left', scrub: true } }));
-    // Tabbing to an off-screen card scrolls the page to it
-    const onFocus = (e) => {
-      const st = walk.scrollTrigger, card = e.target.closest('.card');
-      if (!card || !card.matches(':focus-visible')) return;
-      $('.habitat').scrollLeft = 0;
-      const y = st.start + Math.min(dist(), Math.max(0, card.offsetLeft - (innerWidth - card.offsetWidth) / 2));
-      if (lenis) lenis.scrollTo(y); else scrollTo(0, y);
-    };
-    track.addEventListener('focusin', onFocus);
-    return () => track.removeEventListener('focusin', onFocus);
-  });
-
   // Marquees slide with the scroll
   $$('[data-marquee] p').forEach((p) => G.fromTo(p, { x: () => innerWidth * 0.35 }, { x: () => -p.scrollWidth * 0.5, ease: 'none', scrollTrigger: { trigger: p.parentElement, start: 'top bottom', end: 'bottom top', scrub: 0.5, invalidateOnRefresh: true } }));
 
   // Pictures and cards settle in
-  $$('.work .card, .shot, .media, .facts>div, .rows li, .parts figure, .teaser-art, .footer-cham').forEach((el) =>
+  $$('.work .card, .shot, .media, .film, .site, .door, .facts>div, .parts figure, .teaser-art, .footer-cham').forEach((el) =>
     G.from(el, { y: 90, rotate: el.matches('.card') ? 10 : 0, opacity: 0, duration: 1, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: el, start: 'top 92%' } }));
   $$('.more-track').forEach((t) => G.from($$('.card', t), { x: 260, rotate: 16, stagger: 0.07, duration: 1.1, ease: 'expo.out', clearProps: 'transform', scrollTrigger: { trigger: t, start: 'top 85%' } }));
 
@@ -212,7 +216,7 @@
   const wait = new Promise((r) => setTimeout(r, first ? 1100 : 250));
   Promise.race([Promise.all([document.fonts.ready, wait]), new Promise((r) => setTimeout(r, 3500))]).then(() => {
     ST.refresh();
-    if (location.hash) { const g = document.getElementById(location.hash.slice(1)); if (g) scrollTo(0, g.getBoundingClientRect().top + scrollY); }
+    if (location.hash) { const g = document.getElementById(location.hash.slice(1)); if (g) scrollTo(0, topOf(g)); }
     lift(); if (intro) intro.play(0.001).delay(0.35);
   });
 })();

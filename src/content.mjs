@@ -32,29 +32,74 @@ export const CV = {
 };
 
 // skin: soft = blush | haze | sky | cream | lilac, loud = violet | cobalt | ink (see "skins" in static/style.css)
-// cut: transparent cut-out in static/img. Without one, the cover photo fills the card.
+// cut: a transparent cut-out. Only The North Face shoe has one; every other project shows its cover as a full rectangle.
+// focus: which part of the cover stays in view when it is cropped, as 'x y'
 // blocks: ['p', text] ['h', text] ['img', file, caption, alt] ['video', url, poster, label] ['book', url, poster, label] ['link', label, url]
+//   ['film', file, phone file, poster] ['wall', [[file, alt]]] ['phones', [[file, alt]]] ['trio', [[file, alt]]] ['site', url, name] ['skin', skin] starts a new section
+// The three rooms, in menu order. Each project belongs to one room only.
+// tag: finishes the big title on the room's own page, after its name
 export const FIELDS = [
   {
-    slug: 'advertising', title: 'The Advertising Field', short: 'Advertising', line: 'Ideas that sell', skin: 'violet', cut: 'cut-astronaut',
-    projects: ['close-up', 'tinder-passport', 'creative-concepts', 'womens-aid'],
+    slug: 'advertising', short: 'Ads', tag: 'that sell', line: 'Ideas that sell', skin: 'violet', pic: 'tinder-cover',
+    projects: ['adidas-custom', 'brand-screens', 'close-up', 'tinder-passport', 'creative-concepts', 'womens-aid'],
   },
   {
-    slug: '3d', title: 'The 3D Field', short: '3D', line: 'Ideas you can walk around', skin: 'blush', cut: 'cut-rozy',
-    projects: ['post-apocalyptic', 'central-perk', 'space-love-story', 'rozy-walks', 'throne-room'],
+    slug: '3d', short: '3D', tag: 'to walk around', line: 'Ideas you can walk around', skin: 'blush', pic: 'central-perk-cover',
+    projects: ['rozy-walks', 'central-perk', 'post-apocalyptic', 'throne-room'],
   },
   {
-    slug: 'experimental', title: 'The Experimental Field', short: 'Experimental', line: 'Ideas that misbehave', skin: 'cobalt', cut: 'cut-bunny',
-    projects: ['central-perk', 'glitch-vj', 'mushroom-mapping', 'rabbit-vj'],
+    slug: 'experimental', short: 'Live', tag: 'and loud', line: 'Ideas that misbehave', skin: 'cobalt', pic: 'glitch-cover',
+    projects: ['glitch-vj', 'mushroom-mapping', 'rabbit-vj', 'space-love-story'],
   },
 ];
 
-// The horizontal scroll on the home page, in this order.
-export const FEATURED = ['close-up', 'tinder-passport', 'post-apocalyptic', 'central-perk', 'rozy-walks', 'creative-concepts', 'mushroom-mapping', 'rabbit-vj'];
+// Fills up "More projects" once a room has run out, in this order.
+export const FEATURED = ['close-up', 'adidas-custom', 'brand-screens', 'tinder-passport', 'post-apocalyptic', 'central-perk', 'rozy-walks', 'creative-concepts', 'mushroom-mapping', 'rabbit-vj'];
 
 export const PROJECTS = {
+  'adidas-custom': {
+    title: 'Adidas, Made to Order', role: 'Storyboard, editing, music', kind: 'Showcase film for the Adidas Custom site, Australia', skin: 'ink', cover: 'adidas-cover',
+    desc: 'Your team, your colours, your three stripes. I storyboarded and cut the main showcase film.',
+    marquee: ['Customise', 'colourise'],
+    blocks: [
+      ['h', 'The film'],
+      ['film', 'adidas-film', 'adidas-film-phone', 'adidas-cover'],
+      ['skin', 'cream'],
+      ['h', 'Top of the page'],
+      ['p', 'It opens the Adidas Custom site. I also made customising easier there by laying out the apparel options: colours, patterns, logos.'],
+      ['site', 'https://adidascustom.com.au/', 'Adidas Custom', { top: 'adidas-page-top', loop: 'adidas-loop', rest: 'adidas-page', note: 'Pictures of the page, December 2026. My film plays at the top.' }],
+    ],
+  },
+  'brand-screens': {
+    title: 'Wings, Oil and WAU', role: 'Web banners, TV screens, signage', kind: 'Red Bull, Holden, WAU, Penrite', skin: 'cobalt', story: 'haze', cover: 'rb-store-1', focus: '70% 50%',
+    desc: 'Four brands, one job: stop people walking or scrolling past.',
+    cta: ['See the banners', '#banners'],
+    marquee: ['Red Bull', 'Holden', 'WAU', 'Penrite'],
+    blocks: [
+      ['h', 'Red Bull'],
+      ['wall', [['rb-eofy', 'Red Bull Ampol Racing web banner: EOFY sale is on'], ['rb-trackside', 'Web banner: Trackside style starts here'], ['rb-truefans', 'Web banner: Only for the true fans'], ['rb-flannel', "Web banner: Fresh flannel vibes, Dixxon's new arrivals"], ['rb-cooler', 'Web banner: Free Red Bull Ampol Racing can cooler with any order']]],
+      ['phones', [['rb-eofy', 'EOFY sale'], ['rb-bathurst', 'Gear up for Bathurst'], ['rb-polo', 'Cap and polo set'], ['rb-outfit', 'Upgrade your outfit'], ['rb-legacy', 'Legacy of excellence framed print'], ['rb-flannel', 'Fresh flannel vibes'], ['rb-trackside', 'Trackside style'], ['rb-truefans', 'Only for the true fans'], ['rb-cooler', 'Free can cooler']]],
+      ['skin', 'cream'],
+      ['h', 'Off the screen'],
+      ['p', 'Same look, full size: TV screens and signage at the track.'],
+      ['trio', [['rb-store-3', 'The Red Bull Ampol Racing store at the track, with a TV screen showing watches'], ['rb-store-1', 'Fans walking past the store signage'], ['rb-store-2', 'The store from above, with a TV screen showing the Legends range']]],
+      ['site', 'https://tpf.com.au/red-bull-ampol-racing-2/', 'Red Bull Ampol Racing'],
+      ['skin', 'blush'],
+      ['h', 'Holden'],
+      ['wall', [['holden-watch', 'Holden Legends web banner: HSV Speed Master chronograph, a masterpiece of time'], ['holden-wallet', 'Web banner: Premium HSV wallet'], ['holden-tradie', 'Web banner: Elevate your summer wardrobe with Tradie underwear']]],
+      ['phones', [['holden-watch', 'HSV Speed Master chronograph'], ['holden-range', 'New range is here'], ['holden-wallet', 'Premium HSV wallet'], ['holden-tradie', 'Tradie underwear']]],
+      ['site', 'https://tpf.com.au/holden-legends/', 'Holden Legends'],
+      ['skin', 'sky'],
+      ['h', 'WAU'],
+      ['pair', 'wau-movement', 'Walkinshaw Andretti United web banner: Designed for movement, styled for expression'],
+      ['pair', 'wau-style', "Web banner: Elevate your style with Mostert's new arrivals"],
+      ['skin', 'cream'],
+      ['h', 'Penrite'],
+      ['pair', 'penrite-bundle', 'Penrite Racing web banner: Polo and cap bundle deal'],
+    ],
+  },
   'tinder-passport': {
-    title: 'Tinder Passport in Space', role: 'My idea, my presentation', kind: 'Personal project', skin: 'cobalt', cover: 'tinder-cover', cut: 'cut-astronaut',
+    title: 'Tinder Passport in Space', role: 'My idea, my presentation', kind: 'Personal project', skin: 'cobalt', cover: 'tinder-cover', focus: '50% 25%',
     desc: 'Long distance? Try 400 kilometres, straight up. Tinder Passport matches young Vietnamese adults with astronauts.',
     marquee: ['Tinder Passport', 'in space'],
     blocks: [
@@ -63,7 +108,7 @@ export const PROJECTS = {
     ],
   },
   'close-up': {
-    title: 'Let Close-Up Be Your Second Chance', role: 'Art Director, Video Creator', badge: 'Bronze, Young Lions 2023', kind: 'Vietnam Young Lions 2023 - RAY team - Bronze winners', skin: 'violet', cover: 'closeup-cover',
+    title: 'Let Close-Up Be Your Second Chance', role: 'Art Director, Video Creator', badge: 'Bronze, Young Lions 2023', kind: 'Vietnam Young Lions 2023 - RAY team - Bronze winners', skin: 'violet', cover: 'closeup-cover', focus: '50% 0%',
     desc: "Gen Z had the words. They just couldn't get them out. So we sent a hand.",
     facts: [['Competition', 'Vietnam Young Lions 2023'], ['Category', 'Film & Integrated'], ['Award', 'Bronze']],
     team: ['Bui Vu Thien An (Design - Digital Media major) - Art Director, Video Creator', 'Vu Phuong Nhung (Professional Communication major) - Copywriter, Illustrator'],
@@ -96,7 +141,7 @@ export const PROJECTS = {
     ],
   },
   'womens-aid': {
-    title: "Women's Aid Campaign", role: 'Designer', kind: 'Creative Advertising (school project) - Digital Postcard Campaign - The Ocean Team', skin: 'sky', story: 'cream', cover: 'womens-aid-1', cut: 'cut-lego',
+    title: "Women's Aid Campaign", role: 'Designer', kind: 'Creative Advertising (school project) - Digital Postcard Campaign - The Ocean Team', skin: 'sky', story: 'cream', cover: 'womens-aid-1', focus: '50% 62%', heroFocus: '50% 0%',
     desc: 'Children copy what they see. This campaign asks people to act before violence starts to look normal.',
     facts: [['Big idea', "'Don't let children normalise domestic violence'"], ['My design tasks', '6 carousel ads for Facebook and 1 bumper ad for YouTube'], ['Lecturer', 'Soumik Parida']],
     team: ['Hua Huynh Thy', 'Bui Vu Thien An', 'Le Vo Huong Huyen', 'Vu Phuong Nhung'],
@@ -112,7 +157,7 @@ export const PROJECTS = {
     ],
   },
   'post-apocalyptic': {
-    title: 'Post-Apocalyptic World', role: '3D Modeller, VFX Artist', kind: 'Digital Media Studio 5 (school project) - A VFX scene - The Powerpuff Girls team', skin: 'sky', cover: 'apocalypse-cover', cut: 'cut-bunker',
+    title: 'Post-Apocalyptic World', role: '3D Modeller, VFX Artist', kind: 'Digital Media Studio 5 (school project) - A VFX scene - The Powerpuff Girls team', skin: 'sky', cover: 'apocalypse-cover',
     desc: 'The end of the world, modelled by hand. I worked on the 3D and the VFX.',
     marquee: ['VFX scene', 'The Powerpuff Girls'],
     blocks: [
@@ -140,7 +185,7 @@ export const PROJECTS = {
     ],
   },
   'rozy-walks': {
-    title: 'Rozy Walks', role: '3D character design and animation', kind: 'Digital Media Studio 3 (school individual project) - 3D Character Design', skin: 'blush', cover: 'rozy-cover', cut: 'cut-rozy',
+    title: 'Rozy Walks', role: '3D character design and animation', kind: 'Digital Media Studio 3 (school individual project) - 3D Character Design', skin: 'blush', cover: 'rozy-cover',
     desc: 'Half rose, half runway. I designed her, built her and taught her to walk.',
     facts: [['Tools', 'Blender, Illustrator, 3D Substance Painter']],
     marquee: ['Rozy walks', 'and walks'],
@@ -152,7 +197,7 @@ export const PROJECTS = {
     ],
   },
   'throne-room': {
-    title: 'Take a Seat', role: '3D room design, Blender and Photoshop', kind: 'Digital Media Studio 1 (school individual project)', skin: 'lilac', cover: 'throne-cover', cut: 'cut-throne',
+    title: 'Take a Seat', role: '3D room design, Blender and Photoshop', kind: 'Digital Media Studio 1 (school individual project)', skin: 'lilac', cover: 'throne-cover',
     desc: 'I built a throne room in Blender, then put myself on the throne in Photoshop.',
     facts: [['Tools', 'Blender, Photoshop']],
     marquee: ['The throne', 'room'],
@@ -165,7 +210,7 @@ export const PROJECTS = {
     ],
   },
   'central-perk': {
-    title: 'Central Perk - The Experience', role: '3D, UX, Ideation', kind: 'The PC/VR Experience - Team intern - JK Technologies', skin: 'cream', cover: 'central-perk-cover', cut: 'cut-sofa',
+    title: 'Central Perk - The Experience', role: '3D, UX, Ideation', kind: 'The PC/VR Experience - Team intern - JK Technologies', skin: 'cream', cover: 'central-perk-cover',
     cta: ['View on Behance', 'https://www.behance.net/gallery/187436979/Central-Perk-The-PCVR-Experience'],
     desc: 'The sofa is free. Put on a headset and sit down.',
     team: ['An Bui - 3D, UX, Ideation', 'Nhi Tran - UI/ UX, sound, 2D graphic', 'Quan Nguyen - UX, Interaction, 2D graphic', 'An Phan - 3D, visual, DX (Digital experience)'],
@@ -193,7 +238,7 @@ export const PROJECTS = {
     ],
   },
   'mushroom-mapping': {
-    title: 'The Gummy Mushroom Show', role: '3D animation, VJ, model making', kind: 'Projection mapping - School project - The Smurfs team', skin: 'violet', cover: 'mushroom-cover', cut: 'cut-mushroom',
+    title: 'The Gummy Mushroom Show', role: '3D animation, VJ, model making', kind: 'Projection mapping - School project - The Smurfs team', skin: 'violet', cover: 'mushroom-cover', focus: '50% 45%',
     desc: 'A gummy brand, a handmade mushroom and a projector. I built it, animated it and played it live.',
     facts: [['My role', 'Building the mushroom, playing VJ and doing 3D assets'], ['Tools', 'Blender, After Effects and Resolume'], ['Music', 'PARADIGM - Finally Free (Linn Friberg)']],
     team: ['An Bui', 'Yen Linh', 'Hoai Nga'],
@@ -204,7 +249,7 @@ export const PROJECTS = {
     ],
   },
   'rabbit-vj': {
-    title: 'The Great Rabbit Escape', role: 'VJ player', kind: 'Live VJ performance, 5 min - The Heli Team (school project)', skin: 'cobalt', cover: 'rabbit-cover', cut: 'cut-bunny',
+    title: 'The Great Rabbit Escape', role: 'VJ player', kind: 'Live VJ performance, 5 min - The Heli Team (school project)', skin: 'cobalt', cover: 'rabbit-cover',
     desc: 'One rabbit, one lab capsule, five minutes to get home.',
     facts: [['Tool', 'Resolume Arena'], ['Length', '5 minutes']],
     marquee: ['The rabbit', 'escapes'],
