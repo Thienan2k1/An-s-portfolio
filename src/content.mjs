@@ -23,7 +23,7 @@ export const CV = {
   // What an art director is hired for, each one backed by a project here or by An's CV
   skills: [
     ['Art direction', ['Campaign concepts', 'Visual storytelling', 'Storyboards', 'Pitching ideas', 'Brand research']],
-    ['Design craft', ['Graphic design', 'Film editing', '3D worlds', 'Live visuals']],
+    ['Design craft', ['Graphic design', 'Film editing', '3D modeling', 'Live visuals']],
     ['Software', ['Photoshop, Illustrator', 'Premiere, After Effects', 'Blender, Substance Painter', 'Figma, Google Slides', 'Resolume']],
     ['AI tools', ['Claude', 'ChatGPT', 'Magnific']],
     ['Languages', ['Vietnamese (native)', 'English (professional working proficiency)']],
