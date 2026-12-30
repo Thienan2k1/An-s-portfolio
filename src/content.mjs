@@ -234,7 +234,7 @@ export const PROJECTS = {
     ],
   },
   'glitch-vj': {
-    title: 'Glitch, Please', role: 'VJ effects player', kind: 'Live VJ performance, 26 min - Team Cá mòi ba con cú (school project)', skin: 'violet', cover: 'glitch-cover',
+    title: 'Long Live the Glitch', role: 'VJ effects player', kind: 'Live VJ performance, 26 min - Team Cá mòi ba con cú (school project)', skin: 'violet', cover: 'glitch-cover',
     desc: '26 minutes of beautiful errors, live. DJ Kiim broke the music. Linh, Quang and I broke the picture.',
     facts: [['My role', 'VJ effects player, using Resolume'], ['Length', '26 minutes']],
     marquee: ['Glitch art', 'live'],
