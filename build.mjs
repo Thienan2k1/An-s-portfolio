@@ -186,7 +186,7 @@ ${title(['About', ['An Bui']], 'h1')}
 <section class="cv skin-cream" id="cv" data-skin>
 ${title(['What', ['I bring']])}
 <dl class="cv-skills">${[['Specialization', CV.specialization], ['Tools', CV.tools], ['Soft skills', CV.soft], ['Languages', CV.languages]].map(([k, v]) => `<div><dt>${k}</dt><dd><ul>${v.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></dd></div>`).join('')}</dl>
-${CV.timeline.map(([group, items]) => `<div class="cv-group"><h3>${esc(group)}</h3><ol class="cv-line">${items.map((t) => `<li><div><h4>${esc(t.what)}</h4>${t.photo ? img(t.photo[0], t.photo[1], { cls: 'cv-photo' }) : ''}</div><div>${t.roles.map(([r, when]) => `<p class="cv-role">${esc(r)}${when ? `<span>${esc(when)}</span>` : ''}</p>`).join('')}${t.text ? `<ul>${t.text.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${t.links ? `<p class="cv-links">${t.links.map(([l, s]) => `<a href="${/^http/.test(s) ? `${s}" target="_blank" rel="noopener` : `${s}.html`}">${esc(l)}</a>`).join('')}</p>` : ''}</div></li>`).join('')}</ol></div>`).join('\n')}
+${CV.timeline.map(([group, items]) => `<div class="cv-group"><h3>${esc(group)}</h3><ol class="cv-line">${items.map((t) => `<li><h4>${esc(t.what)}</h4><div>${t.roles.map(([r, when]) => `<p class="cv-role">${esc(r)}${when ? `<span>${esc(when)}</span>` : ''}</p>`).join('')}${t.text ? `<ul>${t.text.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${t.links ? `<p class="cv-links">${t.links.map(([l, s]) => `<a href="${/^http/.test(s) ? `${s}" target="_blank" rel="noopener` : `${s}.html`}">${esc(l)}</a>`).join('')}</p>` : ''}</div></li>`).join('')}</ol></div>`).join('\n')}
 </section>
 <section class="why skin-cobalt" data-skin>
 ${title(['Why a', ['chameleon?']])}

@@ -24,7 +24,7 @@ export const CV = {
   tools: ['Photoshop, Illustrator', 'Premiere, After Effects', 'Figma, Google Slides', 'Blender, Substance Painter, Resolume', 'Magnific, ChatGPT', 'Miro, Notion'],
   soft: ['Engagement', 'Influence', 'Brand Research', 'Execution Planning'],
   languages: ['Vietnamese (native)', 'English (IELTS 6.0, professional working)'],
-  // roles: [title, dates]. links: [label, project or https address]. photo: [file, alt]
+  // roles: [title, dates]. links: [label, project or https address]
   timeline: [
     ['Work', [
       { what: 'TPF Vietnam', roles: [['Junior Graphic Designer', 'Jun 2025 - Present'], ['Graphic Designer Intern', 'Mar - Jun 2025']],
@@ -32,7 +32,6 @@ export const CV = {
         links: [['See the Adidas film', 'adidas-custom'], ['See the banners', 'brand-screens']] },
       { what: 'Happiness Saigon', roles: [['Concept Provider Intern', 'May - Aug 2024']],
         text: ['Ideas for Dat Bike, Highland, Spotify and Tinder, pitched to the creative directors.', 'Research for the Phosphalugel recap video.'],
-        photo: ['happiness-team', 'The Happiness Saigon team, all together in the office'],
         links: [['See the Tinder idea', 'tinder-passport'], ['See the Phosphalugel post', 'https://www.linkedin.com/feed/update/urn:li:activity:7219196192449024001/']] },
       { what: 'JK Technologies', roles: [['Team intern']],
         text: ['3D, UX and ideas for a coffee shop you visit in a headset.'],
