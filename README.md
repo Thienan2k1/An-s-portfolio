@@ -12,7 +12,7 @@ A static site with a chameleon that changes colour with every section.
 - The three skins that go with them: the top of `static/style.css`. The five colours of each project's own page: `camo` in `src/content.mjs`
 - Look and motion: `static/style.css` (the base), `static/pages.css` (page by page), `static/app.js` and `static/lines.js` (the moving lines)
 
-Every push to `main` builds the site and deploys it. A pull request gets a preview address of its own (the Azure environment `xemtruoc`), and the live site stays as it is.
+Every push to `main` builds the site and deploys it. A pull request gets a preview address of its own (the live address with `-` and the number of the pull request), and the live site stays as it is.
 
 ## Run it on your computer
 
