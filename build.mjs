@@ -6,6 +6,14 @@ import { PERSON as P, FIELDS, FEATURED, PROJECTS, BRAND, AWARD, CV } from './src
 // Change this if the site moves to its own domain.
 const SITE = 'https://white-glacier-0aed41510.3.azurestaticapps.net';
 const SIZES = JSON.parse(readFileSync('src/image-sizes.json', 'utf8'));
+// No widows: the last two words of every text of three or more stay together, so a last line never holds one word.
+// It runs on each finished page, so new content is covered too.
+const NB = '\u00a0';
+const glue = (html) => html.replace(/(<(script|style|title)\b[\s\S]*?<\/\2>)|>([^<>]+)(?=<)/g, (all, skip, tag, text) => {
+  if (skip || text.trim().split(/\s+/).length < 3) return all;
+  return `>${text.replace(/ (?=[^ \n]+\s*$)/, NB)}`;
+});
+
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const used = new Set(['share.jpg']); // pictures the pages show; only these are published
@@ -144,14 +152,14 @@ ${logo('footer-cham', { eye: true })}
 </body>
 </html>
 `;
-  writeFileSync(`dist/${file}`, html);
+  writeFileSync(`dist/${file}`, glue(html));
 };
 
 // Numbered dividers, like the tabs of a folder: they show how many rooms there are and which one is open.
 const tab = (f, href, skin, cls = '') => `<a class="tab skin-${skin} ${cls}" href="${href}" style="--n:${FIELDS.indexOf(f)}"><b>${FIELDS.indexOf(f) + 1}</b>${esc(f.short)}</a>`;
 const tabs = (open, href, skin) => `<nav class="tabs" aria-label="Rooms">${FIELDS.map((x) => tab(x, href(x), x === open ? skin : x.skin, x === open ? 'open' : 'shut')).join('')}</nav>`;
 
-const words = (s) => s.split(' ').map((w) => `<span class="w">${esc(w)}</span>`).join(' ');
+const words = (s) => s.split(' ').map((w) => `<span class="w">${esc(w)}</span>`).join(' ').replace(/ (?=<span class="w">[^ ]+$)/, NB);
 
 const home = () => `
 <section class="hero skin-violet" data-skin>
