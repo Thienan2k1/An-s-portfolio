@@ -161,7 +161,7 @@ const tabs = (open, href, skin) => `<nav class="tabs" aria-label="Rooms">${FIELD
 
 const words = (s) => s.split(' ').map((w) => `<span class="w">${esc(w)}</span>`).join(' ').replace(/ (?=<span class="w">[^ ]+$)/, NB);
 
-// Tells newcomers that the chameleon changes colour. app.js shows it until the first change, then hides it for the rest of that visit.
+// Tells newcomers that the chameleon changes colour. app.js fades it in on every page load, until the first change.
 const hint = `<p class="hint" aria-hidden="true"><span class="hint-touch">Tap me, I change colour.</span><span class="hint-mouse">Hover me, I change colour.</span><span class="hint-done">Works on every chameleon here.</span></p>`;
 
 const home = () => `

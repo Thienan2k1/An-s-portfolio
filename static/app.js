@@ -28,6 +28,7 @@
 
   /* ---------- Curtain between pages ---------- */
   const lift = () => {
+    invite();
     if (!moves) { curtain.style.display = 'none'; return; }
     G.to(curtain, { yPercent: -100, duration: 0.8, ease: 'power4.inOut', onComplete: () => { curtain.style.visibility = 'hidden'; } });
   };
@@ -170,22 +171,26 @@
 
   // Every chameleon changes colour each time the pointer or a finger lands on it, or its button is pressed.
   // Turning the hues keeps the 3D finish and the brightness. The steps skip hues too close to the background, and olive and muddy greens on soft ones.
-  const KNOWN = 'an-chameleon-visit', hints = $$('.hint');
-  let known = false;
-  try { known = sessionStorage.getItem(KNOWN) === '1'; } catch { /* storage can be blocked */ }
-  if (!known) setTimeout(() => { if (!known) hints.forEach((h) => h.classList.add('on')); }, calm ? 0 : 2600);
+  // The hint fades in on every page load, about a second after the opening curtain has gone. The first change turns it into its reward line.
+  const hints = $$('.hint');
+  let used = false, hintTimer;
+  const invite = () => {
+    used = false; clearTimeout(hintTimer);
+    hints.forEach((h) => h.classList.remove('on', 'done'));
+    hintTimer = setTimeout(() => hints.forEach((h) => h.classList.add('on')), moves ? 1800 : 1000);
+  };
   const learned = () => {
-    if (known) return;
-    known = true;
-    try { sessionStorage.setItem(KNOWN, '1'); } catch { /* the hint simply returns next time */ }
-    hints.forEach((h) => { h.classList.add('on', 'done'); setTimeout(() => h.classList.remove('on'), 3400); });
+    if (used) return;
+    used = true; clearTimeout(hintTimer);
+    hints.forEach((h) => h.classList.add('on', 'done'));
+    hintTimer = setTimeout(() => hints.forEach((h) => h.classList.remove('on')), 3400);
   };
   $$('.cham').forEach((c) => {
     let i = 0;
     const next = () => {
       const steps = +getComputedStyle(c).getPropertyValue('--loud') > 0.5 ? [0, 80, 160, 320] : [0, 280, 320];
       i++; c.style.setProperty('--hue', `${Math.floor(i / steps.length) * 360 + steps[i % steps.length]}deg`);
-      learned();
+      if (!c.closest('.curtain')) learned();
     };
     const button = c.closest('button');
     c.addEventListener('pointerenter', (e) => { if (!button || e.pointerType === 'mouse') next(); });
