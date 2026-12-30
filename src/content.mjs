@@ -26,7 +26,7 @@ export const CV = {
   // Skills, each one backed by a project here or by An's CV
   skills: [
     ['Ideas', ['Campaign concepts', 'Visual storytelling', 'Storyboards', 'Pitching ideas', 'Brand research']],
-    ['Design craft', ['Graphic design', 'Film editing', '3D modeling', 'Live visuals']],
+    ['Design craft', ['Graphic design', 'Film editing', '3D modelling', 'Live visuals']],
     ['Software', ['Photoshop, Illustrator', 'Premiere, After Effects', 'Blender, Substance Painter', 'Figma, Google Slides', 'Resolume']],
     ['AI tools', ['Claude', 'ChatGPT', 'Magnific']],
     ['Languages', ['Vietnamese (native)', 'English (professional working proficiency)']],
@@ -40,7 +40,7 @@ export const CV = {
       { what: 'Happiness Saigon', roles: [['Concept Provider Intern', 'May - Aug 2024']],
         text: ['Ideas for Dat Bike, Highland, Spotify and Tinder, pitched to the creative directors.', 'Research for the Phosphalugel recap video.'],
         links: [['See the Tinder idea', 'tinder-passport'], ['See the Phosphalugel post', 'https://www.linkedin.com/feed/update/urn:li:activity:7219196192449024001/']] },
-      { what: 'JK Technologies', roles: [['3D Modeler Intern']],
+      { what: 'JK Technologies', roles: [['3D Modeller Intern']],
         text: ['3D, UX and ideas for a coffee shop you visit in a headset.'],
         links: [['See Central Perk', 'central-perk']] },
     ]],
@@ -219,7 +219,7 @@ export const PROJECTS = {
     ],
   },
   'central-perk': {
-    title: 'Central Perk\u00a0- The Experience', role: '3D, UX, Ideation', kind: 'The PC/VR Experience - 3D Modeler Intern - JK Technologies', skin: 'cream', cover: 'central-perk-cover',
+    title: 'Central Perk\u00a0- The Experience', role: '3D, UX, Ideation', kind: 'The PC/VR Experience - 3D Modeller Intern - JK Technologies', skin: 'cream', cover: 'central-perk-cover',
     cta: ['Scroll the whole project', '#page'],
     desc: 'The sofa is free. Put on a headset and sit down.',
     team: ['An Bui - 3D, UX, Ideation', 'Nhi Tran - UI/ UX, sound, 2D graphic', 'Quan Nguyen - UX, Interaction, 2D graphic', 'An Phan - 3D, visual, DX (Digital experience)'],
