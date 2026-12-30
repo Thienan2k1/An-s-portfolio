@@ -219,7 +219,7 @@ export const PROJECTS = {
     ],
   },
   'central-perk': {
-    title: 'Central Perk - The Experience', role: '3D, UX, Ideation', kind: 'The PC/VR Experience - 3D Modeler Intern - JK Technologies', skin: 'cream', cover: 'central-perk-cover',
+    title: 'Central Perk\u00a0- The Experience', role: '3D, UX, Ideation', kind: 'The PC/VR Experience - 3D Modeler Intern - JK Technologies', skin: 'cream', cover: 'central-perk-cover',
     cta: ['Scroll the whole project', '#page'],
     desc: 'The sofa is free. Put on a headset and sit down.',
     team: ['An Bui - 3D, UX, Ideation', 'Nhi Tran - UI/ UX, sound, 2D graphic', 'Quan Nguyen - UX, Interaction, 2D graphic', 'An Phan - 3D, visual, DX (Digital experience)'],

@@ -298,11 +298,14 @@ const site = (url, name, still) => `<div class="site"${still.pages ? ' id="page"
 <button class="site-go" type="button" aria-label="Scroll the ${esc(name)} page"><span class="btn">Scroll this page</span></button></div>
 ${still.note ? `<p class="site-note">${esc(still.note)}</p>` : ''}</div>`;
 
+// Landscape pictures all share the same two edges; tall ones keep their own width
+const wide = (file) => (SIZES[file][0] / SIZES[file][1] >= 1.25 ? ' wide' : '');
+
 const block = (b) => {
   switch (b[0]) {
     case 'h': return title([b[1]], 'h2', 'small');
     case 'p': return `<p class="copytext">${esc(b[1])}</p>`;
-    case 'img': return `<figure class="shot${b[4] ? ` ${b[4]}` : ''}">${img(b[1], b[3])}${b[2] ? `<figcaption>${esc(b[2])}</figcaption>` : ''}</figure>`;
+    case 'img': return `<figure class="shot${b[4] ? ` ${b[4]}` : wide(b[1])}">${img(b[1], b[3])}${b[2] ? `<figcaption>${esc(b[2])}</figcaption>` : ''}</figure>`;
     case 'video': return media(b[1], b[2], b[3], 'video');
     case 'book': return media(b[1], b[2], b[3], 'book');
     case 'strip': return `<div class="strip" tabindex="0" role="region" aria-label="${esc(b[2])}s" data-drag>${b[1].map((f, i) => `<figure>${img(f, `${b[2]} ${i + 1}`)}<figcaption>#${i + 1}</figcaption></figure>`).join('')}</div>`;
