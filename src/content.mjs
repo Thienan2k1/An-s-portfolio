@@ -66,7 +66,7 @@ export const PROJECTS = {
       ['film', 'adidas-film', 'adidas-film-phone', 'adidas-cover'],
       ['skin', 'cream'],
       ['h', 'Top of the page'],
-      ['p', 'It opens the Adidas Custom site. I also made customising easier there by laying out the apparel options: colours, patterns, logos.'],
+      ['p', 'It opens the Adidas Custom site.'],
       ['site', 'https://adidascustom.com.au/', 'Adidas Custom', { top: 'adidas-page-top', loop: 'adidas-loop', rest: 'adidas-page', note: 'Pictures of the page, December 2026. My film plays at the top.' }],
     ],
   },
