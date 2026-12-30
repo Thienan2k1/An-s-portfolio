@@ -31,7 +31,7 @@ export const CV = {
   ],
 };
 
-// skin: apricot | peach | orchid | sky | periwinkle | mist | pale (see "skins" in static/style.css)
+// skin: apricot | peach | orchid | sky | periwinkle | mist | pale | dawn | dusk (see "skins" in static/style.css)
 // cut: transparent cut-out in static/img. Without one, the cover photo fills the card.
 // blocks: ['p', text] ['h', text] ['img', file, caption, alt] ['video', url, poster, label] ['book', url, poster, label] ['link', label, url]
 export const FIELDS = [
@@ -63,7 +63,7 @@ export const PROJECTS = {
     ],
   },
   'close-up': {
-    title: 'Let Close-Up Be Your Second Chance', role: 'Art Director, Video Creator', badge: 'Bronze, Young Lions 2023', kind: 'Vietnam Young Lions 2023 - RAY team - Bronze winners', skin: 'apricot', cover: 'closeup-cover',
+    title: 'Let Close-Up Be Your Second Chance', role: 'Art Director, Video Creator', badge: 'Bronze, Young Lions 2023', kind: 'Vietnam Young Lions 2023 - RAY team - Bronze winners', skin: 'dusk', cover: 'closeup-cover',
     desc: "Gen Z had the words. They just couldn't get them out. So we sent a hand.",
     facts: [['Competition', 'Vietnam Young Lions 2023'], ['Category', 'Film & Integrated'], ['Award', 'Bronze']],
     team: ['Bui Vu Thien An (Design - Digital Media major) - Art Director, Video Creator', 'Vu Phuong Nhung (Professional Communication major) - Copywriter, Illustrator'],

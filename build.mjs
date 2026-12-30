@@ -29,6 +29,9 @@ const waves = (end, cls = '') => {
     return 34 + 196 * k ** 1.25 + (1 - k * 0.72) * (17 * Math.sin(t * 2 + i * 0.5) + 13 * Math.sin(t * 3 - i * 0.75 + 1)) - (1 - k) * 12 * Math.cos(t);
   };
   const edge = (i) => Array.from({ length: 121 }, (_, j) => `${j ? 'L' : 'M'}${j * 20} ${y(i, j * 20).toFixed(1)}`).join('');
+  const back = (i) => Array.from({ length: 121 }, (_, j) => `L${(120 - j) * 20} ${y(i, (120 - j) * 20).toFixed(1)}`).join('');
+  // Without an end colour the bands are a loose ribbon instead of the edge of the next section
+  if (!end) return `<svg class="waves ${cls}" viewBox="0 0 ${W * 2} ${H}" preserveAspectRatio="none" aria-hidden="true">${Array.from({ length: n - 1 }, (_, i) => `<path fill="${colours[i]}" d="${edge(i)}${back(i + 1)}Z"/>`).join('')}</svg>`;
   return `<svg class="waves ${cls}" viewBox="0 0 ${W * 2} ${H}" preserveAspectRatio="none" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<path fill="${i === n - 1 ? end : colours[i % colours.length]}" d="${edge(i)}V${H + 2}H0Z"/>`).join('')}</svg>`;
 };
 
@@ -122,7 +125,8 @@ ${logo('footer-cham', { eye: true })}
 const words = (s) => s.split(' ').map((w) => `<span class="w">${esc(w)}</span>`).join(' ');
 
 const home = () => `
-<section class="hero skin-apricot" data-skin>
+<section class="hero skin-dawn" data-skin>
+${waves('#F89777', 'low')}
 ${logo('hero-cham', { eye: true })}
 ${title(["I'm An Bui", ['Creative Designer']], 'h1')}
 <p class="lede">${esc(P.degree)}<br>${esc(P.school)}</p>
@@ -136,6 +140,7 @@ ${['cut-rozy', 'cut-astronaut', 'cut-mushroom', 'cut-bunny', 'cut-sofa'].map((c,
 <section class="adapt" data-adapt>
 <div class="adapt-stage skin-peach">
 <i class="adapt-bg skin-orchid"></i><i class="adapt-bg skin-sky"></i><i class="adapt-bg skin-pale"></i>
+<div class="sweep" aria-hidden="true">${waves()}</div>
 ${logo('adapt-cham', { eye: true })}
 <p class="adapt-text">${words(P.motto)}</p>
 </div>
@@ -162,7 +167,7 @@ ${FIELDS.map((f) => `<li><a href="${f.slug}.html"><span class="row-name">${esc(f
 </section>`;
 
 const about = () => `
-<section class="about-hero skin-peach" data-skin>
+<section class="about-hero skin-dusk" data-skin>
 ${title(['About', ['An Bui']], 'h1')}
 <div class="about-art">${img('cut-an', 'Portrait of An Bui', { eager: true })}</div>
 <p class="about-note left">RMIT graduate</p>
@@ -254,8 +259,8 @@ mkdirSync('dist', { recursive: true });
 cpSync('static', 'dist', { recursive: true });
 cpSync('staticwebapp.config.json', 'dist/staticwebapp.config.json');
 
-page({ file: 'index.html', desc: `${P.name}, ${P.role}. ${P.motto}`, skin: 'apricot', body: home() });
-page({ file: 'about.html', name: 'About', desc: BRAND.about, skin: 'peach', body: about() });
+page({ file: 'index.html', desc: `${P.name}, ${P.role}. ${P.motto}`, skin: 'dawn', body: home() });
+page({ file: 'about.html', name: 'About', desc: BRAND.about, skin: 'dusk', body: about() });
 FIELDS.forEach((f) => page({ file: `${f.slug}.html`, name: f.title, desc: `${f.title}: ${f.projects.map((s) => PROJECTS[s].title).join(', ')}`, skin: f.skin, body: field(f) }));
 page({ file: `${BRAND.slug}.html`, name: BRAND.title, desc: BRAND.concept, skin: BRAND.skin, body: brand() });
 Object.entries(PROJECTS).forEach(([slug, p]) => page({ file: `${slug}.html`, name: p.title, desc: p.desc, skin: p.skin, body: project(slug, p) }));

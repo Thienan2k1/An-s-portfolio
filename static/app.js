@@ -180,6 +180,8 @@
       const at = i * 1.1 + 0.35;
       tl.fromTo(bg, { clipPath: 'circle(0% at 50% 40%)' }, { clipPath: 'circle(125% at 50% 40%)', duration: 0.8, ease: 'power1.in' }, at);
       tl.to(stage, { '--hue': `${hue}deg`, duration: 0.5 }, at + 0.05);
+      // The flowing lines sweep past behind the chameleon while the colour changes
+      tl.fromTo('.sweep .waves', { xPercent: i % 2 ? -102 : 52, yPercent: 14 }, { xPercent: i % 2 ? 52 : -102, yPercent: -14, duration: 1, immediateRender: !i }, at - 0.1);
       tl.to('.adapt-cham', { rotate: [-10, 8, 0][i], scale: [1.08, 0.96, 1.05][i], duration: 0.8 }, at);
     });
     tl.to(words, { opacity: 1, duration: 0.3, stagger: 3 / words.length }, 0.1);
