@@ -82,7 +82,7 @@
   $$('[data-site]').forEach((el) => {
     const go = $('.site-go', el), view = $('iframe, .site-page', el);
     const set = (on) => { el.classList.toggle('on', on); view.tabIndex = on ? 0 : -1; };
-    go.addEventListener('click', () => { set(true); view.focus({ preventScroll: true }); });
+    go.addEventListener('click', () => { set(true); el.classList.add('opened'); view.focus({ preventScroll: true }); });
     // Not pointerleave: that also fires when the pointer moves into another site's frame
     document.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse' && !el.contains(e.target)) set(false); });
     new IntersectionObserver(([x]) => {
@@ -111,19 +111,26 @@
   const camouflage = () => {
     const at = skins.find((s) => { const r = s.getBoundingClientRect(); return r.top <= 44 && r.bottom > 44; });
     if (!at) return;
-    const cs = getComputedStyle(at.matches('[data-adapt]') ? $('.adapt-stage') : at);
+    const cs = getComputedStyle(at.matches('[data-adapt]') ? $('.adapt-stage.changed .adapt-bg') || $('.adapt-stage') : at);
     const on = at.matches('[data-adapt]');
     nav.style.setProperty('--loud', cs.getPropertyValue('--loud'));
-    nav.style.setProperty('--burger', cs.getPropertyValue(on ? '--say' : '--fg') || cs.getPropertyValue('--fg'));
+    nav.style.setProperty('--burger', cs.getPropertyValue('--fg'));
     nav.style.setProperty('--navbg', on ? 'transparent' : cs.getPropertyValue('--bg'));
   };
+  // As the next room slides in, the ones below let go of its spare tab and fade, so nothing shows twice
+  const rooms = $$('[data-room]');
+  const stack = () => rooms.slice(1).forEach((r, i) => {
+    const y = r.getBoundingClientRect().top, h = r.offsetHeight;
+    $$('.tab', rooms[0])[i + 1].classList.toggle('taken', y < innerHeight - 30);
+    rooms[i].style.setProperty('--left', Math.min(1, Math.max(0, (y / h - 0.18) / 0.4)).toFixed(3));
+  });
   let queued = false;
-  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; camouflage(); }); } };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; camouflage(); stack(); }); } };
   let lastY = scrollY;
   addEventListener('scroll', () => {
     queue();
     if (Math.abs(scrollY - lastY) > 8) { nav.classList.toggle('away', scrollY > lastY && scrollY > 200); lastY = scrollY; }
-  }, { passive: true }); addEventListener('resize', queue); camouflage();
+  }, { passive: true }); addEventListener('resize', queue); camouflage(); stack();
 
   if (!moves) { lift(); return; }
 
@@ -185,14 +192,12 @@
   const adapt = $('[data-adapt]');
   if (adapt) {
     const stage = $('.adapt-stage');
-    const words = $$('.adapt-text .w');
-    G.set(words, { opacity: 0.16 }); G.set(stage, { '--say': '#1F1552' });
+    G.set('.adapt-text .w', { opacity: 0.16 });
     const tl = G.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: adapt, start: 'top top', end: 'bottom bottom', scrub: 0.4, onUpdate: queue } });
-    // One change of skin only: more than one was hard to follow
-    tl.fromTo('.adapt-bg', { clipPath: 'circle(0% at 50% 40%)' }, { clipPath: 'circle(125% at 50% 40%)', duration: 0.8, ease: 'power1.in' }, 0.4);
-    tl.to(stage, { '--loud': 1, duration: 0.07 }, 0.68);
-    tl.to(stage, { '--say': '#FFF7F2', duration: 0.1 }, 0.86);
-    tl.to(words, { opacity: 1, duration: 0.2, stagger: 1.3 / words.length }, 0.05);
+    // One change of skin only: more than one was hard to follow. The circle holds its own copy of the logo and the
+    // sentence in the new colours, so both change exactly at its edge.
+    tl.fromTo('.adapt-bg', { clipPath: 'circle(0% at 50% 40%)' }, { clipPath: 'circle(125% at 50% 40%)', duration: 0.8, ease: 'power1.in', onUpdate() { stage.classList.toggle('changed', this.progress() > 0.66); queue(); } }, 0.4);
+    [':scope>.adapt-text .w', '.adapt-bg .w'].forEach((q) => { const w = $$(q, stage); tl.to(w, { opacity: 1, duration: 0.2, stagger: 1.3 / w.length }, 0.05); });
   }
 
   // Text that fills in word by word
@@ -203,8 +208,8 @@
 
   // Pictures and cards settle in
   $$('.work .card, .shot, .media, .film, .site, .door, .facts>div, .parts figure, .teaser-art, .footer-cham').forEach((el) =>
-    G.from(el, { y: 90, rotate: el.matches('.card') ? 10 : 0, opacity: 0, duration: 1, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: el, start: 'top 92%' } }));
-  $$('.more-track').forEach((t) => G.from($$('.card', t), { x: 260, rotate: 16, stagger: 0.07, duration: 1.1, ease: 'expo.out', clearProps: 'transform', scrollTrigger: { trigger: t, start: 'top 85%' } }));
+    G.from(el, { y: 90, opacity: 0, duration: 1, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: el, start: 'top 92%' } }));
+  $$('.more-track').forEach((t) => G.from($$('.card', t), { x: 260, stagger: 0.07, duration: 1.1, ease: 'expo.out', clearProps: 'transform', scrollTrigger: { trigger: t, start: 'top 85%' } }));
 
   // Every image has a width and height, so nothing shifts when it loads and the pin never needs re-measuring.
 

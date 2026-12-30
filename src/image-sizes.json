@@ -87,9 +87,17 @@
   1600,
   1045
  ],
+ "closeup-bronze": [
+  900,
+  1140
+ ],
  "closeup-cover": [
   1288,
   1600
+ ],
+ "closeup-four": [
+  1288,
+  786
  ],
  "closeup-jury-1": [
   1080,
@@ -195,6 +203,10 @@
   1216,
   592
  ],
+ "mushroom-close": [
+  1280,
+  960
+ ],
  "mushroom-cover": [
   1110,
   1304
@@ -286,6 +298,14 @@
  "rozy-rig": [
   1600,
   1100
+ ],
+ "site-holden": [
+  1288,
+  668
+ ],
+ "site-red-bull": [
+  1288,
+  668
  ],
  "space-cover": [
   1600,

@@ -40,8 +40,8 @@ export const CV = {
 // tag: finishes the big title on the room's own page, after its name
 export const FIELDS = [
   {
-    slug: 'advertising', short: 'Ads', tag: 'that sell', line: 'Ideas that sell', skin: 'violet', pic: 'tinder-cover',
-    projects: ['adidas-custom', 'brand-screens', 'close-up', 'tinder-passport', 'creative-concepts', 'womens-aid'],
+    slug: 'advertising', short: 'Ads', tag: 'that sell', line: 'Ideas that sell', skin: 'violet', pic: 'closeup-four', top: 3, // the first 3 are shown larger, the first one largest
+    projects: ['close-up', 'adidas-custom', 'brand-screens', 'tinder-passport', 'creative-concepts', 'womens-aid'],
   },
   {
     slug: '3d', short: '3D', tag: 'to walk around', line: 'Ideas you can walk around', skin: 'blush', pic: 'central-perk-cover',
@@ -83,12 +83,12 @@ export const PROJECTS = {
       ['h', 'Off the screen'],
       ['p', 'Same look, full size: TV screens and signage at the track.'],
       ['trio', [['rb-store-3', 'The Red Bull Ampol Racing store at the track, with a TV screen showing watches'], ['rb-store-1', 'Fans walking past the store signage'], ['rb-store-2', 'The store from above, with a TV screen showing the Legends range']]],
-      ['site', 'https://tpf.com.au/red-bull-ampol-racing-2/', 'Red Bull Ampol Racing'],
+      ['site', 'https://tpf.com.au/red-bull-ampol-racing-2/', 'Red Bull Ampol Racing', { front: 'site-red-bull' }],
       ['skin', 'blush'],
       ['h', 'Holden'],
       ['wall', [['holden-watch', 'Holden Legends web banner: HSV Speed Master chronograph, a masterpiece of time'], ['holden-wallet', 'Web banner: Premium HSV wallet'], ['holden-tradie', 'Web banner: Elevate your summer wardrobe with Tradie underwear']]],
       ['phones', [['holden-watch', 'HSV Speed Master chronograph'], ['holden-range', 'New range is here'], ['holden-wallet', 'Premium HSV wallet'], ['holden-tradie', 'Tradie underwear']]],
-      ['site', 'https://tpf.com.au/holden-legends/', 'Holden Legends'],
+      ['site', 'https://tpf.com.au/holden-legends/', 'Holden Legends', { front: 'site-holden' }],
       ['skin', 'sky'],
       ['h', 'WAU'],
       ['pair', 'wau-movement', 'Walkinshaw Andretti United web banner: Designed for movement, styled for expression'],
@@ -108,7 +108,7 @@ export const PROJECTS = {
     ],
   },
   'close-up': {
-    title: 'Let Close-Up Be Your Second Chance', role: 'Art Director, Video Creator', badge: 'Bronze, Young Lions 2023', kind: 'Vietnam Young Lions 2023 - RAY team - Bronze winners', skin: 'violet', cover: 'closeup-cover', focus: '50% 0%',
+    title: 'Let Close-Up Be Your Second Chance', role: 'Art Director, Video Creator', badge: 'Bronze winner, Vietnam Young Lions 2023', award: 'closeup-bronze', kind: 'Vietnam Young Lions 2023 - RAY team - Bronze winners', skin: 'violet', cover: 'closeup-cover', focus: '50% 0%',
     desc: "Gen Z had the words. They just couldn't get them out. So we sent a hand.",
     facts: [['Competition', 'Vietnam Young Lions 2023'], ['Category', 'Film & Integrated'], ['Award', 'Bronze']],
     team: ['Bui Vu Thien An (Design - Digital Media major) - Art Director, Video Creator', 'Vu Phuong Nhung (Professional Communication major) - Copywriter, Illustrator'],
@@ -119,6 +119,7 @@ export const PROJECTS = {
       ['h', 'The campaign book'],
       ['book', 'https://online.fliphtml5.com/adgbw/rrzi/', 'closeup-summary', 'Open the campaign book'],
       ['h', 'The award'],
+      ['img', 'closeup-bronze', 'The real thing. Student League, Film & Integrated.', 'The bronze plaque from Vietnam Young Lions 2023'],
       ['img', 'closeup-award', 'Bronze, as announced by RMIT University Vietnam.', 'Award announcement'],
       ['h', 'The juries'],
       ['img', 'closeup-jury-1', 'The preliminary jury called the hand coming out of the mouth interesting and unique. That sent us to the Grand Finale.', 'Preliminary round juries'],
@@ -238,7 +239,7 @@ export const PROJECTS = {
     ],
   },
   'mushroom-mapping': {
-    title: 'The Gummy Mushroom Show', role: '3D animation, VJ, model making', kind: 'Projection mapping - School project - The Smurfs team', skin: 'violet', cover: 'mushroom-cover', focus: '50% 45%',
+    title: 'The Gummy Mushroom Show', role: '3D animation, VJ, model making', kind: 'Projection mapping - School project - The Smurfs team', skin: 'violet', cover: 'mushroom-close', focus: '50% 0%',
     desc: 'A gummy brand, a handmade mushroom and a projector. I built it, animated it and played it live.',
     facts: [['My role', 'Building the mushroom, playing VJ and doing 3D assets'], ['Tools', 'Blender, After Effects and Resolume'], ['Music', 'PARADIGM - Finally Free (Linn Friberg)']],
     team: ['An Bui', 'Yen Linh', 'Hoai Nga'],

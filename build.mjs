@@ -63,12 +63,15 @@ const title = (lines, tag = 'h2', cls = '') => `<${tag} class="title ${cls}">${l
 
 const btn = (href, text, cls = '') => `<a class="btn ${cls}" href="${href}"${/^http/.test(href) ? ' target="_blank" rel="noopener"' : ''}>${esc(text)}</a>`;
 
-const card = (slug, i) => {
+// Inside a room the cards take the opposite kind of skin, so they stand out from it.
+const CARD_SKINS = { soft: ['blush', 'sky', 'cream', 'lilac', 'haze', 'sky'], loud: ['violet', 'cobalt', 'ink', 'violet'] };
+
+const card = (slug, skin) => {
   const p = PROJECTS[slug];
-  return `<a class="card skin-${p.skin}" href="${slug}.html" style="--tilt:${i % 2 ? 4 : -4}deg">
-<span class="card-face">${p.cut ? '' : img(p.cover, '', { cls: 'card-photo', focus: p.focus })}</span>
+  return `<a class="card skin-${skin}${p.award ? ' won' : ''}" href="${slug}.html">
+<span class="card-face">${p.cut ? '' : img(p.cover, '', { cls: 'card-photo', focus: p.focus })}${p.award ? img(p.award, p.badge, { cls: 'card-award' }) : ''}</span>
 ${p.cut ? img(p.cut, '', { cls: `card-cut ${p.cut}` }) : ''}
-<span class="card-text"><strong>${esc(p.title)}</strong><small>${esc(p.role)}${p.badge ? `<b>${esc(p.badge)}</b>` : ''}</small></span></a>`;
+<span class="card-text"><strong>${esc(p.title)}</strong><small>${esc(p.role)}</small></span>${p.badge ? `<span class="medal">${esc(p.badge)}</span>` : ''}</a>`;
 };
 
 const MENU = [
@@ -161,9 +164,9 @@ ${btn('#work', 'See my work')}
 
 <section class="adapt" data-adapt>
 <div class="adapt-stage skin-blush">
-<i class="adapt-bg skin-violet"></i>
 ${logo('adapt-cham', { eye: true })}
 <p class="adapt-text">${words(P.motto)}</p>
+<div class="adapt-bg skin-violet" aria-hidden="true">${logo('adapt-cham', { eye: true })}<p class="adapt-text">${words(P.motto)}</p></div>
 </div>
 </section>
 
@@ -174,11 +177,11 @@ ${title(['Welcome to', ['my habitat']])}
 </section>
 
 <div class="rooms skin-haze" data-skin>
-${FIELDS.map((f, i) => `<section class="room" id="room-${f.slug}" aria-label="${esc(f.short)}">
+${FIELDS.map((f, i) => `<section class="room" data-room id="room-${f.slug}" aria-label="${esc(f.short)}">
 <div class="tabs">${tab(f, `#room-${f.slug}`, f.skin, 'open')}${i ? '' : FIELDS.slice(1).map((x) => tab(x, `#room-${x.slug}`, x.skin, 'shut')).join('')}</div>
 <div class="room-body skin-${f.skin}">
 <div class="room-head"><span class="room-n">${i + 1}<i>/${FIELDS.length}</i></span><h2>${esc(f.short)}</h2><p>${esc(f.line)}</p>${btn(`${f.slug}.html`, `See all ${f.projects.length}`)}</div>
-<div class="room-cards n${f.projects.length}" tabindex="0" role="region" aria-label="${esc(f.short)} projects" data-drag>${f.projects.map(card).join('\n')}</div>
+<div class="room-cards n${f.projects.length}${f.top ? ' best' : ''}" tabindex="0" role="region" aria-label="${esc(f.short)} projects" data-drag>${f.projects.map((s, n) => card(s, against(f.skin, CARD_SKINS.soft[n], CARD_SKINS.loud[n]))).join('\n')}</div>
 </div></section>`).join('\n')}
 </div>
 
@@ -218,7 +221,7 @@ ${title([f.short, [f.tag]], 'h1', f.tag.length > 9 ? 'long' : '')}
 ${tabs(f, (x) => `${x.slug}.html`, against(f.skin, 'haze', 'violet'))}
 </section>
 <section class="works skin-${against(f.skin, 'haze', 'violet')}" data-skin>
-${f.projects.map((s, i) => `<article class="work">${card(s, i)}<div class="work-text"><p>${esc(PROJECTS[s].desc)}</p>${btn(`${s}.html`, 'Discover this project')}</div></article>`).join('\n')}
+${f.projects.map((s, i) => `<article class="work${i < (f.top || 0) ? ' top' : ''}">${card(s, PROJECTS[s].skin)}<div class="work-text"><p>${esc(PROJECTS[s].desc)}</p>${btn(`${s}.html`, 'Discover this project')}</div></article>`).join('\n')}
 </section>
 ${marquee(FIELDS.filter((x) => x !== f).map((x) => x.line), against(f.skin, 'violet', 'cream'))}
 <section class="others skin-${against(f.skin, 'cream', 'cobalt')}" data-skin><div class="others-links">${FIELDS.filter((x) => x !== f).map((x) => btn(`${x.slug}.html`, x.short)).join('')}${btn('index.html', 'Back to Home Page', 'ghost')}</div></section>`;
@@ -230,11 +233,11 @@ const media = (url, poster, label, kind) => `<a class="media ${kind}" href="${ur
 // Someone else's page in a window that scrolls. Live where the site allows it; pictures of the page where it does not.
 const site = (url, name, still) => `<div class="site" data-site>
 <div class="site-bar"><i></i><i></i><i></i><span>${esc(url.replace(/^https:\/\//, '').replace(/\/$/, ''))}</span><a href="${url}" target="_blank" rel="noopener">Open page</a></div>
-<div class="site-view">${still
+<div class="site-view">${still.top
   ? `<div class="site-page" tabindex="-1" role="region" aria-label="${esc(name)} page" data-lenis-prevent>${img(still.top, `Top of the ${name} site`)}<video muted loop playsinline preload="none" src="video/${still.loop}.mp4" poster="img/adidas-cover.webp" data-loop aria-hidden="true"></video>${img(still.rest, `The rest of the ${name} home page`)}</div>`
-  : `<iframe src="${url}" title="${esc(name)} page" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin allow-popups" referrerpolicy="strict-origin-when-cross-origin"></iframe>`}
+  : `<iframe src="${url}" title="${esc(name)} page" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin allow-popups" referrerpolicy="strict-origin-when-cross-origin"></iframe>${img(still.front, `The ${name} page`, { cls: 'site-front' })}`}
 <button class="site-go" type="button" aria-label="Scroll the ${esc(name)} page"><span class="btn">Scroll this page</span></button></div>
-${still ? `<p class="site-note">${esc(still.note)}</p>` : ''}</div>`;
+${still.note ? `<p class="site-note">${esc(still.note)}</p>` : ''}</div>`;
 
 const block = (b) => {
   switch (b[0]) {
@@ -279,7 +282,7 @@ ${p.blocks.map((b) => (b === cta ? `<div id="watch">${block(b)}</div>` : block(b
 ${marquee(p.marquee, p.skin)}
 <section class="more skin-${against(p.skin, 'cream', 'cobalt')}" data-skin>
 ${title(['More', ['projects']])}
-<div class="more-track" tabindex="0" role="region" aria-label="More projects" data-drag>${more.map(card).join('\n')}</div>
+<div class="more-track" tabindex="0" role="region" aria-label="More projects" data-drag>${more.map((s) => card(s, PROJECTS[s].skin)).join('\n')}</div>
 <p class="center">${btn(`${f.slug}.html`, `Back to ${f.short}`)}</p>
 </section>`;
 };

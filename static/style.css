@@ -139,16 +139,16 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
 .adapt{height:180vh}
 .adapt-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;display:grid;grid-template-rows:1fr auto;justify-items:center;align-items:center;gap:3vh;padding:10vh var(--pad) 8vh}
 .adapt-stage>*{position:relative}
-.adapt-bg{position:absolute!important;inset:0;clip-path:circle(0 at 50% 40%)}
+.adapt-bg{position:absolute!important;inset:0;clip-path:circle(0 at 50% 40%);display:grid;grid-template-rows:inherit;justify-items:inherit;align-items:inherit;gap:inherit;padding:inherit}
 .adapt-cham{height:100%;width:auto;min-height:0;max-height:48vh}
 .adapt-cham{transition:none}
-.adapt-text{font:400 clamp(2rem,min(5.4vw,8.4vh),5.4rem)/1.08 Anton,Impact,sans-serif;text-transform:uppercase;text-align:center;max-width:17em;color:var(--say,var(--ink));text-wrap:balance}
+.adapt-text{font:400 clamp(2rem,min(5.4vw,8.4vh),5.4rem)/1.08 Anton,Impact,sans-serif;text-transform:uppercase;text-align:center;max-width:17em;color:var(--fg);text-wrap:balance}
 
 /* No picture layer of the logo may ever fall back to a solid fill */
 .cham{fill:none}
 
 /* Cards */
-.card{position:relative;display:block;aspect-ratio:1.2;rotate:var(--tilt);text-decoration:none;background:none!important;transition:rotate .6s var(--ease)}
+.card{position:relative;display:block;aspect-ratio:1.2;text-decoration:none;background:none!important}
 .card-face{position:absolute;inset:0;border-radius:clamp(18px,2.2vw,34px);background:url(grain.png) 0 0/170px,var(--g),var(--bg);overflow:hidden;box-shadow:0 14px 40px rgb(31 21 82/.22)}
 :is(.skin-violet,.skin-cobalt,.skin-ink)>.card-face{background:url(lines.svg) 30% 20%/900px auto,var(--g),var(--bg)}
 :is(.skin-violet,.skin-cobalt,.skin-ink)>.card-text{background:var(--bg);box-shadow:0 -10px 22px 6px var(--bg)}
@@ -159,11 +159,14 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
 .card-text{position:absolute;left:0;right:0;bottom:0;height:32%;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(16px,2vw,30px);border-radius:0 0 clamp(18px,2.2vw,34px) clamp(18px,2.2vw,34px)}
 .card-text strong{display:block;font:400 clamp(1.5rem,2.7vw,2.9rem)/1.06 Anton,Impact,sans-serif;text-transform:uppercase}
 .card-text small{display:block;margin-top:.35em;font-size:clamp(1rem,1.15vw,1.2rem);font-weight:600;line-height:1.3;color:var(--text)}
-.card:hover{rotate:0deg}
 .card:hover .card-cut{translate:-50% -5%;scale:1.06;rotate:-3deg}
 .card:hover .card-photo{scale:1.06}
 
-.card-text small b{display:block;font-weight:800}
+/* A winner shows its plaque beside the picture */
+.won .card-photo{position:absolute;left:0;top:0;width:51%}.won .card-award{position:absolute;right:0;top:0;width:49%;height:68%;object-fit:cover}
+/* An award sits on the edge between the picture and the title */
+.medal{position:absolute;left:clamp(14px,2vw,30px);top:68%;translate:0 -18%;padding:.4em .9em;white-space:nowrap;border-radius:99px;background:var(--amber);color:var(--ink);font-size:clamp(.85rem,1.1vw,1.1rem);font-weight:800;line-height:1.2}
+.card:has(.medal) .card-text{padding-top:24px}
 
 /* The habitat: how many rooms there are, then the rooms */
 .habitat{position:relative;display:grid;justify-items:center;text-align:center;gap:clamp(18px,3vh,34px);padding:clamp(110px,15vh,170px) var(--pad) clamp(50px,8vh,90px);overflow:clip}
@@ -183,16 +186,27 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
 .tabs{position:relative;pointer-events:none}
 .tab{pointer-events:auto;position:absolute;bottom:-1px;left:calc(56vw + var(--n)*13.4vw);width:12.8vw;height:58px;display:flex;align-items:center;justify-content:center;gap:.5em;border-radius:20px 20px 0 0;background:var(--bg);color:var(--fg);font:400 1.7rem/1 Anton,Impact,sans-serif;text-transform:uppercase;text-decoration:none}
 .tab b{font:800 .95rem/1 Lexend,sans-serif}
-.tab.shut{height:48px;transition:height .3s var(--ease)}.tab.shut:hover{height:56px}
+.tab.shut{height:48px;transition:height .3s var(--ease),opacity .15s}.tab.taken{opacity:0;pointer-events:none}.tab.shut:hover{height:56px}
 .room-body{pointer-events:auto;display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(20px,3vw,56px);align-items:center;padding:clamp(18px,3.4vh,40px) var(--pad);border-radius:34px 34px 0 0;overflow:hidden;background:url(grain.png) 0 0/170px,var(--g),var(--bg);box-shadow:0 -12px 40px rgb(31 21 82/.2)}
+.room-head,.room-cards{opacity:var(--left,1)}
 .room-head{display:grid;justify-items:start;gap:clamp(8px,1.6vh,18px)}
 .room-n{font:400 clamp(1.6rem,2.6vw,2.6rem)/1 Anton,Impact,sans-serif;color:var(--accent)}.room-n i{font-style:normal;opacity:.6}
 .room-head h2{margin:0;font:400 min(13vw,30vh)/.98 Anton,Impact,sans-serif;text-transform:uppercase;color:var(--fg)}
 .room-head p{font-size:1.2em;font-weight:600}
 .room-cards{display:grid;gap:clamp(14px,2.6vh,30px) clamp(14px,1.6vw,30px);justify-content:center;grid-template-columns:repeat(3,min(100%/3 - 20px,60vh - 108px))}
 .room-cards.n4{grid-template-columns:repeat(2,min(100%/2 - 20px,60vh - 108px))}
-.room .card,.work .card{rotate:0deg}
+/* The best three: one large, two medium, the rest in a row below */
+@media (min-width:821px){
+  .room-cards.best{justify-self:end;width:min(100%,(100svh - var(--row) - 7vh)*1.7);aspect-ratio:1.7;grid-template-columns:repeat(18,minmax(0,1fr));grid-template-rows:5fr 5fr 4fr;gap:clamp(10px,1.2vw,20px)}
+  .best .card{aspect-ratio:auto;min-height:0;grid-column:span 6}
+  .best .card:nth-child(-n+3){grid-column:span 8}
+  .best .card:first-child{grid-column:span 10;grid-row:span 2}
+  .best .card:first-child .card-photo{height:80%}.best .card:first-child .card-text{height:20%}.best .card-award{height:80%}.best .medal{top:80%}
+  .best .card:nth-child(n+4) .card-photo{height:63%}.best .card:nth-child(n+4) .card-text{height:37%}
+  .best .card-cut.cut-shoe{width:auto;height:64%;bottom:36%}
+}
 .room .card-text strong{font-size:clamp(1rem,min(1.4vw,3vh),1.8rem)}.room .card-text small{display:none}
+@media (min-width:821px){.room .best .card:first-child strong{font-size:clamp(1.3rem,min(1.9vw,4.1vh),2.6rem)}}
 @media (max-width:820px){
   .habitat .title{font-size:16.8vw}.door{border-radius:20px 20px 0 0;padding:14px 4px}.door small{font-size:.85rem}
   .rooms{--row:122px}
@@ -203,6 +217,8 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
   .room-cards,.room-cards.n4{display:flex;justify-content:flex-start;align-items:center;gap:22px;height:100%;overflow-x:auto;padding:0 var(--pad);scroll-snap-type:x mandatory;scrollbar-width:none}
   .room .card{flex:none;width:min(74vw,44vh);scroll-snap-align:center}
   .room .card-text strong{font-size:min(6vw,1.9rem)}
+  .medal{left:12px;font-size:min(3.4vw,1.1rem)}.work .card:has(.medal){aspect-ratio:1}
+  .room .best .card:first-child{width:min(84vw,50vh)}
 }
 @media (max-height:539px){.room{position:relative;height:auto}}
 
@@ -222,6 +238,9 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
 .site-bar span{flex:1;min-width:0;margin:0 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .site-bar a{flex:none;color:inherit;font-weight:700;text-underline-offset:4px;padding:6px 0}
 .site-view{position:relative;height:min(74vh,760px);background:#DDE2FF}
+/* A picture of the page waits in front until someone opens it, so the window is never empty while it loads */
+.site-front{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:opacity .3s,visibility .3s}
+.site.opened .site-front{opacity:0;visibility:hidden;pointer-events:none}
 .site-view iframe,.site-page{display:block;width:100%;height:100%;border:0}
 .site-page{overflow-y:auto}.site-page img,.site-page video{display:block;width:100%;height:auto}.site-page video{aspect-ratio:16/9;object-fit:cover;background:var(--deep)}
 .site-go{position:absolute;inset:0;border:0;padding:0 0 26px;background:linear-gradient(transparent 60%,rgb(31 21 82/.45));cursor:pointer;display:grid;place-items:end center;font:inherit;transition:opacity .3s,visibility .3s}
@@ -283,6 +302,8 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
 .works{overflow-x:clip;padding:clamp(110px,13vw,200px) var(--pad);display:grid;gap:clamp(110px,14vw,230px)}
 .work{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(28px,7vw,120px);align-items:center;max-width:1400px;margin:0 auto;width:100%}
 .work:nth-child(even) .card{order:2}
+.work.top{grid-template-columns:1.7fr 1fr;gap:clamp(28px,5vw,80px)}.work.top:nth-child(even){grid-template-columns:1fr 1.7fr}.work.top:first-child{grid-template-columns:2.2fr 1fr}
+@media (min-width:821px){.work.top .card{aspect-ratio:1.36}.work.top .card-photo{height:78%}.work.top .card-text{height:22%}.work.top .card-award{height:78%}.work.top .medal{top:78%}}
 .work-text{display:grid;gap:26px;justify-items:start;font-size:1.15em}
 .others{padding:20px var(--pad) clamp(80px,10vw,150px)}
 .others-links{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
@@ -362,7 +383,7 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
   .menu-list a{font-size:min(13vw,10vh)}
   .hero{justify-content:flex-start;padding-top:96px;padding-bottom:46vw}
   .hero .title{font-size:19.5vw}.hero .title .label{font-size:.62em}
-  .teaser,.work,.parts{grid-template-columns:1fr}
+  .teaser,.work,.work.top:nth-child(n),.parts{grid-template-columns:minmax(0,1fr)}
   .teaser-text{padding-bottom:0}.work:nth-child(even) .card{order:0}
   .parts{max-width:300px;gap:50px}
   .about-hero .title{height:auto;flex-direction:column;padding:104px 0 0;font-size:28vw}.about-art{left:50%;top:auto;bottom:104px;translate:-50% 0;height:min(37%,80vw)}
