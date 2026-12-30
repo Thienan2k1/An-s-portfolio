@@ -81,7 +81,7 @@ export const FEATURED = ['close-up', 'adidas-custom', 'brand-screens', 'tinder-p
 export const PROJECTS = {
   'adidas-custom': {
     title: 'Adidas, Made to Order', role: 'Storyboard, editing, music', kind: 'Showcase film for the Adidas Custom site, Australia', skin: 'ink', cover: 'adidas-cover',
-    desc: 'Your team, your colours, your three stripes. I storyboarded and cut the main showcase film.',
+    slogan: 'Your brand. Your colours. Your adidas.', desc: 'Your brand. Your colours. Your adidas. I storyboarded and cut the main showcase film.',
     marquee: ['Customise', 'colourise'],
     blocks: [
       ['h', 'The film'],

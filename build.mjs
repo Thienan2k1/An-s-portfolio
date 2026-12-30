@@ -74,6 +74,8 @@ const btn = (href, text, cls = '') => `<a class="btn ${cls}" href="${href}"${/^h
 // Inside a room the cards take the opposite kind of skin, so they stand out from it.
 const CARD_SKINS = { soft: ['blush', 'sky', 'cream', 'lilac', 'haze', 'sky'], loud: ['violet', 'cobalt', 'ink', 'violet'] };
 
+// A project's description. A slogan that opens it stands on its own line and only breaks between sentences.
+const intro = ({ desc, slogan }) => (slogan ? `${slogan.match(/[^.]+\./g).map((s) => `<span class="say">${esc(s.trim())}</span>`).join(' ')}<br>${esc(desc.slice(slogan.length).trim())}` : esc(desc));
 const card = (slug, skin) => {
   const p = PROJECTS[slug];
   return `<a class="card skin-${skin}${p.award ? ' won' : ''}" href="${slug}.html">
@@ -218,7 +220,7 @@ ${title([f.short, [f.tag]], 'h1', f.tag.length > 9 ? 'long' : '')}
 ${tabs(f, (x) => `${x.slug}.html`, against(f.skin, 'haze', 'violet'))}
 </section>
 <section class="works skin-${against(f.skin, 'haze', 'violet')}" data-skin>
-${f.projects.map((s, i) => `<article class="work${i < (f.top || 0) ? ' top' : ''}">${card(s, PROJECTS[s].skin)}<div class="work-text"><p>${esc(PROJECTS[s].desc)}</p>${btn(`${s}.html`, 'Discover this project')}</div></article>`).join('\n')}
+${f.projects.map((s, i) => `<article class="work${i < (f.top || 0) ? ' top' : ''}">${card(s, PROJECTS[s].skin)}<div class="work-text"><p>${intro(PROJECTS[s])}</p>${btn(`${s}.html`, 'Discover this project')}</div></article>`).join('\n')}
 </section>
 ${marquee(FIELDS.filter((x) => x !== f).map((x) => x.line), against(f.skin, 'violet', 'cream'))}
 <section class="others skin-${against(f.skin, 'cream', 'cobalt')}" data-skin><div class="others-links">${FIELDS.filter((x) => x !== f).map((x) => btn(`${x.slug}.html`, x.short)).join('')}${btn('index.html', 'Back to Home Page', 'ghost')}</div></section>`;
@@ -271,7 +273,7 @@ const project = (slug, p) => {
 <h1 class="project-title title"><span class="line">${esc(p.title).replace(/\S+-\S+/g, '<span class="wd">$&</span>')}</span></h1>
 <div class="project-art">${img(p.cover, p.alt || '', { eager: true, focus: p.heroFocus })}</div>
 <p class="project-kind"><strong>${esc(p.role)}</strong>${esc(p.kind)}</p>
-<p class="project-desc">${esc(p.desc)}</p>
+<p class="project-desc">${intro(p)}</p>
 ${cta ? btn('#watch', cta[0] === 'film' ? 'Play the film' : cta[3], 'project-cta') : p.cta ? btn(p.cta[1], p.cta[0], 'project-cta') : ''}
 </section>
 <section class="story skin-${p.story || against(p.skin, 'haze', 'violet')}" data-skin>
