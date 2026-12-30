@@ -166,14 +166,14 @@ ${title(['Welcome to', ['my habitat']])}
 <p>${FIELDS.reduce((n, f) => n + f.projects.length, 0)} projects in ${FIELDS.length} rooms.</p>
 </section>
 
-<div class="rooms skin-haze" data-skin>
-${FIELDS.map((f, i) => `<section class="room" id="room-${f.slug}" aria-label="${esc(f.short)}">
-${tabs(f, (x) => `#room-${x.slug}`, f.skin)}
-<div class="room-body skin-${f.skin}">
+<div class="rooms skin-haze" id="rooms" data-skin>
+${tabs(FIELDS[0], (x) => `#room-${x.slug}`, FIELDS[0].skin)}
+<div class="folder">
+${FIELDS.map((f, i) => `<section class="room room-body skin-${f.skin}${i ? '' : ' open'}" id="room-${f.slug}" aria-label="${esc(f.short)}">
 <div class="room-head"><span class="room-n">${i + 1}<i>/${FIELDS.length}</i></span><h2>${esc(f.short)}</h2><p>${esc(f.line)}</p>${btn(`${f.slug}.html`, `See all ${f.projects.length}`)}</div>
 <div class="room-cards n${f.projects.length}${f.top ? ' best' : ''}" tabindex="0" role="region" aria-label="${esc(f.short)} projects" data-drag>${f.projects.map((s, n) => card(s, against(f.skin, CARD_SKINS.soft[n], CARD_SKINS.loud[n]))).join('\n')}</div>
-</div></section>`).join('\n')}
-</div>`;
+</section>`).join('\n')}
+</div></div>`;
 
 const about = () => `
 <section class="about-hero skin-haze" data-skin>

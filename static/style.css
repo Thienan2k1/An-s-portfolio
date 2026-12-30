@@ -168,9 +168,12 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
 .tab b{display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--bb);color:var(--bf);font-weight:800}
 
 .habitat{--g:linear-gradient(#FFDDEB,#DDE2FF 85%)}.rooms{position:relative;--row:84px;--g:none}
-/* Each room is a plain section with its own row of tabs. Nothing sticks or slides over anything else. */
-.room{display:grid;grid-template-rows:var(--row) auto}
-.room+.room{margin-top:clamp(20px,5vh,60px)}
+/* One folder with one row of tabs. The rooms share one place, so the folder keeps its size when a tab swaps them. Without scripts they are listed one below another. */
+.rooms .tabs{height:var(--row)}
+.folder{display:grid;gap:30px}
+.js .room{grid-area:1/1}.js .room:not(.open){visibility:hidden}
+.js .room.open>*{animation:swap .25s ease-out}
+@keyframes swap{from{opacity:.2}}
 .tabs{position:relative}
 .tab{position:absolute;bottom:-1px;left:calc(56vw + var(--n)*13.4vw);width:12.8vw;height:58px;display:flex;align-items:center;justify-content:center;gap:.5em;border-radius:20px 20px 0 0;background:var(--bg);color:var(--fg);font:400 1.7rem/1 Anton,Impact,sans-serif;text-transform:uppercase;text-decoration:none}
 .tab b{font:800 .95rem/1 Lexend,sans-serif}

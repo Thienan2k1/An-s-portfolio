@@ -87,6 +87,33 @@
     }).observe(el);
   });
 
+  /* ---------- The folder on Home: a tab swaps what is inside, and the page stays where it is ---------- */
+  const folderTabs = $$('.rooms .tab'), rooms = $$('.room');
+  const openRoom = (n) => {
+    rooms.forEach((r, i) => r.classList.toggle('open', i === n));
+    folderTabs.forEach((t, i) => {
+      t.classList.toggle('open', i === n); t.classList.toggle('shut', i !== n);
+      t.setAttribute('aria-selected', i === n); t.tabIndex = i === n ? 0 : -1;
+    });
+  };
+  if (rooms.length) {
+    $('.rooms .tabs').setAttribute('role', 'tablist');
+    folderTabs.forEach((t, i) => {
+      t.id = `tab-${i + 1}`; t.setAttribute('role', 'tab'); t.setAttribute('aria-controls', rooms[i].id);
+      rooms[i].setAttribute('role', 'tabpanel'); rooms[i].setAttribute('aria-labelledby', t.id);
+      // The address remembers the room, so Back from a project returns to it
+      t.addEventListener('click', (e) => { e.preventDefault(); openRoom(i); history.replaceState(null, '', t.hash); });
+      t.addEventListener('keydown', (e) => {
+        const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (e.key === ' ') { e.preventDefault(); openRoom(i); }
+        if (!step) return;
+        const n = (i + step + rooms.length) % rooms.length;
+        e.preventDefault(); openRoom(n); folderTabs[n].focus();
+      });
+    });
+    openRoom(Math.max(0, rooms.findIndex((r) => `#${r.id}` === location.hash)));
+  }
+
   /* ---------- Drag to scroll ---------- */
   $$('[data-drag]').forEach((el) => {
     let from = null, start = 0, moved = false;
@@ -207,7 +234,7 @@
   const wait = new Promise((r) => setTimeout(r, first ? 1100 : 250));
   Promise.race([Promise.all([document.fonts.ready, wait]), new Promise((r) => setTimeout(r, 3500))]).then(() => {
     ST.refresh();
-    if (location.hash) { const g = document.getElementById(location.hash.slice(1)); if (g) scrollTo(0, topOf(g)); }
+    if (location.hash) { const g = document.getElementById(location.hash.slice(1)); if (g) scrollTo(0, topOf(g.closest('.rooms') || g)); }
     lift(); if (intro) intro.play(0.001).delay(0.35);
   });
 })();
