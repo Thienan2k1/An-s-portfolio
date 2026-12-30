@@ -157,6 +157,34 @@
     el.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
   });
 
+  /* ---------- The coloured lines melt away around the words ---------- */
+  // Every text of a section becomes a box; all boxes are blurred together into one soft shape, which masks the lines.
+  const LOUD = ':is(.skin-violet,.skin-cobalt,.skin-ink)';
+  const bands = $$(`:is(.hero,.field-hero,.project-hero,.fill,.why,.abilities,.works,.story,.more,.others,.footer)${LOUD}`);
+  const WORDS = '.title .line,.title .label,.lede,.hint,.award,.intro,.byline,.project-kind,.project-desc,.copytext,.facts,figcaption,.row-name,.row-count,.work-text,.footer-grid,.copy,.btn,.cham';
+  const place = (el, box) => { // where it rests in the section, whatever the entrance animations are doing
+    if (el.matches('.cham')) {
+      const c = el.getBoundingClientRect(), s = box.getBoundingClientRect(), w = el.clientWidth, h = el.clientHeight;
+      return [(c.left + c.right) / 2 - s.left - w / 2, (c.top + c.bottom) / 2 - s.top - h / 2, w, h];
+    }
+    let x = 0, y = 0;
+    for (let e = el; e && e !== box; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; }
+    const r = document.createRange(); r.selectNodeContents(el);
+    const w = Math.min(el.offsetWidth, r.getBoundingClientRect().width + 4), free = el.offsetWidth - w; // the words, not the empty end of the row
+    return [x + (getComputedStyle(el).textAlign === 'center' ? free / 2 : 0), y, w, el.offsetHeight];
+  };
+  const melt = () => bands.forEach((box) => {
+    const W = box.offsetWidth, H = box.offsetHeight, home = box.matches('.home .hero'), soft = Math.max(30, Math.min(140, W * 0.08)), pad = soft * (home ? 1.45 : 1.05);
+    const boxes = $$(WORDS, box).filter((e) => e.closest('[class*="skin-"]') === box && (e.offsetWidth || e.clientWidth)).map((e) => place(e, box));
+    if (innerWidth < 1024 && box.offsetTop < 40 && box === $('[data-skin]')) boxes.push([$('.nav-logo').offsetLeft, 16, 60, 60]); // the logo on top of the first section
+    const rects = boxes.map(([x, y, w, h]) => `<rect x="${Math.round(x - pad)}" y="${Math.round(y - pad)}" width="${Math.round(w + pad * 2)}" height="${Math.round(h + pad * 2)}" rx="${Math.round(pad)}"/>`).join('');
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><filter id="b" filterUnits="userSpaceOnUse" x="-300" y="-300" width="${W + 600}" height="${H + 600}" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="${soft}"/></filter><mask id="m"><rect width="100%" height="100%" fill="#fff"/><g filter="url(#b)">${rects}</g></mask><rect width="100%" height="100%" mask="url(#m)"/></svg>`;
+    box.style.setProperty('--calm', `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+  });
+  let meltTimer, meltWidth = 0;
+  const meltSoon = () => { if (innerWidth === meltWidth) return; meltWidth = innerWidth; clearTimeout(meltTimer); meltTimer = setTimeout(melt, 150); };
+  melt(); document.fonts.ready.then(melt); addEventListener('load', melt); addEventListener('resize', meltSoon);
+
   /* ---------- The logo takes the colours of whatever it sits on ---------- */
   const nav = $('.nav'), skins = $$('[data-skin]');
   const wide = matchMedia('(min-width: 1024px)'), links = $$('.links a'), ownLink = links.find((a) => a.hasAttribute('aria-current')), ownLinkKind = ownLink && ownLink.getAttribute('aria-current');

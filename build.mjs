@@ -80,7 +80,7 @@ const card = (slug, skin) => {
   const p = PROJECTS[slug];
   return `<a class="card skin-${skin}${p.award ? ' won' : ''}" href="${slug}.html">
 <span class="card-face"></span>
-<span class="card-pic"${p.whole ? ` style="--whole:contain;background:${p.whole}"` : ''}>${img(p.cover, '', { cls: 'card-photo', focus: p.focus })}${p.wide ? img(p.wide, '', { cls: 'card-photo card-wide' }) : ''}${p.award ? img(p.award, p.badge, { cls: 'card-award' }) : ''}</span>
+<span class="card-pic"${p.whole ? ` style="--whole:contain;background:${p.whole}"` : ''}>${p.frames ? `<span class="frames">${p.frames.map((f) => img(f, '')).join('')}</span>` : img(p.cover, '', { cls: 'card-photo', focus: p.focus })}${p.wide ? img(p.wide, '', { cls: 'card-photo card-wide' }) : ''}${p.award ? img(p.award, p.badge, { cls: 'card-award' }) : ''}</span>
 <span class="card-text">${p.badge ? `<span class="medal">${esc(p.badge)}</span>` : ''}<strong>${esc(p.title)}</strong><small>${esc(p.role)}</small></span></a>`;
 };
 
