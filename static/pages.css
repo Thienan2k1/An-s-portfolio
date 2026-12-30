@@ -268,7 +268,6 @@ figcaption{margin-top:12px;font-size:1rem;line-height:1.4}
 .chat{transition:left .35s var(--ease)}.sound{transition:translate .35s var(--ease),scale .3s var(--ease),right .35s var(--ease)}
 @media (min-width:1100px){.chat.small:not(.on){left:4px}.chat.small .chat-open{min-height:46px;padding:3px}body:has(.chat.small:not(.on)) .sound{right:4px;width:46px;height:46px}}
 @media (min-width:821px) and (max-width:1700px){.best .won:not(:first-child) .medal{max-width:min(100%,18.4em)}}
-@media (min-width:821px) and (max-height:820px){.best .won:not(:first-child) small{display:none!important}}
 /* Low laptops: wider cards, one line less in the medium ones, so every picture stays a picture */
 @media (min-width:821px) and (max-height:720px){.room-body:has(.n6){grid-template-columns:minmax(0,.5fr) minmax(0,1.5fr)}.room-cards.best.n6{aspect-ratio:1.75;width:min(100%,(100svh - var(--row) - 17vh)*1.75);grid-template-rows:5fr 5fr 5fr}
   .room .best .card:nth-child(n+2) .card-text small{display:none}.room .best .card-text{padding-block:7px 8px!important}.room .best .card:nth-child(n+2) .card-text strong{font-size:1.02rem}}
