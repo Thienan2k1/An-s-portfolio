@@ -25,7 +25,11 @@
     button.title = on ? 'Turn the sound off' : 'Turn the sound on';
   };
   // The jungle goes on where it stopped, on the last page or in this one
-  let tape, buffer;
+  let tape, buffer, stones;
+  const get = async (src) => {
+    const data = await (await fetch(src)).arrayBuffer();
+    return new Promise((ok, no) => { ctx.decodeAudioData(data, ok, no); });
+  };
   const roll = () => {
     if (tape) tape.stop();
     tape = ctx.createBufferSource();
@@ -35,8 +39,8 @@
     tape.start(0, START + from);
   };
   const load = async () => {
-    const data = await (await fetch(button.dataset.src)).arrayBuffer();
-    buffer = await new Promise((ok, no) => { ctx.decodeAudioData(data, ok, no); });
+    get(button.dataset.stones).then((x) => { stones = x; }).catch(() => { /* the chameleon stays quiet */ });
+    buffer = await get(button.dataset.src);
     roll();
   };
   const apply = async () => {
@@ -97,18 +101,14 @@
     else if (state === 0 || state === 2 || d.event === 'pause' || d.event === 'ended') film(f, false);
   });
 
-  /* ---------- Each new colour of the chameleon plays one kalimba note and a drop ---------- */
-  let last = 0;
+  /* ---------- Each new colour of the chameleon strikes one of the six slabs of a dan da, the Vietnamese stone chimes ---------- */
+  let last = 0, slab = 0;
   document.addEventListener('newcolour', () => {
-    if (!on || films.size || ctx.currentTime - last < 0.12) return;
-    const t = last = ctx.currentTime, hz = [440, 493.9, 587.3, 659.3, 740, 880][Math.floor(Math.random() * 6)];
-    const tone = (f, at, level, fall, rise = f) => {
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.frequency.setValueAtTime(f, at); if (rise !== f) o.frequency.exponentialRampToValueAtTime(rise, at + 0.08);
-      g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(level, at + 0.003); g.gain.exponentialRampToValueAtTime(0.0001, at + fall);
-      o.connect(g).connect(ctx.destination); o.start(at); o.stop(at + fall);
-    };
-    tone(hz, t, 0.07, 1.4); tone(hz * 2, t, 0.016, 0.8); tone(hz * 5.42, t, 0.008, 0.2); tone(hz, t + 0.16, 0.018, 0.16, hz * 2.3);
+    if (!on || films.size || !stones || ctx.currentTime - last < 0.12) return;
+    last = ctx.currentTime; slab = (slab + 1 + Math.floor(Math.random() * 5)) % 6; // never the same one twice in a row
+    const s = ctx.createBufferSource(), g = ctx.createGain();
+    s.buffer = stones; g.gain.value = 0.27; s.connect(g).connect(ctx.destination);
+    s.start(0, slab * 2 + 0.045, 1.9); // one slab every two seconds in the file
   });
 
   /* ---------- The button never covers the tabs of the rooms: it moves up over them ---------- */
@@ -120,19 +120,23 @@
   };
   if (tabs.length) { let due; const soon = () => { due ||= requestAnimationFrame(() => { due = 0; lift(); }); }; addEventListener('scroll', soon, { passive: true }); addEventListener('resize', soon); soon(); }
 
-  /* ---------- The hint on Home, after the chameleon's: an invitation, then a reward line ---------- */
+  /* ---------- The hint on Home, after the chameleon's: an invitation, then a reward line, then what the chameleon can do now ---------- */
   const hint = [...document.querySelectorAll('.sound-hint')];
   if (hint.length) {
     let timer, over = false;
-    const off = () => { clearTimeout(timer); hint.forEach((h) => h.classList.remove('on')); };
+    const chimes = document.querySelector('.stone-hint');
+    let played = false;
+    const off = () => { clearTimeout(timer); [...hint, chimes].forEach((h) => h.classList.remove('on')); };
+    const teach = () => { off(); if (!played) timer = setTimeout(() => { if (on) chimes.classList.add('on'); }, 700); };
     document.addEventListener('hintback', off); // the chameleon is speaking
-    document.addEventListener('hintover', () => { if (!want && !over) { clearTimeout(timer); timer = setTimeout(() => hint.forEach((h) => h.classList.add('on')), 700); } });
+    document.addEventListener('newcolour', () => { if (on) { played = true; chimes.classList.remove('on'); } });
+    document.addEventListener('hintover', () => { if (on) teach(); else if (!want && !over) { clearTimeout(timer); timer = setTimeout(() => hint.forEach((h) => h.classList.add('on')), 700); } });
     addEventListener('scroll', () => { if (!over && scrollY > innerHeight * 0.15) { over = true; off(); } }, { passive: true });
     button.addEventListener('click', () => {
       off(); over = true;
       if (!want || scrollY > innerHeight * 0.5) return;
       document.querySelectorAll('.hero .hint:not(.sound-hint)').forEach((h) => h.classList.remove('on'));
-      hint.forEach((h) => h.classList.add('on', 'done')); timer = setTimeout(off, 3400);
+      hint.forEach((h) => h.classList.add('on', 'done')); timer = setTimeout(teach, 3400);
     });
   }
 

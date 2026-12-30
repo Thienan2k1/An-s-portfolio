@@ -241,7 +241,7 @@
   // Some phones claim to have a mouse, so phones and tablets are also recognised by name and always read "Tap me".
   const ua = navigator.userAgent;
   if (navigator.userAgentData?.mobile || /Android|iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) root.classList.add('handheld');
-  const hints = $$('.hint:not(.sound-hint)');
+  const hints = $$('.hint:not(.sound-hint, .stone-hint)');
   let used = false, hintTimer;
   const pass = () => { hints.forEach((h) => h.classList.remove('on')); document.dispatchEvent(new CustomEvent('hintover')); };
   const invite = () => {

@@ -104,10 +104,12 @@ const menuOf = (file) => {
 };
 
 // The jungle, bottom right. It stays hidden until static/sound.js has loaded. A page about violence at home stays silent.
-const soundOf = (file) => (file === 'womens-aid.html' ? '' : `<button class="sound" type="button" data-src="sound/habitat.mp3" aria-label="Sound off" aria-pressed="false" hidden><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12.5h5l7-6v19l-7-6H5z" fill="currentColor" stroke="none"/><g class="waves-on"><path d="M20.500 12.500a5 5 0 0 1 0 7"/><path d="M23.800 9.300a9.500 9.500 0 0 1 0 13.400"/></g><path class="cross" d="M21.500 12.500l7 7m0-7l-7 7"/></svg></button>`);
+const soundOf = (file) => (file === 'womens-aid.html' ? '' : `<button class="sound" type="button" data-src="sound/habitat.mp3" data-stones="sound/stones.mp3" aria-label="Sound off" aria-pressed="false" hidden><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12.5h5l7-6v19l-7-6H5z" fill="currentColor" stroke="none"/><g class="waves-on"><path d="M20.500 12.500a5 5 0 0 1 0 7"/><path d="M23.800 9.300a9.500 9.500 0 0 1 0 13.400"/></g><path class="cross" d="M21.500 12.500l7 7m0-7l-7 7"/></svg></button>`);
 
 // Its hint takes turns with the chameleon's. Beside the button where there is room, or else in the line under the chameleon.
 const soundLine = '<p class="hint sound-hint" aria-hidden="true"><span class="hint-touch">Tap the speaker, hear my jungle.</span><span class="hint-mouse">Click the speaker, hear my jungle.</span><span class="hint-done">Welcome to the jungle.</span></p>';
+// With the sound on, the chameleon plays a dan da
+const stoneLine = '<p class="hint stone-hint" aria-hidden="true"><span class="hint-touch">Tap me, I play stone chimes.</span><span class="hint-mouse">Hover me, I play stone chimes.</span></p>';
 const soundHint = '<p class="hint sound-hint beside" aria-hidden="true"><span>Click me, hear my jungle.</span><span class="hint-done">Welcome to the jungle.</span></p>';
 
 // The chat stays hidden until static/chat.js has loaded: it cannot work without scripts.
@@ -216,7 +218,7 @@ const hint = `<p class="hint" aria-hidden="true"><span class="hint-touch">Tap me
 const home = () => `
 <section class="hero skin-violet" data-skin>
 <button class="hero-cham" type="button" aria-label="Change the chameleon's colours">${logo('', { eye: true })}</button>
-<div class="hints">${hint}${soundLine}</div>
+<div class="hints">${hint}${soundLine}${stoneLine}</div>
 ${title(["I'm An Bui", ['Creative Designer']], 'h1')}
 <p class="lede">${esc(P.motto)}</p>
 <div class="hero-links">${btn('#work', 'See my work')}<a class="award" href="${AWARD.project}.html">${esc(AWARD.text)}</a></div>
