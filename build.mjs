@@ -77,9 +77,9 @@ const CARD_SKINS = { soft: ['blush', 'sky', 'cream', 'lilac', 'haze', 'sky'], lo
 const card = (slug, skin) => {
   const p = PROJECTS[slug];
   return `<a class="card skin-${skin}${p.award ? ' won' : ''}" href="${slug}.html">
-<span class="card-face">${p.cut ? '' : img(p.cover, '', { cls: 'card-photo', focus: p.focus })}${p.award ? img(p.award, p.badge, { cls: 'card-award' }) : ''}</span>
-${p.cut ? img(p.cut, '', { cls: `card-cut ${p.cut}` }) : ''}
-<span class="card-text"><strong>${esc(p.title)}</strong><small>${esc(p.role)}</small></span>${p.badge ? `<span class="medal">${esc(p.badge)}</span>` : ''}</a>`;
+<span class="card-face"></span>
+<span class="card-pic">${p.cut ? img(p.cut, '', { cls: `card-cut ${p.cut}` }) : img(p.cover, '', { cls: 'card-photo', focus: p.focus })}${p.award ? img(p.award, p.badge, { cls: 'card-award' }) : ''}</span>
+<span class="card-text">${p.badge ? `<span class="medal">${esc(p.badge)}</span>` : ''}<strong>${esc(p.title)}</strong><small>${esc(p.role)}</small></span></a>`;
 };
 
 const MENU = [

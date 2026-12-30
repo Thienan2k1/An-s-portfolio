@@ -166,6 +166,7 @@
     queue();
     if (Math.abs(scrollY - lastY) > 8) { nav.classList.toggle('away', scrollY > lastY && scrollY > 200); lastY = scrollY; }
   }, { passive: true }); addEventListener('resize', queue); camouflage();
+  if (location.hash) nav.classList.add('away'); // a direct link to a room: the bar must not cover its tabs
 
   // Every chameleon changes colour each time the pointer or a finger lands on it, or its button is pressed.
   // Turning the hues keeps the 3D finish and the brightness. The steps skip the hues that sit too close to the background.
