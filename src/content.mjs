@@ -20,10 +20,14 @@ export const AWARD = { text: 'Bronze winner, Vietnam Young Lions 2023, Student l
 
 // The CV section on the About page.
 export const CV = {
-  specialization: ['Design Thinking', 'Art Direction', 'Ideas and Concepts'],
-  tools: ['Photoshop, Illustrator', 'Premiere, After Effects', 'Figma, Google Slides', 'Blender, Substance Painter, Resolume', 'Magnific, ChatGPT', 'Miro, Notion'],
-  soft: ['Engagement', 'Influence', 'Brand Research', 'Execution Planning'],
-  languages: ['Vietnamese (native)', 'English (IELTS 6.0, professional working)'],
+  // What an art director is hired for, each one backed by a project here or by An's CV
+  skills: [
+    ['Art direction', ['Campaign concepts', 'Visual storytelling', 'Storyboards', 'Pitching ideas', 'Brand research']],
+    ['Design craft', ['Graphic design', 'Film editing', '3D worlds', 'Live visuals']],
+    ['Software', ['Photoshop, Illustrator', 'Premiere, After Effects', 'Blender, Substance Painter', 'Figma, Google Slides', 'Resolume']],
+    ['AI tools', ['Claude', 'ChatGPT', 'Magnific']],
+    ['Languages', ['Vietnamese (native)', 'English (IELTS 6.0)']],
+  ],
   // roles: [title, dates]. links: [label, project or https address]
   timeline: [
     ['Work', [
