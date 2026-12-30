@@ -158,10 +158,10 @@
   });
 
   /* ---------- The coloured lines melt away around the words ---------- */
-  // Every text of a section becomes a box; all boxes are blurred together into one soft shape, which masks the lines.
+  // Every text of a section becomes a box; the lines are gone on every box and come back slowly with the distance to it.
   const LOUD = ':is(.skin-violet,.skin-cobalt,.skin-ink)';
   const bands = $$(`:is(.hero,.field-hero,.project-hero,.fill,.why,.abilities,.works,.story,.more,.others,.footer)${LOUD}`);
-  const WORDS = '.title .line,.title .label,.lede,.hint,.award,.intro,.byline,.project-kind,.project-desc,.copytext,.facts,figcaption,.row-name,.row-count,.work-text,.footer-grid,.copy,.btn,.cham';
+  const WORDS = '.title .line,.title .label,.lede,.hint,.award,.intro,.byline,.project-kind,.project-desc,.copytext,.facts,figcaption,.row-name,.row-count,.work-text,.footer-grid ul,.copy,.btn,.cham';
   const place = (el, box) => { // where it rests in the section, whatever the entrance animations are doing
     if (el.matches('.cham')) {
       const c = el.getBoundingClientRect(), s = box.getBoundingClientRect(), w = el.clientWidth, h = el.clientHeight;
@@ -173,24 +173,23 @@
     const w = Math.min(el.offsetWidth, r.getBoundingClientRect().width + 4), free = el.offsetWidth - w; // the words, not the empty end of the row
     return [x + (getComputedStyle(el).textAlign === 'center' ? free / 2 : 0), y, w, el.offsetHeight];
   };
-  // How much of a blurred span covers each step along one side: 0 far away, 1 well inside.
-  const span = (from, to, soft, n, step) => Float32Array.from({ length: n }, (_, i) => {
-    const s = (v) => 1 / (1 + Math.exp(-1.7 * v / soft)), at = (i + 0.5) * step;
-    return s(at - from) - s(at - to);
-  });
   const melt = () => {
     bands.forEach((box) => {
-      const W = box.offsetWidth, H = box.offsetHeight, home = box.matches('.home .hero'), soft = Math.max(34, Math.min(170, W * 0.1)), pad = soft * (home ? 1.05 : 0.75);
+      const W = box.offsetWidth, H = box.offsetHeight, home = box.matches('.home .hero'), reach = Math.max(90, Math.min(360, W * 0.21)), clear = reach * (home ? 0.3 : 0.08);
       const boxes = $$(WORDS, box).filter((e) => e.closest('[class*="skin-"]') === box && (e.offsetWidth || e.clientWidth)).map((e) => place(e, box));
       if (innerWidth < 1024 && box.offsetTop < 40 && box === $('[data-skin]')) boxes.push([$('.nav-logo').offsetLeft, 16, 60, 60]); // the logo on top of the first section
       const step = 8, w = Math.ceil(W / step), h = Math.ceil(H / step); // a small picture is enough, it is all blur
-      const spans = boxes.map(([x, y, bw, bh]) => [span(x - pad, x + bw + pad, soft, w, step), span(y - pad, y + bh + pad, soft, h, step)]);
       const c = document.createElement('canvas'); c.width = w; c.height = h;
       const ctx = c.getContext('2d'), pic = ctx.createImageData(w, h);
       for (let y = 0, i = 3; y < h; y++) for (let x = 0; x < w; x++, i += 4) {
         let left = 1;
-        for (const [sx, sy] of spans) left *= 1 - sx[x] * sy[y];
-        pic.data[i] = 255 * Math.max(0, (left - 0.22) / 0.78); // nothing at all behind the words, then a long, even way back
+        const px = (x + 0.5) * step, py = (y + 0.5) * step;
+        for (const [bx, by, bw, bh] of boxes) {
+          const t = (Math.hypot(Math.max(0, bx - px, px - bx - bw), Math.max(0, by - py, py - by - bh)) - clear) / reach;
+          if (t <= 0) { left = 0; break; }
+          if (t < 1) left *= t * t * (3 - 2 * t);
+        }
+        pic.data[i] = 255 * left;
       }
       ctx.putImageData(pic, 0, 0);
       box.style.setProperty('--calm', `url(${c.toDataURL()})`);
