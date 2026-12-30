@@ -117,8 +117,8 @@ export const PROJECTS = {
       ['pair', 'penrite-bundle', 'Penrite Racing web banner: Polo and cap bundle deal'],
       ['skin', 'lilac'],
       ['h', 'Motorsport Outlet Store'],
-      ['wall', [['mos-new-products', 'Motorsport Outlet Store web banner: 60+ new products added to site, up to 70% off']]],
       ['pair', 'mos-cooler', 'Motorsport Outlet Store web banner: Free Red Bull Ampol Racing can cooler with any order'],
+      ['wall', [['mos-new-products', 'Motorsport Outlet Store web banner: 60+ new products added to site, up to 70% off']]],
     ],
   },
   'tinder-passport': {
