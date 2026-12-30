@@ -170,11 +170,11 @@
     nav.classList.toggle('band', scrollY > 24);
     if (!at) return;
     const cs = getComputedStyle(at);
-    nav.classList.toggle('soft', +cs.getPropertyValue('--loud') < 0.5); // the menu label, on the left
+    nav.style.setProperty('--loud', cs.getPropertyValue('--loud')); // the logo, on the left
     nav.style.setProperty('--navbg', cs.getPropertyValue('--bg'));
     const right = getComputedStyle(under.at(-1)); // differs only where two moods stand side by side
-    nav.style.setProperty('--navbg2', right.getPropertyValue('--bg')); // On a wide screen the logo is on the left and the links are on the right. Below that, the menu label is on the left and the logo on the right.
-    nav.style.setProperty('--loud', (wide.matches ? cs : right).getPropertyValue('--loud'));
+    nav.style.setProperty('--navbg2', right.getPropertyValue('--bg')); 
+    nav.classList.toggle('soft', +right.getPropertyValue('--loud') < 0.5); // the menu label or the links, on the right
     for (const v of ['--fg', '--lb', '--lf']) nav.style.setProperty(v, right.getPropertyValue(v));
     if (wide.matches) markLinks();
   };

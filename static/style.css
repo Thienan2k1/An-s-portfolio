@@ -38,7 +38,7 @@
 :where(.title .line,.copytext,figcaption,.facts,.row-name,.row-count,.work-text){position:relative}
 :is(.project-hero,.field-hero,.story,.more,.abilities,.works):is(.skin-violet,.skin-cobalt,.skin-ink) :is(.title .line,.project-kind,.project-desc,.byline,.copytext,figcaption,.facts,.row-name,.row-count,.work-text)::before{content:"";position:absolute;inset:-.9em -1.5em;z-index:-1;border-radius:1.6em;background:var(--bg);filter:blur(14px)}
 :is(.project-hero,.field-hero,.story,.more,.abilities):is(.skin-violet,.skin-cobalt,.skin-ink) .title .line::before{inset:-.12em -.4em;border-radius:.4em}
-.nav-logo::before{content:"";position:absolute;inset:-6px;z-index:-1;border-radius:50%;background:var(--navbg2,transparent);filter:blur(9px);transition:background-color .4s}
+.nav-logo::before{content:"";position:absolute;inset:-6px;z-index:-1;border-radius:50%;background:var(--navbg,transparent);filter:blur(9px);transition:background-color .4s}
 
 /* The flowing bands between sections */
 .waves{position:relative;z-index:1;width:200%;max-width:none;height:clamp(90px,14vw,230px);animation:flow 46s linear infinite}
@@ -89,9 +89,9 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
 /* While scrolling, the bar gets a band in the section's own colour, so the logo never sits on text. Its lower edge fades, so it draws no line. */
 .nav::before{content:"";position:absolute;inset:0 0 -18px;z-index:-2;opacity:0;transition:opacity .3s;background:linear-gradient(90deg,var(--navbg,transparent) 50%,var(--navbg2,transparent) 50%);mask-image:linear-gradient(#000 82%,transparent);-webkit-mask-image:linear-gradient(#000 82%,transparent)}
 .nav.band::before{opacity:1}.nav-logo::before{transition:opacity .3s}.nav.band .nav-logo::before{opacity:0}.menu-open .nav::before{opacity:0}
-.nav-logo{position:absolute;right:calc(var(--pad) - 6px);top:16px;width:60px;padding:4px}
+.nav-logo{position:absolute;left:calc(var(--pad) - 6px);top:16px;width:60px;padding:4px}
 /* The menu button is a tilted label, like the ones in the titles: light on loud sections, cobalt on soft ones */
-.burger{position:absolute;left:var(--pad);top:18px;width:58px;height:48px;padding:0;border:0;background:#DDE2FF;color:var(--ink);cursor:pointer;transform:rotate(-3deg);transition:transform .4s var(--ease),background-color .4s,color .4s}
+.burger{position:absolute;right:var(--pad);top:18px;width:58px;height:48px;padding:0;border:0;background:#DDE2FF;color:var(--ink);cursor:pointer;transform:rotate(-3deg);transition:transform .4s var(--ease),background-color .4s,color .4s}
 .nav.soft .burger,.menu-open .burger{background:var(--cobalt);color:var(--pale)}
 .burger i{position:absolute;left:15px;right:15px;top:13px;height:4px;border-radius:2px;background:currentColor;transition:transform .45s var(--ease),opacity .2s}
 .burger i:nth-child(2){top:22px}.burger i:nth-child(3){top:31px}
@@ -104,14 +104,13 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
 .nav.away:not(:focus-within){translate:0 -100%}
 .menu-open .nav{translate:0 0!important}
 .menu-open .nav{--loud:0!important;--navbg:transparent!important;--navbg2:transparent!important}
-/* On a laptop the open menu shows its own big picture on the right, so the small logo steps aside */
-.nav-logo{transition:opacity .3s,visibility .3s}@media (min-width:821px){.menu-open .nav-logo{opacity:0;visibility:hidden}}
+/* From 821px the open menu has a picture under the button, so the label turns light */
+@media (min-width:821px){.menu-open .nav .burger{background:#DDE2FF;color:var(--ink)}.menu-open .nav .burger:focus-visible{outline-color:var(--amber)}}
 
 /* On a wide screen the pages are listed in the bar: logo on the left, links on the right, no menu button */
 .links{display:none}
 @media (min-width:1024px){
   .burger{display:none}
-  .nav-logo{right:auto;left:calc(var(--pad) - 6px)}.nav-logo::before{background:var(--navbg,transparent)}
   .links{position:absolute;right:var(--pad);top:20px;display:flex;gap:clamp(8px,1vw,16px);isolation:isolate}
   /* Keeps the coloured lines away from the words */
   .links::before{content:"";position:absolute;inset:-8px -22px;z-index:-1;border-radius:28px;background:var(--navbg2,#4A1590);filter:blur(10px);transition:opacity .3s,background-color .4s}
@@ -120,7 +119,6 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
   .links a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
   .links a[aria-current]{background:var(--lb,var(--amber));color:var(--lf,var(--ink));transform:rotate(-2deg);text-decoration:none}
   .links a:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
-  .byline.byline{right:auto;left:calc(var(--pad) + 68px);text-align:left}
 }
 
 /* Menu */
@@ -372,7 +370,7 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
 .project-hero.split .project-art img{width:100%;height:auto;max-height:74vh;border-radius:28px;object-fit:cover}
 .project-art{position:relative;flex:1;min-height:0;margin:1.5vh 0 -4vh;display:grid;grid-template-rows:100%;place-items:end center;width:max-content}
 .project-art img{height:100%;width:auto;max-width:92vw;object-fit:contain;object-position:bottom}
-.byline{position:absolute;z-index:4;right:calc(var(--pad) + 68px);top:22px;text-align:right;text-decoration:none;font-size:clamp(.82rem,1.1vw,1rem);line-height:1.3;color:var(--text)}
+.byline{position:absolute;z-index:4;left:calc(var(--pad) + 68px);top:22px;text-align:left;text-decoration:none;font-size:clamp(.82rem,1.1vw,1rem);line-height:1.3;color:var(--text)}
 .byline strong{display:block;font-size:1.2em;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 .byline:hover strong{color:var(--fg)}
 .project-kind{position:absolute;left:var(--pad);bottom:clamp(110px,16vh,150px);max-width:min(24vw,20em)}
