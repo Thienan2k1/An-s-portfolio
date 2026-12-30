@@ -57,10 +57,10 @@ export const CV = {
 // blocks: ['p', text] ['h', text] ['img', file, caption, alt] ['video', url, poster, label] ['book', url, poster, label] ['link', label, url]
 //   ['film', file, phone file, poster] ['wall', [[file, alt]]] ['phones', [[file, alt]]] ['trio', [[file, alt]]] ['site', url, name] ['skin', skin] starts a new section
 // The three rooms, in menu order. Each project belongs to one room only.
-// tag: finishes the big title on the room's own page, after its name
+// title: the big title on the room's own page, when it is not the short name. tag: finishes that title
 export const FIELDS = [
   {
-    slug: 'advertising', short: 'Ads', tag: 'that sell', line: 'Ideas that sell', skin: 'violet', pic: 'closeup-four', top: 3, // the first 3 are shown larger, the first one largest
+    slug: 'advertising', short: 'Ads', title: 'Ad visuals', tag: 'that sell', line: 'Ideas that sell', skin: 'violet', pic: 'closeup-four', top: 3, // the first 3 are shown larger, the first one largest
     projects: ['close-up', 'adidas-custom', 'brand-screens', 'tinder-passport', 'creative-concepts', 'womens-aid'],
   },
   {

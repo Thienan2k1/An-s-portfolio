@@ -231,7 +231,7 @@ ${btn(`${BRAND.slug}.html`, BRAND.title)}
 
 const field = (f) => `
 <section class="field-hero pic-hero skin-${f.skin}" data-skin>
-${title([f.short, [f.tag]], 'h1', f.tag.length > 9 ? 'long' : '')}
+${title([f.title || f.short, [f.tag]], 'h1', f.title ? 'wordy' : f.tag.length > 9 ? 'long' : '')}
 <div class="field-art" aria-hidden="true">${img(f.pic, '', { eager: true })}</div>
 ${tabs(f, (x) => `${x.slug}.html`, against(f.skin, 'haze', 'violet'))}
 </section>

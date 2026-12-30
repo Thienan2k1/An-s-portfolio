@@ -272,6 +272,7 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
 .pic-hero .field-art img{border-radius:28px;object-fit:cover}
 @media (min-width:821px){
   .field-hero.pic-hero .title{align-self:center!important;justify-content:center!important;font-size:min(7.6vw,27vh)}.field-hero.pic-hero .title.long{font-size:min(5.2vw,24vh)}
+  .field-hero.pic-hero .title.wordy .line{font-size:min(12vw,29vh)}
   .pic-hero .title>*{font-size:1em;margin:0!important;align-self:flex-start!important}
   .pic-hero .field-art{left:auto;right:var(--pad);translate:0 -50%;width:39vw;height:62vh}.pic-hero .field-art img{width:100%;height:100%}
 }
