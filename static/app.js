@@ -440,10 +440,10 @@
   const chat = $('.chat'), sound = $('.sound'), opening = $('main>section');
   if (chat) {
     const busy = [$('.note'), $('.btn.mail')].filter(Boolean);
-    const facts = $$('.about-hero .glance, .room-cards .card-text, .strip, .next-big .card-text, .next-big .work-text'); // on a phone these need the whole width
+    const facts = $$('.about-hero .glance, .room-cards .card-text, .field-hero .tabs a, .strip, .next-big .card-text, .next-big .work-text'); // on a phone these need the whole width
     const tidy = () => {
       const y = scrollY, gone = y > opening.offsetHeight * 0.6;
-      const wide = innerWidth > 820;
+      const wide = innerWidth >= 1100; // from here on the buttons have the margin to themselves
       if (gone || (!document.body.matches('.home') && (!wide || $('.field-hero')))) chat.classList.add('small'); else if (y < 40) chat.classList.remove('small');
       const aside = busy.some((b) => { const r = b.getBoundingClientRect(); return r.height && r.top < innerHeight - (wide ? 90 : 20) && r.bottom > (wide ? innerHeight - 90 : 80); })
         || (!wide && facts.some((f) => { const r = f.getBoundingClientRect(); return r.width && r.left < innerWidth - 60 && r.right > 20 && r.top < innerHeight - 12 && r.bottom > innerHeight - 66 && getComputedStyle(f).visibility !== 'hidden'; }));
@@ -451,7 +451,7 @@
       const reading = !wide && nav.classList.contains('away');
       for (const b of [chat, sound]) b?.classList.toggle('reading', reading && !chat.classList.contains('on') && !b.contains(document.activeElement));
       chat.classList.toggle('aside', aside && !chat.classList.contains('on') && !chat.contains(document.activeElement));
-      if (sound) sound.classList.toggle('aside', aside && innerWidth <= 820 && sound !== document.activeElement);
+      if (sound) sound.classList.toggle('aside', aside && !wide && sound !== document.activeElement);
     };
     let due = 0; const soon = () => { due ||= requestAnimationFrame(() => { due = 0; tidy(); }); };
     addEventListener('scroll', soon, { passive: true }); addEventListener('resize', soon); chat.addEventListener('focusout', soon);

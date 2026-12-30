@@ -129,7 +129,7 @@ export const PROJECTS = {
     title: 'From Sports Fan to Cart', role: 'Web banners, TV screens, signage', kind: 'Made at TPF Vietnam for Red Bull, Holden, WAU, Penrite and Motorsport Outlet Store', made: 'Client work', go: 'See the five brands', skin: 'cobalt', story: 'haze', cover: 'rb-store-1', focus: '70% 50%',
     alt: 'Fans walking past the Red Bull Ampol Racing store at the track',
     desc: 'Five sports brands, one job: get fans to grab the merch.',
-    cta: ['See the banners', '#banners'],
+    cta: ['See the banners', '#red-bull'],
     strip: { brief: 'Turn the fans of five sports brands into merch buyers.', idea: 'For Red Bull: one look, from web banner to signage at the track.', part: 'Web banners, TV screens and signage.', proof: 'See it at the track, in the Red Bull Ampol Racing store.' },
     blocks: [
       ['jump', [['Red Bull', 'red-bull'], ['Holden', 'holden'], ['WAU', 'wau'], ['Penrite', 'penrite'], ['Motorsport Outlet Store', 'mos']]],

@@ -1,7 +1,7 @@
 /* Page by page: Home, the folder and its answers, a room, a project, About. The base (skins, type, cards, menu) is in style.css. */
 .unseen{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .small-only{display:none!important}
-@media (max-width:820px){.wide-only{display:none!important}.small-only{display:block!important}.phones.small-only{display:flex!important}}
+@media (max-width:599px){.wide-only{display:none!important}.small-only{display:block!important}.phones.small-only{display:flex!important}}
 main:focus{outline:none}
 
 /* What kind of work it is: honest, on every card and project */
@@ -121,7 +121,7 @@ main:focus{outline:none}
 @media (max-width:820px){.others p{width:100%;text-align:center;margin:0}}
 
 /* ---------- A project ---------- */
-.project-hero{--gap:clamp(28px,4.4vw,72px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--gap);align-items:center;min-height:min(88svh,860px);padding:104px max(var(--pad),(100vw - 1400px)/2) 92px}
+.project-hero{--gap:clamp(28px,4.4vw,72px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--gap);align-items:center;min-height:min(88svh,860px);padding:104px max(var(--pad),(100vw - 1320px)/2) 92px}
 .project-hero.tall{grid-template-columns:repeat(2,minmax(0,1fr))}
 .project-text{display:grid;justify-items:start;gap:18px}
 .project-text .made{margin:0;padding:.3em .8em .34em;background:var(--accent);color:var(--bg);font-size:.95rem;font-weight:700;transform:rotate(-2deg)}.project-text .made::before{display:none}
@@ -133,7 +133,7 @@ main:focus{outline:none}
 .byline strong{display:block;font-size:1.2em;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 .byline:hover strong{color:var(--fg)}
 @media (min-width:821px) and (max-width:1100px){.project-title.title{font-size:clamp(2.6rem,5.2vw,3.4rem)}}
-@media (min-width:821px) and (max-height:760px){.project-hero{padding:84px max(var(--pad),(100vw - 1400px)/2) 84px}.project-text{gap:12px}.project-title.title{font-size:min(4.8vw,11.5svh)}}
+@media (min-width:821px) and (max-height:760px){.project-hero{padding:84px max(var(--pad),(100vw - 1320px)/2) 84px}.project-text{gap:12px}.project-title.title{font-size:min(4.8vw,11.5svh)}}
 @media (min-width:1024px){main .byline{display:none}}
 
 .story{--row:clamp(16px,1.8vw,26px);display:grid;grid-template-columns:minmax(0,1320px);justify-content:center;gap:clamp(44px,5.4vw,80px);padding:clamp(56px,7vw,104px) var(--pad)}
@@ -283,3 +283,16 @@ figcaption{margin-top:12px;font-size:1rem;line-height:1.4}
   /* 3D: heads, guns and rotors stay in the picture */
   #room-3d .room-cards.best.n3{aspect-ratio:1.62;width:min(100%,(100svh - var(--row) - 14vh)*1.62)}#room-3d .card[data-slug=rozy-walks] .card-photo{object-position:50% 20%!important}#room-3d .card[data-slug=post-apocalyptic] .card-photo{object-position:50% 10%!important}}
 .next-end .btn{font-size:1.125rem}
+.whole{white-space:nowrap}
+/* Keyboard: a double ring that shows on every ground */
+.btn:focus-visible,.card:focus-visible,.media:focus-visible{outline:3px solid var(--ink);outline-offset:0;box-shadow:0 0 0 6px var(--pale)}.btn:focus-visible{border-radius:99px}.card:focus-visible,.media:focus-visible{border-radius:26px}
+/* Contact details never break, and every one is a comfortable tap */
+.glance dd a{overflow-wrap:normal;white-space:nowrap}
+@media (min-width:821px) and (max-width:1099px){.about-hero .glance{grid-template-columns:repeat(4,auto);column-gap:20px}.about-hero .glance dd{font-size:.95rem}
+  .brand-hero .hint{width:290px;max-width:none;white-space:normal}}
+@media (max-width:820px){.footer-grid ul a{display:inline-block;padding:11px 16px}.footer-grid ul li{margin:0}.footer-grid ul{gap:0}
+  .glance dd a{display:inline-block;padding:10px 0;margin-block:-10px}.about-hero .glance>div:has(a){margin-block:6px}}
+@media (max-width:374px){.glance dd a{font-size:.94rem}.media .btn,.project-hero .btn{padding-inline:18px;white-space:nowrap;font-size:1rem}}
+@media (min-width:600px) and (max-width:820px){.ads{grid-template-columns:1fr 1fr;gap:28px;justify-content:stretch}}
+@media (min-width:821px){.room-cards.n4{margin-left:auto;margin-right:0;width:max-content;max-width:100%}}
+.strip dd,.about-hero .glance>:nth-child(5) dd{text-wrap:balance}

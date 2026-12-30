@@ -229,7 +229,7 @@ const hint = `<p class="hint" aria-hidden="true">${line('touch', 'Tap')}${line('
 
 // The three needs, as links into the folder (the hero) or as switches that stay beside it (the folder)
 const NEEDLIST = Object.entries(NEEDS);
-const span = (s) => esc(s).replaceAll(' - ', `${NB}-${NB}`); // a stretch of time never breaks
+const span = (s) => esc(s).replace(/[A-Z][a-z]{2}(?: \d{4})? - (?:[A-Z][a-z]{2} \d{4}|Present)/g, '<span class="whole">$&</span>'); // a stretch of time never breaks
 const glance = (cls = '', list = GLANCE) => `<dl class="glance ${cls}">${list.map((g) => `<div><dt>${esc(g.k)}</dt><dd>${span(cls === 'brief' ? g.short : g.v)}</dd></div>`).join('')}${cls === 'brief' ? '' : `<div><dt>Email</dt><dd><a href="mailto:${P.email}">${P.email}</a></dd></div><div><dt>Links</dt><dd><a href="${P.linkedin}" target="_blank" rel="noopener">LinkedIn</a> <a href="${P.behance}" target="_blank" rel="noopener">Behance</a></dd></div>`}</dl>`;
 // What the Ads room says to each need. Scripts show one answer at a time; without them all three are there to read.
 const answers = `<div class="answer" data-for="none"><p>${esc(HOME.start)}</p></div>
