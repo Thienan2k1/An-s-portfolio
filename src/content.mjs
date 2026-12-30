@@ -32,7 +32,7 @@ export const CV = {
   timeline: [
     ['Work', [
       { what: 'TPF Vietnam', roles: [['Junior Graphic Designer', 'Jun 2025 - Present'], ['Graphic Designer Intern', 'Mar - Jun 2025']],
-        text: ['Adidas: storyboard, edit and music for the main showcase film.', 'Red Bull, Holden, WAU and Penrite: web banners, TV screens and signage.', 'mber+: presentations reskinned for Harlequins, Chelsea and Nottingham Forest.'],
+        text: ['Adidas: storyboard, edit and music for the main showcase film.', 'Red Bull, Holden, WAU and Penrite: web banners, TV screens and signage.', 'mber+: presentations reskinned for rugby and football clubs in the UK.'],
         links: [['See the Adidas film', 'adidas-custom'], ['See the banners', 'brand-screens']] },
       { what: 'Happiness Saigon', roles: [['Concept Provider Intern', 'May - Aug 2024']],
         text: ['Ideas for Dat Bike, Highland, Spotify and Tinder, pitched to the creative directors.', 'Research for the Phosphalugel recap video.'],
@@ -54,7 +54,7 @@ export const CV = {
 };
 
 // skin: soft = blush | haze | sky | cream | lilac, loud = violet | cobalt | ink (see "skins" in static/style.css)
-// cut: a transparent cut-out. Only The North Face shoe has one; every other project shows its cover as a full rectangle.
+// whole: show the whole cover on this colour, never cropped. wide: a second crop of the cover for the short, wide card on Home. alt: describes the cover at the top of the project's page.
 // focus: which part of the cover stays in view when it is cropped, as 'x y'
 // blocks: ['p', text] ['h', text] ['img', file, caption, alt] ['video', url, poster, label] ['book', url, poster, label] ['link', label, url]
 //   ['film', file, phone file, poster] ['wall', [[file, alt]]] ['phones', [[file, alt]]] ['trio', [[file, alt]]] ['site', url, name] ['skin', skin] starts a new section
@@ -147,7 +147,7 @@ export const PROJECTS = {
     ],
   },
   'creative-concepts': {
-    title: 'Creative Concepts for Advertising', role: 'Both ideas are mine', kind: 'School individual project', skin: 'haze', cover: 'concept-north-face', cut: 'cut-shoe',
+    title: 'Creative Concepts for Advertising', role: 'Both ideas are mine', kind: 'School individual project', skin: 'haze', cover: 'haven', wide: 'haven-wide', whole: '#FFDDEB', alt: "Print ad for Women's Aid: one shoe on an empty chair, one on the floor. Home is not always haven.",
     desc: 'Two brands, two print ads, drawn in Illustrator.',
     facts: [['Design tool', 'Adobe Illustrator'], ['Brands', "The North Face, Women's Aid"]],
     marquee: ['The North Face', "Women's Aid"],
@@ -271,8 +271,8 @@ export const PROJECTS = {
 
 export const BRAND = {
   slug: 'creative-assets', title: 'The Creative Assets', short: 'Personal branding', line: 'The lizard behind it all', skin: 'lilac',
-  // Headline, sentence, punchline. Each item of the punchline stays on one line.
-  about: ['New brief, new skin.', "I'm An. I turn advertising ideas into art, whether it's a poster, a video or an experience you can see, hear and play.", ['The style changes.', 'The idea leads.']],
+  // Headline, sentence, punchline. The sentence and the punchline break between their items.
+  about: ['New brief, new skin.', ["I'm An.", 'I turn advertising ideas into art,', 'whether it is a poster, a video', 'or an experience you can see, hear and play.'], ['The style changes.', 'The idea leads.']],
   concept: 'New brief, new skin. A chameleon adapts to wherever it lands, and so do I.',
   parts: [
     ['A', "A is for An, and the chameleon's head."],
@@ -295,7 +295,7 @@ export const BRAND = {
   // The light group comes first, then the dark one; each starts with the main skin.
   skins: [['cream', 0, 0], ['sky', -128, 128], ['haze', -40, 12], ['blush', -85, 75], ['violet', 0, 0], ['violet', 80, 80], ['violet', 160, 160], ['violet', 320, 320]],
   mockups: [
-    ['mock-web', 'This website on a laptop and a phone'], ['mock-cards', 'Business card, front and back'],
-    ['mock-poster', 'Poster: New brief, new skin'], ['mock-stickers', "Sticker sheet with the chameleon's colour sets"],
+    ['mock-web', 'This website on a laptop and a phone, on a sunlit office desk'], ['mock-cards', 'Business cards, front and back, on an office desk in natural light'],
+    ['mock-poster', 'A framed poster, New brief, new skin, on a sunlit office wall'], ['mock-stickers', "Stickers with the chameleon's colour sets, on an office desk in natural light"],
   ],
 };

@@ -169,12 +169,12 @@
   if (location.hash) nav.classList.add('away'); // a direct link to a room: the bar must not cover its tabs
 
   // Every chameleon changes colour each time the pointer or a finger lands on it, or its button is pressed.
-  // Turning the hues keeps the 3D finish and the brightness. The steps skip the hues that sit too close to the background.
+  // Turning the hues keeps the 3D finish and the brightness. The steps skip hues too close to the background, and olive and muddy greens on soft ones.
   $$('.cham').forEach((c) => {
     let i = 0;
     const next = () => {
-      const steps = +getComputedStyle(c).getPropertyValue('--loud') > 0.5 ? [0, 80, 160, 320] : [0, 80, 240, 320];
-      i++; c.style.setProperty('--hue', `${Math.floor(i / 4) * 360 + steps[i % 4]}deg`);
+      const steps = +getComputedStyle(c).getPropertyValue('--loud') > 0.5 ? [0, 80, 160, 320] : [0, 280, 320];
+      i++; c.style.setProperty('--hue', `${Math.floor(i / steps.length) * 360 + steps[i % steps.length]}deg`);
     };
     const button = c.closest('button');
     c.addEventListener('pointerenter', (e) => { if (!button || e.pointerType === 'mouse') next(); });

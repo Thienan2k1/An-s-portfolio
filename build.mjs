@@ -78,7 +78,7 @@ const card = (slug, skin) => {
   const p = PROJECTS[slug];
   return `<a class="card skin-${skin}${p.award ? ' won' : ''}" href="${slug}.html">
 <span class="card-face"></span>
-<span class="card-pic">${p.cut ? img(p.cut, '', { cls: `card-cut ${p.cut}` }) : img(p.cover, '', { cls: 'card-photo', focus: p.focus })}${p.award ? img(p.award, p.badge, { cls: 'card-award' }) : ''}</span>
+<span class="card-pic"${p.whole ? ` style="--whole:contain;background:${p.whole}"` : ''}>${img(p.cover, '', { cls: 'card-photo', focus: p.focus })}${p.wide ? img(p.wide, '', { cls: 'card-photo card-wide' }) : ''}${p.award ? img(p.award, p.badge, { cls: 'card-award' }) : ''}</span>
 <span class="card-text">${p.badge ? `<span class="medal">${esc(p.badge)}</span>` : ''}<strong>${esc(p.title)}</strong><small>${esc(p.role)}</small></span></a>`;
 };
 
@@ -189,7 +189,7 @@ ${title(['About', ['An Bui']], 'h1')}
 <div class="about-art">${logo('', { eye: true })}</div>
 <p class="about-note">Bachelor of Design (Digital Media)<br>RMIT graduate</p>
 </section>
-<section class="fill skin-violet" data-skin><div class="intro" data-fill><h2>${words(BRAND.about[0])}</h2><p>${words(BRAND.about[1])}</p><p class="intro-end">${BRAND.about[2].map((x) => `<span>${words(x)}</span>`).join(' ')}</p></div></section>
+<section class="fill skin-violet" data-skin><div class="intro" data-fill><h2>${words(BRAND.about[0])}</h2><p class="intro-line">${BRAND.about[1].map((x) => `<span>${words(x)}</span>`).join(' ')}</p><p class="intro-end">${BRAND.about[2].map((x) => `<span>${words(x)}</span>`).join(' ')}</p></div></section>
 <section class="cv skin-cream" id="cv" data-skin>
 ${title(['What', ['I bring']])}
 <dl class="cv-skills">${CV.skills.map(([k, v]) => `<div><dt>${k}</dt><dd><ul>${v.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></dd></div>`).join('')}</dl>
@@ -262,10 +262,10 @@ const project = (slug, p) => {
   const more = [...f.projects, ...FEATURED].filter((s, i, a) => s !== slug && a.indexOf(s) === i).slice(0, 6);
   const facts = [...(p.facts || []), ...(p.team ? [['Team', p.team]] : [])];
   return `
-<section class="project-hero ${!p.cut ? 'split' : p.title.length > 15 ? 'long' : ''} skin-${p.skin}" data-skin>
+<section class="project-hero split skin-${p.skin}" data-skin>
 <a class="byline" href="about.html"><strong>${esc(P.name)}</strong>${esc(P.role)}</a>
 <h1 class="project-title title"><span class="line">${esc(p.title).replace(/\S+-\S+/g, '<span class="wd">$&</span>')}</span></h1>
-<div class="project-art">${p.cut ? img(p.cut, '', { eager: true, cls: p.cut }) : img(p.cover, '', { eager: true, focus: p.heroFocus })}</div>
+<div class="project-art">${img(p.cover, p.alt || '', { eager: true, focus: p.heroFocus })}</div>
 <p class="project-kind"><strong>${esc(p.role)}</strong>${esc(p.kind)}</p>
 <p class="project-desc">${esc(p.desc)}</p>
 ${cta ? btn('#watch', cta[0] === 'film' ? 'Play the film' : cta[3], 'project-cta') : p.cta ? btn(p.cta[1], p.cta[0], 'project-cta') : ''}
@@ -291,11 +291,12 @@ const unrolled = () => {
   }).join('');
   return `<svg class="unrolled" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">${colours.map((c, i) => `<path d="${d(i)}" stroke="${c}" stroke-width="30" opacity=".13"/>`).join('')}${colours.map((c, i) => `<path d="${d(i)}" stroke="${c}" stroke-width="${[9, 14, 8, 12, 9, 13, 8, 12, 10][i]}"/>`).join('')}</svg>`;
 };
-// The logo grid. Everything shares one centre; the dark circles are 4 to 3, and each of the three equal
-// pink circles touches both axes and the inner dark circle: r = 300 / (1 + √2).
+// The logo grid. Everything shares one centre; the inner dark circle
+// reaches the farthest point of the B, and each of the three equal
+// pink circles touches both axes and the inner dark circle: r = 355 / (1 + √2).
 const guides = (() => {
-  const x = 567, y = 572, r = 300 / (1 + Math.SQRT2), c = (dx, dy, q) => `<circle cx="${(x + dx).toFixed(2)}" cy="${(y + dy).toFixed(2)}" r="${q.toFixed(2)}"/>`;
-  return `<g class="guides" fill="none"><path d="M${x} ${y - 467}V${y + 467}M${x - 467} ${y}H${x + 467}"/>${c(0, 0, 400)}${c(0, 0, 300)}<g class="hot">${c(r, -r, r)}${c(r, r, r)}${c(-r, r, r)}</g></g>`;
+  const x = 567, y = 572, r = 355 / (1 + Math.SQRT2), c = (dx, dy, q) => `<circle cx="${(x + dx).toFixed(2)}" cy="${(y + dy).toFixed(2)}" r="${q.toFixed(2)}"/>`;
+  return `<g class="guides" fill="none"><path d="M${x} ${y - 467}V${y + 467}M${x - 467} ${y}H${x + 467}"/>${c(0, 0, 400)}${c(0, 0, 355)}<g class="hot">${c(r, -r, r)}${c(r, r, r)}${c(-r, r, r)}</g></g>`;
 })();
 const brand = () => {
   const B = BRAND.book, n = Object.keys(B).length;
