@@ -173,17 +173,34 @@
     const w = Math.min(el.offsetWidth, r.getBoundingClientRect().width + 4), free = el.offsetWidth - w; // the words, not the empty end of the row
     return [x + (getComputedStyle(el).textAlign === 'center' ? free / 2 : 0), y, w, el.offsetHeight];
   };
-  const melt = () => bands.forEach((box) => {
-    const W = box.offsetWidth, H = box.offsetHeight, home = box.matches('.home .hero'), soft = Math.max(30, Math.min(140, W * 0.08)), pad = soft * (home ? 1.45 : 1.05);
-    const boxes = $$(WORDS, box).filter((e) => e.closest('[class*="skin-"]') === box && (e.offsetWidth || e.clientWidth)).map((e) => place(e, box));
-    if (innerWidth < 1024 && box.offsetTop < 40 && box === $('[data-skin]')) boxes.push([$('.nav-logo').offsetLeft, 16, 60, 60]); // the logo on top of the first section
-    const rects = boxes.map(([x, y, w, h]) => `<rect x="${Math.round(x - pad)}" y="${Math.round(y - pad)}" width="${Math.round(w + pad * 2)}" height="${Math.round(h + pad * 2)}" rx="${Math.round(pad)}"/>`).join('');
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><filter id="b" filterUnits="userSpaceOnUse" x="-300" y="-300" width="${W + 600}" height="${H + 600}" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="${soft}"/></filter><mask id="m"><rect width="100%" height="100%" fill="#fff"/><g filter="url(#b)">${rects}</g></mask><rect width="100%" height="100%" mask="url(#m)"/></svg>`;
-    box.style.setProperty('--calm', `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+  // How much of a blurred span covers each step along one side: 0 far away, 1 well inside.
+  const span = (from, to, soft, n, step) => Float32Array.from({ length: n }, (_, i) => {
+    const s = (v) => 1 / (1 + Math.exp(-1.7 * v / soft)), at = (i + 0.5) * step;
+    return s(at - from) - s(at - to);
   });
-  let meltTimer, meltWidth = 0;
-  const meltSoon = () => { if (innerWidth === meltWidth) return; meltWidth = innerWidth; clearTimeout(meltTimer); meltTimer = setTimeout(melt, 150); };
-  melt(); document.fonts.ready.then(melt); addEventListener('load', melt); addEventListener('resize', meltSoon);
+  const melt = () => {
+    bands.forEach((box) => {
+      const W = box.offsetWidth, H = box.offsetHeight, home = box.matches('.home .hero'), soft = Math.max(34, Math.min(170, W * 0.1)), pad = soft * (home ? 1.05 : 0.75);
+      const boxes = $$(WORDS, box).filter((e) => e.closest('[class*="skin-"]') === box && (e.offsetWidth || e.clientWidth)).map((e) => place(e, box));
+      if (innerWidth < 1024 && box.offsetTop < 40 && box === $('[data-skin]')) boxes.push([$('.nav-logo').offsetLeft, 16, 60, 60]); // the logo on top of the first section
+      const step = 8, w = Math.ceil(W / step), h = Math.ceil(H / step); // a small picture is enough, it is all blur
+      const spans = boxes.map(([x, y, bw, bh]) => [span(x - pad, x + bw + pad, soft, w, step), span(y - pad, y + bh + pad, soft, h, step)]);
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const ctx = c.getContext('2d'), pic = ctx.createImageData(w, h);
+      for (let y = 0, i = 3; y < h; y++) for (let x = 0; x < w; x++, i += 4) {
+        let left = 1;
+        for (const [sx, sy] of spans) left *= 1 - sx[x] * sy[y];
+        pic.data[i] = 255 * Math.max(0, (left - 0.22) / 0.78); // nothing at all behind the words, then a long, even way back
+      }
+      ctx.putImageData(pic, 0, 0);
+      box.style.setProperty('--calm', `url(${c.toDataURL()})`);
+    });
+    root.classList.add('melted');
+  };
+  let meltTimer;
+  const meltSoon = () => { clearTimeout(meltTimer); meltTimer = setTimeout(melt, 150); };
+  melt(); document.fonts.ready.then(melt);
+  if (window.ResizeObserver) { const watch = new ResizeObserver(meltSoon); bands.forEach((b) => watch.observe(b)); } else addEventListener('resize', meltSoon);
 
   /* ---------- The logo takes the colours of whatever it sits on ---------- */
   const nav = $('.nav'), skins = $$('[data-skin]');

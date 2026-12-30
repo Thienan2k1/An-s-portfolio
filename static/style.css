@@ -28,13 +28,13 @@
 
 /* The hot lines. app.js draws --calm: one soft shape around all the words of a section, where the lines melt away slowly. */
 .hero,.about-hero,.field-hero,.project-hero,.fill,.why,.abilities,.works,.story,.more,.others,.footer,.teaser{position:relative;isolation:isolate;overflow:clip}
-:is(.hero,.field-hero,.project-hero,.fill,.why,.abilities,.works,.story,.more,.others,.footer):is(.skin-violet,.skin-cobalt,.skin-ink)::before{content:"";position:absolute;inset:0;z-index:-1;background:url(lines.svg) 50% 0/max(100vw,1100px) auto;mask:var(--calm,none) 0 0/100% 100% no-repeat}
+:is(.hero,.field-hero,.project-hero,.fill,.why,.abilities,.works,.story,.more,.others,.footer):is(.skin-violet,.skin-cobalt,.skin-ink)::before{content:"";position:absolute;inset:0;z-index:-1;background:url(lines.svg) 50% 0/max(100vw,1100px) auto;-webkit-mask:var(--calm,none) 0 0/100% 100% no-repeat;mask:var(--calm,none) 0 0/100% 100% no-repeat}
 /* Without scripts, each text gets its own calm patch instead */
 :is(.skin-violet,.skin-cobalt,.skin-ink) :is(.project-title .line,.field-hero .line,.story .title .line,.more .title .line,.project-kind,.project-desc,.byline,.copytext,figcaption,.facts,.abilities .title .line,.row-name,.row-count,.work-text),:is(.project-hero,.field-hero,.story,.more,.abilities):is(.skin-violet,.skin-cobalt,.skin-ink) :is(.title .line,.project-kind,.project-desc,.byline,.copytext,figcaption,.facts,.row-name,.row-count),.nav-logo{isolation:isolate}
 :where(.title .line,.copytext,figcaption,.facts,.row-name,.row-count,.work-text){position:relative}
-html:not(.js) :is(.project-hero,.field-hero,.story,.more,.abilities,.works):is(.skin-violet,.skin-cobalt,.skin-ink) :is(.title .line,.project-kind,.project-desc,.byline,.copytext,figcaption,.facts,.row-name,.row-count,.work-text)::before{content:"";position:absolute;inset:-.9em -1.5em;z-index:-1;border-radius:1.6em;background:var(--bg);filter:blur(14px)}
-html:not(.js) :is(.project-hero,.field-hero,.story,.more,.abilities):is(.skin-violet,.skin-cobalt,.skin-ink) .title .line::before{inset:-.12em -.4em;border-radius:.4em}
-html:not(.js) .nav-logo::before{content:"";position:absolute;inset:-6px;z-index:-1;border-radius:50%;background:var(--navbg,transparent);filter:blur(9px);transition:background-color .4s}
+html:not(.melted) :is(.project-hero,.field-hero,.story,.more,.abilities,.works):is(.skin-violet,.skin-cobalt,.skin-ink) :is(.title .line,.project-kind,.project-desc,.byline,.copytext,figcaption,.facts,.row-name,.row-count,.work-text)::before{content:"";position:absolute;inset:-.9em -1.5em;z-index:-1;border-radius:1.6em;background:var(--bg);filter:blur(14px)}
+html:not(.melted) :is(.project-hero,.field-hero,.story,.more,.abilities):is(.skin-violet,.skin-cobalt,.skin-ink) .title .line::before{inset:-.12em -.4em;border-radius:.4em}
+html:not(.melted) .nav-logo::before{content:"";position:absolute;inset:-6px;z-index:-1;border-radius:50%;background:var(--navbg,transparent);filter:blur(9px);transition:background-color .4s}
 
 /* The flowing bands between sections */
 .waves{position:relative;z-index:1;width:200%;max-width:none;height:clamp(90px,14vw,230px);animation:flow 46s linear infinite}
