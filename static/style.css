@@ -120,12 +120,15 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
 .cv-skills dt{font:400 1.6rem/1.2 Anton,Impact,sans-serif;text-transform:uppercase;color:var(--fg);margin-bottom:10px}
 .cv-skills li{padding:3px 0;font-size:1.08em}
 .cv-line{list-style:none;margin:0;padding:0;border-top:2px solid var(--fg)}
-.cv-line li{display:grid;grid-template-columns:1fr 1.25fr;gap:12px clamp(20px,4vw,60px);padding:clamp(22px,2.6vw,36px) 0;border-bottom:2px solid color-mix(in srgb,var(--fg) 28%,transparent)}
-.cv-line h3{font:400 clamp(1.7rem,3vw,3rem)/1.08 Anton,Impact,sans-serif;text-transform:uppercase;color:var(--fg);text-wrap:balance}
-.cv-role{font-weight:800;font-size:1.12em}.cv-role span{display:block;font-weight:500;font-size:.9em}
-.cv-line div p+p{margin-top:8px}
+.cv-group h3{font:400 1.6rem/1.2 Anton,Impact,sans-serif;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+.cv-line>li{display:grid;grid-template-columns:1fr 1.25fr;gap:12px clamp(20px,4vw,60px);padding:clamp(22px,2.6vw,36px) 0;border-bottom:2px solid color-mix(in srgb,var(--fg) 28%,transparent)}
+.cv-line h4{margin:0;font:400 clamp(1.7rem,3vw,3rem)/1.08 Anton,Impact,sans-serif;text-transform:uppercase;color:var(--fg);text-wrap:balance}
+.cv-role{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;font-weight:800;font-size:1.12em}.cv-role span{font-weight:500;font-size:.9em}
+.cv-line ul{list-style:none;margin:12px 0 0;padding:0}.cv-line ul li{padding:3px 0}
+.cv-links{display:flex;flex-wrap:wrap;gap:4px 26px}
+.cv-line .cv-role+.cv-role{margin-top:6px}
 .cv-line a{display:inline-block;margin-top:10px;font-weight:700;color:var(--fg);text-underline-offset:5px}
-@media (max-width:820px){.cv-skills{grid-template-columns:1fr 1fr;gap:34px 20px}.cv-line li{grid-template-columns:1fr}}
+@media (max-width:820px){.cv-skills{grid-template-columns:1fr 1fr;gap:34px 20px}.cv-line>li{grid-template-columns:1fr}}
 
 /* Home hero */
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(16px,2.6vh,28px);padding:92px var(--pad) 48px;overflow:clip}

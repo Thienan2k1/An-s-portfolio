@@ -20,14 +20,32 @@ export const AWARD = { text: 'Bronze winner, Vietnam Young Lions 2023, Student l
 
 // The CV section on the About page.
 export const CV = {
-  specialization: ['Video Production', '2D/3D Design', 'Content Creation', 'Art Direction'],
-  software: ['Illustrator', 'Photoshop', 'Premiere', 'After Effects', 'Blender', 'Substance Painter', 'Resolume'],
-  soft: ['Research', 'Planning', 'Problem Solving', 'Communication'],
-  languages: ['Vietnamese (native)', 'English (proficient)'],
+  specialization: ['Design Thinking', 'Art Direction', 'Ideas and Concepts'],
+  tools: ['Photoshop, Illustrator', 'Premiere, After Effects', 'Figma, Google Slides', 'Blender, Substance Painter, Resolume', 'Magnific, ChatGPT', 'Miro, Notion'],
+  soft: ['Engagement', 'Influence', 'Brand Research', 'Execution Planning'],
+  languages: ['Vietnamese (native)', 'English (IELTS 6.0, professional working)'],
+  // roles: [title, dates]. links: [label, project]
   timeline: [
-    { what: 'Bronze winner, Vietnam Young Lions 2023, Student league', role: 'Art Director', text: 'One idea, 60 seconds of film, one Bronze.', project: 'close-up' },
-    { what: 'JK Technologies', role: 'Team intern', text: '3D, UX and ideas for a coffee shop you visit in a headset.', project: 'central-perk' },
-    { what: 'RMIT University Vietnam', role: 'Bachelor of Design (Digital Media)', when: 'Feb 2020 - Apr 2024', text: '' },
+    ['Work', [
+      { what: 'TPF Vietnam', roles: [['Junior Graphic Designer', 'Jun 2025 - Present'], ['Graphic Designer Intern', 'Mar - Jun 2025']],
+        text: ['Adidas: storyboard, edit and music for the main showcase film.', 'Red Bull, Holden, WAU and Penrite: web banners, TV screens and signage.', 'mber+: presentations reskinned for Harlequins, Chelsea and Nottingham Forest.'],
+        links: [['See the Adidas film', 'adidas-custom'], ['See the banners', 'brand-screens']] },
+      { what: 'Happiness Saigon', roles: [['Concept Provider Intern', 'May - Aug 2024']],
+        text: ['Ideas for Dat Bike, Highland, Spotify and Tinder, pitched to the creative directors.', 'Research for the Phosphalugel recap video.'],
+        links: [['See the Tinder idea', 'tinder-passport']] },
+      { what: 'JK Technologies', roles: [['Team intern']],
+        text: ['3D, UX and ideas for a coffee shop you visit in a headset.'],
+        links: [['See Central Perk', 'central-perk']] },
+    ]],
+    ['Award', [
+      { what: 'Bronze winner, Vietnam Young Lions 2023, Student league', roles: [['Art Director', 'Mar - Apr 2023']],
+        text: ['One idea, 60 seconds of film, one Bronze.', 'Pitched to about 400 people and 9 creative directors, from agencies like Ogilvy and Publicis.'],
+        links: [['See the campaign', 'close-up']] },
+    ]],
+    ['Education', [
+      { what: 'VietnamMarcom Academy', roles: [['CMO Marketing Manager course', 'Sep - Nov 2024']] },
+      { what: 'RMIT University Vietnam', roles: [['Bachelor of Design (Digital Media)', 'Feb 2020 - Apr 2024']] },
+    ]],
   ],
 };
 
@@ -249,7 +267,7 @@ export const PROJECTS = {
 
 export const BRAND = {
   slug: 'creative-assets', title: 'The Creative Assets', short: 'Personal branding', line: 'The lizard behind it all', skin: 'lilac',
-  about: "I'm An, a digital media designer who thinks in pictures. Psychedelic, Y2K, 3D, film: I change style to suit the idea, never the other way round.",
+  about: "I'm An, a graphic designer who thinks in pictures. Psychedelic, Y2K, 3D, film: I change style to suit the idea. Two years in. Next stop: art director, then creative director.",
   concept: 'New brief, new skin. A chameleon adapts to wherever it lands, and so do I.',
   parts: [
     ['A', "A is for An, and the chameleon's head."],
