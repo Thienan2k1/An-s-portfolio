@@ -31,20 +31,20 @@ export const CV = {
   ],
 };
 
-// skin: butter | coral | wine | rose | apricot | plum (see "skins" in static/style.css)
+// skin: apricot | peach | orchid | sky | periwinkle | mist | pale (see "skins" in static/style.css)
 // cut: transparent cut-out in static/img. Without one, the cover photo fills the card.
 // blocks: ['p', text] ['h', text] ['img', file, caption, alt] ['video', url, poster, label] ['book', url, poster, label] ['link', label, url]
 export const FIELDS = [
   {
-    slug: 'advertising', title: 'The Advertising Field', short: 'Advertising', line: 'Ideas that sell', skin: 'coral', cut: 'cut-astronaut',
+    slug: 'advertising', title: 'The Advertising Field', short: 'Advertising', line: 'Ideas that sell', skin: 'peach', cut: 'cut-astronaut',
     projects: ['close-up', 'tinder-passport', 'creative-concepts', 'womens-aid'],
   },
   {
-    slug: '3d', title: 'The 3D Field', short: '3D', line: 'Ideas you can walk around', skin: 'butter', cut: 'cut-rozy',
+    slug: '3d', title: 'The 3D Field', short: '3D', line: 'Ideas you can walk around', skin: 'apricot', cut: 'cut-rozy',
     projects: ['post-apocalyptic', 'central-perk', 'space-love-story', 'rozy-walks', 'throne-room'],
   },
   {
-    slug: 'experimental', title: 'The Experimental Field', short: 'Experimental', line: 'Ideas that misbehave', skin: 'wine', cut: 'cut-bunny',
+    slug: 'experimental', title: 'The Experimental Field', short: 'Experimental', line: 'Ideas that misbehave', skin: 'orchid', cut: 'cut-bunny',
     projects: ['central-perk', 'glitch-vj', 'mushroom-mapping', 'rabbit-vj'],
   },
 ];
@@ -54,7 +54,7 @@ export const FEATURED = ['close-up', 'tinder-passport', 'post-apocalyptic', 'cen
 
 export const PROJECTS = {
   'tinder-passport': {
-    title: 'Tinder Passport in Space', role: 'My idea, my presentation', kind: 'Personal project', skin: 'wine', cover: 'tinder-cover', cut: 'cut-astronaut',
+    title: 'Tinder Passport in Space', role: 'My idea, my presentation', kind: 'Personal project', skin: 'orchid', cover: 'tinder-cover', cut: 'cut-astronaut',
     desc: 'Long distance? Try 400 kilometres, straight up. Tinder Passport matches young Vietnamese adults with astronauts.',
     marquee: ['Tinder Passport', 'in space'],
     blocks: [
@@ -63,7 +63,7 @@ export const PROJECTS = {
     ],
   },
   'close-up': {
-    title: 'Let Close-Up Be Your Second Chance', role: 'Art Director, Video Creator', badge: 'Bronze, Young Lions 2023', kind: 'Vietnam Young Lions 2023 - RAY team - Bronze winners', skin: 'butter', cover: 'closeup-cover',
+    title: 'Let Close-Up Be Your Second Chance', role: 'Art Director, Video Creator', badge: 'Bronze, Young Lions 2023', kind: 'Vietnam Young Lions 2023 - RAY team - Bronze winners', skin: 'apricot', cover: 'closeup-cover',
     desc: "Gen Z had the words. They just couldn't get them out. So we sent a hand.",
     facts: [['Competition', 'Vietnam Young Lions 2023'], ['Category', 'Film & Integrated'], ['Award', 'Bronze']],
     team: ['Bui Vu Thien An (Design - Digital Media major) - Art Director, Video Creator', 'Vu Phuong Nhung (Professional Communication major) - Copywriter, Illustrator'],
@@ -82,7 +82,7 @@ export const PROJECTS = {
     ],
   },
   'creative-concepts': {
-    title: 'Creative Concepts for Advertising', role: 'Both ideas are mine', kind: 'School individual project', skin: 'coral', cover: 'concept-north-face', cut: 'cut-shoe',
+    title: 'Creative Concepts for Advertising', role: 'Both ideas are mine', kind: 'School individual project', skin: 'pale', cover: 'concept-north-face', cut: 'cut-shoe',
     desc: 'Two brands, two print ads, no spare words.',
     facts: [['Design tool', 'Adobe Illustrator'], ['Brands', "The North Face, Women's Aid"]],
     marquee: ['The North Face', "Women's Aid"],
@@ -95,7 +95,7 @@ export const PROJECTS = {
     ],
   },
   'womens-aid': {
-    title: "Women's Aid Campaign", role: 'Designer', kind: 'Creative Advertising (school project) - Digital Postcard Campaign - The Ocean Team', skin: 'plum', cover: 'womens-aid-1', cut: 'cut-lego',
+    title: "Women's Aid Campaign", role: 'Designer', kind: 'Creative Advertising (school project) - Digital Postcard Campaign - The Ocean Team', skin: 'periwinkle', cover: 'womens-aid-1', cut: 'cut-lego',
     desc: 'Children copy what they see. This campaign asks people to act before violence starts to look normal.',
     facts: [['Big idea', "'Don't let children normalise domestic violence'"], ['My design tasks', '6 carousel ads for Facebook and 1 bumper ad for YouTube'], ['Lecturer', 'Soumik Parida']],
     team: ['Hua Huynh Thy', 'Bui Vu Thien An', 'Le Vo Huong Huyen', 'Vu Phuong Nhung'],
@@ -111,7 +111,7 @@ export const PROJECTS = {
     ],
   },
   'post-apocalyptic': {
-    title: 'Post-Apocalyptic World', role: '3D Modeller, VFX Artist', kind: 'Digital Media Studio 5 (school project) - A VFX scene - The Powerpuff Girls team', skin: 'rose', cover: 'apocalypse-cover', cut: 'cut-bunker',
+    title: 'Post-Apocalyptic World', role: '3D Modeller, VFX Artist', kind: 'Digital Media Studio 5 (school project) - A VFX scene - The Powerpuff Girls team', skin: 'sky', cover: 'apocalypse-cover', cut: 'cut-bunker',
     desc: 'The end of the world, modelled by hand. I worked on the 3D and the VFX.',
     marquee: ['VFX scene', 'The Powerpuff Girls'],
     blocks: [
@@ -125,7 +125,7 @@ export const PROJECTS = {
     ],
   },
   'space-love-story': {
-    title: 'A Butterfly for the Moon', role: 'VJ visuals, Blender and Resolume', kind: 'Realtime Events (school individual project)', skin: 'plum', cover: 'space-cover',
+    title: 'A Butterfly for the Moon', role: 'VJ visuals, Blender and Resolume', kind: 'Realtime Events (school individual project)', skin: 'periwinkle', cover: 'space-cover',
     desc: 'Cuội misses his wife, who lives on the moon. I retold their story with a butterfly.',
     facts: [['Tools', 'Blender and Resolume'], ['Music', '"LoveSigns" by Makaih Beats']],
     marquee: ['Chú Cuội', 'and Hằng Nga'],
@@ -139,7 +139,7 @@ export const PROJECTS = {
     ],
   },
   'rozy-walks': {
-    title: 'Rozy Walks', role: '3D character design and animation', kind: 'Digital Media Studio 3 (school individual project) - 3D Character Design', skin: 'butter', cover: 'rozy-cover', cut: 'cut-rozy',
+    title: 'Rozy Walks', role: '3D character design and animation', kind: 'Digital Media Studio 3 (school individual project) - 3D Character Design', skin: 'apricot', cover: 'rozy-cover', cut: 'cut-rozy',
     desc: 'Half rose, half runway. I designed her, built her and taught her to walk.',
     facts: [['Tools', 'Blender, Illustrator, 3D Substance Painter']],
     marquee: ['Rozy walks', 'and walks'],
@@ -151,7 +151,7 @@ export const PROJECTS = {
     ],
   },
   'throne-room': {
-    title: 'Take a Seat', role: '3D room design, Blender and Photoshop', kind: 'Digital Media Studio 1 (school individual project)', skin: 'apricot', cover: 'throne-cover', cut: 'cut-throne',
+    title: 'Take a Seat', role: '3D room design, Blender and Photoshop', kind: 'Digital Media Studio 1 (school individual project)', skin: 'mist', cover: 'throne-cover', cut: 'cut-throne',
     desc: 'I built a throne room in Blender, then put myself on the throne in Photoshop.',
     facts: [['Tools', 'Blender, Photoshop']],
     marquee: ['The throne', 'room'],
@@ -164,7 +164,7 @@ export const PROJECTS = {
     ],
   },
   'central-perk': {
-    title: 'Central Perk - The Experience', role: '3D, UX, Ideation', kind: 'The PC/VR Experience - Team intern - JK Technologies', skin: 'apricot', cover: 'central-perk-cover', cut: 'cut-sofa',
+    title: 'Central Perk - The Experience', role: '3D, UX, Ideation', kind: 'The PC/VR Experience - Team intern - JK Technologies', skin: 'mist', cover: 'central-perk-cover', cut: 'cut-sofa',
     cta: ['View on Behance', 'https://www.behance.net/gallery/187436979/Central-Perk-The-PCVR-Experience'],
     desc: 'The sofa is free. Put on a headset and sit down.',
     team: ['An Bui - 3D, UX, Ideation', 'Nhi Tran - UI/ UX, sound, 2D graphic', 'Quan Nguyen - UX, Interaction, 2D graphic', 'An Phan - 3D, visual, DX (Digital experience)'],
@@ -179,7 +179,7 @@ export const PROJECTS = {
     ],
   },
   'glitch-vj': {
-    title: 'Glitch, Please', role: 'VJ effects player', kind: 'Live VJ performance, 26 min - Team Cá mòi ba con cú (school project)', skin: 'rose', cover: 'glitch-cover',
+    title: 'Glitch, Please', role: 'VJ effects player', kind: 'Live VJ performance, 26 min - Team Cá mòi ba con cú (school project)', skin: 'sky', cover: 'glitch-cover',
     desc: '26 minutes of beautiful errors, live. DJ Kiim broke the music. Linh, Quang and I broke the picture.',
     facts: [['My role', 'VJ effects player, using Resolume'], ['Length', '26 minutes']],
     marquee: ['Glitch art', 'live'],
@@ -192,7 +192,7 @@ export const PROJECTS = {
     ],
   },
   'mushroom-mapping': {
-    title: 'The Gummy Mushroom Show', role: '3D animation, VJ, model making', kind: 'Projection mapping - School project - The Smurfs team', skin: 'butter', cover: 'mushroom-cover', cut: 'cut-mushroom',
+    title: 'The Gummy Mushroom Show', role: '3D animation, VJ, model making', kind: 'Projection mapping - School project - The Smurfs team', skin: 'apricot', cover: 'mushroom-cover', cut: 'cut-mushroom',
     desc: 'A gummy brand, a handmade mushroom and a projector. I built it, animated it and played it live.',
     facts: [['My role', 'Building the mushroom, playing VJ and doing 3D assets'], ['Tools', 'Blender, After Effects and Resolume'], ['Music', 'PARADIGM - Finally Free (Linn Friberg)']],
     team: ['An Bui', 'Yen Linh', 'Hoai Nga'],
@@ -203,7 +203,7 @@ export const PROJECTS = {
     ],
   },
   'rabbit-vj': {
-    title: 'The Great Rabbit Escape', role: 'VJ player', kind: 'Live VJ performance, 5 min - The Heli Team (school project)', skin: 'coral', cover: 'rabbit-cover', cut: 'cut-bunny',
+    title: 'The Great Rabbit Escape', role: 'VJ player', kind: 'Live VJ performance, 5 min - The Heli Team (school project)', skin: 'peach', cover: 'rabbit-cover', cut: 'cut-bunny',
     desc: 'One rabbit, one lab capsule, five minutes to get home.',
     facts: [['Tool', 'Resolume Arena'], ['Length', '5 minutes']],
     marquee: ['The rabbit', 'escapes'],
@@ -217,7 +217,7 @@ export const PROJECTS = {
 };
 
 export const BRAND = {
-  slug: 'creative-assets', title: 'The Creative Assets', short: 'Personal branding', line: 'The lizard behind it all', skin: 'apricot',
+  slug: 'creative-assets', title: 'The Creative Assets', short: 'Personal branding', line: 'The lizard behind it all', skin: 'mist',
   about: "I'm An, a digital media designer who thinks in pictures. Psychedelic, Y2K, 3D, film: I change style to suit the idea, never the other way round.",
   concept: 'New brief, new skin. A chameleon adapts to wherever it lands, and so do I.',
   parts: [

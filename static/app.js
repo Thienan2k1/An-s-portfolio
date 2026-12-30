@@ -86,9 +86,8 @@
     const at = skins.find((s) => { const r = s.getBoundingClientRect(); return r.top <= 44 && r.bottom > 44; });
     if (!at) return;
     const cs = getComputedStyle(at.matches('[data-adapt]') ? $('.adapt-stage') : at);
-    nav.style.setProperty('--l1', cs.getPropertyValue('--l1'));
-    nav.style.setProperty('--l2', cs.getPropertyValue('--l2'));
-    nav.style.setProperty('--burger', cs.getPropertyValue(at.matches('[data-adapt]') ? '--l1' : '--fg'));
+    nav.style.setProperty('--hue', cs.getPropertyValue('--hue'));
+    nav.style.setProperty('--burger', cs.getPropertyValue('--fg'));
   };
   let queued = false;
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; camouflage(); }); } };
@@ -98,7 +97,7 @@
     if (Math.abs(scrollY - lastY) > 8) { nav.classList.toggle('away', scrollY > lastY && scrollY > 200); lastY = scrollY; }
   }, { passive: true }); addEventListener('resize', queue); camouflage();
 
-  if (!moves) { $$('.adapt-text').forEach((p) => { p.style.color = 'var(--cream)'; }); lift(); return; }
+  if (!moves) { lift(); return; }
 
   /* ---------- Motion ---------- */
   G.registerPlugin(ST);
@@ -173,15 +172,14 @@
   // One scroll, four skins
   const adapt = $('[data-adapt]');
   if (adapt) {
-    const stage = $('.adapt-stage'), v = (n) => getComputedStyle(root).getPropertyValue(n).trim();
+    const stage = $('.adapt-stage');
     const words = $$('.adapt-text .w');
     G.set(words, { opacity: 0.16 });
     const tl = G.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: adapt, start: 'top top', end: 'bottom bottom', scrub: 0.4, onUpdate: queue } });
-    [['.b1', '--wine', '--coral', '--wine'], ['.b2', '--butter', '--coral', '--butter'], ['.b3', '--coral', '--wine', '--wine']].forEach(([bg, l1, l2, say], i) => {
+    [['.adapt-bg.skin-orchid', 0], ['.adapt-bg.skin-sky', 28], ['.adapt-bg.skin-pale', 0]].forEach(([bg, hue], i) => {
       const at = i * 1.1 + 0.35;
       tl.fromTo(bg, { clipPath: 'circle(0% at 50% 40%)' }, { clipPath: 'circle(125% at 50% 40%)', duration: 0.8, ease: 'power1.in' }, at);
-      tl.to(stage, { '--l1': v(l1), '--l2': v(l2), duration: 0.3 }, at + 0.12);
-      tl.to(stage, { '--say': v(say), duration: 0.2 }, at + 0.42);
+      tl.to(stage, { '--hue': `${hue}deg`, duration: 0.5 }, at + 0.05);
       tl.to('.adapt-cham', { rotate: [-10, 8, 0][i], scale: [1.08, 0.96, 1.05][i], duration: 0.8 }, at);
     });
     tl.to(words, { opacity: 1, duration: 0.3, stagger: 3 / words.length }, 0.1);
