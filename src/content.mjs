@@ -68,7 +68,7 @@ export const PROJECTS = {
     ],
   },
   'brand-screens': {
-    title: 'Wings, Oil and WAU', role: 'Web banners, TV screens, signage', kind: 'Red Bull, Holden, WAU, Penrite', skin: 'cobalt', story: 'haze', cover: 'rb-store-1', focus: '70% 50%',
+    title: 'Built for Race Day', role: 'Web banners, TV screens, signage', kind: 'Red Bull, Holden, WAU, Penrite', skin: 'cobalt', story: 'haze', cover: 'rb-store-1', focus: '70% 50%',
     desc: 'Four brands, one job: stop people walking or scrolling past.',
     cta: ['See the banners', '#banners'],
     marquee: ['Red Bull', 'Holden', 'WAU', 'Penrite'],
