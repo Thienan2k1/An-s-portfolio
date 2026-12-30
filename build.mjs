@@ -230,6 +230,8 @@ const block = (b) => {
     case 'video': return media(b[1], b[2], b[3], 'video');
     case 'book': return media(b[1], b[2], b[3], 'book');
     case 'strip': return `<div class="strip" tabindex="0" role="region" aria-label="${esc(b[2])}s" data-drag>${b[1].map((f, i) => `<figure>${img(f, `${b[2]} ${i + 1}`)}<figcaption>#${i + 1}</figcaption></figure>`).join('')}</div>`;
+    // Starts a new section in another skin, for work that needs a different mood.
+    case 'skin': return `</section>\n<section class="story skin-${b[1]}" data-skin>`;
     case 'link': return `<p class="center">${btn(b[2], b[1])}</p>`;
     default: throw new Error(`Unknown block type: ${b[0]}`);
   }
@@ -249,7 +251,7 @@ const project = (slug, p) => {
 <p class="project-desc">${esc(p.desc)}</p>
 ${cta ? btn('#watch', cta[3], 'project-cta') : p.cta ? btn(p.cta[1], p.cta[0], 'project-cta') : ''}
 </section>
-<section class="story skin-${against(p.skin, 'haze', 'violet')}" data-skin>
+<section class="story skin-${p.story || against(p.skin, 'haze', 'violet')}" data-skin>
 ${facts.length ? `<dl class="facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt>${[].concat(v).map((x) => `<dd>${esc(x)}</dd>`).join('')}</div>`).join('')}</dl>` : ''}
 ${p.blocks.map((b) => (b === cta ? `<div id="watch">${block(b)}</div>` : block(b))).join('\n')}
 </section>
@@ -262,7 +264,7 @@ ${title(['More', ['projects']])}
 };
 
 const brand = () => `
-<section class="field-hero skin-${BRAND.skin}" data-skin>
+<section class="field-hero brand-hero skin-${BRAND.skin}" data-skin>
 ${title(['The', ['Creative Assets']], 'h1', 'long')}
 <div class="field-art" aria-hidden="true">${logo('', { eye: true })}</div>
 </section>

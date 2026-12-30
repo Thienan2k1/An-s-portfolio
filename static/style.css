@@ -229,6 +229,8 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
 .field-art{position:absolute;left:50%;top:50%;translate:-50% -46%;z-index:2;height:min(84vh,84vw);width:max-content}
 .field-art img,.field-art .cham{height:100%;width:auto;max-width:none}
 .field-hero:has(.field-art) .title{align-self:stretch;justify-content:space-between;width:100%}
+/* The chameleon is the subject here, so nothing covers it */
+@media (min-width:821px){.brand-hero .title.long{font-size:min(7.4vw,24vh);align-self:center!important;justify-content:center!important}.brand-hero .title>*{font-size:1em;margin:0;align-self:flex-start!important}.brand-hero .field-art{left:auto;right:6vw;translate:0 -47%;height:min(74vh,36vw)}}
 .works{overflow-x:clip;padding:clamp(110px,13vw,200px) var(--pad);display:grid;gap:clamp(110px,14vw,230px)}
 .work{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(28px,7vw,120px);align-items:center;max-width:1400px;margin:0 auto;width:100%}
 .work:nth-child(even) .card{order:2}
@@ -249,7 +251,7 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
 .project-hero.split>:not(.byline){position:relative;inset:auto;max-width:32em;justify-self:start;margin:0}
 .project-hero.split .title{padding:0;font-size:min(7.6vw,17vh);align-items:flex-start;text-align:left;max-width:none}
 .project-hero.project-hero.project-hero :is(.project-kind,.project-desc){isolation:auto;z-index:auto}.project-hero{isolation:isolate}
-@media (min-width:821px){.field-hero .field-art:has(.cham){left:56%;height:min(84vh,44vw)}}
+
 .project-hero.split .project-art{grid-area:1/2/5/3;place-self:center;translate:none;rotate:4deg;height:auto;width:100%;max-width:none}
 .project-hero.split .project-art img{width:100%;height:auto;max-height:74vh;border-radius:28px;object-fit:cover}
 .project-art{position:relative;flex:1;min-height:0;margin:1.5vh 0 -4vh;display:grid;grid-template-rows:100%;place-items:end center;width:max-content}
@@ -301,7 +303,7 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
 .footer li{padding:5px 0}.footer li a{text-decoration:none}.footer li a:hover{text-decoration:underline;text-underline-offset:5px}
 .btn.mail{font:400 clamp(1.35rem,3.4vw,3.2rem)/1.2 Anton,Impact,sans-serif;text-transform:uppercase;padding:.45em 1em .5em;letter-spacing:.01em;}
 .btn.mail:hover{background:var(--pale);color:var(--ink)}
-.footer-cham{position:absolute!important;z-index:0!important;left:-2vw;bottom:-7vw;width:min(27vw,430px)}
+.footer-cham{position:absolute!important;z-index:0!important;left:2.5vw;bottom:32px;width:min(22vw,380px)}
 .copy{font-size:.85rem;opacity:.8}
 
 @media (max-width:820px){
@@ -318,11 +320,12 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
   .about-hero .title{height:auto;flex-direction:column;padding:104px 0 0;font-size:28vw}.about-art{left:50%;top:auto;bottom:104px;translate:-50% 0;height:min(37%,80vw)}
   .about-note{bottom:18px;font-size:.9rem;padding:8px 12px;border-radius:10px;background:var(--pale);max-width:45vw}
   .field-hero .title,.field-hero .line{font-size:21vw}.field-hero .title.long .label{font-size:15vw}.field-hero .line{margin-left:0}.field-art{height:auto;width:74vw}.field-art img,.field-art .cham{width:100%;height:auto;max-height:62vh;object-fit:contain}
+  .brand-hero .title{align-self:end!important;justify-content:flex-end!important}.brand-hero .field-art{top:84px;translate:-50% 0;width:auto;height:min(36svh,66vw)}.brand-hero .field-art .cham{height:100%;width:auto}
   .project-hero{height:auto;min-height:100svh;display:flex;flex-direction:column;align-items:center;gap:14px;padding:84px var(--pad) 40px}
   .project-hero.split{display:flex;justify-content:flex-start;row-gap:14px;padding:84px var(--pad) 40px}.project-hero .project-desc{order:2}.project-hero.split>:not(.byline){justify-self:auto;text-align:center}
   .project-hero .title,.project-hero.long .title,.project-hero.split .title{padding:0;font-size:13.4vw;align-items:center;text-align:center}
   .project-art{flex:none;height:min(38svh,82vw);margin:-4px 0 0}
-  .project-hero.split .project-art{margin:12px 0;width:80vw}.project-hero.split .project-art img{max-height:min(33svh,70vw);width:auto;max-width:100%}
+  .project-hero.split .project-art{margin:12px 0;width:80vw}.project-hero.split .project-art img{max-height:min(30.4svh,70vw);width:auto;max-width:100%}
   .adapt-cham{max-width:74vw}
   .project-art .cut-sofa,.project-art .cut-shoe,.project-art .cut-bunker{width:76vw;margin:0}
   .project-art:has(.cut-sofa),.project-art:has(.cut-shoe),.project-art:has(.cut-bunker){height:auto;margin:10px 0}

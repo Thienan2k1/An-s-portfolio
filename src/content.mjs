@@ -91,11 +91,12 @@ export const PROJECTS = {
       ['book', 'https://online.fliphtml5.com/cfbdi/deyf/', 'concept-north-face', 'Open the concept book'],
       ['h', 'The final outcome'],
       ['img', 'concept-north-face', "The North Face, print ad. Don't just wear the shoes. Wear the view.", 'The North Face print ad: a shoe drawn as the Saigon skyline'],
+      ['skin', 'cream'], // Women's Aid is about abuse: calm colours, no lines
       ['img', 'concept-womens-aid', 'Women\'s Aid, print ad.', "Women's Aid print ad: Home is not always haven"],
     ],
   },
   'womens-aid': {
-    title: "Women's Aid Campaign", role: 'Designer', kind: 'Creative Advertising (school project) - Digital Postcard Campaign - The Ocean Team', skin: 'sky', cover: 'womens-aid-1', cut: 'cut-lego',
+    title: "Women's Aid Campaign", role: 'Designer', kind: 'Creative Advertising (school project) - Digital Postcard Campaign - The Ocean Team', skin: 'sky', story: 'cream', cover: 'womens-aid-1', cut: 'cut-lego',
     desc: 'Children copy what they see. This campaign asks people to act before violence starts to look normal.',
     facts: [['Big idea', "'Don't let children normalise domestic violence'"], ['My design tasks', '6 carousel ads for Facebook and 1 bumper ad for YouTube'], ['Lecturer', 'Soumik Parida']],
     team: ['Hua Huynh Thy', 'Bui Vu Thien An', 'Le Vo Huong Huyen', 'Vu Phuong Nhung'],
