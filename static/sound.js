@@ -107,7 +107,7 @@
     if (!on || films.size || !stones || ctx.currentTime - last < 0.12) return;
     last = ctx.currentTime; slab = (slab + 1 + Math.floor(Math.random() * 5)) % 6; // never the same one twice in a row
     const s = ctx.createBufferSource(), g = ctx.createGain();
-    s.buffer = stones; g.gain.value = 0.27; s.connect(g).connect(ctx.destination);
+    s.buffer = stones; g.gain.value = 0.42; s.connect(g).connect(ctx.destination);
     s.start(0, slab * 2 + 0.045, 1.9); // one slab every two seconds in the file
   });
 
