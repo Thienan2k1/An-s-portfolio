@@ -277,11 +277,23 @@ export const BRAND = {
     ['A', "A is for An, and the chameleon's head."],
     ['B', 'B is for Bui, and the body that follows.'],
   ],
-  pattern: "Since this type of animal's lifestyle involves shifting skin color and patterns, I produce the trippy patterns for the Chameleon, which also demonstrates my adaptability.",
-  note: 'The slides below show my personal branding from 2023, in its original colors.',
-  slides: [
-    ['brand-1', 'Personal branding'], ['brand-2', 'About me and concept'], ['brand-3', 'Color palette and font'],
-    ['brand-4', 'Logo structure'], ['brand-5', 'Pattern assets'], 
-    ['brand-8', 'Business card'], ['brand-11', 'Website'],
+  // The brand book. The slides are drawn by brand() in build.mjs; the colours are the ones in static/style.css.
+  lead: 'The identity behind this portfolio.',
+  book: {
+    idea: ['New brief, new skin', 'A chameleon adapts to wherever it lands, and so do I.'],
+    logo: ['A + B = chameleon', ['A is for An, and the head.', 'B is for Bui, and the body.', 'Both are drawn from circles.']],
+    moods: ['Two moods', ['Soft whispers.', 'Loud shouts.']],
+    skins: ['Pick a skin', 'Same lizard, different mood.'],
+    voices: ['Two voices', [['Anton', 'Anton shouts.'], ['Lexend', 'Lexend explains.']]],
+    stripes: ['The stripes', "The chameleon's skin, unrolled."],
+    wild: ['Out in the wild', 'Mockups'],
+  },
+  soft: [['Blush', '#FFDDEB'], ['Haze', '#DDE2FF'], ['Sky', '#D9ECF5'], ['Cream', '#FBE3CC'], ['Lilac', '#F0D3E8']],
+  loud: [['Violet', '#4A1590'], ['Cobalt', '#2418A8'], ['Orange', '#FF8A3D'], ['Pink', '#FF5FA8'], ['Amber', '#FFC23D'], ['Cyan', '#5FE0F0']],
+  // [background, turn of the hues]
+  skins: [['cream', 0], ['violet', 80], ['sky', 240], ['violet', 320], ['violet', 0], ['haze', 80], ['violet', 160], ['blush', 320]],
+  mockups: [
+    ['mock-web', 'This website on a laptop and a phone'], ['mock-cards', 'Business card, front and back'],
+    ['mock-poster', 'Poster: New brief, new skin'], ['mock-stickers', "Sticker sheet with the chameleon's colour sets"],
   ],
 };

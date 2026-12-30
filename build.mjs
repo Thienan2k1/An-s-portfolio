@@ -282,14 +282,41 @@ ${title(['More', ['projects']])}
 </section>`;
 };
 
-const brand = () => `
+// The stripes as one wide ribbon, whole from edge to edge.
+const unrolled = () => {
+  const colours = ['#FF8A3D', '#FF5FA8', '#FFC23D', '#5FE0F0', '#C8F04A', '#FF5FA8', '#FF8A3D', '#5FE0F0', '#FFC23D'];
+  const d = (i) => Array.from({ length: 81 }, (_, j) => {
+    const x = j * 20, t = (x / 1600) * Math.PI * 2;
+    return `${j ? 'L' : 'M'}${x} ${(300 + 52 * Math.sin(t * 1.5 + 0.4) + 18 * Math.sin(t * 2.5 + 1) + (i - 4) * (24 + 9 * Math.sin(t * 2 + 1.7))).toFixed(1)}`;
+  }).join('');
+  return `<svg class="unrolled" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">${colours.map((c, i) => `<path d="${d(i)}" stroke="${c}" stroke-width="30" opacity=".13"/>`).join('')}${colours.map((c, i) => `<path d="${d(i)}" stroke="${c}" stroke-width="${[9, 14, 8, 12, 9, 13, 8, 12, 10][i]}"/>`).join('')}</svg>`;
+};
+// The circles An built the logo on, fitted to the curves of the chameleon as it is drawn today.
+const guides = `<g class="guides" fill="none"><path d="M567 100V1000M100 572H1034"/><circle cx="567" cy="572" r="400"/><circle cx="567" cy="572" r="308"/><g class="hot"><circle cx="681" cy="429" r="138"/><circle cx="667" cy="699" r="142"/><circle cx="438" cy="706" r="134"/><circle cx="372" cy="711" r="68"/><circle cx="404" cy="709" r="36"/></g></g>`;
+const brand = () => {
+  const B = BRAND.book, n = Object.keys(B).length;
+  const head = (i, [t]) => `<span class="room-n">${i}<i>/${n}</i></span><h2>${esc(t)}</h2>`;
+  const swatches = (list) => `<ul class="swatches">${list.map(([name, hex]) => `<li style="background:${hex};color:var(--${LOUD.has(name.toLowerCase()) ? 'pale' : 'ink'})"><b>${name}</b><span>${hex}</span></li>`).join('')}</ul>`;
+  return `
 <section class="field-hero brand-hero skin-${BRAND.skin}" data-skin>
-${title(['The', ['Creative Assets']], 'h1', 'long')}
+<div class="brand-name">${title(['The', ['Creative Assets']], 'h1', 'long')}<p>${esc(BRAND.lead)}</p></div>
 <div class="field-art" aria-hidden="true">${logo('', { eye: true })}</div>
 </section>
-<section class="fill skin-violet" data-skin><p class="fill-text" data-fill>${words(BRAND.pattern)}</p></section>
-<section class="story skin-haze" data-skin><p class="copytext">${esc(BRAND.note)}</p>${BRAND.slides.map(([f, alt]) => block(['img', f, alt, alt])).join('\n')}
+<section class="slide s-idea skin-violet" data-skin><div class="slide-head">${head(1, B.idea)}<p>${esc(B.idea[1])}</p></div>
+<button class="hero-cham" type="button" aria-label="Change the chameleon's colours">${logo('', { eye: true })}</button></section>
+<section class="slide s-logo skin-sky" data-skin><div class="slide-head">${head(2, B.logo)}</div>
+<div class="sum"><figure>${logo('', { parts: ['head', 'eye'] })}<figcaption>${esc(B.logo[1][0])}</figcaption></figure><b aria-hidden="true">+</b><figure>${logo('', { parts: ['body'] })}<figcaption>${esc(B.logo[1][1])}</figcaption></figure><b aria-hidden="true">=</b><figure class="whole">${logo('', { eye: true }).replace(/viewBox="[^"]+"/, 'viewBox="90 90 954 920"').replace(/<g class="set-soft">/, `${guides}$&`)}<figcaption>${esc(B.logo[1][2])}</figcaption></figure></div></section>
+<section class="moods"><div class="mood skin-haze" data-skin><div class="slide-head">${head(3, B.moods)}<p>${esc(B.moods[1][0])}</p></div>${swatches(BRAND.soft)}</div>
+<div class="mood skin-ink" data-skin><div class="slide-head"><p>${esc(B.moods[1][1])}</p></div>${swatches(BRAND.loud)}</div></section>
+<section class="slide s-skins skin-cobalt" data-skin><div class="slide-head">${head(4, B.skins)}<p>${esc(B.skins[1])}</p></div>
+<ul class="skins">${BRAND.skins.map(([skin, hue]) => `<li class="skin-${skin}" style="--hue:${hue}deg">${logo()}</li>`).join('')}</ul></section>
+<section class="slide s-voices skin-cream" data-skin><div class="slide-head">${head(5, B.voices)}</div>
+<div class="voices">${B.voices[1].map(([f, line]) => `<div class="voice ${f.toLowerCase()}"><b aria-hidden="true">Aa</b><p>${esc(line)}</p><span>ABCDEFGHIJKLM<br>NOPQRSTUVWXYZ<br>0123456789</span></div>`).join('')}</div></section>
+<section class="slide s-stripes skin-violet" data-skin><div class="slide-head">${head(6, B.stripes)}<p>${esc(B.stripes[1])}</p></div>${unrolled()}</section>
+<section class="slide s-wild skin-blush" data-skin><div class="slide-head">${head(7, B.wild)}<p>${esc(B.wild[1])}</p></div>
+<div class="mocks">${BRAND.mockups.map(([f, alt]) => img(f, alt)).join('')}</div>
 <p class="center">${btn('index.html', 'Back to Home Page')}</p></section>`;
+};
 
 mkdirSync('dist', { recursive: true });
 writeFileSync('dist/lines.svg', lines());
