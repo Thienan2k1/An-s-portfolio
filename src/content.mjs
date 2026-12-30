@@ -309,3 +309,12 @@ export const CHAT = {
   ideas: ['Who is An?', 'What has An won?', 'Dự án nào nổi bật nhất?'],
   note: "Answers come from Google's Gemini AI and can be wrong. Questions are saved and shared with Google, so leave out private details.",
 };
+
+// The message form at the bottom of every page. {email} becomes the address above.
+export const NOTE = {
+  name: 'Your name', email: 'Your email', message: 'Your message', send: 'Send to An',
+  sent: 'Thank you! Your message is on its way to An.',
+  busy: 'That is a lot of messages. Please try again later, or email {email}.',
+  wrong: 'Please check your email address and try again.',
+  failed: "Your message didn't go through. Please try again, or email {email}.",
+};
