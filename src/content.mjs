@@ -68,7 +68,7 @@ export const FIELDS = [
     projects: ['central-perk', 'post-apocalyptic', 'rozy-walks'],
   },
   {
-    slug: 'experimental', short: 'Visuals', title: 'Live', tag: 'and loud', line: 'Ideas that misbehave', skin: 'cobalt', pic: 'glitch-cover',
+    slug: 'experimental', short: 'VJ', title: 'Live', tag: 'and loud', line: 'Ideas that misbehave', skin: 'cobalt', pic: 'glitch-cover',
     projects: ['glitch-vj', 'mushroom-mapping', 'rabbit-vj', 'space-love-story'],
   },
 ];
