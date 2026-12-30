@@ -77,7 +77,7 @@ main:focus{outline:none}
   .room .best .card:nth-child(n+4) .card-text{padding-block:10px 12px;min-height:0}.best .made{margin-top:.3em}
   /* As a smaller card the winner shows one frame with the whole hand, and its plaque beside it */
   .best .won:not(:first-child) .frames{grid-template:1fr/1fr;inset:0 32% 0 0}.best .won:not(:first-child) .frames img{grid-column:1;object-position:50% 60%}.best .won:not(:first-child) .frames img+img,.best .won:not(:first-child) small{display:none!important}
-  .best .won:not(:first-child) .card-award{right:6%}.best .won:not(:first-child) .medal{margin:0 0 .5em;max-width:none;font-size:clamp(10.5px,.8vw,.9rem);white-space:nowrap;padding-inline:.7em}
+  .best .won:not(:first-child) .card-award{right:6%}.best .won:not(:first-child) .medal{margin:0 0 .5em;max-width:100%;font-size:clamp(10.5px,.8vw,.9rem);text-wrap:balance;padding-inline:.7em}
   .best .won:not(:first-child) .card-text{padding-inline:18px 12px}
   .best .paired .card-photo:first-child{flex:0 0 auto;width:auto;aspect-ratio:1.52}.best .paired .card-pair{object-fit:contain;padding:6px 10px 6px 0}
   .room .best .card:nth-child(-n+3) .card-text small{display:block;font-size:.9rem;font-weight:500}
@@ -265,3 +265,4 @@ figcaption{margin-top:12px;font-size:1rem;line-height:1.4}
 /* After the first screen the round buttons slip into the margin, so nothing sits on the words */
 .chat{transition:left .35s var(--ease)}.sound{transition:translate .35s var(--ease),scale .3s var(--ease),right .35s var(--ease)}
 @media (min-width:1100px){.chat.small:not(.on){left:4px}.chat.small .chat-open{min-height:46px;padding:3px}body:has(.chat.small:not(.on)) .sound{right:4px;width:46px;height:46px}}
+@media (min-width:821px) and (max-width:1700px){.best .won:not(:first-child) .medal{max-width:min(100%,18.4em)}}
