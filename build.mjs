@@ -1,7 +1,7 @@
 // Builds the static site into dist/. No dependencies: `npm run build`.
 import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { PERSON as P, FIELDS, FEATURED, PROJECTS, BRAND, AWARD, CV, CHAT, NOTE } from './src/content.mjs';
+import { PERSON as P, FIELDS, WALK, NEEDS, HOME, GLANCE, PROJECTS, BRAND, AWARD, CV, CHAT, NOTE } from './src/content.mjs';
 
 // Change this if the site moves to its own domain.
 const SITE = 'https://white-glacier-0aed41510.3.azurestaticapps.net';
@@ -38,22 +38,23 @@ const LOUD = new Set(['violet', 'cobalt', 'ink']);
 const against = (skin, soft, loud) => (LOUD.has(skin) ? soft : loud);
 
 // The signature: flowing, warped bands that carry one section's colour into the next. Drawn twice as wide as the screen so it can drift without a seam.
-const waves = (end, cls = '') => {
-  const W = 1200, H = 240, n = 9, colours = ['#FF8A3D', '#4A1590', '#FF5FA8', '#2418A8', '#FFC23D', '#4A1590', '#5FE0F0', '#2418A8'];
+// The hot ones follow the visitor's skin (--l1 to --l4 in static/style.css).
+const waves = (end, cls = '', step = 20) => {
+  const W = 1200, H = 240, n = 9, colours = ['var(--l1)', '#4A1590', 'var(--l2)', '#2418A8', 'var(--l3)', '#4A1590', 'var(--l4)', '#2418A8'];
   const y = (i, x) => {
     const t = (x / W) * Math.PI * 2, k = i / (n - 1);
     return 34 + 196 * k ** 1.25 + (1 - k * 0.72) * (17 * Math.sin(t * 2 + i * 0.5) + 13 * Math.sin(t * 3 - i * 0.75 + 1)) - (1 - k) * 12 * Math.cos(t);
   };
-  const edge = (i) => Array.from({ length: 121 }, (_, j) => `${j ? 'L' : 'M'}${j * 20} ${y(i, j * 20).toFixed(1)}`).join('');
-  return `<svg class="waves ${cls}" viewBox="0 0 ${W * 2} ${H}" preserveAspectRatio="none" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<path fill="${i === n - 1 ? end : colours[i % colours.length]}" d="${edge(i)}V${H + 2}H0Z"/>`).join('')}</svg>`;
+  const edge = (i) => Array.from({ length: 2400 / step + 1 }, (_, j) => `${j ? 'L' : 'M'}${j * step} ${y(i, j * step).toFixed(1)}`).join('');
+  return `<svg class="waves ${cls}" viewBox="0 0 ${W * 2} ${H}" preserveAspectRatio="none" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<path style="fill:${i === n - 1 ? end : colours[i % colours.length]}" d="${edge(i)}V${H + 2}H0Z"/>`).join('')}</svg>`;
 };
 
 // Hot flowing lines behind the loud sections. The tile repeats without a seam in both directions.
-const lines = () => {
-  const W = 1600, H = 1000, colours = ['#FF8A3D', '#FF5FA8', '#FFC23D', '#5FE0F0', '#FF5FA8'];
+const lines = ([a, b, c3, d4, green] = ['#FF8A3D', '#FF5FA8', '#FFC23D', '#5FE0F0', '#C8F04A']) => {
+  const W = 1600, H = 1000, colours = [a, b, c3, d4, b];
   const paths = [];
   [110, 445, 780].forEach((base, c) => colours.forEach((_, i) => {
-    const colour = c === 1 && i === 2 ? '#C8F04A' : colours[(i + c * 2) % 5];
+    const colour = c === 1 && i === 2 ? green : colours[(i + c * 2) % 5];
     const y = (x) => {
       const t = (x / W) * Math.PI * 2;
       return base + 78 * Math.sin(t + c * 2.1) + 34 * Math.sin(2 * t + c * 1.3 + 0.6) + (i - 2) * (27 + 17 * Math.sin(t * 2 + c * 1.7));
@@ -76,12 +77,14 @@ const CARD_SKINS = { soft: ['blush', 'sky', 'cream', 'lilac', 'haze', 'sky'], lo
 
 // A project's description. A slogan that opens it stands on its own line and only breaks between sentences.
 const intro = ({ desc, slogan }) => (slogan ? `${slogan.match(/[^.]+\./g).map((s) => `<span class="say">${esc(s.trim())}</span>`).join(' ')}<br>${esc(desc.slice(slogan.length).trim())}` : esc(desc));
-const card = (slug, skin) => {
+// What kind of work it is, said on every card and at the top of every project
+const made = (p, tag = 'span') => `<${tag} class="made">${esc(p.made)}</${tag}>`;
+const card = (slug, skin, eager = false) => {
   const p = PROJECTS[slug];
-  return `<a class="card skin-${skin}${p.award ? ' won' : ''}" href="${slug}.html">
+  return `<a class="card skin-${skin}${p.award ? ' won' : ''}${p.low ? ' low' : ''}" href="${slug}.html" data-slug="${slug}"${p.camo ? ` data-camo="${p.camo}"` : ''}>
 <span class="card-face"></span>
-<span class="card-pic"${p.whole ? ` style="--whole:contain;background:${p.whole}"` : ''}>${p.frames ? `<span class="frames">${p.frames.map((f) => img(f, '')).join('')}</span>` : img(p.cover, '', { cls: 'card-photo', focus: p.focus })}${p.wide ? img(p.wide, '', { cls: 'card-photo card-wide' }) : ''}${p.award ? img(p.award, p.badge, { cls: 'card-award' }) : ''}</span>
-<span class="card-text">${p.badge ? `<span class="medal">${esc(p.badge)}</span>` : ''}<strong>${esc(p.title)}</strong><small>${esc(p.role)}</small></span></a>`;
+<span class="card-pic"${p.whole ? ` style="--whole:contain;background:${p.whole}"` : ''}>${p.frames ? `<span class="frames">${p.frames.map((f) => img(f, '')).join('')}</span>` : img(p.cover, '', { cls: 'card-photo', focus: p.focus })}${p.award ? img(p.award, p.badge, { cls: 'card-award' }) : ''}</span>
+<span class="card-text">${p.badge ? `<span class="medal">${esc(p.badge)}</span>` : ''}<strong>${esc(p.title)}</strong><small>${esc(p.role)}</small>${made(p)}</span></a>`;
 };
 
 const MENU = [
@@ -104,7 +107,7 @@ const menuOf = (file) => {
 };
 
 // The jungle, bottom right. It stays hidden until static/sound.js has loaded. A page about violence at home stays silent.
-const soundOf = (file) => (file === 'womens-aid.html' ? '' : `<button class="sound" type="button" data-src="sound/habitat.mp3" data-stones="sound/stones.mp3" aria-label="Sound off" aria-pressed="false" hidden><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12.5h5l7-6v19l-7-6H5z" fill="currentColor" stroke="none"/><g class="waves-on"><path d="M20.500 12.500a5 5 0 0 1 0 7"/><path d="M23.800 9.300a9.500 9.500 0 0 1 0 13.400"/></g><path class="cross" d="M21.500 12.500l7 7m0-7l-7 7"/></svg></button>`);
+const soundOf = (file) => (file === 'womens-aid.html' ? '' : `<button class="sound" type="button" data-src="sound/habitat.mp3" data-stones="sound/stones.mp3" aria-label="Jungle sound" aria-pressed="false" hidden><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12.5h5l7-6v19l-7-6H5z" fill="currentColor" stroke="none"/><g class="waves-on"><path d="M20.500 12.500a5 5 0 0 1 0 7"/><path d="M23.800 9.300a9.500 9.500 0 0 1 0 13.400"/></g><path class="cross" d="M21.500 12.500l7 7m0-7l-7 7"/></svg></button>`);
 
 // Its hint takes turns with the chameleon's. Beside the button where there is room, or else in the line under the chameleon.
 const soundLine = '<p class="hint sound-hint" aria-hidden="true"><span class="hint-touch">Tap the speaker, hear my jungle.</span><span class="hint-mouse">Click the speaker, hear my jungle.</span><span class="hint-done">Welcome to the jungle.</span></p>';
@@ -112,7 +115,7 @@ const soundHint = '<p class="hint sound-hint beside" aria-hidden="true"><span>Cl
 
 // The chat stays hidden until static/chat.js has loaded: it cannot work without scripts.
 const chat = `<div class="chat" data-email="${P.email}" hidden>
-<button class="chat-open" type="button" aria-expanded="false" aria-controls="chat"><img src="icon.png" alt="" width="40" height="40">${esc(CHAT.button)}</button>
+<button class="chat-open" type="button" aria-expanded="false" aria-controls="chat"><img src="icon.png" alt="" width="40" height="40"><span>${esc(CHAT.button)}</span></button>
 <section class="chat-box skin-haze" id="chat" role="dialog" aria-label="${esc(CHAT.title)}" hidden>
 <header><h2>${esc(CHAT.title)}</h2><button class="chat-close" type="button" aria-label="Close the chat"></button></header>
 <div class="chat-log" role="log" tabindex="0" aria-label="Messages" data-lenis-prevent><p class="bot">${esc(CHAT.hello)}</p>
@@ -123,19 +126,26 @@ const chat = `<div class="chat" data-email="${P.email}" hidden>
 
 // The message form in the footer. It stays hidden until static/contact.js has loaded: it cannot work without scripts.
 const said = (k) => esc(NOTE[k].replace('{email}', P.email));
-const note = `<form class="note skin-haze" aria-label="Write to An" data-sent="${said('sent')}" data-busy="${said('busy')}" data-wrong="${said('wrong')}" data-failed="${said('failed')}" hidden>
+const note = (needs) => `<form class="note skin-haze" id="write" aria-label="Write to An" data-unfinished="${said('unfinished')}"${needs ? ` data-first="${esc(JSON.stringify(Object.fromEntries(Object.entries(NEEDS).map(([k, x]) => [k, x.first]))))}"` : ''} data-sent="${said('sent')}" data-busy="${said('busy')}" data-wrong="${said('wrong')}" data-failed="${said('failed')}" hidden>
+<p class="note-why"><span class="why-any">${esc(NOTE.why)}</span>${needs ? `<span class="why-designer">${esc(NOTE.whyDesigner)}</span>` : ''}</p>
 <label>${esc(NOTE.name)}<input name="name" maxlength="100" autocomplete="name" required></label>
 <label>${esc(NOTE.email)}<input name="email" type="email" maxlength="200" autocomplete="email" required></label>
-<label class="note-wide">${esc(NOTE.message)}<textarea name="message" maxlength="3000" rows="5" required data-lenis-prevent></textarea></label>
+<label class="note-wide">${esc(NOTE.message)}<textarea name="message" maxlength="3000" rows="5" required aria-describedby="note-help" data-lenis-prevent></textarea></label>
+<p class="note-help" id="note-help"><span class="why-any">${esc(NOTE.help)}</span>${needs ? `<span class="why-designer">${esc(NOTE.helpDesigner)}</span>` : ''}</p>
 <div class="note-extra" aria-hidden="true"><input name="extra" tabindex="-1" autocomplete="off"></div>
 <div class="note-end"><button class="btn" type="submit">${esc(NOTE.send)}</button><p class="note-said" role="status"></p></div>
 </form>`;
 
 const BYLINE = `<a class="byline" href="about.html"><strong>${esc(P.name)}</strong>${esc(P.role)}</a>`; // on wide screens it sits in the bar, on phones in the page
+// The visitor's skin is set before the first paint. The page about violence at home keeps its own calm colours.
+const NEED = Object.keys(NEEDS).join('|');
+const early = (calm) => `<script>document.documentElement.classList.add('js')${calm ? '' : `;try{const d=document.documentElement,h=/^#need-(${NEED})$/.exec(location.hash),n=h?h[1]:sessionStorage.need;if(/^(${NEED})$/.test(n))d.dataset.need=n}catch{}`}</script>`;
 const page = ({ file, name, desc, skin, body }) => {
+  const calm = file === 'womens-aid.html';
   const here = menuOf(file), art = Math.max(here, 0);
+  const camo = PROJECTS[file.replace('.html', '')]?.camo?.split(' '); // a project's page wears the colours of the project
   const html = `<!doctype html>
-<html lang="en">
+<html lang="en"${camo ? ` style="${camo.map((c, i) => `--l${i + 1}:${c}`).join(';')};--lines:url(lines-${file.replace('.html', '.svg')})"` : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -154,15 +164,16 @@ const page = ({ file, name, desc, skin, body }) => {
 <link rel="preload" href="logo/head-loud.webp" as="image">
 <link rel="preload" href="logo/body-loud.webp" as="image">
 <link rel="preload" href="fonts/lexend-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+${early(calm)}
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="pages.css">
 <link rel="stylesheet" href="chat.css">
 <link rel="stylesheet" href="sound.css">
 <link rel="stylesheet" href="contact.css">
-<script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="skin-${skin}${file === 'index.html' ? ' home' : ''}">
 <a class="skip" href="#main">Skip to content</a>
-<div class="curtain skin-violet" aria-hidden="true">${logo('', { eye: true })}</div>
+<div class="curtain" aria-hidden="true"><div class="sheet skin-violet">${waves('#4A1590', 'lead', 40)}${logo('', { eye: true })}${waves('#4A1590', 'trail', 40)}</div></div>
 <header class="nav">
 <a class="nav-logo" href="index.html" aria-label="An Bui, home">${logo()}</a>
 ${PROJECTS[file.replace('.html', '')] ? BYLINE : ''}
@@ -173,17 +184,17 @@ ${PROJECTS[file.replace('.html', '')] ? BYLINE : ''}
 <nav class="menu-list skin-haze"><ul>${MENU.map(([h, t], i) => `<li><a href="${h}" data-i="${i}"${i === here ? ` aria-current="${h === file ? 'page' : 'true'}"` : ''}>${esc(t)}</a></li>`).join('')}</ul></nav>
 <div class="menu-art" aria-hidden="true">${MENU.map(([, , cut, s], i) => `<div class="skin-${s}${i === art ? ' on' : ''}" data-i="${i}">${cut ? img(cut) : logo('', { eye: true })}</div>`).join('')}</div>
 </div>
-<main id="main">
+<main id="main" tabindex="-1">
 ${body}
 </main>
 <div class="to-footer" aria-hidden="true">${waves('#3A1585')}</div>
-<footer class="footer skin-ink" id="contact" data-skin>
+<footer class="footer skin-ink" id="contact" data-skin${calm ? '' : ' data-living'}>
 ${file === 'index.html' ? `${title(['Art is my', ['first language.']])}<p class="lede">${esc(P.bio)}</p>${btn('about.html', 'About An', 'round')}` : title(['Any new', ['challenge?']])}
-${note}
+${note(!calm)}
 <a class="btn mail" href="mailto:${P.email}">${P.email}</a>
 <div class="socials">${btn(P.behance, 'Behance', 'round')}${btn(P.linkedin, 'LinkedIn', 'round')}</div>
 <div class="footer-grid">
-<ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="index.html#work">All projects</a></li></ul>
+<ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="index.html#rooms">All projects</a></li></ul>
 <ul><li><a href="tel:${P.phone.replace(/ /g, '')}">${P.phone}</a></li><li>${esc(P.place)}</li></ul>
 </div>
 ${logo('footer-cham', { eye: true })}
@@ -194,6 +205,7 @@ ${soundOf(file)}${file === 'index.html' ? soundHint : ''}
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/lenis.min.js" defer></script>
+<script src="lines.js" defer></script>
 <script src="contact.js" defer></script>
 <script src="app.js" defer></script>
 <script src="chat.js" defer></script>
@@ -215,25 +227,36 @@ const words = (s) => s.split(' ').map((w) => `<span class="w">${esc(w)}</span>`)
 const line = (cls, verb) => `<span class="hint-${cls}"><i>${verb} me, I change colour. <br>With sound on, I play stone chimes.</i><i>${verb} me, I change colour <br>and play stone chimes.</i></span>`;
 const hint = `<p class="hint" aria-hidden="true">${line('touch', 'Tap')}${line('mouse', 'Hover')}<span class="hint-done">Works on every chameleon here.</span></p>`;
 
+// The three needs, as links into the folder (the hero) or as switches that stay beside it (the folder)
+const NEEDLIST = Object.entries(NEEDS);
+const span = (s) => esc(s).replaceAll(' - ', `${NB}-${NB}`); // a stretch of time never breaks
+const glance = (cls = '', list = GLANCE) => `<dl class="glance ${cls}">${list.map((g) => `<div><dt>${esc(g.k)}</dt><dd>${span(cls === 'brief' ? g.short : g.v)}</dd></div>`).join('')}${cls === 'brief' ? '' : `<div><dt>Email</dt><dd><a href="mailto:${P.email}">${P.email}</a></dd></div><div><dt>Links</dt><dd><a href="${P.linkedin}" target="_blank" rel="noopener">LinkedIn</a> <a href="${P.behance}" target="_blank" rel="noopener">Behance</a></dd></div>`}</dl>`;
+// What the Ads room says to each need. Scripts show one answer at a time; without them all three are there to read.
+const answers = `<div class="answer" data-for="none"><p>${esc(HOME.start)}</p></div>
+${NEEDLIST.map(([k, n]) => `<div class="answer" id="need-${k}" data-for="${k}" tabindex="-1"><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p>${k === 'designer' ? glance('brief', GLANCE.filter((g) => g.short)) : ''}<ol class="picks">${n.picks.map((s) => `<li><a href="${s}.html">${esc(PROJECTS[s].title)}</a></li>`).join('')}</ol></div>`).join('\n')}`;
 const home = () => `
-<section class="hero skin-violet" data-skin>
+<section class="hero skin-violet" data-skin data-living>
 <button class="hero-cham" type="button" aria-label="Change the chameleon's colours">${logo('', { eye: true })}</button>
 <div class="hints">${hint}${soundLine}</div>
 ${title(["I'm An Bui", ['Creative Designer']], 'h1')}
-<p class="lede">${esc(P.motto)}</p>
-<div class="hero-links">${btn('#work', 'See my work')}<a class="award" href="${AWARD.project}.html">${esc(AWARD.text)}</a></div>
+<p class="lede">${esc(HOME.offer)}</p>
+<div class="ask" role="group" aria-labelledby="ask-q"><p class="ask-q" id="ask-q">${esc(HOME.ask)}</p>
+<ul class="needs">${NEEDLIST.map(([k, n]) => `<li><a class="btn need" href="#need-${k}" data-need-pick="${k}">${esc(n.ask)}</a></li>`).join('')}</ul></div>
+<div class="proofs"><a class="award" href="${AWARD.project}.html">${esc(AWARD.text)}</a><p class="names">${esc(HOME.names)}</p></div>
 </section>
 
 <section class="habitat skin-haze" id="work" data-skin>
 ${title(['Welcome to', ['my habitat']])}
-<p>${FIELDS.reduce((n, f) => n + f.projects.length, 0)} projects in ${FIELDS.length} rooms.</p>
+<p>${esc(P.motto)}</p>
 </section>
 
 <div class="rooms skin-haze" id="rooms" data-skin>
+<div class="switch" role="group" aria-label="${esc(HOME.ask)}" hidden><span aria-hidden="true">${esc(HOME.ask)}</span>${NEEDLIST.map(([k, n]) => `<button class="chip" type="button" data-need-pick="${k}" aria-pressed="false">${esc(n.ask)}</button>`).join('')}</div>
 ${tabs(FIELDS[0], (x) => `#room-${x.slug}`, FIELDS[0].skin)}
-<div class="folder">
+<p class="unseen" id="need-said" role="status"></p>
+<div class="folder" data-picks="${esc(JSON.stringify(Object.fromEntries(NEEDLIST.map(([k, n]) => [k, n.picks]))))}" data-stamps="${esc(JSON.stringify(HOME.stamps))}">
 ${FIELDS.map((f, i) => `<section class="room room-body skin-${f.skin}${i ? '' : ' open'}" id="room-${f.slug}" aria-label="${esc(f.short)}">
-<div class="room-head"><span class="room-n">${i + 1}<i>/${FIELDS.length}</i></span><h2>${esc(f.short)}</h2><p>${esc(f.line)}</p>${btn(`${f.slug}.html`, `See all ${f.projects.length}`)}</div>
+<div class="room-head${i ? '' : ' asks'}"><span class="room-n">${i + 1}<i>/${FIELDS.length}</i></span><h2>${esc(f.short)}</h2><p class="room-line">${esc(f.line)}</p>${i ? '' : answers}<div class="room-go">${btn(`${f.slug}.html`, `See all ${f.projects.length}`)}${i ? '' : `<a class="btn ghost for-designer" href="about.html">${esc(HOME.more)}</a><button class="clear" type="button">${esc(HOME.clear)}</button>`}</div></div>
 <div class="room-cards n${f.projects.length}${f.top ? ' best' : ''}" tabindex="0" role="region" aria-label="${esc(f.short)} projects" data-drag>${f.projects.map((s, n) => card(s, against(f.skin, CARD_SKINS.soft[n], CARD_SKINS.loud[n]))).join('\n')}</div>
 </section>`).join('\n')}
 </div></div>`;
@@ -246,49 +269,45 @@ const cvAward = () => {
 ${btn(`${AWARD.project}.html`, 'See the campaign')}</div></article>`;
 };
 
+const timeline = ([group, items]) => `<div class="cv-group"><h2>${esc(group)}</h2><ol class="cv-line">${items.map((t) => `<li><h3>${esc(t.what)}</h3><div>${t.roles.map(([r, when]) => `<p class="cv-role">${esc(r)}${when ? `<span>${esc(when)}</span>` : ''}</p>`).join('')}${t.text ? `<ul>${t.text.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${t.links ? `<p class="cv-links">${t.links.map(([l, s]) => `<a href="${/^http/.test(s) ? `${s}" target="_blank" rel="noopener` : `${s}.html`}">${esc(l)}</a>`).join('')}</p>` : ''}</div></li>`).join('')}</ol></div>`;
 const about = () => `
 <section class="about-hero skin-haze" data-skin>
-${title(['About', ['An Bui']], 'h1')}
-<div class="about-art">${logo('', { eye: true })}</div>
-<p class="about-note">Bachelor of Design (Digital Media)<br>RMIT graduate</p>
+<div class="about-top">${title(['About', ['An Bui']], 'h1')}
+<div class="about-art">${logo('', { eye: true })}</div></div>
+<h2 class="unseen">At a glance</h2>
+${glance()}
 </section>
 <section class="fill skin-violet" data-skin><div class="intro" data-fill><h2>${words(BRAND.about[0])}</h2><p class="intro-line">${BRAND.about[1].map((x) => `<span>${words(x)}</span>`).join(' ')}</p><p class="intro-end">${BRAND.about[2].map((x) => `<span>${words(x)}</span>`).join(' ')}</p></div></section>
 <section class="cv skin-cream" id="cv" data-skin>
 ${cvAward()}
-${title(['What', ['I bring']])}
-<dl class="cv-skills">${CV.skills.map(([k, v]) => `<div><dt>${k}</dt><dd><ul>${v.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></dd></div>`).join('')}</dl>
-${CV.timeline.map(([group, items]) => `<div class="cv-group"><h3>${esc(group)}</h3><ol class="cv-line">${items.map((t) => `<li><h4>${esc(t.what)}</h4><div>${t.roles.map(([r, when]) => `<p class="cv-role">${esc(r)}${when ? `<span>${esc(when)}</span>` : ''}</p>`).join('')}${t.text ? `<ul>${t.text.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${t.links ? `<p class="cv-links">${t.links.map(([l, s]) => `<a href="${/^http/.test(s) ? `${s}" target="_blank" rel="noopener` : `${s}.html`}">${esc(l)}</a>`).join('')}</p>` : ''}</div></li>`).join('')}</ol></div>`).join('\n')}
+${timeline(CV.timeline[0])}
+<div class="cv-group"><h2>What I bring</h2><dl class="cv-skills">${CV.skills.map(([k, v]) => `<div><dt>${k}</dt><dd><ul>${v.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></dd></div>`).join('')}</dl></div>
+${CV.timeline.slice(1).map(timeline).join('\n')}
 </section>
 <section class="why skin-cobalt" data-skin>
-${title(['Why a', ['chameleon?']])}
+<div class="why-text">${title(['Why a', ['chameleon?']])}
 <p class="lede">${esc(BRAND.concept)}</p>
-<div class="parts" data-parts>
-<figure>${logo('', { eye: true, parts: ['head', 'eye'] })}<figcaption>${esc(BRAND.parts[0][1])}</figcaption></figure>
-<figure>${logo('', { parts: ['body'] })}<figcaption>${esc(BRAND.parts[1][1])}</figcaption></figure>
-</div>
-${btn(`${BRAND.slug}.html`, BRAND.title)}
-</section>
-<section class="teaser skin-blush" data-skin><div class="teaser-text">${title([P.role])}<p>${esc(P.closing)}</p>${btn('index.html#work', 'See my projects')}</div>
-<div class="teaser-art teaser-cham">${logo('', { eye: true })}</div></section>`;
+${btn(`${BRAND.slug}.html`, BRAND.title)}</div>
+<div class="why-art">${logo('', { eye: true })}</div>
+</section>`;
 
 const field = (f) => `
 <section class="field-hero pic-hero skin-${f.skin}" data-skin>
 ${title([f.title || f.short, [f.tag]], 'h1', f.title?.length > 5 ? 'wordy' : f.tag.length > 9 ? 'long' : '')}
 <div class="field-art" aria-hidden="true">${img(f.pic, '', { eager: true })}</div>
+<p class="sell">${esc(f.sell)}</p>
 ${tabs(f, (x) => `${x.slug}.html`, against(f.skin, 'haze', 'violet'))}
 </section>
-<section class="works skin-${against(f.skin, 'haze', 'violet')}" data-skin>
-${f.projects.map((s, i) => `<article class="work${i < (f.top || 0) ? ' top' : ''}">${card(s, PROJECTS[s].skin)}<div class="work-text"><p>${intro(PROJECTS[s])}</p>${btn(`${s}.html`, 'Discover this project')}</div></article>`).join('\n')}
+<section class="works w${f.projects.length} skin-${against(f.skin, 'haze', 'violet')}" data-skin>
+${f.projects.map((s, i) => `<article class="work${i < (f.top || 0) ? ' top' : ''}">${card(s, PROJECTS[s].skin)}<div class="work-text"><p>${intro(PROJECTS[s])}</p>${btn(`${s}.html`, PROJECTS[s].go)}</div></article>`).join('\n')}
 </section>
-${marquee(FIELDS.filter((x) => x !== f).map((x) => x.line), against(f.skin, 'violet', 'cream'))}
-<section class="others skin-${against(f.skin, 'cream', 'cobalt')}" data-skin><div class="others-links">${FIELDS.filter((x) => x !== f).map((x) => btn(`${x.slug}.html`, x.short)).join('')}${btn('index.html', 'Back to Home Page', 'ghost')}</div></section>`;
+<section class="others skin-${against(f.skin, 'cream', 'cobalt')}" data-skin><p>Other rooms</p>${FIELDS.filter((x) => x !== f).map((x) => btn(`${x.slug}.html`, x.short)).join('')}</section>`;
 
-const marquee = (parts, skin) => `<section class="marquee skin-${skin}" data-skin data-marquee aria-hidden="true"><p>${[0, 1].map(() => parts.map((t, i) => `<span class="${i % 2 ? 'alt' : ''}">${esc(t)}</span>`).join(' ')).join(' ')}</p></section>`;
-
-const media = (url, poster, label, kind) => `<a class="media ${kind}" href="${url}" target="_blank" rel="noopener" data-embed="${url}" data-title="${esc(label)}">${img(poster)}<span class="btn">${esc(label)}</span></a>`;
+// plain: a book whose button stands beside it, so nothing covers its cover
+const media = (url, poster, label, kind, focus = '', plain = false) => `<a class="media ${kind}" href="${url}" target="_blank" rel="noopener" data-embed="${url}" data-title="${esc(label)}"${plain ? ' tabindex="-1" aria-hidden="true"' : ''}>${img(poster, '', { focus })}${plain ? '' : `<span class="btn">${esc(label)}</span>`}</a>`;
 
 // Someone else's page in a window that scrolls. Live where the site allows it; pictures of the page where it does not.
-const site = (url, name, still) => `<div class="site"${still.pages ? ' id="page"' : ''} data-site>
+const site = (url, name, still) => `<div class="site${still.pages ? ' paged' : ''}" data-site>
 <div class="site-bar"><i></i><i></i><i></i><span>${esc(url.replace(/^https:\/\//, '').replace(/\/$/, ''))}</span><a href="${url}" target="_blank" rel="noopener">Open page</a></div>
 <div class="site-view">${still.pages
   ? `<div class="site-page" tabindex="-1" role="region" aria-label="${esc(name)} page" data-lenis-prevent>${still.pages.map((x, i) => img(x, `The ${name} project page, part ${i + 1} of ${still.pages.length}`)).join('')}</div>`
@@ -298,54 +317,80 @@ const site = (url, name, still) => `<div class="site"${still.pages ? ' id="page"
 <button class="site-go" type="button" aria-label="Scroll the ${esc(name)} page"><span class="btn">Scroll this page</span></button></div>
 ${still.note ? `<p class="site-note">${esc(still.note)}</p>` : ''}</div>`;
 
-// Landscape pictures all share the same two edges; tall ones keep their own width
-const wide = (file) => (SIZES[file][0] / SIZES[file][1] >= 1.25 ? ' wide' : '');
-
-const block = (b) => {
-  switch (b[0]) {
-    case 'h': return title([b[1]], 'h2', 'small');
-    case 'p': return `<p class="copytext">${esc(b[1])}</p>`;
-    case 'img': return `<figure class="shot${b[4] ? ` ${b[4]}` : wide(b[1])}">${img(b[1], b[3])}${b[2] ? `<figcaption>${esc(b[2])}</figcaption>` : ''}</figure>`;
-    case 'video': return media(b[1], b[2], b[3], 'video');
-    case 'book': return media(b[1], b[2], b[3], 'book');
-    case 'strip': return `<div class="strip" tabindex="0" role="region" aria-label="${esc(b[2])}s" data-drag>${b[1].map((f, i) => `<figure>${img(f, `${b[2]} ${i + 1}`)}<figcaption>#${i + 1}</figcaption></figure>`).join('')}</div>`;
-    // Starts a new section in another skin, for work that needs a different mood.
-    case 'skin': return `</section>\n<section class="story skin-${b[1]}" data-skin>`;
-    // The film plays on the page. Phones get the tall cut (see app.js).
-    case 'film': used.add(`${b[3]}-phone.webp`); return `<div class="film"><video controls playsinline preload="none" src="video/${b[1]}.mp4" data-phone="video/${b[2]}.mp4" poster="img/${b[3]}.webp" data-phone-poster="img/${b[3]}-phone.webp" aria-label="The film"></video></div>`;
-    case 'wall': return `<div class="wall"${b[1][0][0] === 'rb-eofy' ? ' id="banners"' : ''}>${b[1].map(([f, alt]) => `<figure class="shot">${img(f, alt)}</figure>`).join('')}</div>`;
-    case 'phones': return `<div class="strip phones" tabindex="0" role="region" aria-label="Phone banners" data-drag>${b[1].map(([f, alt]) => `<figure>${img(`${f}-phone`, `Phone banner: ${alt}`)}</figure>`).join('')}</div>`;
-    case 'pair': return `<div class="pair"><figure class="shot">${img(b[1], b[2])}</figure><figure class="shot phone">${img(`${b[1]}-phone`, 'The same banner on a phone')}</figure></div>`;
-    case 'trio': return `<div class="trio">${b[1].map(([f, alt]) => `<figure class="shot">${img(f, alt)}</figure>`).join('')}</div>`;
-    case 'site': return site(b[1], b[2], b[3]);
-    case 'link': return `<p class="center">${btn(b[2], b[1])}</p>`;
-    default: throw new Error(`Unknown block type: ${b[0]}`);
-  }
+// A phone banner always sits in a phone frame
+const phone = (f, alt) => `<figure class="phone">${img(`${f}-phone`, alt)}</figure>`;
+const ratio = (f) => (SIZES[f][0] / SIZES[f][1]).toFixed(3);
+const headed = (h, p = '', id = '') => `<div class="part"${id ? ` id="${id}"` : ''}>${title([h], 'h2', 'small')}${p ? `<p class="copytext">${esc(p)}</p>` : ''}</div>`;
+const kinds = {
+  h: ([, h, p, id]) => headed(h, p, id),
+  p: ([, t]) => `<p class="copytext">${esc(t)}</p>`,
+  video: ([, url, poster, label, focus]) => media(url, poster, label, 'video', focus),
+  // The film plays on the page. Phones get the tall cut (see app.js).
+  film: ([, wide, tall, poster]) => { used.add(`${poster}-phone.webp`); return `<div class="film"><video controls playsinline preload="none" src="video/${wide}.mp4" data-phone="video/${tall}.mp4" poster="img/${poster}.webp" data-phone-poster="img/${poster}-phone.webp" aria-label="The film"></video></div>`; },
+  site: ([, url, name, still]) => site(url, name, still),
+  link: ([, label, url]) => `<p>${btn(url, label, 'ghost')}</p>`,
+  // Pictures of one height, side by side: each takes the width its shape needs
+  row: ([, pics, cls = '']) => `<div class="row ${cls}">${pics.map(([f, alt, cap, ar, focus]) => `<figure${f.endsWith('-phone') ? ' class="phone"' : ''} style="--ar:${ar || ratio(f)}">${img(f, alt, { focus })}${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}</figure>`).join('')}</div>`,
+  banner: ([, f, alt, cls = '']) => `<div class="row banner wide-only ${cls}"><figure style="--ar:${ratio(f)}">${img(f, alt)}</figure>${phone(f, 'The same banner on a phone').replace('<figure class="phone"', `<figure class="phone wide-only" style="--ar:${ratio(`${f}-phone`)}"`)}</div>`,
+  // On phones: every phone banner, to swipe. On wide screens: only those that do not already stand beside their web banner.
+  phones: ([, list, name], p) => {
+    const paired = new Set(p.blocks.flatMap((b) => (b[0] === 'banner' ? [b[1]] : b[0] === 'row' ? b[1].map(([f]) => f.replace(/-phone$/, '')).filter((f, i, a) => b[1][i][0].endsWith('-phone')) : []))), all = list.every(([f]) => paired.has(f));
+    return `<div class="phones${all ? ' small-only' : ''}${list.length > 1 ? '' : ' one'}" ${list.length > 1 ? `tabindex="0" role="region" aria-label="${esc(name)} phone banners" data-drag` : ''}>${list.map(([f, alt]) => phone(f, `Phone banner: ${alt}`).replace('class="phone"', `class="phone${paired.has(f) ? ' small-only' : ''}"`)).join('')}</div>`;
+  },
+  grid: ([, list, label]) => `<div class="grid6" tabindex="0" role="region" aria-label="${esc(label)}s" data-drag>${list.map((f, i) => `<figure>${img(f, `${label} ${i + 1}`)}</figure>`).join('')}</div>`,
+  lead: ([, { media: m, focus, h, p, flip, button }]) => `<div class="lead${flip ? ' flip' : ''}${m[0] === 'book' ? ' booked' : ''}"><div class="lead-pic">${m[0] === 'img' ? `<figure>${img(m[1], m[2])}</figure>` : media(m[1], m[2], m[3], m[0], focus, m[0] === 'book')}</div><div class="lead-text">${title([h], 'h2', 'small')}<p>${esc(p)}</p>${m[0] === 'book' ? `<button class="btn" type="button" data-opens>${esc(m[3])}</button>` : button ? btn(button[1], button[0]) : ''}</div></div>`,
+  // A book that waits closed, in a jacket of the project's own lines. It opens in the same place.
+  jacket: ([, url, h, label, skin]) => `<a class="media book jacket skin-${skin}" href="${url}" target="_blank" rel="noopener" data-embed="${url}" data-title="${esc(label)}">${title([h], 'h2', 'small')}<span class="btn">${esc(label)}</span></a>`,
+  notes: ([, list]) => `<dl class="notes">${list.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`,
+  ads: ([, list]) => `<div class="ads">${list.map(([f, cap, alt, say]) => `<figure>${img(f, alt)}<figcaption>${say ? `<b>${esc(say)}</b>` : ''}${esc(cap)}</figcaption></figure>`).join('')}</div>`,
+  jump: ([, list]) => `<nav class="jump" aria-label="Brands">${list.map(([t, id]) => `<a class="chip" href="#${id}">${esc(t)}</a>`).join('')}</nav>`,
+  proof: ([, x]) => `<div class="proof"><figure class="proof-plaque">${img(...x.plaque)}</figure><div class="proof-text">${title([x.h], 'h2', 'small')}<p class="pull">${esc(x.pull[0])}<b>${esc(x.pull[1])}</b></p><p>${esc(x.p)}</p><div class="proof-pics">${x.pics.map(([f, cap, alt, focus, ar]) => `<figure style="--ar:${ar}">${img(f, alt, { focus })}<figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div><p><a class="textlink" href="${x.link[1]}" target="_blank" rel="noopener">${esc(x.link[0])}</a></p></div></div>`,
+  // Starts a new section in another skin, for work that needs a different mood.
+  skin: ([, skin]) => `</section>\n<section class="story skin-${skin}" data-skin>`,
 };
+const block = (b, p) => { if (!kinds[b[0]]) throw new Error(`Unknown block type: ${b[0]}`); return kinds[b[0]](b, p); };
+
+// The case in four lines, so nobody has to dig for what An did
+const STRIP = [['brief', 'Brief'], ['idea', 'Idea'], ['part', 'My part'], ['proof', 'Proof']];
+const strip = (p) => {
+  const cells = STRIP.filter(([k]) => p.strip[k]);
+  return `<dl class="strip n${cells.length}">${cells.map(([k, t]) => `<div><dt>${t}</dt><dd>${esc(p.strip[k])}</dd></div>`).join('')}</dl>`;
+};
+const credits = (p) => (p.credits ? `<dl class="credits">${p.credits.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${[].concat(v).map(esc).join('<br>')}</dd></div>`).join('')}</dl>` : '');
+
+// The walk through all the work: which project comes after which, for every need (the picks first, then the rest)
+const walkOf = (need) => (need ? [...NEEDS[need].picks, ...WALK.filter((s) => !NEEDS[need].picks.includes(s))] : WALK);
+const after = (slug, need) => { const w = walkOf(need); return w[w.indexOf(slug) + 1]; };
+const nextCard = (slug) => (slug ? `<div class="next-big">${card(slug, PROJECTS[slug].skin)}<div class="work-text"><p>${intro(PROJECTS[slug])}</p>${btn(`${slug}.html`, PROJECTS[slug].go)}</div></div>`
+  : `<div class="next-end"><p>${esc(P.closing)}</p>${btn('#contact', 'Send An a brief')}</div>`);
 
 const project = (slug, p) => {
   const f = FIELDS.findLast((x) => x.projects.includes(slug));
-  const cta = p.blocks.find((b) => ['video', 'book', 'film'].includes(b[0]));
-  const more = [...f.projects, ...FEATURED].filter((s, i, a) => s !== slug && a.indexOf(s) === i).slice(0, 6);
-  const facts = [...(p.facts || []), ...(p.team ? [['Team', p.team]] : [])];
+  const isFilm = (b) => ['video', 'film', 'jacket'].includes(b[0]) || (b[0] === 'lead' && b[1].media[0] !== 'img');
+  const first = p.blocks.find(isFilm), label = first && (first[0] === 'film' ? 'Play the film' : ['video', 'jacket'].includes(first[0]) ? first[3] : first[1].media[3]);
+  const next = after(slug), others = NEEDLIST.map(([k]) => [k, after(slug, k)]).filter(([, s]) => s !== next);
+  const more = [...f.projects, ...WALK].filter((s, i, a) => s !== slug && s !== next && a.indexOf(s) === i).slice(0, 3); // the same room first
+  const [w, h] = SIZES[p.cover], shape = w / h >= 1.3 ? 'wide' : 'tall';
   return `
-<section class="project-hero split skin-${p.skin}" data-skin>
+<section class="project-hero ${shape} skin-${p.skin}" data-skin>
 ${BYLINE}
+<div class="project-text">${made(p, 'p')}
 <h1 class="project-title title"><span class="line">${esc(p.title).replace(/\S+-\S+/g, '<span class="wd">$&</span>')}</span></h1>
-<div class="project-art">${img(p.cover, p.alt || '', { eager: true, focus: p.heroFocus })}</div>
-<p class="project-kind"><strong>${esc(p.role)}</strong>${esc(p.kind).replaceAll(" - ", `${NB}- `)}</p>
+<p class="project-kind"><strong>${esc(p.role)}</strong>${esc(p.kind).replaceAll(' - ', `${NB}- `)}</p>
 <p class="project-desc">${intro(p)}</p>
-${cta ? btn('#watch', cta[0] === 'film' ? 'Play the film' : cta[3], 'project-cta') : p.cta ? btn(p.cta[1], p.cta[0], 'project-cta') : ''}
+${p.cta ? btn(p.cta[1], p.cta[0], 'project-cta') : btn('#watch', label, 'project-cta')}</div>
+<div class="project-art">${img(p.cover, p.alt || '', { eager: true, focus: p.heroFocus }).replace(/>$/, p.heroRatio ? ` data-cut style="--cut:${p.heroRatio}">` : '>')}</div>
 </section>
 <section class="story skin-${p.story || against(p.skin, 'haze', 'violet')}" data-skin>
-${facts.length ? `<dl class="facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt>${[].concat(v).map((x) => `<dd>${esc(x)}</dd>`).join('')}</div>`).join('')}</dl>` : ''}
-${p.blocks.map((b) => (b === cta ? `<div id="watch">${block(b)}</div>` : block(b))).join('\n')}
+${strip(p)}
+${p.blocks.map((b) => (b === first && !p.cta ? `<div id="watch">${block(b, p)}</div>` : block(b, p))).join('\n')}
+${credits(p)}
 </section>
-${marquee(p.marquee, p.skin)}
-<section class="more skin-${against(p.skin, 'cream', 'cobalt')}" data-skin>
-${title(['More', ['projects']])}
-<div class="more-track" tabindex="0" role="region" aria-label="More projects" data-drag>${more.map((s) => card(s, PROJECTS[s].skin)).join('\n')}</div>
-<p class="center">${btn(`${f.slug}.html`, `Back to ${f.short}`)}</p>
+<section class="next skin-${(p.story || against(p.skin, 'haze', 'violet')) === 'cream' ? 'haze' : 'cream'}" data-skin>
+<div class="next-head">${title([next ? 'Next' : 'You saw it all'], 'h2', 'small')}${btn(`${f.slug}.html`, `All ${f.short}`, 'ghost')}</div>
+<div class="next-one">${nextCard(next)}</div>
+${slug === 'womens-aid' ? '' : others.map(([k, s]) => `<template data-next="${k}">${nextCard(s)}</template>`).join('')}
+<div class="next-more" tabindex="0" role="region" aria-label="More projects" data-drag>${more.map((s) => card(s, PROJECTS[s].skin)).join('\n')}</div>
 </section>`;
 };
 
@@ -387,12 +432,16 @@ const brand = () => {
 };
 
 mkdirSync('dist', { recursive: true });
-writeFileSync('dist/lines.svg', lines());
+// One drawing of the lines for each of the three skins, in the colours --l1 to --l5 of static/style.css
+const css = readFileSync('static/style.css', 'utf8');
+const coloursOf = (need) => [1, 2, 3, 4, 5].map((i) => css.match(new RegExp(`${need ? `\\[data-need="${need}"\\]` : ':root'}\\{[^}]*--l${i}:(#\\w+)`))[1]);
+for (const [slug, p] of Object.entries(PROJECTS)) if (p.camo) writeFileSync(`dist/lines-${slug}.svg`, lines(p.camo.split(' ')));
+for (const need of ['', 'concept', 'visuals', 'designer']) writeFileSync(`dist/lines${need && `-${need}`}.svg`, lines(coloursOf(need)));
 cpSync('staticwebapp.config.json', 'dist/staticwebapp.config.json');
 
-page({ file: 'index.html', desc: `${P.name}, ${P.role}. ${P.motto}`, skin: 'violet', body: home() });
-page({ file: 'about.html', name: 'About', desc: BRAND.about.flat().join(' '), skin: 'haze', body: about() });
-FIELDS.forEach((f) => page({ file: `${f.slug}.html`, name: f.short, desc: `${f.line}: ${f.projects.map((s) => PROJECTS[s].title).join(', ')}`, skin: f.skin, body: field(f) }));
+page({ file: 'index.html', desc: `${P.name}, ${P.role} in HCMC. Ad concepts and art design for agencies and brands. ${AWARD.text}.`, skin: 'violet', body: home() });
+page({ file: 'about.html', name: 'About', desc: `Meet ${P.name}, Junior Graphic Designer at TPF Vietnam and RMIT graduate. See the work, the award and the skills behind the chameleon.`, skin: 'haze', body: about() });
+FIELDS.forEach((f) => page({ file: `${f.slug}.html`, name: f.short, desc: f.desc, skin: f.skin, body: field(f) }));
 page({ file: `${BRAND.slug}.html`, name: BRAND.title, desc: BRAND.concept, skin: BRAND.skin, body: brand() });
 Object.entries(PROJECTS).forEach(([slug, p]) => page({ file: `${slug}.html`, name: p.title, desc: p.desc, skin: p.skin, body: project(slug, p) }));
 page({ file: '404.html', name: 'Page not found', desc: 'Page not found', skin: 'violet', body: `<section class="hero skin-violet" data-skin>${logo('hero-cham', { eye: true })}${title(['Page', ['camouflaged']], 'h1')}<p class="lede">This page doesn't exist, or it blended in too well.</p>${btn('index.html', 'Back to Home Page')}</section>` });
@@ -408,7 +457,7 @@ const facts = () => {
     ...CV.timeline.map(([group, items]) => `${group}, newest first:\n${list(items.map((t) => `${t.what}: ${t.roles.map((x) => x.join(', ')).join('; ')}. ${(t.text || []).join(' ')}`))}`),
     `Projects, each with its id:\n${list(FIELDS.flatMap((f) => f.projects.map((s) => {
       const p = PROJECTS[s];
-      return `[${s}] ${p.title}. Room: ${f.short}. An's role: ${p.role}. Type: ${p.kind}. ${p.desc}${p.badge ? ` Award: ${p.badge}.` : ''}${(p.facts || []).map(([k, v]) => ` ${k}: ${[].concat(v).join(', ')}.`).join('')}${p.team ? ` Team: ${p.team.join('; ')}.` : ''}${p.blocks.filter((b) => b[0] === 'p').map((b) => ` ${b[1]}`).join('')}`;
+      return `[${s}] ${p.title}. Room: ${f.short}. An's role: ${p.role}. Type: ${p.made}, ${p.kind}. ${p.desc}${p.badge ? ` Award: ${p.badge}.` : ''}${STRIP.filter(([k]) => p.strip[k]).map(([k, t]) => ` ${t === 'My part' ? "An's part" : t}: ${p.strip[k]}`).join('')}${(p.credits || []).map(([k, v]) => ` ${k}: ${[].concat(v).join('; ')}.`).join('')}${p.blocks.filter((b) => b[0] === 'h' && b[2]).map((b) => ` ${b[2]}`).join('')}`;
     })))}`,
     `This portfolio: ${BRAND.concept} ${BRAND.parts.map((x) => x[1]).join(' ')} The identity behind it is shown on the page ${BRAND.title}.`,
   ].join('\n\n');
@@ -421,6 +470,7 @@ cpSync('static', 'dist', { recursive: true, filter: (src) => !/^static[\\/]img[\
 // Every file address carries a mark of its contents, so a browser can never pair an old page with a new stylesheet or picture.
 const mark = (path) => `${path}?v=${createHash('sha256').update(readFileSync(`dist/${path}`)).digest('hex').slice(0, 8)}`;
 const stamp = (file, pattern) => writeFileSync(`dist/${file}`, readFileSync(`dist/${file}`, 'utf8').replace(pattern, (all, before, path) => (existsSync(`dist/${path}`) ? before + mark(path) : all)));
-stamp('style.css', /(url\()((?:lines|grain)\.\w+)/g);
+stamp('style.css', /(url\()((?:lines[\w-]*|grain)\.\w+)/g);
+for (const f of readdirSync('dist').filter((x) => x.endsWith('.html'))) stamp(f, /(url\()(lines-[\w-]+\.svg)/g);
 for (const f of readdirSync('dist').filter((x) => x.endsWith('.html'))) stamp(f, new RegExp(`(="(?:${SITE}/)?)((?:(?:img|logo|video|share|vendor|sound)/)?[\\w.-]+\\.(?:webp|png|jpg|mp4|mp3|css|js))(?=")`, 'g'));
-console.log(`Built ${6 + Object.keys(PROJECTS).length + 1} pages into dist/`);
+console.log(`Built ${3 + FIELDS.length + 1 + Object.keys(PROJECTS).length} pages into dist/`);
