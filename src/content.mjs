@@ -272,7 +272,7 @@ export const PROJECTS = {
 export const BRAND = {
   slug: 'creative-assets', title: 'The Creative Assets', short: 'Personal branding', line: 'The lizard behind it all', skin: 'lilac',
   // Headline, sentence, punchline. Each item of the punchline stays on one line.
-  about: ['New brief, new skin.', "I'm An. I turn advertising ideas into art, one poster and one video at a time.", ['The style changes.', 'The idea leads.']],
+  about: ['New brief, new skin.', "I'm An. I turn advertising ideas into art, whether it's a poster, a video or an experience you can see, hear and play.", ['The style changes.', 'The idea leads.']],
   concept: 'New brief, new skin. A chameleon adapts to wherever it lands, and so do I.',
   parts: [
     ['A', "A is for An, and the chameleon's head."],
