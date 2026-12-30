@@ -179,7 +179,6 @@ const about = () => `
 <section class="about-hero skin-haze" data-skin>
 ${title(['About', ['An Bui']], 'h1')}
 <div class="about-art">${logo('', { eye: true })}</div>
-<p class="about-note left">Junior Graphic Designer<br>TPF Vietnam</p>
 <p class="about-note right">Bachelor of Design<br>RMIT graduate</p>
 </section>
 <section class="fill skin-violet" data-skin><p class="fill-text" data-fill>${words(BRAND.about)}</p></section>
