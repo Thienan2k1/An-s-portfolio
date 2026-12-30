@@ -192,7 +192,7 @@ ${title(['Welcome to', ['my habitat']])}
 ${tabs(FIELDS[0], (x) => `#room-${x.slug}`, FIELDS[0].skin)}
 <div class="folder">
 ${FIELDS.map((f, i) => `<section class="room room-body skin-${f.skin}${i ? '' : ' open'}" id="room-${f.slug}" aria-label="${esc(f.short)}">
-<div class="room-head"><span class="room-n">${i + 1}<i>/${FIELDS.length}</i></span><h2>${esc(f.short)}</h2><p>${esc(f.line)}</p>${btn(`${f.slug}.html`, `See all ${f.projects.length}`)}</div>
+<div class="room-head"><span class="room-n">${i + 1}<i>/${FIELDS.length}</i></span><h2${f.short.length > 4 ? ' class="long"' : ''}>${esc(f.short)}</h2><p>${esc(f.line)}</p>${btn(`${f.slug}.html`, `See all ${f.projects.length}`)}</div>
 <div class="room-cards n${f.projects.length}${f.top ? ' best' : ''}" tabindex="0" role="region" aria-label="${esc(f.short)} projects" data-drag>${f.projects.map((s, n) => card(s, against(f.skin, CARD_SKINS.soft[n], CARD_SKINS.loud[n]))).join('\n')}</div>
 </section>`).join('\n')}
 </div></div>`;
@@ -232,7 +232,7 @@ ${btn(`${BRAND.slug}.html`, BRAND.title)}
 
 const field = (f) => `
 <section class="field-hero pic-hero skin-${f.skin}" data-skin>
-${title([f.title || f.short, [f.tag]], 'h1', f.title ? 'wordy' : f.tag.length > 9 ? 'long' : '')}
+${title([f.title || f.short, [f.tag]], 'h1', f.title?.length > 5 ? 'wordy' : f.tag.length > 9 ? 'long' : '')}
 <div class="field-art" aria-hidden="true">${img(f.pic, '', { eager: true })}</div>
 ${tabs(f, (x) => `${x.slug}.html`, against(f.skin, 'haze', 'violet'))}
 </section>
