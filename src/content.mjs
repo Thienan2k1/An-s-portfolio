@@ -32,7 +32,7 @@ export const CV = {
   timeline: [
     ['Work', [
       { what: 'TPF Vietnam', roles: [['Junior Graphic Designer', 'Jun 2025 - Present'], ['Graphic Designer Intern', 'Mar - Jun 2025']],
-        text: ['Adidas: storyboard, edit and music for the main showcase film.', 'Red Bull, Holden, WAU and Penrite: web banners, TV screens and signage.', 'mber+: presentations reskinned for rugby and football clubs in the UK.'],
+        text: ['Adidas: storyboard, edit and music for the main showcase film.', 'Red Bull, Holden, WAU, Penrite and Motorsport Outlet Store: web banners, TV screens and signage.', 'mber+: presentations reskinned for rugby and football clubs in the UK.'],
         links: [['See the Adidas film', 'adidas-custom'], ['See the banners', 'brand-screens']] },
       { what: 'Happiness Saigon', roles: [['Concept Provider Intern', 'May - Aug 2024']],
         text: ['Ideas for Dat Bike, Highland, Spotify and Tinder, pitched to the creative directors.', 'Research for the Phosphalugel recap video.'],
@@ -90,14 +90,14 @@ export const PROJECTS = {
     ],
   },
   'brand-screens': {
-    title: 'From Sports Fan to Cart', role: 'Web banners, TV screens, signage', kind: 'Red Bull, Holden, WAU, Penrite', skin: 'cobalt', story: 'haze', cover: 'rb-store-1', focus: '70% 50%',
-    desc: 'Four sports brands, one job: get fans to grab the merch.',
+    title: 'From Sports Fan to Cart', role: 'Web banners, TV screens, signage', kind: 'Red Bull, Holden, WAU, Penrite, Motorsport Outlet Store', skin: 'cobalt', story: 'haze', cover: 'rb-store-1', focus: '70% 50%',
+    desc: 'Five sports brands, one job: get fans to grab the merch.',
     cta: ['See the banners', '#banners'],
-    marquee: ['Red Bull', 'Holden', 'WAU', 'Penrite'],
+    marquee: ['Red Bull', 'Holden', 'WAU', 'Penrite', 'Motorsport Outlet Store'],
     blocks: [
       ['h', 'Red Bull'],
-      ['wall', [['rb-eofy', 'Red Bull Ampol Racing web banner: EOFY sale is on'], ['rb-trackside', 'Web banner: Trackside style starts here'], ['rb-truefans', 'Web banner: Only for the true fans'], ['rb-flannel', "Web banner: Fresh flannel vibes, Dixxon's new arrivals"], ['rb-cooler', 'Web banner: Free Red Bull Ampol Racing can cooler with any order']]],
-      ['phones', [['rb-eofy', 'EOFY sale'], ['rb-bathurst', 'Gear up for Bathurst'], ['rb-polo', 'Cap and polo set'], ['rb-outfit', 'Upgrade your outfit'], ['rb-legacy', 'Legacy of excellence framed print'], ['rb-flannel', 'Fresh flannel vibes'], ['rb-trackside', 'Trackside style'], ['rb-truefans', 'Only for the true fans'], ['rb-cooler', 'Free can cooler']]],
+      ['wall', [['rb-eofy', 'Red Bull Ampol Racing web banner: EOFY sale is on'], ['rb-trackside', 'Web banner: Trackside style starts here'], ['rb-truefans', 'Web banner: Only for the true fans'], ['rb-flannel', "Web banner: Fresh flannel vibes, Dixxon's new arrivals"]]],
+      ['phones', [['rb-eofy', 'EOFY sale'], ['rb-bathurst', 'Gear up for Bathurst'], ['rb-polo', 'Cap and polo set'], ['rb-outfit', 'Upgrade your outfit'], ['rb-legacy', 'Legacy of excellence framed print'], ['rb-flannel', 'Fresh flannel vibes'], ['rb-trackside', 'Trackside style'], ['rb-truefans', 'Only for the true fans']]],
       ['skin', 'cream'],
       ['h', 'Off the screen'],
       ['p', 'Same look, full size: TV screens and signage at the track.'],
@@ -115,6 +115,10 @@ export const PROJECTS = {
       ['skin', 'cream'],
       ['h', 'Penrite'],
       ['pair', 'penrite-bundle', 'Penrite Racing web banner: Polo and cap bundle deal'],
+      ['skin', 'lilac'],
+      ['h', 'Motorsport Outlet Store'],
+      ['wall', [['mos-new-products', 'Motorsport Outlet Store web banner: 60+ new products added to site, up to 70% off']]],
+      ['pair', 'mos-cooler', 'Motorsport Outlet Store web banner: Free Red Bull Ampol Racing can cooler with any order'],
     ],
   },
   'tinder-passport': {

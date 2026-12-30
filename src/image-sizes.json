@@ -231,6 +231,18 @@
   2400,
   1600
  ],
+ "mos-cooler-phone": [
+  640,
+  1050
+ ],
+ "mos-cooler": [
+  1600,
+  595
+ ],
+ "mos-new-products": [
+  2000,
+  686
+ ],
  "mushroom-close": [
   1280,
   960
@@ -270,14 +282,6 @@
  "rb-bathurst-phone": [
   640,
   1050
- ],
- "rb-cooler-phone": [
-  640,
-  1050
- ],
- "rb-cooler": [
-  1600,
-  595
  ],
  "rb-eofy-phone": [
   640,
