@@ -294,5 +294,8 @@ figcaption{margin-top:12px;font-size:1rem;line-height:1.4}
   .glance dd a{display:inline-block;padding:10px 0;margin-block:-10px}.about-hero .glance>div:has(a){margin-block:6px}}
 @media (max-width:374px){.glance dd a{font-size:.94rem}.media .btn,.project-hero .btn{padding-inline:18px;white-space:nowrap;font-size:1rem}}
 @media (min-width:600px) and (max-width:820px){.ads{grid-template-columns:1fr 1fr;gap:28px;justify-content:stretch}}
-@media (min-width:821px){.room-cards.n4{margin-left:auto;margin-right:0;width:max-content;max-width:100%}}
+@media (min-width:821px){.room-cards.n4{justify-content:end}}
 .strip dd,.about-hero .glance>:nth-child(5) dd{text-wrap:balance}
+.moments{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--row)}@media (max-width:820px){.moments{grid-template-columns:1fr 1fr}}
+.moments button{display:block;width:100%;padding:0;border:0;border-radius:20px;background:none;cursor:pointer;transition:transform .35s var(--ease)}.moments button:hover{transform:rotate(-1.5deg) scale(1.03)}.moments button:focus-visible{outline:3px solid var(--ink);box-shadow:0 0 0 6px var(--pale)}
+.moments img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:20px}.moments figcaption{font-weight:600}

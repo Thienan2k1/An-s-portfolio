@@ -54,7 +54,7 @@ export const CV = {
 // What a visitor may need. Picking one changes the site's skin (see "The three skins" in static/style.css) and marks three projects.
 // ask: the button. title, text: the answer. first: the prepared first line of a message. picks: the three projects to start with, in order.
 export const NEEDS = {
-  concept: { ask: 'An ad concept', title: 'You need an ad concept', text: 'You get one clear idea and the picture that carries it. Start with these three.', first: 'Hi An, I need an ad concept for ', picks: ['close-up', 'tinder-passport', 'creative-concepts'] },
+  concept: { ask: 'An ad concept', title: 'You need an ad concept', text: 'You get one clear idea and the picture that carries it. Start with these three.', first: 'Hi An, I need an ad concept for ', picks: ['close-up', 'creative-concepts', 'tinder-passport'] },
   visuals: { ask: 'Ad visuals', title: 'You need ad visuals', text: 'You get visuals made to sell, from film to web banner to signage. Start here.', first: 'Hi An, I need ad visuals for ', picks: ['adidas-custom', 'brand-screens', 'close-up'] },
   designer: { ask: 'A designer', title: 'You need a designer', text: 'You get one designer for the idea, the film and the banners. Start here.', first: "Hi An, I'm looking for a designer for ", picks: ['close-up', 'adidas-custom', 'brand-screens'] },
 };
@@ -111,15 +111,22 @@ export const WALK = ['close-up', 'adidas-custom', 'brand-screens', 'tinder-passp
 // blocks: ['h', heading, sentence] ['p', text] ['film', file, phone file, poster] ['video', url, poster, label] ['site', url, name, pictures] ['link', label, url]
 //   ['row', [[file, alt]]] pictures of one height   ['banner', file, alt] a web banner with its phone version   ['phones', [[file, alt]], name] phone banners
 //   ['grid', [files], label]   ['lead', { media, h, p, flip }] a picture, film or book with words beside it; media is ['img', file, alt], ['video', ...] or ['book', url, poster, label]
-//   ['notes', [[title, text]]]   ['proof', {...}] the award   ['jump', [[label, id]]]   ['ads', [[file, caption, alt, line]]]   ['jacket', url, title, label, skin, line] a book that waits closed   ['skin', skin] starts a new section
+//   ['notes', [[title, text]]]   ['moments', [[file, second, caption, alt]]] stills of the film above: a press plays it from there   ['proof', {...}] the award   ['jump', [[label, id]]]   ['ads', [[file, caption, alt, line]]]   ['jacket', url, title, label, skin, line] a book that waits closed   ['skin', skin] starts a new section
 export const PROJECTS = {
   'adidas-custom': {
     hue: 0, camo: '#FF8A3D #FFB27A #4FD0C8 #F7D9B0 #FF6B6B',
-    title: 'Adidas, Made to Order', role: 'Storyboard, editing, music', kind: 'Made at TPF Vietnam for the Adidas Custom site, Australia', made: 'Client work', go: 'Watch the Adidas film', skin: 'ink', cover: 'adidas-cover', heroPic: 'adidas-look',
+    title: 'Adidas, Made to Order', role: 'Storyboard, editing, music', kind: 'Made at TPF Vietnam for the Adidas Custom site, Australia', made: 'Client work', go: 'Watch the Adidas film', skin: 'ink', cover: 'adidas-look', focus: '50% 45%',
     slogan: 'Your brand. Your colours. Your adidas.', desc: 'Your brand. Your colours. Your adidas. I storyboarded and cut the main showcase film.',
     strip: { brief: 'A main showcase film for the Adidas Custom site in Australia.', part: 'Storyboard, editing and music.', proof: 'My film plays at the top of the Adidas Custom site.' },
     blocks: [
       ['film', 'adidas-film', 'adidas-film-phone', 'adidas-cover'],
+      ['h', 'New kit, new skin'],
+      ['moments', [
+        ['adidas-shot-1', 10.4, 'One shirt.', 'A player in a maroon Adidas shirt'],
+        ['adidas-shot-2', 13.6, 'Pick a colour.', 'The colour picker, with orange sleeves on a grey shirt'],
+        ['adidas-shot-3', 17.2, 'Pick a kit.', 'A wall of shirts, jackets and shorts'],
+        ['adidas-shot-4', 19.8, 'New skin.', 'The player in a pink shirt with purple sleeves'],
+      ]],
       ['h', 'Where it plays'],
       ['site', 'https://adidascustom.com.au/', 'Adidas Custom', { top: 'adidas-page-top', loop: 'adidas-loop', rest: 'adidas-page', note: 'Pictures of the page, December 2026. My film plays at the top.' }],
     ],

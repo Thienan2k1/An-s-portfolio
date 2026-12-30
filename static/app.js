@@ -108,6 +108,24 @@
     const m = $('#watch .media:not(.live)'), v = $('#watch video');
     if (m) m.click(); else if (v) v.play().catch(() => { /* the person can press play */ });
   }));
+  // A still of the film plays it from that second
+  $$('.moments [data-at]').forEach((b) => b.addEventListener('click', () => {
+    const v = $('.film video'), at = +b.dataset.at, once = { once: true };
+    const from = () => {
+      const s = v.seekable;
+      if (s.length && s.end(s.length - 1) >= at) { v.currentTime = at; return; }
+      // The server only sends the film from its start: take it whole, then jump
+      v.pause();
+      fetch(v.currentSrc).then((r) => r.blob()).then((film) => {
+        v.addEventListener('loadedmetadata', () => { v.currentTime = at; v.play().catch(() => {}); }, once);
+        v.src = URL.createObjectURL(film);
+      }).catch(() => v.play());
+    };
+    if (v.readyState) from(); else { v.addEventListener('loadedmetadata', from, once); v.preload = 'auto'; }
+    const r = v.getBoundingClientRect();
+    goTo(v, r.top + scrollY - Math.max(20, (innerHeight - r.height) / 2), 0.8);
+    v.play().catch(() => { /* the person can press play */ });
+  }));
   if (innerWidth <= 820) $$('video[data-phone]').forEach((v) => { v.src = v.dataset.phone; v.poster = v.dataset.phonePoster; });
 
   /* ---------- Other sites in a window: a tap lets them scroll, leaving gives the scroll back to this page ---------- */

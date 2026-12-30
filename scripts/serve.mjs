@@ -19,6 +19,13 @@ createServer(async (req, res) => {
   let p = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^(\.\.[/\\])+/, '');
   if (p.endsWith('/')) p += 'index.html';
   if (!extname(p)) p += '.html';
-  try { const f = await readFile(join('dist', p)); res.writeHead(200, { 'content-type': TYPES[extname(p)] || 'application/octet-stream' }).end(f); }
+  try {
+    const f = await readFile(join('dist', p)), type = { 'content-type': TYPES[extname(p)] || 'application/octet-stream', 'accept-ranges': 'bytes' };
+    const part = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || ''); // films jump to a second by asking for a part of the file
+    if (part && +part[1] < f.length) {
+      const from = +part[1], to = Math.min(part[2] ? +part[2] : Infinity, f.length - 1);
+      res.writeHead(206, { ...type, 'content-range': `bytes ${from}-${to}/${f.length}` }).end(f.subarray(from, to + 1));
+    } else res.writeHead(200, type).end(f);
+  }
   catch { res.writeHead(404, { 'content-type': TYPES['.html'] }).end(await readFile('dist/404.html')); }
 }).listen(4173, '127.0.0.1', () => console.log('http://localhost:4173'));
