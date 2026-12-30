@@ -172,6 +172,9 @@
   // Every chameleon changes colour each time the pointer or a finger lands on it, or its button is pressed.
   // Turning the hues keeps the 3D finish and the brightness. The steps skip hues too close to the background, and olive and muddy greens on soft ones.
   // The hint fades in on every page load, about a second after the opening curtain has gone. The first change turns it into its reward line.
+  // Some phones claim to have a mouse, so phones and tablets are also recognised by name and always read "Tap me".
+  const ua = navigator.userAgent;
+  if (navigator.userAgentData?.mobile || /Android|iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) root.classList.add('handheld');
   const hints = $$('.hint');
   let used = false, hintTimer;
   const invite = () => {
