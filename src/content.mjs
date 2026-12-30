@@ -60,7 +60,7 @@ export const CV = {
 // title: the big title on the room's own page, when it is not the short name. tag: finishes that title
 export const FIELDS = [
   {
-    slug: 'advertising', short: 'Ads', title: 'Ad visuals', tag: 'that sell', line: 'Ideas that sell', skin: 'violet', pic: 'closeup-four', top: 3, // the first 3 are shown larger, the first one largest
+    slug: 'advertising', short: 'Ads', title: 'Ad visuals', tag: 'that sell', line: 'Visuals that sell', skin: 'violet', pic: 'closeup-four', top: 3, // the first 3 are shown larger, the first one largest
     projects: ['close-up', 'adidas-custom', 'brand-screens', 'tinder-passport', 'creative-concepts', 'womens-aid'],
   },
   {
