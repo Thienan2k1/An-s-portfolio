@@ -89,12 +89,30 @@
 
   /* ---------- The folder on Home: a tab swaps what is inside, and the page stays where it is ---------- */
   const folderTabs = $$('.rooms .tab'), rooms = $$('.room');
+  let room = -1, settle = () => {};
+  // Like the chameleon: the new colour spreads out of the pressed tab, and what is inside follows a little from that side
+  const spread = (from, to) => {
+    settle();
+    const el = rooms[to], old = rooms[from], tab = folderTabs[to].getBoundingClientRect(), box = el.getBoundingClientRect();
+    const x = tab.left + tab.width / 2 - box.left, far = Math.hypot(Math.max(x, box.width - x), box.height);
+    const side = Math.sign(to - from) * (innerWidth > 820 ? 40 : 24);
+    old.classList.add('leaving');
+    const runs = [el.animate({ clipPath: [`circle(0px at ${x}px 0px)`, `circle(${far}px at ${x}px 0px)`] }, { duration: 600, easing: 'cubic-bezier(.3,.3,.2,1)' })];
+    [$('.room-head', el), $('.room-cards', el)].forEach((c, i) => runs.push(c.animate({ translate: [`${side}px 0`, '0 0'] }, { duration: 540, delay: i * 60, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' })));
+    settle = () => { settle = () => {}; old.classList.remove('leaving'); runs.forEach((a) => a.cancel()); };
+    const mine = settle;
+    Promise.all(runs.map((a) => a.finished)).then(() => { if (settle === mine) mine(); }, () => {});
+  };
   const openRoom = (n) => {
+    const from = room;
+    if (n === from) return;
+    room = n;
     rooms.forEach((r, i) => r.classList.toggle('open', i === n));
     folderTabs.forEach((t, i) => {
       t.classList.toggle('open', i === n); t.classList.toggle('shut', i !== n);
       t.setAttribute('aria-selected', i === n); t.tabIndex = i === n ? 0 : -1;
     });
+    if (from >= 0 && !calm) spread(from, n);
   };
   if (rooms.length) {
     $('.rooms .tabs').setAttribute('role', 'tablist');

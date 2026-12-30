@@ -175,8 +175,7 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
 .rooms .tabs{height:var(--row)}
 .folder{display:grid;gap:30px}
 .room{scroll-margin-top:var(--row)}.js .room{grid-area:1/1}.js .room:not(.open){visibility:hidden}
-.js .room.open>*{animation:swap .25s ease-out}
-@keyframes swap{from{opacity:.2}}
+.room.open{z-index:1}.js .room.leaving{visibility:visible;pointer-events:none}
 .tabs{position:relative}
 .tab{position:absolute;bottom:-1px;left:calc(56vw + var(--n)*13.4vw);width:12.8vw;height:58px;display:flex;align-items:center;justify-content:center;gap:.5em;border-radius:20px 20px 0 0;background:var(--bg);color:var(--fg);font:400 1.7rem/1 Anton,Impact,sans-serif;text-transform:uppercase;text-decoration:none}
 .tab b{font:800 .95rem/1 Lexend,sans-serif}
