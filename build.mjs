@@ -132,8 +132,9 @@ const page = ({ file, name, desc, skin, body }) => {
 <a class="skip" href="#main">Skip to content</a>
 <div class="curtain skin-violet" aria-hidden="true">${logo('', { eye: true })}</div>
 <header class="nav">
+<button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
 <a class="nav-logo" href="index.html" aria-label="An Bui, home">${logo()}</a>
-<button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+<nav class="links" aria-label="Main">${MENU.map(([h, t], i) => (i ? `<a href="${h}"${i === here ? ` aria-current="${h === file ? 'page' : 'true'}"` : ''}>${esc(t)}</a>` : '')).join('')}</nav>
 </header>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" inert>
 <nav class="menu-list skin-haze"><ul>${MENU.map(([h, t], i) => `<li><a href="${h}" data-i="${i}"${i === here ? ` aria-current="${h === file ? 'page' : 'true'}"` : ''}>${esc(t)}</a></li>`).join('')}</ul></nav>

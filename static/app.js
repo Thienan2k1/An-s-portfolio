@@ -159,16 +159,24 @@
 
   /* ---------- The logo takes the colours of whatever it sits on ---------- */
   const nav = $('.nav'), skins = $$('[data-skin]');
+  const wide = matchMedia('(min-width: 1024px)'), links = $$('.links a'), ownLink = links.find((a) => a.hasAttribute('aria-current')), ownLinkKind = ownLink && ownLink.getAttribute('aria-current');
+  wide.addEventListener('change', () => { setMenu(false); camouflage(); });
+  const markLinks = () => {
+    const low = $('#contact').getBoundingClientRect().top < innerHeight * 0.4, here = low ? links.at(-1) : ownLink;
+    links.forEach((a) => { if (a !== here) a.removeAttribute('aria-current'); else if (!a.hasAttribute('aria-current')) a.setAttribute('aria-current', low ? 'location' : ownLinkKind); });
+  };
   const camouflage = () => {
     const under = skins.filter((s) => { const r = s.getBoundingClientRect(); return r.top <= 44 && r.bottom > 44; }), at = under[0];
     nav.classList.toggle('band', scrollY > 24);
     if (!at) return;
     const cs = getComputedStyle(at);
-    nav.style.setProperty('--loud', cs.getPropertyValue('--loud'));
-    nav.style.setProperty('--burger', cs.getPropertyValue('--fg'));
+    nav.classList.toggle('soft', +cs.getPropertyValue('--loud') < 0.5); // the menu label, on the left
     nav.style.setProperty('--navbg', cs.getPropertyValue('--bg'));
     const right = getComputedStyle(under.at(-1)); // differs only where two moods stand side by side
-    nav.style.setProperty('--navbg2', right.getPropertyValue('--bg')); nav.style.setProperty('--burger2', right.getPropertyValue('--fg'));
+    nav.style.setProperty('--navbg2', right.getPropertyValue('--bg')); // On a wide screen the logo is on the left and the links are on the right. Below that, the menu label is on the left and the logo on the right.
+    nav.style.setProperty('--loud', (wide.matches ? cs : right).getPropertyValue('--loud'));
+    for (const v of ['--fg', '--lb', '--lf']) nav.style.setProperty(v, right.getPropertyValue(v));
+    if (wide.matches) markLinks();
   };
   let queued = false;
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; camouflage(); }); } };
