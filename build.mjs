@@ -167,8 +167,8 @@ ${title(['Welcome to', ['my habitat']])}
 </section>
 
 <div class="rooms skin-haze" data-skin>
-${FIELDS.map((f, i) => `<section class="room" data-room id="room-${f.slug}" aria-label="${esc(f.short)}">
-<div class="tabs">${tab(f, `#room-${f.slug}`, f.skin, 'open')}${i ? '' : FIELDS.slice(1).map((x) => tab(x, `#room-${x.slug}`, x.skin, 'shut')).join('')}</div>
+${FIELDS.map((f, i) => `<section class="room" id="room-${f.slug}" aria-label="${esc(f.short)}">
+${tabs(f, (x) => `#room-${x.slug}`, f.skin)}
 <div class="room-body skin-${f.skin}">
 <div class="room-head"><span class="room-n">${i + 1}<i>/${FIELDS.length}</i></span><h2>${esc(f.short)}</h2><p>${esc(f.line)}</p>${btn(`${f.slug}.html`, `See all ${f.projects.length}`)}</div>
 <div class="room-cards n${f.projects.length}${f.top ? ' best' : ''}" tabindex="0" role="region" aria-label="${esc(f.short)} projects" data-drag>${f.projects.map((s, n) => card(s, against(f.skin, CARD_SKINS.soft[n], CARD_SKINS.loud[n]))).join('\n')}</div>

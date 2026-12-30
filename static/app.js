@@ -8,12 +8,7 @@
   const G = window.gsap, ST = window.ScrollTrigger;
   let lenis;
 
-  // Where something sits on the page. The rooms stick to the top, so they are counted from their shared parent.
-  const topOf = (el) => {
-    const room = el.matches('.room') && getComputedStyle(el).position === 'sticky';
-    const from = room ? el.parentElement : el;
-    return from.getBoundingClientRect().top + scrollY + (room ? [...from.children].indexOf(el) * el.offsetHeight : 0);
-  };
+  const topOf = (el) => el.getBoundingClientRect().top + scrollY;
 
   /* ---------- Menu ---------- */
   const menu = $('.menu'), burger = $('.burger');
@@ -116,20 +111,13 @@
     nav.style.setProperty('--burger', cs.getPropertyValue('--fg'));
     nav.style.setProperty('--navbg', cs.getPropertyValue('--bg'));
   };
-  // As the next room slides in, the ones below let go of its spare tab and fade, so nothing shows twice
-  const rooms = $$('[data-room]');
-  const stack = () => rooms.slice(1).forEach((r, i) => {
-    const y = r.getBoundingClientRect().top, h = r.offsetHeight;
-    $$('.tab', rooms[0])[i + 1].classList.toggle('taken', y < innerHeight - 30);
-    rooms[i].style.setProperty('--left', Math.min(1, Math.max(0, (y / h - 0.18) / 0.4)).toFixed(3));
-  });
   let queued = false;
-  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; camouflage(); stack(); }); } };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; camouflage(); }); } };
   let lastY = scrollY;
   addEventListener('scroll', () => {
     queue();
     if (Math.abs(scrollY - lastY) > 8) { nav.classList.toggle('away', scrollY > lastY && scrollY > 200); lastY = scrollY; }
-  }, { passive: true }); addEventListener('resize', queue); camouflage(); stack();
+  }, { passive: true }); addEventListener('resize', queue); camouflage();
 
   // Every chameleon changes colour each time the pointer or a finger lands on it, or its button is pressed.
   // Turning the hues keeps the 3D finish and the brightness. The steps skip the hues that sit too close to the background.
