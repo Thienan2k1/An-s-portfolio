@@ -54,7 +54,7 @@ export const FEATURED = ['close-up', 'tinder-passport', 'post-apocalyptic', 'cen
 
 export const PROJECTS = {
   'tinder-passport': {
-    title: 'Tinder Passport in Space', role: 'Idea and presentation: all An', kind: 'Personal project', skin: 'wine', cover: 'tinder-cover', cut: 'cut-astronaut',
+    title: 'Tinder Passport in Space', role: 'My idea, my presentation', kind: 'Personal project', skin: 'wine', cover: 'tinder-cover', cut: 'cut-astronaut',
     desc: 'Long distance? Try 400 kilometres, straight up. Tinder Passport matches young Vietnamese adults with astronauts.',
     marquee: ['Tinder Passport', 'in space'],
     blocks: [
@@ -82,7 +82,7 @@ export const PROJECTS = {
     ],
   },
   'creative-concepts': {
-    title: 'Creative Concepts for Advertising', role: 'Both ideas: all An', kind: 'School individual project', skin: 'coral', cover: 'concept-north-face', cut: 'cut-shoe',
+    title: 'Creative Concepts for Advertising', role: 'Both ideas are mine', kind: 'School individual project', skin: 'coral', cover: 'concept-north-face', cut: 'cut-shoe',
     desc: 'Two brands, two print ads, no spare words.',
     facts: [['Design tool', 'Adobe Illustrator'], ['Brands', "The North Face, Women's Aid"]],
     marquee: ['The North Face', "Women's Aid"],
@@ -90,8 +90,8 @@ export const PROJECTS = {
       ['h', 'The execution'],
       ['book', 'https://online.fliphtml5.com/cfbdi/deyf/', 'concept-north-face', 'Open the concept book'],
       ['h', 'The final outcome'],
-      ['img', 'concept-north-face', "Don't just wear the shoes. Wear the view.", 'The North Face print ad: a shoe drawn as the Saigon skyline'],
-      ['img', 'concept-womens-aid', 'Home is not always a haven. For some women, the danger is behind their own front door.', "Women's Aid print ad: Home is not always haven"],
+      ['img', 'concept-north-face', "The North Face, print ad. Don't just wear the shoes. Wear the view.", 'The North Face print ad: a shoe drawn as the Saigon skyline'],
+      ['img', 'concept-womens-aid', 'Women\'s Aid, print ad.', "Women's Aid print ad: Home is not always haven"],
     ],
   },
   'womens-aid': {

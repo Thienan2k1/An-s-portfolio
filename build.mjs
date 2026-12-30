@@ -147,7 +147,7 @@ ${FIELDS.map((f) => `<li><a href="${f.slug}.html"><span class="row-name">${esc(f
 </section>
 
 <section class="teaser skin-coral" data-skin>
-<div class="teaser-text">${title(['Picture first.', ['Words when'], 'needed.'])}<p>${esc(P.bio)}</p>${btn('about.html', 'About An')}</div>
+<div class="teaser-text">${title(['Picture first.', ['Words when needed.']], 'h2', 'fit')}<p>${esc(P.bio)}</p>${btn('about.html', 'About An')}</div>
 <div class="teaser-art">${img('cut-an', 'Portrait of An Bui')}</div>
 </section>`;
 
