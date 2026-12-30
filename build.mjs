@@ -289,7 +289,7 @@ const project = (slug, p) => {
 <a class="byline" href="about.html"><strong>${esc(P.name)}</strong>${esc(P.role)}</a>
 <h1 class="project-title title"><span class="line">${esc(p.title).replace(/\S+-\S+/g, '<span class="wd">$&</span>')}</span></h1>
 <div class="project-art">${img(p.cover, p.alt || '', { eager: true, focus: p.heroFocus })}</div>
-<p class="project-kind"><strong>${esc(p.role)}</strong>${esc(p.kind)}</p>
+<p class="project-kind"><strong>${esc(p.role)}</strong>${esc(p.kind).replaceAll(" - ", `${NB}- `)}</p>
 <p class="project-desc">${intro(p)}</p>
 ${cta ? btn('#watch', cta[0] === 'film' ? 'Play the film' : cta[3], 'project-cta') : p.cta ? btn(p.cta[1], p.cta[0], 'project-cta') : ''}
 </section>
