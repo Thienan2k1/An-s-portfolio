@@ -56,8 +56,8 @@
     goal.focus({ preventScroll: true });
   };
   const pathOf = (url) => url.pathname.replace(/\/index(\.html)?$/, '/').replace(/\.html$/, '');
-  // Contact opens on the form, with its top just under the bar
-  const landing = (goal) => { const f = goal.id === 'contact' && $('.note:not([hidden])'); return f ? Math.min(topOf(f) - (innerWidth > 820 ? 96 : 84), Math.max(topOf(goal), topOf(f) - 260)) : topOf(goal) - (parseFloat(getComputedStyle(goal).scrollMarginTop) || 0); };
+  // Contact opens on the form, whole, just under the heading
+  const landing = (goal) => { const f = goal.id === 'contact' && $('.note:not([hidden])'); return f ? topOf(f) - 40 : topOf(goal) - (parseFloat(getComputedStyle(goal).scrollMarginTop) || 0); };
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href]');
     if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === '_blank') return;
@@ -352,7 +352,7 @@
     });
   }
   // The cards' pictures are ready before anyone gets to them
-  if (folder) addEventListener('load', () => setTimeout(() => $$('img[loading]', folder).forEach((i) => { i.loading = 'eager'; }), 400));
+  if (folder) addEventListener('load', () => setTimeout(() => $$('img[loading]', folder).forEach((i) => { i.loading = 'eager'; i.decode?.().catch(() => {}); }), 400));
   const back = folder && performance.getEntriesByType('navigation')[0]?.type === 'back_forward' && JSON.parse(store.get('left') || 'null');
   if (back) openRoom(back.room);
   const comeBack = () => {
@@ -423,9 +423,12 @@
     const tidy = () => {
       const y = scrollY, gone = y > opening.offsetHeight * 0.6;
       const wide = innerWidth > 820;
-      if (gone || (!wide && !document.body.matches('.home'))) chat.classList.add('small'); else if (y < 40) chat.classList.remove('small');
+      if (gone || (!document.body.matches('.home') && (!wide || $('.field-hero')))) chat.classList.add('small'); else if (y < 40) chat.classList.remove('small');
       const aside = busy.some((b) => { const r = b.getBoundingClientRect(); return r.height && r.top < innerHeight - (wide ? 90 : 20) && r.bottom > (wide ? innerHeight - 90 : 80); })
         || (!wide && facts.some((f) => { const r = f.getBoundingClientRect(); return r.width && r.left < innerWidth - 60 && r.right > 20 && r.top < innerHeight - 12 && r.bottom > innerHeight - 66 && getComputedStyle(f).visibility !== 'hidden'; }));
+      // On a phone they leave with the bar while someone reads on, and come back with it
+      const reading = !wide && nav.classList.contains('away');
+      for (const b of [chat, sound]) b?.classList.toggle('reading', reading && !chat.classList.contains('on') && !b.contains(document.activeElement));
       chat.classList.toggle('aside', aside && !chat.classList.contains('on') && !chat.contains(document.activeElement));
       if (sound) sound.classList.toggle('aside', aside && innerWidth <= 820 && sound !== document.activeElement);
     };

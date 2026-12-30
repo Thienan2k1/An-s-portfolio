@@ -171,7 +171,7 @@ ${early(calm)}
 <link rel="stylesheet" href="sound.css">
 <link rel="stylesheet" href="contact.css">
 </head>
-<body class="skin-${skin}${file === 'index.html' ? ' home' : ''}">
+<body class="skin-${skin}${file === 'index.html' ? ' home' : file === 'about.html' ? ' about' : ''}">
 <a class="skip" href="#main">Skip to content</a>
 <div class="curtain" aria-hidden="true"><div class="sheet skin-violet">${waves('#4A1590', 'lead', 40)}${logo('', { eye: true })}${waves('#4A1590', 'trail', 40)}</div></div>
 <header class="nav">
@@ -256,7 +256,7 @@ ${tabs(FIELDS[0], (x) => `#room-${x.slug}`, FIELDS[0].skin)}
 <p class="unseen" id="need-said" role="status"></p>
 <div class="folder" data-picks="${esc(JSON.stringify(Object.fromEntries(NEEDLIST.map(([k, n]) => [k, n.picks]))))}" data-stamps="${esc(JSON.stringify(HOME.stamps))}">
 ${FIELDS.map((f, i) => `<section class="room room-body skin-${f.skin}${i ? '' : ' open'}" id="room-${f.slug}" aria-label="${esc(f.short)}">
-<div class="room-head${i ? '' : ' asks'}"><span class="room-n">${i + 1}<i>/${FIELDS.length}</i></span><h2>${esc(f.short)}</h2><p class="room-line">${esc(f.line)}</p>${i ? '' : answers}<div class="room-go">${btn(`${f.slug}.html`, `See all ${f.projects.length}`)}${i ? '' : `<a class="btn ghost for-designer" href="about.html">${esc(HOME.more)}</a><button class="clear" type="button">${esc(HOME.clear)}</button>`}</div></div>
+<div class="room-head${i ? '' : ' asks'}"><span class="room-n">${i + 1}<i>/${FIELDS.length}</i></span><h2>${esc(f.short)}</h2><p class="room-line">${esc(f.line)}</p>${i ? '' : answers}<div class="room-go">${btn(`${f.slug}.html`, `See all ${f.projects.length}`)}${i ? '' : `<a class="btn ghost for-designer" href="about.html">${esc(HOME.more)}</a><button class="clear" type="button">${esc(HOME.clear)}</button><a class="textlink for-designer to-form" href="#contact">Write to An</a>`}</div></div>
 <div class="room-cards n${f.projects.length}${f.top ? ' best' : ''}" tabindex="0" role="region" aria-label="${esc(f.short)} projects" data-drag>${f.projects.map((s, n) => card(s, against(f.skin, CARD_SKINS.soft[n], CARD_SKINS.loud[n]))).join('\n')}</div>
 </section>`).join('\n')}
 </div></div>`;
@@ -301,7 +301,7 @@ ${tabs(f, (x) => `${x.slug}.html`, against(f.skin, 'haze', 'violet'))}
 <section class="works w${f.projects.length} skin-${against(f.skin, 'haze', 'violet')}" data-skin>
 ${f.projects.map((s, i) => `<article class="work${i < (f.top || 0) ? ' top' : ''}">${card(s, PROJECTS[s].skin)}<div class="work-text"><p>${intro(PROJECTS[s])}</p>${btn(`${s}.html`, PROJECTS[s].go)}</div></article>`).join('\n')}
 </section>
-<section class="others skin-${against(f.skin, 'cream', 'cobalt')}" data-skin><p>Other rooms</p>${FIELDS.filter((x) => x !== f).map((x) => btn(`${x.slug}.html`, x.short)).join('')}</section>`;
+<section class="others skin-cream" data-skin><p>Other rooms</p>${FIELDS.filter((x) => x !== f).map((x) => btn(`${x.slug}.html`, x.short)).join('')}</section>`;
 
 // plain: a book whose button stands beside it, so nothing covers its cover
 const media = (url, poster, label, kind, focus = '', plain = false) => `<a class="media ${kind}" href="${url}" target="_blank" rel="noopener" data-embed="${url}" data-title="${esc(label)}"${plain ? ' tabindex="-1" aria-hidden="true"' : ''}>${img(poster, '', { focus })}${plain ? '' : `<span class="btn">${esc(label)}</span>`}</a>`;
@@ -353,8 +353,9 @@ const block = (b, p) => { if (!kinds[b[0]]) throw new Error(`Unknown block type:
 // The case in four lines, so nobody has to dig for what An did
 const STRIP = [['brief', 'Brief'], ['idea', 'Idea'], ['part', 'My part'], ['proof', 'Proof']];
 const strip = (p) => {
+  if (!p.strip) return ''; // the first screen already says it all
   const cells = STRIP.filter(([k]) => p.strip[k]);
-  return `<dl class="strip n${cells.length}">${cells.map(([k, t]) => `<div><dt>${t}</dt><dd>${esc(p.strip[k])}</dd></div>`).join('')}</dl>`;
+  return `<dl class="strip n${cells.length}">${cells.map(([k, t]) => `<div class="is-${k}"><dt>${t}</dt><dd>${esc(p.strip[k])}</dd></div>`).join('')}</dl>`;
 };
 const credits = (p) => (p.credits ? `<dl class="credits">${p.credits.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${[].concat(v).map(esc).join('<br>')}</dd></div>`).join('')}</dl>` : '');
 
@@ -370,7 +371,7 @@ const project = (slug, p) => {
   const first = p.blocks.find(isFilm), label = first && (first[0] === 'film' ? 'Play the film' : ['video', 'jacket'].includes(first[0]) ? first[3] : first[1].media[3]);
   const next = after(slug), others = NEEDLIST.map(([k]) => [k, after(slug, k)]).filter(([, s]) => s !== next);
   const more = [...f.projects, ...WALK].filter((s, i, a) => s !== slug && s !== next && a.indexOf(s) === i).slice(0, 3); // the same room first
-  const [w, h] = SIZES[p.cover], shape = w / h >= 1.3 ? 'wide' : 'tall';
+  const hero = p.heroPic || p.cover, [w, h] = SIZES[hero], shape = w / h >= 1.3 ? 'wide' : 'tall';
   return `
 <section class="project-hero ${shape} skin-${p.skin}" data-skin>
 ${BYLINE}
@@ -379,7 +380,7 @@ ${BYLINE}
 <p class="project-kind"><strong>${esc(p.role)}</strong>${p.kind === p.made ? '' : esc(p.kind).replaceAll(' - ', `${NB}- `)}</p>
 <p class="project-desc">${intro(p)}</p>
 ${p.cta ? btn(p.cta[1], p.cta[0], 'project-cta') : btn('#watch', label, 'project-cta')}</div>
-<div class="project-art">${img(p.cover, p.alt || '', { eager: true, focus: p.heroFocus }).replace(/>$/, p.heroRatio ? ` data-cut style="--cut:${p.heroRatio}">` : '>')}</div>
+<div class="project-art">${p.close ? `<span class="close-crop" style="--close:${p.close[0]};--from:${p.close[1]}">` : ''}${img(hero, p.alt || '', { eager: true, focus: p.heroFocus }).replace(/>$/, p.heroRatio ? ` data-cut style="--cut:${p.heroRatio}">` : '>')}${p.close ? '</span>' : ''}</div>
 </section>
 <section class="story skin-${p.story || against(p.skin, 'haze', 'violet')}" data-skin>
 ${strip(p)}
@@ -457,7 +458,7 @@ const facts = () => {
     ...CV.timeline.map(([group, items]) => `${group}, newest first:\n${list(items.map((t) => `${t.what}: ${t.roles.map((x) => x.join(', ')).join('; ')}. ${(t.text || []).join(' ')}`))}`),
     `Projects, each with its id:\n${list(FIELDS.flatMap((f) => f.projects.map((s) => {
       const p = PROJECTS[s];
-      return `[${s}] ${p.title}. Room: ${f.short}. An's role: ${p.role}. Type: ${p.made}, ${p.kind}. ${p.desc}${p.badge ? ` Award: ${p.badge}.` : ''}${STRIP.filter(([k]) => p.strip[k]).map(([k, t]) => ` ${t === 'My part' ? "An's part" : t}: ${p.strip[k]}`).join('')}${(p.credits || []).map(([k, v]) => ` ${k}: ${[].concat(v).join('; ')}.`).join('')}${p.blocks.filter((b) => b[0] === 'h' && b[2]).map((b) => ` ${b[2]}`).join('')}`;
+      return `[${s}] ${p.title}. Room: ${f.short}. An's role: ${p.role}. Type: ${p.made}, ${p.kind}. ${p.desc}${p.badge ? ` Award: ${p.badge}.` : ''}${STRIP.filter(([k]) => p.strip?.[k]).map(([k, t]) => ` ${t === 'My part' ? "An's part" : t}: ${p.strip[k]}`).join('')}${(p.credits || []).map(([k, v]) => ` ${k}: ${[].concat(v).join('; ')}.`).join('')}${p.blocks.filter((b) => b[0] === 'h' && b[2]).map((b) => ` ${b[2]}`).join('')}`;
     })))}`,
     `This portfolio: ${BRAND.concept} ${BRAND.parts.map((x) => x[1]).join(' ')} The identity behind it is shown on the page ${BRAND.title}.`,
   ].join('\n\n');

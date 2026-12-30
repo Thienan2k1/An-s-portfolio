@@ -115,7 +115,7 @@ export const WALK = ['close-up', 'adidas-custom', 'brand-screens', 'tinder-passp
 export const PROJECTS = {
   'adidas-custom': {
     camo: '#FF8A3D #FFB27A #4FD0C8 #F7D9B0 #FF6B6B',
-    title: 'Adidas, Made to Order', role: 'Storyboard, editing, music', kind: 'Showcase film for the Adidas Custom site, Australia', made: 'Client work', go: 'Watch the Adidas film', skin: 'ink', cover: 'adidas-cover',
+    title: 'Adidas, Made to Order', role: 'Storyboard, editing, music', kind: 'Showcase film for the Adidas Custom site, Australia', made: 'Client work', go: 'Watch the Adidas film', skin: 'ink', cover: 'adidas-cover', heroPic: 'adidas-look',
     slogan: 'Your brand. Your colours. Your adidas.', desc: 'Your brand. Your colours. Your adidas. I storyboarded and cut the main showcase film.',
     strip: { brief: 'A main showcase film for the Adidas Custom site in Australia.', part: 'Storyboard, editing and music.', proof: 'My film plays at the top of the Adidas Custom site.' },
     blocks: [
@@ -167,9 +167,8 @@ export const PROJECTS = {
     camo: '#FF6B8B #8FC7FF #FFC4D6 #5FE0F0 #FFB27A',
     title: 'Tinder Passport in Space', role: 'My idea, my presentation', kind: 'Personal project', made: 'Personal project', go: 'Match with an astronaut', skin: 'cobalt', cover: 'tinder-cover', focus: '50% 25%',
     desc: 'Long distance? Try 400 kilometres, straight up. Tinder Passport matches young Vietnamese adults with astronauts.',
-    strip: { idea: 'Long distance, taken literally: young Vietnamese adults match with astronauts.', part: 'My idea, my presentation.' },
     blocks: [
-      ['jacket', 'https://online.fliphtml5.com/cfbdi/ptsr/', 'The Creative Concept', 'Open the concept book', 'cobalt', 'Long distance? Try 400 kilometres, straight up.'],
+      ['jacket', 'https://online.fliphtml5.com/cfbdi/ptsr/', 'The Creative Concept', 'Open the concept book', 'cobalt', 'Match with an astronaut.'],
     ],
   },
   'close-up': {
@@ -217,7 +216,7 @@ export const PROJECTS = {
   },
   'post-apocalyptic': {
     camo: '#8FC7FF #BFD7FF #DDB6FF #9FE8E0 #F7D9B0',
-    title: 'Post-Apocalyptic World', role: '3D Modeller, VFX Artist', kind: 'Digital Media Studio 5 (school project) - A VFX scene - The Powerpuff Girls team', made: 'School project', go: 'Enter the ruins', skin: 'sky', cover: 'apocalypse-cover',
+    title: 'Post-Apocalyptic World', role: '3D Modeller, VFX Artist', kind: 'Digital Media Studio 5 (school project) - A VFX scene - The Powerpuff Girls team', made: 'School project', go: 'Enter the ruins', skin: 'sky', cover: 'apocalypse-cover', close: [1.35, '62% 12%'],
     desc: 'The end of the world, modelled by hand. I worked on the 3D and the VFX.',
     strip: { brief: 'One VFX scene for Digital Media Studio 5.', idea: 'Wide shots for the scale. One ruined house to hold your eye.', part: '3D Modeller and VFX Artist, in The Powerpuff Girls team.' },
     blocks: [
@@ -228,7 +227,7 @@ export const PROJECTS = {
   },
   'space-love-story': {
     camo: '#FF4FB8 #C77DFF #5FE0F0 #FF9AD5 #8F9BFF',
-    title: 'A Butterfly for the Moon', role: 'VJ visuals, Blender and Resolume', kind: 'Realtime Events (school individual project)', made: 'School project', go: 'Fly to the moon', skin: 'ink', cover: 'space-cover',
+    title: 'A Butterfly for the Moon', role: 'VJ visuals, Blender and Resolume', kind: 'Realtime Events (school individual project)', made: 'School project', go: 'Fly to the moon', skin: 'ink', cover: 'space-cover', close: [1.7, '50% 10%'],
     desc: 'Cuội misses his wife, who lives on the moon. I retold their story with a butterfly.',
     strip: { brief: 'One set of visuals for the Realtime Events course.', idea: 'Cuội becomes a butterfly and flies to the place he belongs.', part: 'VJ visuals, made on my own in Blender and Resolume.' },
     credits: [['Music', '"LoveSigns" by Makaih Beats']],
@@ -241,7 +240,7 @@ export const PROJECTS = {
   },
   'rozy-walks': {
     camo: '#FF7FA8 #FFB4C8 #DDB6FF #C77DFF #FFC4A8',
-    title: 'Rozy Walks', role: '3D character design and animation', kind: 'Digital Media Studio 3 (school individual project) - 3D Character Design', made: 'School project', go: 'Watch her walk', skin: 'blush', cover: 'rozy-cover',
+    title: 'Rozy Walks', role: '3D character design and animation', kind: 'Digital Media Studio 3 (school individual project) - 3D Character Design', made: 'School project', go: 'Watch her walk', skin: 'blush', cover: 'rozy-cover', close: [1.8, '52% 30%'],
     desc: 'Half rose, half runway. I designed her, built her and taught her to walk.',
     strip: { brief: 'One 3D character for Digital Media Studio 3.', idea: 'A rose for a head, and a walk made for the runway.', part: 'Everything: character design, 3D model and animation.' },
     credits: [['Tools', 'Blender, Illustrator, 3D Substance Painter']],
@@ -265,7 +264,7 @@ export const PROJECTS = {
   },
   'glitch-vj': {
     camo: '#FF4FD0 #5CF08A #FFE14D #5FE0F0 #FF8A3D',
-    title: 'Long Live the Glitch', role: 'VJ effects player', kind: 'Live VJ performance, 26 min - Team Cá mòi ba con cú (school project)', made: 'School project', go: 'Watch it break', skin: 'violet', cover: 'glitch-cover',
+    title: 'Long Live the Glitch', role: 'VJ effects player', kind: 'Live VJ performance, 26 min - Team Cá mòi ba con cú (school project)', made: 'School project', go: 'Watch it break', skin: 'violet', cover: 'glitch-cover', close: [1.7, '45% 15%'],
     desc: '26 minutes of beautiful errors, live. DJ Kiim broke the music. Linh, Quang and I broke the picture.',
     strip: { brief: 'A live VJ performance, 26 minutes long.', idea: 'In mid-90s electronic music, the glitch became the point. We gave it a screen.', part: 'VJ effects player in Resolume, with Linh, Quang and DJ Kiim.', proof: 'Picked by RMIT for its school showcase.' },
     blocks: [
@@ -275,17 +274,17 @@ export const PROJECTS = {
   },
   'mushroom-mapping': {
     camo: '#FF4D6D #5F8BFF #5FE0F0 #FF8AD0 #C9A0FF',
-    title: 'The Gummy Mushroom Show', role: '3D animation, VJ, model making', kind: 'Projection mapping - School project - The Smurfs team', made: 'School project', go: 'See the mushroom glow', skin: 'violet', cover: 'mushroom-close', focus: '50% 0%',
+    title: 'The Gummy Mushroom Show', role: '3D animation, VJ, model making', kind: 'Projection mapping - School project - The Smurfs team', made: 'School project', go: 'See the mushroom glow', skin: 'violet', cover: 'mushroom-close', focus: '50% 0%', heroPic: 'mushroom-cover',
     desc: 'A gummy brand, a handmade mushroom and a projector. I built it, animated it and played it live.',
     strip: { brief: 'A projection mapping show for a gummy brand.', idea: 'Skip the flat screen. Project onto a handmade mushroom.', part: 'Built the mushroom, made 3D assets and played VJ, in a team of three.' },
     credits: [['Team', ['An Bui', 'Yen Linh', 'Hoai Nga']], ['Tools', 'Blender, After Effects and Resolume'], ['Music', 'PARADIGM - Finally Free (Linn Friberg)']],
     blocks: [
-      ['lead', { media: ['video', 'https://player.vimeo.com/video/865267863', 'mushroom-cover', 'Play the projection'], focus: '50% 40%', h: 'The projection', p: 'A model you can touch, wearing light you cannot.' }],
+      ['lead', { media: ['video', 'https://player.vimeo.com/video/865267863', 'mushroom-close', 'Play the projection'], focus: '50% 0%', h: 'The projection', p: 'A model you can touch, wearing light you cannot.' }],
     ],
   },
   'rabbit-vj': {
     camo: '#5FB0FF #5FE0F0 #BFD7FF #8F9BFF #FF8AD0',
-    title: 'The Great Rabbit Escape', role: 'VJ player', kind: 'Live VJ performance, 5 min - The Heli Team (school project)', made: 'School project', go: 'Follow the rabbit', skin: 'cobalt', cover: 'rabbit-cover',
+    title: 'The Great Rabbit Escape', role: 'VJ player', kind: 'Live VJ performance, 5 min - The Heli Team (school project)', made: 'School project', go: 'Follow the rabbit', skin: 'cobalt', cover: 'rabbit-cover', close: [1.8, '50% 45%'],
     desc: 'One rabbit, one lab capsule, five minutes to get home.',
     strip: { brief: 'A live VJ performance, 5 minutes long.', idea: 'A rabbit breaks out of a lab capsule and heads home.', part: 'VJ player in Resolume Arena, in a team of five.' },
     blocks: [
