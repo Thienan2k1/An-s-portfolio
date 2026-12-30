@@ -291,7 +291,8 @@ export const BRAND = {
   soft: [['Blush', '#FFDDEB'], ['Haze', '#DDE2FF'], ['Sky', '#D9ECF5'], ['Cream', '#FBE3CC'], ['Lilac', '#F0D3E8']],
   loud: [['Violet', '#4A1590'], ['Cobalt', '#2418A8'], ['Orange', '#FF8A3D'], ['Pink', '#FF5FA8'], ['Amber', '#FFC23D'], ['Cyan', '#5FE0F0']],
   // [background, turn of the head's hue, turn of the body's hue]. On soft skins only strong brand hues: red, cobalt, violet, magenta.
-  skins: [['cream', 0, 0], ['violet', 80, 80], ['sky', -128, 128], ['violet', 320, 320], ['violet', 0, 0], ['haze', -40, 12], ['violet', 160, 160], ['blush', -85, 75]],
+  // The light group comes first, then the dark one; each starts with the main skin.
+  skins: [['cream', 0, 0], ['sky', -128, 128], ['haze', -40, 12], ['blush', -85, 75], ['violet', 0, 0], ['violet', 80, 80], ['violet', 160, 160], ['violet', 320, 320]],
   mockups: [
     ['mock-web', 'This website on a laptop and a phone'], ['mock-cards', 'Business card, front and back'],
     ['mock-poster', 'Poster: New brief, new skin'], ['mock-stickers', "Sticker sheet with the chameleon's colour sets"],

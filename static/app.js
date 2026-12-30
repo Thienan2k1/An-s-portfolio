@@ -149,12 +149,15 @@
   /* ---------- The logo takes the colours of whatever it sits on ---------- */
   const nav = $('.nav'), skins = $$('[data-skin]');
   const camouflage = () => {
-    const at = skins.find((s) => { const r = s.getBoundingClientRect(); return r.top <= 44 && r.bottom > 44; });
+    const under = skins.filter((s) => { const r = s.getBoundingClientRect(); return r.top <= 44 && r.bottom > 44; }), at = under[0];
+    nav.classList.toggle('band', scrollY > 24);
     if (!at) return;
     const cs = getComputedStyle(at);
     nav.style.setProperty('--loud', cs.getPropertyValue('--loud'));
     nav.style.setProperty('--burger', cs.getPropertyValue('--fg'));
     nav.style.setProperty('--navbg', cs.getPropertyValue('--bg'));
+    const right = getComputedStyle(under.at(-1)); // differs only where two moods stand side by side
+    nav.style.setProperty('--navbg2', right.getPropertyValue('--bg')); nav.style.setProperty('--burger2', right.getPropertyValue('--fg'));
   };
   let queued = false;
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; camouflage(); }); } };
