@@ -136,7 +136,7 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
 .hero .title{font-size:min(clamp(3.6rem,9vw,11.4rem),18.5vh)}
 
 /* The chameleon changes skin */
-.adapt{height:240vh}
+.adapt{height:180vh}
 .adapt-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;display:grid;grid-template-rows:1fr auto;justify-items:center;align-items:center;gap:3vh;padding:10vh var(--pad) 8vh}
 .adapt-stage>*{position:relative}
 .adapt-bg{position:absolute!important;inset:0;clip-path:circle(0 at 50% 40%)}
@@ -232,7 +232,7 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
 /* A room's own page: title on the left, one full rectangular picture on the right */
 .pic-hero .field-art img{border-radius:28px;object-fit:cover}
 @media (min-width:821px){
-  .pic-hero .title{align-self:center!important;justify-content:center!important;font-size:min(7.6vw,27vh)}.pic-hero .title.long{font-size:min(4.9vw,24vh)}
+  .field-hero.pic-hero .title{align-self:center!important;justify-content:center!important;font-size:min(7.6vw,27vh)}.field-hero.pic-hero .title.long{font-size:min(5.2vw,24vh)}
   .pic-hero .title>*{font-size:1em;margin:0!important;align-self:flex-start!important}
   .pic-hero .field-art{left:auto;right:var(--pad);translate:0 -50%;width:39vw;height:62vh}.pic-hero .field-art img{width:100%;height:100%}
 }

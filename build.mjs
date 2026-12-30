@@ -161,7 +161,7 @@ ${btn('#work', 'See my work')}
 
 <section class="adapt" data-adapt>
 <div class="adapt-stage skin-blush">
-<i class="adapt-bg skin-cobalt"></i><i class="adapt-bg skin-sky"></i><i class="adapt-bg skin-violet"></i>
+<i class="adapt-bg skin-violet"></i>
 ${logo('adapt-cham', { eye: true })}
 <p class="adapt-text">${words(P.motto)}</p>
 </div>

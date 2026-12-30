@@ -83,7 +83,8 @@
     const go = $('.site-go', el), view = $('iframe, .site-page', el);
     const set = (on) => { el.classList.toggle('on', on); view.tabIndex = on ? 0 : -1; };
     go.addEventListener('click', () => { set(true); view.focus({ preventScroll: true }); });
-    el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') set(false); });
+    // Not pointerleave: that also fires when the pointer moves into another site's frame
+    document.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse' && !el.contains(e.target)) set(false); });
     new IntersectionObserver(([x]) => {
       if (!x.isIntersecting) set(false);
       const v = $('[data-loop]', el);
@@ -180,21 +181,18 @@
     x(Math.cos(a) * 26); y(Math.sin(a) * 26);
   }), { passive: true });
 
-  // One scroll, four skins
+  // One scroll, one change of skin
   const adapt = $('[data-adapt]');
   if (adapt) {
     const stage = $('.adapt-stage');
     const words = $$('.adapt-text .w');
     G.set(words, { opacity: 0.16 }); G.set(stage, { '--say': '#1F1552' });
     const tl = G.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: adapt, start: 'top top', end: 'bottom bottom', scrub: 0.4, onUpdate: queue } });
-    [['.adapt-bg.skin-cobalt', 1, '#FFF7F2'], ['.adapt-bg.skin-sky', 0, '#1F1552'], ['.adapt-bg.skin-violet', 1, '#FFF7F2']].forEach(([bg, loud, say], i) => {
-      const at = i * 1.1 + 0.35;
-      tl.fromTo(bg, { clipPath: 'circle(0% at 50% 40%)' }, { clipPath: 'circle(125% at 50% 40%)', duration: 0.8, ease: 'power1.in' }, at);
-      tl.to(stage, { '--loud': loud, duration: 0.14 }, at + 0.16);
-      tl.to(stage, { '--say': say, duration: 0.12 }, at + 0.42);
-      tl.to('.adapt-cham', { rotate: [-10, 8, 0][i], scale: [1.08, 0.96, 1.05][i], duration: 0.8 }, at);
-    });
-    tl.to(words, { opacity: 1, duration: 0.3, stagger: 3 / words.length }, 0.1);
+    // One change of skin only: more than one was hard to follow
+    tl.fromTo('.adapt-bg', { clipPath: 'circle(0% at 50% 40%)' }, { clipPath: 'circle(125% at 50% 40%)', duration: 0.8, ease: 'power1.in' }, 0.4);
+    tl.to(stage, { '--loud': 1, duration: 0.07 }, 0.68);
+    tl.to(stage, { '--say': '#FFF7F2', duration: 0.1 }, 0.86);
+    tl.to(words, { opacity: 1, duration: 0.2, stagger: 1.3 / words.length }, 0.05);
   }
 
   // Text that fills in word by word
