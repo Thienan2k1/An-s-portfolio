@@ -296,6 +296,6 @@ export const BRAND = {
   skins: [['cream', 0, 0], ['sky', -128, 128], ['haze', -40, 12], ['blush', -85, 75], ['violet', 0, 0], ['violet', 80, 80], ['violet', 160, 160], ['violet', 320, 320]],
   mockups: [
     ['mock-web', 'This website on a laptop and a phone, on a sunlit office desk'], ['mock-cards', 'Business cards, front and back, on an office desk in natural light'],
-    ['mock-poster', 'A framed poster, New brief, new skin, on a sunlit office wall'], ['mock-stickers', "Stickers with the chameleon's colour sets, on an office desk in natural light"],
+    ['mock-poster', 'A framed poster, New brief, new skin, on a sunlit wall above a wooden cabinet'], ['mock-stickers', "Stickers with the chameleon's colour sets, on an office desk in natural light"],
   ],
 };
