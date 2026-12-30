@@ -20,6 +20,9 @@ export const AWARD = { text: 'Bronze winner, Vietnam Young Lions 2023, Student l
 
 // The CV section on the About page.
 export const CV = {
+  // The award opens the section, in its own panel with the plaque. Its title is AWARD.text, split after the first comma.
+  award: { role: 'Art Director', when: 'Mar - Apr 2023', pic: 'closeup-bronze-card', alt: 'The bronze plaque from Vietnam Young Lions 2023',
+    text: ['One idea, 60 seconds of film, one Bronze.', 'Pitched to about 400 people and 9 creative directors, from agencies like Ogilvy and Publicis.'] },
   // Skills, each one backed by a project here or by An's CV
   skills: [
     ['Ideas', ['Campaign concepts', 'Visual storytelling', 'Storyboards', 'Pitching ideas', 'Brand research']],
@@ -40,11 +43,6 @@ export const CV = {
       { what: 'JK Technologies', roles: [['3D Modeler Intern']],
         text: ['3D, UX and ideas for a coffee shop you visit in a headset.'],
         links: [['See Central Perk', 'central-perk']] },
-    ]],
-    ['Award', [
-      { what: 'Bronze winner, Vietnam Young Lions 2023, Student league', roles: [['Art Director', 'Mar - Apr 2023']],
-        text: ['One idea, 60 seconds of film, one Bronze.', 'Pitched to about 400 people and 9 creative directors, from agencies like Ogilvy and Publicis.'],
-        links: [['See the campaign', 'close-up']] },
     ]],
     ['Education', [
       { what: 'VietnamMarcom Academy', roles: [['CMO Marketing Manager course', 'Sep - Nov 2024']] },

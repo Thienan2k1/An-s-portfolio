@@ -196,6 +196,14 @@ ${FIELDS.map((f, i) => `<section class="room room-body skin-${f.skin}${i ? '' : 
 </section>`).join('\n')}
 </div></div>`;
 
+const cvAward = () => {
+  const a = CV.award, [first, ...rest] = AWARD.text.split(', ');
+  return `<article class="cv-award skin-violet"><div class="cv-plaque">${img(a.pic, a.alt)}</div>
+<div class="cv-award-text"><h2>Award</h2><h3><b>${esc(first)},</b> ${rest.map((x) => esc(x)).join(', ')}</h3>
+<p class="cv-role">${esc(a.role)}<span>${esc(a.when)}</span></p>${a.text.map((x) => `<p>${esc(x)}</p>`).join('')}
+${btn(`${AWARD.project}.html`, 'See the campaign')}</div></article>`;
+};
+
 const about = () => `
 <section class="about-hero skin-haze" data-skin>
 ${title(['About', ['An Bui']], 'h1')}
@@ -204,6 +212,7 @@ ${title(['About', ['An Bui']], 'h1')}
 </section>
 <section class="fill skin-violet" data-skin><div class="intro" data-fill><h2>${words(BRAND.about[0])}</h2><p class="intro-line">${BRAND.about[1].map((x) => `<span>${words(x)}</span>`).join(' ')}</p><p class="intro-end">${BRAND.about[2].map((x) => `<span>${words(x)}</span>`).join(' ')}</p></div></section>
 <section class="cv skin-cream" id="cv" data-skin>
+${cvAward()}
 ${title(['What', ['I bring']])}
 <dl class="cv-skills">${CV.skills.map(([k, v]) => `<div><dt>${k}</dt><dd><ul>${v.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></dd></div>`).join('')}</dl>
 ${CV.timeline.map(([group, items]) => `<div class="cv-group"><h3>${esc(group)}</h3><ol class="cv-line">${items.map((t) => `<li><h4>${esc(t.what)}</h4><div>${t.roles.map(([r, when]) => `<p class="cv-role">${esc(r)}${when ? `<span>${esc(when)}</span>` : ''}</p>`).join('')}${t.text ? `<ul>${t.text.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${t.links ? `<p class="cv-links">${t.links.map(([l, s]) => `<a href="${/^http/.test(s) ? `${s}" target="_blank" rel="noopener` : `${s}.html`}">${esc(l)}</a>`).join('')}</p>` : ''}</div></li>`).join('')}</ol></div>`).join('\n')}
