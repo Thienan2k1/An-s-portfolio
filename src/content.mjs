@@ -270,7 +270,7 @@ export const PROJECTS = {
 };
 
 export const BRAND = {
-  slug: 'creative-assets', title: 'The Creative Assets', short: 'Personal branding', line: 'The lizard behind it all', skin: 'lilac',
+  slug: 'creative-assets', title: 'The Creative Assets', short: 'Personal branding', line: 'The chameleon behind it all', skin: 'lilac',
   // Headline, sentence, punchline. The sentence and the punchline break between their items.
   about: ['New brief, new skin.', ["I'm An.", 'I turn advertising ideas into art,', 'whether it is a poster, a video', 'or an experience you can see, hear and play.'], ['The style changes.', 'The idea leads.']],
   concept: 'New brief, new skin. A chameleon adapts to wherever it lands, and so do I.',
@@ -284,7 +284,7 @@ export const BRAND = {
     idea: ['New brief, new skin', 'A chameleon adapts to wherever it lands, and so do I.'],
     logo: ['A + B = chameleon', ['A is for An, and the head.', 'B is for Bui, and the body.', 'Both are drawn from circles.']],
     moods: ['Two moods', ['Soft whispers.', 'Loud shouts.']],
-    skins: ['Pick a skin', 'Same lizard, different mood.'],
+    skins: ['Pick a skin', 'Same chameleon, different mood.'],
     voices: ['Two voices', [['Anton', 'Anton shouts.'], ['Lexend', 'Lexend explains.']]],
     stripes: ['The stripes', "The chameleon's skin, unrolled."],
     wild: ['Out in the wild', 'Mockups'],
