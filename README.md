@@ -38,14 +38,14 @@ The chat answers questions about An only, from the words in `src/content.mjs`. I
 2. Create a free [Neon](https://console.neon.tech) project and copy its connection string from **Connect**.
 3. In the Azure portal, open the Static Web App, then **Environment variables**, and add `GEMINI_API_KEY` and `DATABASE_URL` with those values. Never put them in this repository.
 
-To read the questions and answers, open the project in Neon, then **Tables > chat_messages**. `status` says whether a question was answered, refused, over the limit or failed. The chat creates this table on the first question.
+To read the questions and answers, open the project in Neon, then **Tables > chat_messages**. `status` says whether a question was answered, refused, over the limit or failed, and `error` says why Gemini failed. The chat creates this table on the first question.
 
 Good to know:
 
 - Google does not allow the free tier for visitors in the EEA, Switzerland or the UK, so `static/chat.js` hides the chat from browsers set to a European time zone. With a paid key, delete that check.
 - On the free tier, Google may use the questions to improve its products. The note under the chat tells visitors.
 - Limits per visitor and per day are at the top of `api/chat/store.js`.
-- To try another model, add the setting `GEMINI_MODEL`. The default is `gemini-3.5-flash-lite`.
+- To try another model, add the setting `GEMINI_MODEL`. The default is `gemini-3.5-flash-lite`; when it fails, the chat tries `gemini-3.1-flash-lite`.
 
 `npm test` checks the answers, refusals and limits without either service.
 

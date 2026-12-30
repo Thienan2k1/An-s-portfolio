@@ -43,12 +43,12 @@ module.exports = async (context, req) => {
     // Off topic: the visitor gets our own words, never the model's.
     const answer = out.on_topic ? out.answer.replace(/\{email\}/gi, about.email).replace(/\{phone\}/gi, about.phone) : REFUSE[lang];
     const projects = out.on_topic ? [...new Set(out.projects || [])].filter((s) => Object.hasOwn(about.projects, s)).slice(0, 2).map((s) => ({ href: `${s}.html`, title: about.projects[s] })) : [];
-    try { await store.close(id, { status: out.on_topic ? 'answered' : 'refused', answer }); } catch (e) { context.log.error('The answer was not saved:', e.message); }
+    try { await store.close(id, { status: out.on_topic ? 'answered' : 'refused', answer, error: out.failed }); } catch (e) { context.log.error('The answer was not saved:', e.message); }
     context.res = reply(200, { answer, projects });
   } catch (e) {
     context.log.error('Chat failed:', e.message);
     const busy = e.status === 429;
-    if (id) await store.close(id, { status: busy ? 'limited' : 'failed', answer: null }).catch(() => {});
+    if (id) await store.close(id, { status: busy ? 'limited' : 'failed', answer: null, error: e.message }).catch(() => {});
     context.res = reply(busy ? 429 : 503, { answer: busy ? say.busy : say.down });
   }
 };
