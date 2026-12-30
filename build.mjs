@@ -296,6 +296,7 @@ const guides = `<g class="guides" fill="none"><path d="M567 100V1000M100 572H103
 const brand = () => {
   const B = BRAND.book, n = Object.keys(B).length;
   const head = (i, [t]) => `<span class="room-n">${i}<i>/${n}</i></span><h2>${esc(t)}</h2>`;
+  const crop = (box, parts) => logo('', { parts }).replace(/viewBox="[^"]+"/, `viewBox="${box}"`);
   const swatches = (list) => `<ul class="swatches">${list.map(([name, hex]) => `<li style="background:${hex};color:var(--${LOUD.has(name.toLowerCase()) ? 'pale' : 'ink'})"><b>${name}</b><span>${hex}</span></li>`).join('')}</ul>`;
   return `
 <section class="field-hero brand-hero skin-${BRAND.skin}" data-skin>
@@ -305,11 +306,11 @@ const brand = () => {
 <section class="slide s-idea skin-violet" data-skin><div class="slide-head">${head(1, B.idea)}<p>${esc(B.idea[1])}</p></div>
 <button class="hero-cham" type="button" aria-label="Change the chameleon's colours">${logo('', { eye: true })}</button></section>
 <section class="slide s-logo skin-sky" data-skin><div class="slide-head">${head(2, B.logo)}</div>
-<div class="sum"><figure>${logo('', { parts: ['head', 'eye'] })}<figcaption>${esc(B.logo[1][0])}</figcaption></figure><b aria-hidden="true">+</b><figure>${logo('', { parts: ['body'] })}<figcaption>${esc(B.logo[1][1])}</figcaption></figure><b aria-hidden="true">=</b><figure class="whole">${logo('', { eye: true }).replace(/viewBox="[^"]+"/, 'viewBox="90 90 954 920"').replace(/<g class="set-soft">/, `${guides}$&`)}<figcaption>${esc(B.logo[1][2])}</figcaption></figure></div></section>
+<div class="sum"><figure class="a">${crop('158 159 434 601', ['head', 'eye'])}<figcaption>${esc(B.logo[1][0])}</figcaption></figure><b aria-hidden="true">+</b><figure class="b">${crop('279 254 595 666', ['body'])}<figcaption>${esc(B.logo[1][1])}</figcaption></figure><b aria-hidden="true">=</b><figure class="whole">${logo('', { eye: true }).replace(/viewBox="[^"]+"/, 'viewBox="90 90 954 920"').replace(/<g class="set-soft">/, `${guides}$&`)}<figcaption>${esc(B.logo[1][2])}</figcaption></figure></div></section>
 <section class="moods"><div class="mood skin-haze" data-skin><div class="slide-head">${head(3, B.moods)}<p>${esc(B.moods[1][0])}</p></div>${swatches(BRAND.soft)}</div>
 <div class="mood skin-ink" data-skin><div class="slide-head"><p>${esc(B.moods[1][1])}</p></div>${swatches(BRAND.loud)}</div></section>
 <section class="slide s-skins skin-cobalt" data-skin><div class="slide-head">${head(4, B.skins)}<p>${esc(B.skins[1])}</p></div>
-<ul class="skins">${BRAND.skins.map(([skin, hue]) => `<li class="skin-${skin}" style="--hue:${hue}deg">${logo()}</li>`).join('')}</ul></section>
+<ul class="skins">${BRAND.skins.map(([skin, a, b]) => `<li class="skin-${skin}"><span style="--hue:${a}deg">${logo('', { parts: ['head'] })}</span><span style="--hue:${b}deg">${logo('', { parts: ['body', 'eye'] })}</span></li>`).join('')}</ul></section>
 <section class="slide s-voices skin-cream" data-skin><div class="slide-head">${head(5, B.voices)}</div>
 <div class="voices">${B.voices[1].map(([f, line]) => `<div class="voice ${f.toLowerCase()}"><b aria-hidden="true">Aa</b><p>${esc(line)}</p><span>ABCDEFGHIJKLM<br>NOPQRSTUVWXYZ<br>0123456789</span></div>`).join('')}</div></section>
 <section class="slide s-stripes skin-violet" data-skin><div class="slide-head">${head(6, B.stripes)}<p>${esc(B.stripes[1])}</p></div>${unrolled()}</section>
