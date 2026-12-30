@@ -270,8 +270,7 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
 .about-hero .label{z-index:3}.about-hero .line{position:relative;z-index:2}
 .about-art{position:absolute;left:46%;top:43%;translate:-50% -50%;height:min(62%,27vw);z-index:1}
 .about-art .cham{height:100%;width:auto;max-width:none}
-.about-note{position:absolute;bottom:clamp(28px,6vh,70px);z-index:2;font-weight:700;font-size:1.1em}
-.about-note.left{left:var(--pad)}.about-note.right{right:var(--pad);text-align:right}
+.about-note{position:absolute;left:50%;translate:-50% 0;width:max-content;text-align:center;bottom:clamp(28px,6vh,70px);z-index:2;font-weight:700;font-size:1.1em}
 .fill{padding:clamp(100px,17vw,260px) var(--pad);display:grid;place-items:center}
 .fill-text{font:400 clamp(1.9rem,5vw,5.2rem)/1.12 Anton,Impact,sans-serif;text-transform:uppercase;text-align:center;max-width:19em;color:var(--fg)}
 .why{padding:clamp(90px,12vw,180px) var(--pad);display:grid;justify-items:center;gap:36px;overflow:clip}
@@ -379,7 +378,7 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
   .teaser-text{padding-bottom:0}.work:nth-child(even) .card{order:0}
   .parts{max-width:300px;gap:50px}
   .about-hero .title{height:auto;flex-direction:column;padding:104px 0 0;font-size:28vw}.about-art{left:50%;top:auto;bottom:104px;translate:-50% 0;height:min(37%,80vw)}
-  .about-note{bottom:18px;font-size:.9rem;padding:8px 12px;border-radius:10px;background:var(--bg);max-width:45vw}
+  .about-note{bottom:30px;font-size:1rem}
   .field-hero .title,.field-hero .line{font-size:21vw}.field-hero .title.long .label{font-size:15vw}.field-hero .line{margin-left:0}.field-art{height:auto;width:74vw}.field-art img,.field-art .cham{width:100%;height:auto;max-height:62vh;object-fit:contain}
   .pic-hero .field-art{top:auto;bottom:86px;translate:-50% 0;width:calc(100vw - 2*var(--pad));height:40svh}.pic-hero .field-art img{width:100%;height:100%;max-height:none}.pic-hero .title{align-self:start!important;justify-content:flex-start!important}.pic-hero .title>*{align-self:flex-start!important}
   .brand-hero .title{align-self:end!important;justify-content:flex-end!important}.brand-hero .field-art{top:84px;translate:-50% 0;width:auto;height:min(36svh,66vw)}.brand-hero .field-art .cham{height:100%;width:auto}
