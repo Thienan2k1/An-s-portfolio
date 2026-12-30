@@ -31,4 +31,4 @@ The site's address is on the app's overview page in Azure.
 
 ## Third-party parts
 
-GSAP ([standard license](https://gsap.com/standard-license)), Lenis (MIT), and the font Lexend (SIL Open Font License).
+GSAP ([standard license](https://gsap.com/standard-license)), Lenis (MIT), and the fonts Anton and Lexend (SIL Open Font License).

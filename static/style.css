@@ -226,7 +226,7 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
 .site-page{overflow-y:auto}.site-page img,.site-page video{display:block;width:100%;height:auto}.site-page video{aspect-ratio:16/9;object-fit:cover;background:var(--deep)}
 .site-go{position:absolute;inset:0;border:0;padding:0 0 26px;background:linear-gradient(transparent 60%,rgb(31 21 82/.45));cursor:pointer;display:grid;place-items:end center;font:inherit;transition:opacity .3s,visibility .3s}
 .site-go .btn{background:var(--amber);color:var(--ink)}
-.site.on .site-go{opacity:0;visibility:hidden}
+.site.on .site-go{opacity:0;visibility:hidden;pointer-events:none}
 .site-note{padding:12px 18px;font-size:.95rem}
 .field-hero:has(.tabs){padding-bottom:84px}
 /* A room's own page: title on the left, one full rectangular picture on the right */
