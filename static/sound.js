@@ -3,7 +3,7 @@
   const button = document.querySelector('.sound'), Audio = window.AudioContext || window.webkitAudioContext;
   if (!button || !Audio) return;
   // The file is a little longer than LOOP and ends with its own start, so any LOOP seconds of it join without a gap.
-  const LOOP = 64, START = 0.25, LEVEL = 0.72;
+  const LOOP = 96, START = 0.25, LEVEL = 0.67;
   const store = {
     get: (k) => { try { return sessionStorage.getItem(k); } catch { return null; } },
     set: (k, v) => { try { sessionStorage.setItem(k, v); } catch { /* storage blocked: the choice lasts for this page */ } },
