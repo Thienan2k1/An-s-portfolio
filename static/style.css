@@ -319,7 +319,8 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
 .about-hero{position:relative;height:100svh;min-height:560px;overflow:clip}
 .about-hero .title{height:100%;flex-direction:row;justify-content:space-between;align-items:center;padding:0 var(--pad) 14vh;font-size:min(12.6vw,50vh)}
 .about-hero .label{z-index:3}.about-hero .line{position:relative;z-index:2}
-.about-art{position:absolute;left:46%;top:43%;translate:-50% -50%;height:min(62%,27vw);z-index:1}
+/* Centred in the space between the two words, not on the page: "An Bui" is the wider one. Same type size as the title, so em follows the words. */
+.about-art{position:absolute;font-size:min(12.6vw,50vh);left:calc(50% - .2em);top:43%;translate:-50% -50%;height:min(62%,27vw);z-index:1}
 .about-art .cham{height:100%;width:auto;max-width:none}
 .about-note{position:absolute;left:50%;translate:-50% 0;width:max-content;text-align:center;bottom:clamp(28px,6vh,70px);z-index:2;font-weight:700;font-size:1.1em}
 .fill{padding:clamp(100px,17vw,260px) var(--pad);display:grid;place-items:center}
