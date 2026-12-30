@@ -107,7 +107,7 @@ const menuOf = (file) => {
 const soundOf = (file) => (file === 'womens-aid.html' ? '' : `<button class="sound" type="button" data-src="sound/habitat.mp3" aria-label="Sound off" aria-pressed="false" hidden><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12.5h5l7-6v19l-7-6H5z" fill="currentColor" stroke="none"/><g class="waves-on"><path d="M20.500 12.500a5 5 0 0 1 0 7"/><path d="M23.800 9.300a9.500 9.500 0 0 1 0 13.400"/></g><path class="cross" d="M21.500 12.500l7 7m0-7l-7 7"/></svg></button>`);
 
 // Its hint takes turns with the chameleon's. Beside the button where there is room, or else in the line under the chameleon.
-const soundLine = '<p class="hint sound-hint" aria-hidden="true"><span>Tap the speaker, hear my jungle.</span><span class="hint-done">Welcome to the jungle.</span></p>';
+const soundLine = '<p class="hint sound-hint" aria-hidden="true"><span class="hint-touch">Tap the speaker, hear my jungle.</span><span class="hint-mouse">Click the speaker, hear my jungle.</span><span class="hint-done">Welcome to the jungle.</span></p>';
 const soundHint = '<p class="hint sound-hint beside" aria-hidden="true"><span>Click me, hear my jungle.</span><span class="hint-done">Welcome to the jungle.</span></p>';
 
 // The chat stays hidden until static/chat.js has loaded: it cannot work without scripts.

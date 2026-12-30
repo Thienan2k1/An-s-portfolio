@@ -1,5 +1,5 @@
 /* The sound button, bottom right, across from the chat */
-.sound{position:fixed;right:clamp(12px,2vw,28px);bottom:max(clamp(12px,2vw,24px),env(safe-area-inset-bottom));z-index:45;display:grid;place-items:center;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:var(--amber);color:var(--ink);cursor:pointer;box-shadow:0 6px 22px rgb(31 21 82/.4);transition:translate .35s var(--ease),scale .3s var(--ease)}
+.sound{position:fixed;right:clamp(12px,2vw,28px);bottom:max(clamp(12px,2vw,24px),env(safe-area-inset-bottom));z-index:45;display:grid;place-items:center;width:52px;height:52px;padding:0;border:2px solid var(--pale);border-radius:50%;background:#4A1590;color:var(--pale);cursor:pointer;box-shadow:0 6px 22px rgb(31 21 82/.4);transition:translate .35s var(--ease),scale .3s var(--ease)}
 .sound[hidden]{display:none}.menu-open .sound{visibility:hidden}
 .sound:hover{scale:1.06}.sound:focus-visible{outline:3px solid var(--ink);box-shadow:0 0 0 7px var(--pale)}
 .sound svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
@@ -8,10 +8,25 @@
 @keyframes hum{50%{opacity:.35}}
 /* Its hint. Solid behind the words, so they read over the lines */
 .hints{display:grid;justify-items:center}.hints .hint{grid-area:1/1}
-.sound-hint.beside{position:fixed;z-index:44;right:calc(clamp(12px,2vw,28px) + 62px);bottom:calc(clamp(12px,2vw,24px) + 9px);padding:6px 14px;border-radius:99px;background:#4A1590;color:var(--pale)}
+.sound-hint.beside{position:fixed;z-index:44;right:clamp(12px,2vw,28px);bottom:calc(clamp(12px,2vw,24px) + 60px);padding:5px 0 5px 14px;border-radius:99px;background:#4A1590;color:var(--pale)}
 .menu-open .sound-hint.beside{visibility:hidden}
-@media (min-width:1024px){.hints .sound-hint{display:none}}
-@media (max-width:1023.98px){.sound-hint.beside{display:none}}
-@media (max-width:820px){.footer{padding-bottom:92px}}
+@media (min-width:1280px){.hints .sound-hint{display:none}}
+@media (max-width:1279.98px){.sound-hint.beside{display:none}}
+/* Both buttons float over the end of every page: nothing may stop under them */
+.footer{padding-bottom:96px}@media (min-width:821px){.footer-cham{bottom:92px}}
+@media (max-width:820px){
+  .hero{padding-bottom:88px}
+  .field-hero{min-height:calc(100svh - 84px)}
+  .about-hero .about-note{bottom:88px}.about-hero .about-art{bottom:152px;height:min(37%,80vw,100svh - 62vw - 268px)}
+}
+/* Shorter phones: smaller pictures, so the main button of each first screen stays above them */
+@media (max-width:820px) and (max-height:780px){
+  .hero{padding-top:78px;gap:12px}.hero-cham{width:min(20svh,130px)}
+  .pic-hero .field-art{height:calc(40svh - 48px)}
+  .project-hero,.project-hero.split{padding-top:76px;gap:10px;row-gap:10px}
+  .project-hero.split .project-art{margin:6px 0}.project-hero.split .project-art img{max-height:calc(30svh - 26px)}
+  .project-hero .project-art:not(.split *){height:calc(36svh - 26px)}
+}
+@media (max-width:820px) and (max-height:620px){.hero{padding-top:70px;gap:8px}.hero-cham{width:84px}.project-hero.split .project-art img{max-height:calc(30svh - 62px)}.project-hero .project-art:not(.split *){height:calc(36svh - 62px)}}
 /* On a phone the open chat needs the whole width */
 @media (max-width:520px){.chat.on~.sound{display:none}}
