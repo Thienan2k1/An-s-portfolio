@@ -16,25 +16,45 @@ const img = (file, alt = '', { cls = '', eager = false } = {}) => {
 };
 
 // The chameleon keeps the 3D finish of An's original render: three picture layers, so the eye can move on its own.
+// Two colour sets, one for soft sections and one for loud ones. CSS shows the set that stands out (--loud).
 const layer = {
-  head: '<image class="cham-a" href="logo/head.webp" x="140" y="140" width="760" height="790"/>',
-  body: '<image class="cham-b" href="logo/body.webp" x="140" y="140" width="760" height="790"/>',
-  eye: '<image class="cham-eye" href="logo/eye.webp" x="300" y="290" width="180" height="180"/>',
+  head: (k) => `<image class="cham-a" href="logo/head-${k}.webp" x="140" y="140" width="760" height="790"/>`,
+  body: (k) => `<image class="cham-b" href="logo/body-${k}.webp" x="140" y="140" width="760" height="790"/>`,
+  eye: (k) => `<image class="cham-eye" href="logo/eye-${k}.webp" x="300" y="290" width="180" height="180"/>`,
 };
-const logo = (cls = '', { eye = false, parts = ['head', 'body', 'eye'] } = {}) => `<svg class="cham ${cls}" viewBox="140 140 760 790" aria-hidden="true"${eye ? ' data-eye' : ''}>${parts.map((k) => layer[k]).join('')}</svg>`;
+const logo = (cls = '', { eye = false, parts = ['head', 'body', 'eye'] } = {}) => `<svg class="cham ${cls}" viewBox="140 140 760 790" aria-hidden="true"${eye ? ' data-eye' : ''}>${['soft', 'loud'].map((k) => `<g class="set-${k}">${parts.map((x) => layer[x](k)).join('')}</g>`).join('')}</svg>`;
+
+// Every section is entirely soft (pale) or entirely loud (dark with hot lines). They take turns down each page.
+const LOUD = new Set(['violet', 'cobalt', 'ink']);
+const against = (skin, soft, loud) => (LOUD.has(skin) ? soft : loud);
 
 // The signature: flowing, warped bands that carry one section's colour into the next. Drawn twice as wide as the screen so it can drift without a seam.
 const waves = (end, cls = '') => {
-  const W = 1200, H = 240, n = 9, colours = ['#F89777', '#FFDDEB', '#7897D7', '#F7C797', '#D798C7', '#DDE2FF', '#67B8D6', '#FFF7F2'];
+  const W = 1200, H = 240, n = 9, colours = ['#FF8A3D', '#4A1590', '#FF5FA8', '#2418A8', '#FFC23D', '#4A1590', '#5FE0F0', '#2418A8'];
   const y = (i, x) => {
     const t = (x / W) * Math.PI * 2, k = i / (n - 1);
     return 34 + 196 * k ** 1.25 + (1 - k * 0.72) * (17 * Math.sin(t * 2 + i * 0.5) + 13 * Math.sin(t * 3 - i * 0.75 + 1)) - (1 - k) * 12 * Math.cos(t);
   };
   const edge = (i) => Array.from({ length: 121 }, (_, j) => `${j ? 'L' : 'M'}${j * 20} ${y(i, j * 20).toFixed(1)}`).join('');
-  const back = (i) => Array.from({ length: 121 }, (_, j) => `L${(120 - j) * 20} ${y(i, (120 - j) * 20).toFixed(1)}`).join('');
-  // Without an end colour the bands are a loose ribbon instead of the edge of the next section
-  if (!end) return `<svg class="waves ${cls}" viewBox="0 0 ${W * 2} ${H}" preserveAspectRatio="none" aria-hidden="true">${Array.from({ length: n - 1 }, (_, i) => `<path fill="${colours[i]}" d="${edge(i)}${back(i + 1)}Z"/>`).join('')}</svg>`;
   return `<svg class="waves ${cls}" viewBox="0 0 ${W * 2} ${H}" preserveAspectRatio="none" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<path fill="${i === n - 1 ? end : colours[i % colours.length]}" d="${edge(i)}V${H + 2}H0Z"/>`).join('')}</svg>`;
+};
+
+// Hot flowing lines behind the loud sections. The tile repeats without a seam in both directions.
+const lines = () => {
+  const W = 1600, H = 1000, colours = ['#FF8A3D', '#FF5FA8', '#FFC23D', '#5FE0F0', '#FF5FA8'];
+  const paths = [];
+  [110, 445, 780].forEach((base, c) => colours.forEach((_, i) => {
+    const colour = c === 1 && i === 2 ? '#C8F04A' : colours[(i + c * 2) % 5];
+    const y = (x) => {
+      const t = (x / W) * Math.PI * 2;
+      return base + 78 * Math.sin(t + c * 2.1) + 34 * Math.sin(2 * t + c * 1.3 + 0.6) + (i - 2) * (27 + 17 * Math.sin(t * 2 + c * 1.7));
+    };
+    [-H, 0, H].forEach((dy) => {
+      const d = Array.from({ length: 81 }, (_, j) => `${j ? 'L' : 'M'}${j * 20} ${(y(j * 20) + dy).toFixed(1)}`).join('');
+      paths.push(`<path d="${d}" stroke="${colour}" stroke-width="38" opacity=".13"/><path d="${d}" stroke="${colour}" stroke-width="${[9, 13, 7, 11, 6][i]}"/>`);
+    });
+  }));
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" fill="none">${paths.join('')}</svg>`;
 };
 
 const title = (lines, tag = 'h2', cls = '') => `<${tag} class="title ${cls}">${lines.map((l) =>
@@ -45,17 +65,17 @@ const btn = (href, text, cls = '') => `<a class="btn ${cls}" href="${href}"${/^h
 const card = (slug, i) => {
   const p = PROJECTS[slug];
   return `<a class="card skin-${p.skin}" href="${slug}.html" style="--tilt:${i % 2 ? 4 : -4}deg">
-<span class="card-face">${p.cut ? logo('card-gem') : img(p.cover, '', { cls: 'card-photo' })}</span>
+<span class="card-face">${p.cut ? '' : img(p.cover, '', { cls: 'card-photo' })}</span>
 ${p.cut ? img(p.cut, '', { cls: `card-cut ${p.cut}` }) : ''}
 <span class="card-text"><strong>${esc(p.title)}</strong><small>${esc(p.role)}${p.badge ? `<b>${esc(p.badge)}</b>` : ''}</small></span></a>`;
 };
 
 const MENU = [
-  ['index.html', 'Home', 'cut-rozy', 'apricot'],
-  ['about.html', 'About', null, 'dusk'],
+  ['index.html', 'Home', null, 'violet'],
+  ['about.html', 'About', null, 'haze'],
   ...FIELDS.map((f) => [`${f.slug}.html`, f.short, f.cut, f.skin]),
-  [`${BRAND.slug}.html`, 'Creative assets', null, 'mist'],
-  ['#contact', 'Contact', null, 'orchid'],
+  [`${BRAND.slug}.html`, 'Creative assets', null, 'lilac'],
+  ['#contact', 'Contact', null, 'ink'],
 ];
 
 // Link preview pictures: static/share/<page>.jpg, or img/share.jpg when a page has none.
@@ -80,23 +100,23 @@ const page = ({ file, name, desc, skin, body }) => {
 <meta property="og:image" content="${SITE}/${shareImage(file)}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F7C797">
+<meta name="theme-color" content="#2418A8">
 <link rel="icon" href="icon.png" type="image/png">
-<link rel="preload" href="logo/head.webp" as="image">
-<link rel="preload" href="logo/body.webp" as="image">
+<link rel="preload" href="logo/head-loud.webp" as="image">
+<link rel="preload" href="logo/body-loud.webp" as="image">
 <link rel="preload" href="fonts/lexend-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="skin-${skin}">
 <a class="skip" href="#main">Skip to content</a>
-<div class="curtain" aria-hidden="true">${logo('', { eye: true })}</div>
+<div class="curtain skin-violet" aria-hidden="true">${logo('', { eye: true })}</div>
 <header class="nav">
 <a class="nav-logo" href="index.html" aria-label="An Bui, home">${logo()}</a>
 <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 </header>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" inert>
-<nav class="menu-list skin-pale"><ul>${MENU.map(([h, t], i) => `<li><a href="${h}" data-i="${i}"${h === file ? ' aria-current="page"' : ''}>${esc(t)}</a></li>`).join('')}</ul></nav>
+<nav class="menu-list skin-haze"><ul>${MENU.map(([h, t], i) => `<li><a href="${h}" data-i="${i}"${h === file ? ' aria-current="page"' : ''}>${esc(t)}</a></li>`).join('')}</ul></nav>
 <div class="menu-art" aria-hidden="true">${MENU.map(([, , cut, s], i) => `<div class="skin-${s}${i ? '' : ' on'}" data-i="${i}">${cut ? img(cut) : logo('', { eye: true })}</div>`).join('')}</div>
 </div>
 <main id="main">
@@ -127,8 +147,7 @@ ${logo('footer-cham', { eye: true })}
 const words = (s) => s.split(' ').map((w) => `<span class="w">${esc(w)}</span>`).join(' ');
 
 const home = () => `
-<section class="hero skin-dawn" data-skin>
-${waves('#F89777', 'low')}
+<section class="hero skin-violet" data-skin>
 ${logo('hero-cham', { eye: true })}
 ${title(["I'm An Bui", ['Creative Designer']], 'h1')}
 <p class="lede">${esc(P.degree)}<br>${esc(P.school)}</p>
@@ -137,47 +156,46 @@ ${btn('#work', 'See my work')}
 </section>
 
 <section class="adapt" data-adapt>
-<div class="adapt-stage skin-peach">
-<i class="adapt-bg skin-orchid"></i><i class="adapt-bg skin-sky"></i><i class="adapt-bg skin-pale"></i>
-<div class="sweep" aria-hidden="true">${waves()}</div>
+<div class="adapt-stage skin-blush">
+<i class="adapt-bg skin-cobalt"></i><i class="adapt-bg skin-sky"></i><i class="adapt-bg skin-violet"></i>
 ${logo('adapt-cham', { eye: true })}
 <p class="adapt-text">${words(P.motto)}</p>
 </div>
 </section>
 
-<section class="habitat skin-pale" id="work" data-skin data-habitat>
+<section class="habitat skin-haze" id="work" data-skin data-habitat>
 <div class="habitat-track">
 <div class="habitat-title">${title(['Welcome to', ['my habitat']])}</div>
 ${FEATURED.map(card).join('\n')}
 </div>
 </section>
 
-<section class="abilities skin-orchid" id="abilities" data-skin>
+<section class="abilities skin-cobalt" id="abilities" data-skin>
 ${title(['Pick a', ['colour'], 'of me'])}
 <ul class="rows">
-${FIELDS.map((f) => `<li><a href="${f.slug}.html"><span class="row-name">${esc(f.short)}</span><span class="row-count">${esc(f.line)}</span><span class="row-art skin-${f.skin === 'orchid' ? 'sky' : f.skin}">${img(f.cut)}</span></a></li>`).join('\n')}
+${FIELDS.map((f) => `<li><a href="${f.slug}.html"><span class="row-name">${esc(f.short)}</span><span class="row-count">${esc(f.line)}</span><span class="row-art skin-${f.skin}">${img(f.cut)}</span></a></li>`).join('\n')}
 <li><a href="${BRAND.slug}.html"><span class="row-name">${esc(BRAND.short)}</span><span class="row-count">${esc(BRAND.line)}</span><span class="row-art skin-${BRAND.skin}">${logo('', { eye: true })}</span></a></li>
 </ul>
 </section>
 
-<section class="teaser solo skin-peach" data-skin>
+<section class="teaser solo skin-cream" data-skin>
 <div class="teaser-text">${title(['Art is my', ['first language.']])}<p>${esc(P.bio)}</p>${btn('about.html', 'About An')}</div>
 </section>`;
 
 const about = () => `
-<section class="about-hero skin-dusk" data-skin>
+<section class="about-hero skin-haze" data-skin>
 ${title(['About', ['An Bui']], 'h1')}
 <div class="about-art">${logo('', { eye: true })}</div>
 <p class="about-note left">RMIT graduate</p>
 <p class="about-note right">Bachelor of Digital Media<br>${esc(P.period)}</p>
 </section>
-<section class="fill skin-orchid" data-skin><p class="fill-text" data-fill>${words(BRAND.about)}</p></section>
-<section class="cv skin-pale" id="cv" data-skin>
+<section class="fill skin-violet" data-skin><p class="fill-text" data-fill>${words(BRAND.about)}</p></section>
+<section class="cv skin-cream" id="cv" data-skin>
 ${title(['What', ['I bring']])}
 <dl class="cv-skills">${[['Specialization', CV.specialization], ['Software', CV.software], ['Soft skills', CV.soft], ['Languages', CV.languages]].map(([k, v]) => `<div><dt>${k}</dt><dd><ul>${v.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></dd></div>`).join('')}</dl>
 <ol class="cv-line">${CV.timeline.map((t) => `<li><h3>${esc(t.what)}</h3><div><p class="cv-role">${esc(t.role)}${t.when ? `<span>${esc(t.when)}</span>` : ''}</p>${t.text ? `<p>${esc(t.text)}</p>` : ''}${t.project ? `<a href="${t.project}.html">See the project</a>` : ''}</div></li>`).join('')}</ol>
 </section>
-<section class="why skin-apricot" data-skin>
+<section class="why skin-cobalt" data-skin>
 ${title(['Why a', ['chameleon?']])}
 <p class="lede">${esc(BRAND.concept)}</p>
 <div class="parts" data-parts>
@@ -186,20 +204,19 @@ ${title(['Why a', ['chameleon?']])}
 </div>
 ${btn(`${BRAND.slug}.html`, BRAND.title)}
 </section>
-<section class="teaser skin-pale" data-skin><div class="teaser-text">${title([P.role])}<p>${esc(P.closing)}</p>${btn('index.html#abilities', 'See my projects')}</div>
+<section class="teaser skin-blush" data-skin><div class="teaser-text">${title([P.role])}<p>${esc(P.closing)}</p>${btn('index.html#abilities', 'See my projects')}</div>
 <div class="teaser-art teaser-cham">${logo('', { eye: true })}</div></section>`;
 
 const field = (f) => `
 <section class="field-hero skin-${f.skin}" data-skin>
 ${title(['The', [f.title.replace(/^The /, '')]], 'h1', f.title.length > 14 ? 'long' : '')}
 <div class="field-art" aria-hidden="true">${img(f.cut, '', { eager: true })}</div>
-${waves('#FFF7F2', 'at-end')}
 </section>
-<section class="works skin-pale" data-skin>
+<section class="works skin-${against(f.skin, 'haze', 'violet')}" data-skin>
 ${f.projects.map((s, i) => `<article class="work">${card(s, i)}<div class="work-text"><p>${esc(PROJECTS[s].desc)}</p>${btn(`${s}.html`, 'Discover this project')}</div></article>`).join('\n')}
 </section>
-${marquee(FIELDS.filter((x) => x !== f).map((x) => x.line), 'orchid')}
-<section class="others skin-orchid" data-skin><div class="others-links">${FIELDS.filter((x) => x !== f).map((x) => btn(`${x.slug}.html`, x.title)).join('')}${btn('index.html', 'Back to Home Page', 'ghost')}</div></section>`;
+${marquee(FIELDS.filter((x) => x !== f).map((x) => x.line), against(f.skin, 'violet', 'cream'))}
+<section class="others skin-${against(f.skin, 'cream', 'cobalt')}" data-skin><div class="others-links">${FIELDS.filter((x) => x !== f).map((x) => btn(`${x.slug}.html`, x.title)).join('')}${btn('index.html', 'Back to Home Page', 'ghost')}</div></section>`;
 
 const marquee = (parts, skin) => `<section class="marquee skin-${skin}" data-skin data-marquee aria-hidden="true"><p>${[0, 1].map(() => parts.map((t, i) => `<span class="${i % 2 ? 'alt' : ''}">${esc(t)}</span>`).join(' ')).join(' ')}</p></section>`;
 
@@ -232,12 +249,12 @@ const project = (slug, p) => {
 <p class="project-desc">${esc(p.desc)}</p>
 ${cta ? btn('#watch', cta[3], 'project-cta') : p.cta ? btn(p.cta[1], p.cta[0], 'project-cta') : ''}
 </section>
-<section class="story skin-pale" data-skin>
+<section class="story skin-${against(p.skin, 'haze', 'violet')}" data-skin>
 ${facts.length ? `<dl class="facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt>${[].concat(v).map((x) => `<dd>${esc(x)}</dd>`).join('')}</div>`).join('')}</dl>` : ''}
 ${p.blocks.map((b) => (b === cta ? `<div id="watch">${block(b)}</div>` : block(b))).join('\n')}
 </section>
-${marquee(p.marquee, p.skin === 'apricot' ? 'peach' : p.skin)}
-<section class="more skin-pale" data-skin>
+${marquee(p.marquee, p.skin)}
+<section class="more skin-${against(p.skin, 'cream', 'cobalt')}" data-skin>
 ${title(['More', ['projects']])}
 <div class="more-track" tabindex="0" role="region" aria-label="More projects" data-drag>${more.map(card).join('\n')}</div>
 <p class="center">${btn(`${f.slug}.html`, `Back to ${f.title.replace(/^The/, 'the')}`)}</p>
@@ -249,19 +266,20 @@ const brand = () => `
 ${title(['The', ['Creative Assets']], 'h1', 'long')}
 <div class="field-art" aria-hidden="true">${logo('', { eye: true })}</div>
 </section>
-<section class="fill skin-periwinkle" data-skin><p class="fill-text" data-fill>${words(BRAND.pattern)}</p></section>
-<section class="story skin-pale" data-skin><p class="copytext">${esc(BRAND.note)}</p>${BRAND.slides.map(([f, alt]) => block(['img', f, alt, alt])).join('\n')}
+<section class="fill skin-violet" data-skin><p class="fill-text" data-fill>${words(BRAND.pattern)}</p></section>
+<section class="story skin-haze" data-skin><p class="copytext">${esc(BRAND.note)}</p>${BRAND.slides.map(([f, alt]) => block(['img', f, alt, alt])).join('\n')}
 <p class="center">${btn('index.html', 'Back to Home Page')}</p></section>`;
 
 mkdirSync('dist', { recursive: true });
+writeFileSync('dist/lines.svg', lines());
 cpSync('staticwebapp.config.json', 'dist/staticwebapp.config.json');
 
-page({ file: 'index.html', desc: `${P.name}, ${P.role}. ${P.motto}`, skin: 'dawn', body: home() });
-page({ file: 'about.html', name: 'About', desc: BRAND.about, skin: 'dusk', body: about() });
+page({ file: 'index.html', desc: `${P.name}, ${P.role}. ${P.motto}`, skin: 'violet', body: home() });
+page({ file: 'about.html', name: 'About', desc: BRAND.about, skin: 'haze', body: about() });
 FIELDS.forEach((f) => page({ file: `${f.slug}.html`, name: f.title, desc: `${f.title}: ${f.projects.map((s) => PROJECTS[s].title).join(', ')}`, skin: f.skin, body: field(f) }));
 page({ file: `${BRAND.slug}.html`, name: BRAND.title, desc: BRAND.concept, skin: BRAND.skin, body: brand() });
 Object.entries(PROJECTS).forEach(([slug, p]) => page({ file: `${slug}.html`, name: p.title, desc: p.desc, skin: p.skin, body: project(slug, p) }));
-page({ file: '404.html', name: 'Page not found', desc: 'Page not found', skin: 'apricot', body: `<section class="hero skin-apricot" data-skin>${logo('hero-cham', { eye: true })}${title(['Page', ['camouflaged']], 'h1')}<p class="lede">This page doesn't exist, or it blended in too well.</p>${btn('index.html', 'Back to Home Page')}</section>` });
+page({ file: '404.html', name: 'Page not found', desc: 'Page not found', skin: 'violet', body: `<section class="hero skin-violet" data-skin>${logo('hero-cham', { eye: true })}${title(['Page', ['camouflaged']], 'h1')}<p class="lede">This page doesn't exist, or it blended in too well.</p>${btn('index.html', 'Back to Home Page')}</section>` });
 // Copied last, so a picture that no page shows stays in the repository and off the site.
 cpSync('static', 'dist', { recursive: true, filter: (src) => !/^static[\\/]img[\\/]./.test(src) || used.has(src.slice('static/img/'.length)) });
 console.log(`Built ${6 + Object.keys(PROJECTS).length + 1} pages into dist/`);

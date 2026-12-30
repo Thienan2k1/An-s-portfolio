@@ -86,8 +86,10 @@
     const at = skins.find((s) => { const r = s.getBoundingClientRect(); return r.top <= 44 && r.bottom > 44; });
     if (!at) return;
     const cs = getComputedStyle(at.matches('[data-adapt]') ? $('.adapt-stage') : at);
-    nav.style.setProperty('--hue', cs.getPropertyValue('--hue'));
-    nav.style.setProperty('--burger', cs.getPropertyValue('--fg'));
+    const on = at.matches('[data-adapt]');
+    nav.style.setProperty('--loud', cs.getPropertyValue('--loud'));
+    nav.style.setProperty('--burger', cs.getPropertyValue(on ? '--say' : '--fg') || cs.getPropertyValue('--fg'));
+    nav.style.setProperty('--navbg', on ? 'transparent' : cs.getPropertyValue('--bg'));
   };
   let queued = false;
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; camouflage(); }); } };
@@ -159,14 +161,13 @@
   if (adapt) {
     const stage = $('.adapt-stage');
     const words = $$('.adapt-text .w');
-    G.set(words, { opacity: 0.16 });
+    G.set(words, { opacity: 0.16 }); G.set(stage, { '--say': '#1F1552' });
     const tl = G.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: adapt, start: 'top top', end: 'bottom bottom', scrub: 0.4, onUpdate: queue } });
-    [['.adapt-bg.skin-orchid', 0], ['.adapt-bg.skin-sky', 28], ['.adapt-bg.skin-pale', 0]].forEach(([bg, hue], i) => {
+    [['.adapt-bg.skin-cobalt', 1, '#FFF7F2'], ['.adapt-bg.skin-sky', 0, '#1F1552'], ['.adapt-bg.skin-violet', 1, '#FFF7F2']].forEach(([bg, loud, say], i) => {
       const at = i * 1.1 + 0.35;
       tl.fromTo(bg, { clipPath: 'circle(0% at 50% 40%)' }, { clipPath: 'circle(125% at 50% 40%)', duration: 0.8, ease: 'power1.in' }, at);
-      tl.to(stage, { '--hue': `${hue}deg`, duration: 0.5 }, at + 0.05);
-      // The flowing lines sweep past behind the chameleon while the colour changes
-      tl.fromTo('.sweep .waves', { xPercent: i % 2 ? -102 : 52, yPercent: 14 }, { xPercent: i % 2 ? 52 : -102, yPercent: -14, duration: 1, immediateRender: !i }, at - 0.1);
+      tl.to(stage, { '--loud': loud, duration: 0.14 }, at + 0.16);
+      tl.to(stage, { '--say': say, duration: 0.12 }, at + 0.42);
       tl.to('.adapt-cham', { rotate: [-10, 8, 0][i], scale: [1.08, 0.96, 1.05][i], duration: 0.8 }, at);
     });
     tl.to(words, { opacity: 1, duration: 0.3, stagger: 3 / words.length }, 0.1);
