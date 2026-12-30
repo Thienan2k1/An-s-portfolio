@@ -20,6 +20,7 @@
     g.linearRampToValueAtTime(to, t + secs);
   };
   const show = () => {
+    document.documentElement.classList.toggle('singing', on);
     button.setAttribute('aria-pressed', on);
     button.setAttribute('aria-label', on ? 'Sound on' : 'Sound off');
     button.title = on ? 'Turn the sound off' : 'Turn the sound on';
@@ -120,23 +121,19 @@
   };
   if (tabs.length) { let due; const soon = () => { due ||= requestAnimationFrame(() => { due = 0; lift(); }); }; addEventListener('scroll', soon, { passive: true }); addEventListener('resize', soon); soon(); }
 
-  /* ---------- The hint on Home, after the chameleon's: an invitation, then a reward line, then what the chameleon can do now ---------- */
+  /* ---------- The hint on Home, after the chameleon's: an invitation, then a reward line. Then the chameleon says what it plays ---------- */
   const hint = [...document.querySelectorAll('.sound-hint')];
   if (hint.length) {
     let timer, over = false;
-    const chimes = document.querySelector('.stone-hint');
-    let played = false;
-    const off = () => { clearTimeout(timer); [...hint, chimes].forEach((h) => h.classList.remove('on')); };
-    const teach = () => { off(); if (!played) timer = setTimeout(() => { if (on) chimes.classList.add('on'); }, 700); };
+    const off = () => { clearTimeout(timer); hint.forEach((h) => h.classList.remove('on')); };
     document.addEventListener('hintback', off); // the chameleon is speaking
-    document.addEventListener('newcolour', () => { if (on) { played = true; chimes.classList.remove('on'); } });
-    document.addEventListener('hintover', () => { if (on) teach(); else if (!want && !over) { clearTimeout(timer); timer = setTimeout(() => hint.forEach((h) => h.classList.add('on')), 700); } });
+    document.addEventListener('hintover', () => { if (!want && !over) { clearTimeout(timer); timer = setTimeout(() => hint.forEach((h) => h.classList.add('on')), 700); } });
     addEventListener('scroll', () => { if (!over && scrollY > innerHeight * 0.15) { over = true; off(); } }, { passive: true });
     button.addEventListener('click', () => {
       off(); over = true;
       if (!want || scrollY > innerHeight * 0.5) return;
       document.querySelectorAll('.hero .hint:not(.sound-hint)').forEach((h) => h.classList.remove('on'));
-      hint.forEach((h) => h.classList.add('on', 'done')); timer = setTimeout(teach, 3400);
+      hint.forEach((h) => h.classList.add('on', 'done')); timer = setTimeout(() => { off(); document.dispatchEvent(new CustomEvent('hintagain')); }, 2600);
     });
   }
 

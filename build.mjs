@@ -108,8 +108,6 @@ const soundOf = (file) => (file === 'womens-aid.html' ? '' : `<button class="sou
 
 // Its hint takes turns with the chameleon's. Beside the button where there is room, or else in the line under the chameleon.
 const soundLine = '<p class="hint sound-hint" aria-hidden="true"><span class="hint-touch">Tap the speaker, hear my jungle.</span><span class="hint-mouse">Click the speaker, hear my jungle.</span><span class="hint-done">Welcome to the jungle.</span></p>';
-// With the sound on, the chameleon plays a dan da
-const stoneLine = '<p class="hint stone-hint" aria-hidden="true"><span class="hint-touch">Tap me, I play stone chimes.</span><span class="hint-mouse">Hover me, I play stone chimes.</span></p>';
 const soundHint = '<p class="hint sound-hint beside" aria-hidden="true"><span>Click me, hear my jungle.</span><span class="hint-done">Welcome to the jungle.</span></p>';
 
 // The chat stays hidden until static/chat.js has loaded: it cannot work without scripts.
@@ -213,12 +211,12 @@ const tabs = (open, href, skin) => `<nav class="tabs" aria-label="Rooms">${FIELD
 const words = (s) => s.split(' ').map((w) => `<span class="w">${esc(w)}</span>`).join(' ').replace(/ (?=<span class="w">[^ ]+$)/, NB);
 
 // Tells newcomers that the chameleon changes colour. app.js fades it in on every page load, until the first change.
-const hint = `<p class="hint" aria-hidden="true"><span class="hint-touch">Tap me, I change colour.</span><span class="hint-mouse">Hover me, I change colour.</span><span class="hint-done">Works on every chameleon here.</span></p>`;
+const hint = `<p class="hint" aria-hidden="true"><span class="hint-touch"><i>Tap me, I change colour.</i><i>Tap me, I play stone chimes.</i></span><span class="hint-mouse"><i>Hover me, I change colour.</i><i>Hover me, I play stone chimes.</i></span><span class="hint-done">Works on every chameleon here.</span></p>`;
 
 const home = () => `
 <section class="hero skin-violet" data-skin>
 <button class="hero-cham" type="button" aria-label="Change the chameleon's colours">${logo('', { eye: true })}</button>
-<div class="hints">${hint}${soundLine}${stoneLine}</div>
+<div class="hints">${hint}${soundLine}</div>
 ${title(["I'm An Bui", ['Creative Designer']], 'h1')}
 <p class="lede">${esc(P.motto)}</p>
 <div class="hero-links">${btn('#work', 'See my work')}<a class="award" href="${AWARD.project}.html">${esc(AWARD.text)}</a></div>

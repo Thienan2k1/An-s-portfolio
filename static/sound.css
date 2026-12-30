@@ -7,6 +7,8 @@
 @media (prefers-reduced-motion:no-preference){.sound[aria-pressed=true] .waves-on path{animation:hum 1.8s ease-in-out infinite}.sound .waves-on path+path{animation-delay:.25s!important}}
 @keyframes hum{50%{opacity:.35}}
 /* Its hint. Solid behind the words, so they read over the lines */
+/* With the sound on, the chameleon says what it plays */
+.hint i{font-style:normal}html:not(.singing) .hint i+i,.singing .hint i:first-child{display:none}
 .hints{display:grid;justify-items:center}.hints .hint{grid-area:1/1}
 .sound-hint.beside{position:fixed;z-index:44;right:clamp(12px,2vw,28px);bottom:calc(clamp(12px,2vw,24px) + 60px);padding:5px 0 5px 14px;border-radius:99px;background:#4A1590;color:var(--pale)}
 .menu-open .sound-hint.beside{visibility:hidden}
