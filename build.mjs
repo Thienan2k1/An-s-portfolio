@@ -189,7 +189,7 @@ ${title(['About', ['An Bui']], 'h1')}
 <div class="about-art">${logo('', { eye: true })}</div>
 <p class="about-note">Bachelor of Design (Digital Media)<br>RMIT graduate</p>
 </section>
-<section class="fill skin-violet" data-skin><p class="fill-text" data-fill>${words(BRAND.about)}</p></section>
+<section class="fill skin-violet" data-skin><div class="intro" data-fill><h2>${words(BRAND.about[0])}</h2><p>${words(BRAND.about[1])}</p><p class="intro-end">${BRAND.about[2].map((x) => `<span>${words(x)}</span>`).join(' ')}</p></div></section>
 <section class="cv skin-cream" id="cv" data-skin>
 ${title(['What', ['I bring']])}
 <dl class="cv-skills">${CV.skills.map(([k, v]) => `<div><dt>${k}</dt><dd><ul>${v.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></dd></div>`).join('')}</dl>
@@ -328,7 +328,7 @@ writeFileSync('dist/lines.svg', lines());
 cpSync('staticwebapp.config.json', 'dist/staticwebapp.config.json');
 
 page({ file: 'index.html', desc: `${P.name}, ${P.role}. ${P.motto}`, skin: 'violet', body: home() });
-page({ file: 'about.html', name: 'About', desc: BRAND.about, skin: 'haze', body: about() });
+page({ file: 'about.html', name: 'About', desc: BRAND.about.flat().join(' '), skin: 'haze', body: about() });
 FIELDS.forEach((f) => page({ file: `${f.slug}.html`, name: f.short, desc: `${f.line}: ${f.projects.map((s) => PROJECTS[s].title).join(', ')}`, skin: f.skin, body: field(f) }));
 page({ file: `${BRAND.slug}.html`, name: BRAND.title, desc: BRAND.concept, skin: BRAND.skin, body: brand() });
 Object.entries(PROJECTS).forEach(([slug, p]) => page({ file: `${slug}.html`, name: p.title, desc: p.desc, skin: p.skin, body: project(slug, p) }));

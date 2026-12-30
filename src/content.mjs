@@ -20,7 +20,7 @@ export const AWARD = { text: 'Bronze winner, Vietnam Young Lions 2023, Student l
 
 // The CV section on the About page.
 export const CV = {
-  // What an art director is hired for, each one backed by a project here or by An's CV
+  // Skills, each one backed by a project here or by An's CV
   skills: [
     ['Art direction', ['Campaign concepts', 'Visual storytelling', 'Storyboards', 'Pitching ideas', 'Brand research']],
     ['Design craft', ['Graphic design', 'Film editing', '3D modeling', 'Live visuals']],
@@ -271,7 +271,8 @@ export const PROJECTS = {
 
 export const BRAND = {
   slug: 'creative-assets', title: 'The Creative Assets', short: 'Personal branding', line: 'The lizard behind it all', skin: 'lilac',
-  about: "I'm An, a graphic designer who thinks in pictures. Psychedelic, Y2K, 3D, film: I change style to suit the idea. Two years in. Next stop: art director, then creative director.",
+  // Headline, sentence, punchline. Each item of the punchline stays on one line.
+  about: ['New brief, new skin.', "I'm An. I turn advertising ideas into art, one poster and one video at a time.", ['The style changes.', 'The idea leads.']],
   concept: 'New brief, new skin. A chameleon adapts to wherever it lands, and so do I.',
   parts: [
     ['A', "A is for An, and the chameleon's head."],
