@@ -29,7 +29,7 @@ const img = (file, alt = '', { cls = '', eager = false, focus = '' } = {}) => {
 const layer = {
   head: (k) => `<image class="cham-a" href="logo/head-${k}.webp" x="140" y="140" width="760" height="790"/>`,
   body: (k) => `<image class="cham-b" href="logo/body-${k}.webp" x="140" y="140" width="760" height="790"/>`,
-  eye: (k) => `<image class="cham-eye" href="logo/eye-${k}.webp" x="300" y="290" width="180" height="180"/>`,
+  eye: (k) => `<image class="cham-eye" href="logo/eye-${k}.webp" x="335" y="294" width="180" height="180"/>`,
 };
 const logo = (cls = '', { eye = false, parts = ['head', 'body', 'eye'] } = {}) => `<svg class="cham ${cls}" viewBox="140 140 760 790" aria-hidden="true"${eye ? ' data-eye' : ''}>${['soft', 'loud'].map((k) => `<g class="set-${k}">${parts.map((x) => layer[x](k)).join('')}</g>`).join('')}</svg>`;
 
@@ -295,13 +295,8 @@ const unrolled = () => {
   }).join('');
   return `<svg class="unrolled" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">${colours.map((c, i) => `<path d="${d(i)}" stroke="${c}" stroke-width="30" opacity=".13"/>`).join('')}${colours.map((c, i) => `<path d="${d(i)}" stroke="${c}" stroke-width="${[9, 14, 8, 12, 9, 13, 8, 12, 10][i]}"/>`).join('')}</svg>`;
 };
-// The logo grid. Everything shares one centre; the inner dark circle
-// reaches the farthest point of the B, and each of the three equal
-// pink circles touches both axes and the inner dark circle: r = 355 / (1 + √2).
-const guides = (() => {
-  const x = 567, y = 572, r = 355 / (1 + Math.SQRT2), c = (dx, dy, q) => `<circle cx="${(x + dx).toFixed(2)}" cy="${(y + dy).toFixed(2)}" r="${q.toFixed(2)}"/>`;
-  return `<g class="guides" fill="none"><path d="M${x} ${y - 467}V${y + 467}M${x - 467} ${y}H${x + 467}"/>${c(0, 0, 400)}${c(0, 0, 355)}<g class="hot">${c(r, -r, r)}${c(r, r, r)}${c(-r, r, r)}</g></g>`;
-})();
+// The logo's own construction: every curve of the A, the B, the tail and the eye is part of one of these circles.
+const guides = `<g class="guides" fill="none"><path opacity=".45" d="M490.97 104.15V962.02M534.26 104.15V962.02M577.55 104.15V962.02M620.83 104.15V962.02M138.77 552.76H933.68M138.77 531.12H933.68M138.77 574.40H933.68"/><g opacity=".6"><circle cx="792.01" cy="961.71" r="826.39"/><circle cx="931.71" cy="301.81" r="354.17"/></g><g><circle cx="555.90" cy="552.76" r="354.17"/></g><g class="hot"><circle cx="664.12" cy="426.83" r="147.57"/><circle cx="666.74" cy="700.55" r="169.43"/><circle cx="424.62" cy="727.80" r="135.37"/><circle cx="398.47" cy="701.64" r="98.38"/><circle cx="424.90" cy="728.07" r="61.00"/><circle cx="424.74" cy="383.55" r="41.32"/></g></g>`;
 const brand = () => {
   const B = BRAND.book, n = Object.keys(B).length;
   const head = (i, [t]) => `<span class="room-n">${i}<i>/${n}</i></span><h2>${esc(t)}</h2>`;
@@ -315,7 +310,7 @@ const brand = () => {
 <section class="slide s-idea skin-violet" data-skin><div class="slide-head">${head(1, B.idea)}<p>${esc(B.idea[1])}</p></div>
 <button class="hero-cham" type="button" aria-label="Change the chameleon's colours">${logo('', { eye: true })}</button></section>
 <section class="slide s-logo skin-sky" data-skin><div class="slide-head">${head(2, B.logo)}</div>
-<div class="sum"><figure class="a">${crop('158 159 434 601', ['head', 'eye'])}<figcaption>${esc(B.logo[1][0])}</figcaption></figure><b aria-hidden="true">+</b><figure class="b">${crop('279 254 595 666', ['body'])}<figcaption>${esc(B.logo[1][1])}</figcaption></figure><b aria-hidden="true">=</b><figure class="whole">${logo('', { eye: true }).replace(/viewBox="[^"]+"/, 'viewBox="90 95 954 954"').replace(/<g class="set-soft">/, `${guides}$&`)}<figcaption>${esc(B.logo[1][2])}</figcaption></figure></div></section>
+<div class="sum"><figure class="a">${crop('190 145 429 638', ['head', 'eye'])}<figcaption>${esc(B.logo[1][0])}</figcaption></figure><b aria-hidden="true">+</b><figure class="b">${crop('277 267 571 652', ['body'])}<figcaption>${esc(B.logo[1][1])}</figcaption></figure><b aria-hidden="true">=</b><figure class="whole">${logo('', { eye: true }).replace(/viewBox="[^"]+"/, 'viewBox="131 96 811 874"').replace(/<g class="set-soft">/, `${guides}$&`)}<figcaption>${esc(B.logo[1][2])}</figcaption></figure></div></section>
 <section class="moods"><div class="mood skin-haze" data-skin><div class="slide-head">${head(3, B.moods)}<p>${esc(B.moods[1][0])}</p></div>${swatches(BRAND.soft)}</div>
 <div class="mood skin-ink" data-skin><div class="slide-head"><p>${esc(B.moods[1][1])}</p></div>${swatches(BRAND.loud)}</div></section>
 <section class="slide s-skins skin-cobalt" data-skin><div class="slide-head">${head(4, B.skins)}<p>${esc(B.skins[1])}</p></div>

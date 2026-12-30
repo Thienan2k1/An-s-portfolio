@@ -244,8 +244,8 @@
   addEventListener('pointermove', (e) => eyes.forEach(({ eye, x, y }) => {
     const r = eye.ownerSVGElement.getBoundingClientRect();
     if (r.bottom < 0 || r.top > innerHeight || !r.width) return;
-    const a = Math.atan2(e.clientY - (r.top + r.height * 0.3), e.clientX - (r.left + r.width * 0.32));
-    x(Math.cos(a) * 26); y(Math.sin(a) * 26);
+    const a = Math.atan2(e.clientY - (r.top + r.height * 0.3), e.clientX - (r.left + r.width * 0.375));
+    x(Math.cos(a) * 14); y(Math.sin(a) * 14);
   }), { passive: true });
 
   // Text that fills in word by word

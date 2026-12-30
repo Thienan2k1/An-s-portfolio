@@ -420,7 +420,7 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
 .slide-head p{font-size:1.25em;font-weight:600;max-width:24em;text-wrap:balance}
 .s-idea{grid-template-columns:1.15fr 1fr;align-items:center}.s-idea h2{font-size:min(8.4vw,21vh)}.s-idea .hero-cham{width:min(36vw,70vh);justify-self:center}
 .sum{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-evenly;align-items:stretch;width:min(100%,1400px);margin:0 auto;--u:min(50vh,33vw)}
-.sum figure{margin:0;display:grid;grid-template-rows:1fr auto;gap:18px;place-items:center}.sum .cham{display:block;width:auto;height:var(--u)}.sum .a .cham{height:calc(var(--u)*.52)}.sum .b .cham{height:calc(var(--u)*.576)}.sum figcaption{font-weight:600;text-align:center;text-wrap:balance;max-width:9.5em}
+.sum figure{margin:0;display:grid;grid-template-rows:1fr auto;gap:18px;place-items:center}.sum .cham{display:block;width:auto;height:var(--u)}.sum .a .cham{height:calc(var(--u)*.73)}.sum .b .cham{height:calc(var(--u)*.746)}.sum .whole .cham{overflow:hidden}.sum figcaption{font-weight:600;text-align:center;text-wrap:balance;max-width:9.5em}
 .sum>b{align-self:center;padding-bottom:58px;font:400 clamp(2.6rem,5vw,5rem)/1 Anton,Impact,sans-serif;color:var(--accent)}
 .guides{stroke:var(--ink);stroke-width:3;opacity:.6}.guides .hot{stroke-width:5;stroke:#C2187A}
 .moods{display:grid;grid-template-columns:1fr 1fr}.mood{min-height:100svh;display:grid;grid-template-rows:1fr auto;gap:clamp(24px,4vh,48px);padding:clamp(70px,10vh,120px) var(--pad)}.mood .slide-head{align-content:start}
@@ -439,7 +439,7 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
   .brand-name{align-self:end;gap:4vw}.brand-name p{font-size:1.1em}
   .slide{min-height:0;padding:84px var(--pad)}.slide-head h2,.s-idea h2,.mood h2{font-size:min(17vw,7rem)}
   .s-idea,.moods{grid-template-columns:minmax(0,1fr)}.s-idea .hero-cham{width:min(78vw,56vh)}
-  .sum{grid-template-columns:1fr auto 1fr;row-gap:26px;--u:86vw}.sum .a .cham{height:43vw}.sum .b .cham{height:47.6vw}.sum>b:last-of-type,.sum .whole{grid-column:1/-1}.sum>b:last-of-type{padding:0;justify-self:center}.sum .whole figcaption{max-width:none}
+  .sum{grid-template-columns:1fr auto 1fr;row-gap:26px;--u:86vw}.sum .a .cham{height:44vw}.sum .b .cham{height:45vw}.sum>b:last-of-type,.sum .whole{grid-column:1/-1}.sum>b:last-of-type{padding:0;justify-self:center}.sum .whole figcaption{max-width:none}
   .mood{min-height:0;padding:76px var(--pad)}.s-skins .slide-head{grid-template-columns:1fr}
   .skins{grid-template-columns:1fr 1fr}.skins li:nth-child(n+7){margin-top:0}.skins li{height:44vw}
   .voices{grid-template-columns:1fr;gap:64px}.voice b{font-size:52vw}.voice span{font-size:1.25rem}
