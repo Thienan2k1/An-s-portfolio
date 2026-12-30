@@ -30,3 +30,7 @@
 @media (max-width:820px) and (max-height:620px){.hero{padding-top:70px;gap:8px}.hero-cham{width:84px}.project-hero.split .project-art img{max-height:calc(30svh - 62px)}.project-hero .project-art:not(.split *){height:calc(36svh - 62px)}}
 /* On a phone the open chat needs the whole width */
 @media (max-width:520px){.chat.on~.sound{display:none}}
+/* Laptops: at least 24px between the main button of a page and the chat button under it */
+@media (min-width:821px){.project-hero.split{padding-bottom:104px}}
+@media (min-width:821px) and (max-height:840px){.project-hero.split{padding-top:72px;row-gap:12px}.project-hero.split .title{font-size:min(6.6vw,13.5vh)}}
+@media (min-width:821px) and (max-height:740px){.project-hero.split .title{font-size:min(5.8vw,11.5vh)}.hero{padding-bottom:52px}.hero-cham{width:20vh}}
