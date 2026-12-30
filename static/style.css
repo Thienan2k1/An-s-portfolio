@@ -108,13 +108,15 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
 @media (min-width:821px){.menu-open .nav .burger{background:#DDE2FF;color:var(--ink)}.menu-open .nav .burger:focus-visible{outline-color:var(--amber)}}
 
 /* On a wide screen the pages are listed in the bar: logo on the left, links on the right, no menu button */
-.links{display:none}
+.links,.nav .byline{display:none}
 @media (min-width:1024px){
   .burger{display:none}
-  .links{position:absolute;right:var(--pad);top:20px;display:flex;gap:clamp(8px,1vw,16px);isolation:isolate}
-  /* Keeps the coloured lines away from the words */
-  .links::before{content:"";position:absolute;inset:-8px -22px;z-index:-1;border-radius:28px;background:var(--navbg2,#4A1590);filter:blur(10px);transition:opacity .3s,background-color .4s}
-  .nav.band .links::before,.nav.soft .links::before{opacity:0}
+  .links{position:absolute;right:calc(var(--pad) - 12px);top:10px;display:flex;gap:clamp(8px,1vw,16px)}
+  /* One solid purple bar across every page, the same on soft and loud sections */
+  .nav{height:64px;--loud:1!important;--fg:var(--pale)!important;--lb:var(--amber)!important;--lf:var(--ink)!important}
+  .nav::before{inset:0;opacity:1;background:#4A1590;mask-image:none;-webkit-mask-image:none}
+  .nav-logo{top:5px;width:54px}.nav-logo::before{display:none}
+  .nav .byline{display:block;top:11px;color:var(--pale)}.nav .byline strong{color:inherit}main .byline{display:none}
   .links a{padding:0 12px;font-weight:700;font-size:1.05rem;line-height:44px;color:var(--fg,var(--pale));text-decoration:none;transition:color .4s,background-color .4s,transform .4s var(--ease)}
   .links a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
   .links a[aria-current]{background:var(--lb,var(--amber));color:var(--lf,var(--ink));transform:rotate(-2deg);text-decoration:none}

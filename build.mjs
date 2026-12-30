@@ -103,6 +103,7 @@ const menuOf = (file) => {
   return MENU.findIndex(([h]) => h === (room ? `${room.slug}.html` : slug === BRAND.slug ? 'about.html' : file));
 };
 
+const BYLINE = `<a class="byline" href="about.html"><strong>${esc(P.name)}</strong>${esc(P.role)}</a>`; // on wide screens it sits in the bar, on phones in the page
 const page = ({ file, name, desc, skin, body }) => {
   const here = menuOf(file), art = Math.max(here, 0);
   const html = `<!doctype html>
@@ -133,6 +134,7 @@ const page = ({ file, name, desc, skin, body }) => {
 <div class="curtain skin-violet" aria-hidden="true">${logo('', { eye: true })}</div>
 <header class="nav">
 <a class="nav-logo" href="index.html" aria-label="An Bui, home">${logo()}</a>
+${PROJECTS[file.replace('.html', '')] ? BYLINE : ''}
 <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
 <nav class="links" aria-label="Main">${MENU.map(([h, t], i) => (i ? `<a href="${h}"${i === here ? ` aria-current="${h === file ? 'page' : 'true'}"` : ''}>${esc(t)}</a>` : '')).join('')}</nav>
 </header>
@@ -286,7 +288,7 @@ const project = (slug, p) => {
   const facts = [...(p.facts || []), ...(p.team ? [['Team', p.team]] : [])];
   return `
 <section class="project-hero split skin-${p.skin}" data-skin>
-<a class="byline" href="about.html"><strong>${esc(P.name)}</strong>${esc(P.role)}</a>
+${BYLINE}
 <h1 class="project-title title"><span class="line">${esc(p.title).replace(/\S+-\S+/g, '<span class="wd">$&</span>')}</span></h1>
 <div class="project-art">${img(p.cover, p.alt || '', { eager: true, focus: p.heroFocus })}</div>
 <p class="project-kind"><strong>${esc(p.role)}</strong>${esc(p.kind).replaceAll(" - ", `${NB}- `)}</p>
