@@ -1,0 +1,38 @@
+/* The chat, bottom left: the bottom right corner is kept free for a music button. */
+.chat{position:fixed;left:clamp(12px,2vw,28px);bottom:clamp(12px,2vw,24px);z-index:45}
+.chat[hidden],.chat [hidden]{display:none!important}
+.menu-open .chat{visibility:hidden}
+.chat button{font:inherit;cursor:pointer;border:0}
+.chat-open{display:flex;align-items:center;gap:10px;min-height:52px;padding:4px 20px 4px 6px;border-radius:99px;background:var(--amber);color:var(--ink);font-weight:700!important;box-shadow:0 6px 22px rgb(31 21 82/.4);transition:transform .35s var(--ease)}
+.chat-open img{width:40px;height:40px;padding:5px;border-radius:50%;background:#4A1590;object-fit:contain}
+.chat-open:hover{transform:rotate(-2deg) scale(1.04)}
+.chat-open:focus-visible{outline:3px solid var(--ink);box-shadow:0 0 0 7px var(--pale)}
+.chat.on .chat-open{display:none}
+
+.chat-box{width:min(390px,calc(100vw - 24px));height:min(580px,calc(100dvh - 110px));display:flex;flex-direction:column;border-radius:26px;overflow:hidden;box-shadow:0 18px 60px rgb(31 21 82/.5);font-size:1rem}
+.chat-box header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 20px;background:#4A1590;color:var(--pale)}
+.chat-box h2{font:400 1.5rem/1.2 Anton,Impact,sans-serif;text-transform:uppercase}
+.chat-close,.chat-send{position:relative;flex:none;width:44px;height:44px;border-radius:50%;background:none;color:inherit}
+.chat-close::before,.chat-close::after{content:"";position:absolute;left:12px;right:12px;top:20px;height:4px;border-radius:2px;background:currentColor;rotate:45deg}.chat-close::after{rotate:-45deg}
+
+.chat-log{position:relative;flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.chat-log:focus-visible{outline-offset:-4px}
+.chat-log p{max-width:88%;padding:10px 15px;border-radius:20px;overflow-wrap:anywhere;white-space:pre-line}
+.chat-log .bot{background:var(--pale);color:var(--ink);border-bottom-left-radius:5px}
+.chat-log .me{align-self:flex-end;background:var(--cobalt);color:var(--pale);border-bottom-right-radius:5px}
+.chat-log a{display:block;margin-top:8px;font-weight:700;text-underline-offset:4px}
+.chat-log .wait::after{content:"...";display:inline-block;overflow:hidden;vertical-align:bottom;width:1.1em;animation:chat-wait 1.2s steps(4,jump-none) infinite}
+@keyframes chat-wait{from{width:0}}
+.chat-ideas{display:flex;flex-wrap:wrap;gap:8px}
+.chat-ideas button{min-height:44px;padding:8px 16px;border-radius:99px;background:none;box-shadow:inset 0 0 0 2px var(--cobalt);color:var(--cobalt);font-weight:600}
+.chat-ideas button:hover{background:var(--cobalt);color:var(--pale)}
+
+.chat-box form{display:flex;gap:8px;padding:0 14px}
+.chat-box input{flex:1;min-width:0;min-height:48px;padding:10px 18px;border:2px solid var(--ink);border-radius:99px;background:var(--pale);color:var(--ink);font:inherit;font-size:max(1rem,16px)}
+.chat-box input::placeholder{color:#5D5684}
+.chat-box input:focus-visible{outline-offset:1px;border-radius:99px}
+.chat-send{width:48px!important;height:48px!important;background:var(--cobalt)!important;color:var(--pale)!important}
+.chat-send::before{content:"";position:absolute;left:18px;top:17px;width:13px;height:13px;border:solid currentColor;border-width:4px 4px 0 0;rotate:-45deg}
+.chat-send::after{content:"";position:absolute;left:22px;top:17px;width:4px;height:18px;border-radius:2px;background:currentColor}
+.chat-send:disabled{opacity:.5;cursor:default}
+.chat-note{padding:8px 18px 14px;font-size:.78rem;line-height:1.35}

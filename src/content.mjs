@@ -301,3 +301,11 @@ export const BRAND = {
     ['mock-poster', 'A framed poster, New brief, new skin, on a sunlit wall above a wooden cabinet'], ['mock-stickers', "Stickers with the chameleon's colour sets, on an office desk in natural light"],
   ],
 };
+
+// The chat, bottom left on every page. Its rules are in api/chat/gemini.js and its fixed replies in api/chat/replies.js.
+export const CHAT = {
+  button: 'Ask about An', title: 'Ask me about An', placeholder: 'Type your question',
+  hello: "Hi! I'm An's chameleon. Ask me about An's work, skills or career, in English or Vietnamese.",
+  ideas: ['Who is An?', 'What has An won?', 'Dự án nào nổi bật nhất?'],
+  note: "Answers come from Google's Gemini AI and can be wrong. Questions are saved and shared with Google, so leave out private details.",
+};
