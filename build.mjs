@@ -211,7 +211,9 @@ const tabs = (open, href, skin) => `<nav class="tabs" aria-label="Rooms">${FIELD
 const words = (s) => s.split(' ').map((w) => `<span class="w">${esc(w)}</span>`).join(' ').replace(/ (?=<span class="w">[^ ]+$)/, NB);
 
 // Tells newcomers that the chameleon changes colour. app.js fades it in on every page load, until the first change.
-const hint = `<p class="hint" aria-hidden="true"><span class="hint-touch"><i>Tap me, I change colour.</i><i>Tap me, I play stone chimes.</i></span><span class="hint-mouse"><i>Hover me, I change colour.</i><i>Hover me, I play stone chimes.</i></span><span class="hint-done">Works on every chameleon here.</span></p>`;
+// Two lines on a phone, one on a wide screen. The chimes need the sound, so the line says so while it is off (sound.css picks)
+const line = (cls, verb) => `<span class="hint-${cls}"><i>${verb} me, I change colour. <br>With sound on, I play stone chimes.</i><i>${verb} me, I change colour <br>and play stone chimes.</i></span>`;
+const hint = `<p class="hint" aria-hidden="true">${line('touch', 'Tap')}${line('mouse', 'Hover')}<span class="hint-done">Works on every chameleon here.</span></p>`;
 
 const home = () => `
 <section class="hero skin-violet" data-skin>

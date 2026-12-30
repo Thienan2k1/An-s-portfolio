@@ -249,7 +249,7 @@
     hints.forEach((h) => h.classList.remove('on', 'done'));
     hintTimer = setTimeout(() => {
       hints.forEach((h) => h.classList.add('on'));
-      if ($('.sound-hint') && !root.classList.contains('singing')) hintTimer = setTimeout(pass, 5500); // on Home the sound's hint comes next: one line at a time
+      if ($('.sound-hint') && !root.classList.contains('singing')) hintTimer = setTimeout(pass, 7000); // on Home the sound's hint comes next: one line at a time
     }, wait);
   };
   document.addEventListener('hintagain', () => invite(500)); // the sound has just been turned on: the chameleon plays now
