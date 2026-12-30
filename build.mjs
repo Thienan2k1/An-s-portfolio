@@ -133,21 +133,21 @@ ${logo('adapt-cham', { glossy: true })}
 
 <section class="habitat skin-cream" id="work" data-skin data-habitat>
 <div class="habitat-track">
-<div class="habitat-title">${title(['Appealing', ['Design'], 'Habitat'])}</div>
+<div class="habitat-title">${title(['Ideas in their', ['natural'], 'habitat'])}</div>
 ${FEATURED.map(card).join('\n')}
 </div>
 </section>
 
 <section class="abilities skin-wine" id="abilities" data-skin>
-${title(['My', ['transformed'], 'abilities'])}
+${title(['Pick a', ['colour'], 'of me'])}
 <ul class="rows">
-${FIELDS.map((f) => `<li><a href="${f.slug}.html"><span class="row-name">${esc(f.short)}</span><span class="row-count">${f.projects.length} projects</span><span class="row-art skin-${f.skin === 'wine' ? 'rose' : f.skin}">${img(f.cut)}</span></a></li>`).join('\n')}
-<li><a href="${BRAND.slug}.html"><span class="row-name">${esc(BRAND.short)}</span><span class="row-count">Logo, pattern, stationery</span><span class="row-art skin-${BRAND.skin}">${logo('', { glossy: true })}</span></a></li>
+${FIELDS.map((f) => `<li><a href="${f.slug}.html"><span class="row-name">${esc(f.short)}</span><span class="row-count">${esc(f.line)}</span><span class="row-art skin-${f.skin === 'wine' ? 'rose' : f.skin}">${img(f.cut)}</span></a></li>`).join('\n')}
+<li><a href="${BRAND.slug}.html"><span class="row-name">${esc(BRAND.short)}</span><span class="row-count">${esc(BRAND.line)}</span><span class="row-art skin-${BRAND.skin}">${logo('', { glossy: true })}</span></a></li>
 </ul>
 </section>
 
 <section class="teaser skin-coral" data-skin>
-<div class="teaser-text">${title(['Idea creator', ['and artist']])}<p>${esc(P.bio)}</p>${btn('about.html', 'About An')}</div>
+<div class="teaser-text">${title(['Picture first.', ['Words when'], 'needed.'])}<p>${esc(P.bio)}</p>${btn('about.html', 'About An')}</div>
 <div class="teaser-art">${img('cut-an', 'Portrait of An Bui')}</div>
 </section>`;
 
@@ -173,7 +173,7 @@ ${title(['Why a', ['chameleon?']])}
 </div>
 ${btn(`${BRAND.slug}.html`, BRAND.title)}
 </section>
-<section class="teaser skin-cream" data-skin><div class="teaser-text">${title([P.role])}<p>${esc(P.bio)}</p>${btn('index.html#abilities', 'See my projects')}</div>
+<section class="teaser skin-cream" data-skin><div class="teaser-text">${title([P.role])}<p>${esc(P.closing)}</p>${btn('index.html#abilities', 'See my projects')}</div>
 <div class="teaser-art teaser-cham">${logo('', { glossy: true })}</div></section>`;
 
 const field = (f) => `
@@ -184,7 +184,7 @@ ${title(['The', [f.title.replace(/^The /, '')]], 'h1', f.title.length > 14 ? 'lo
 <section class="works skin-cream" data-skin>
 ${f.projects.map((s, i) => `<article class="work">${card(s, i)}<div class="work-text"><p>${esc(PROJECTS[s].desc)}</p>${btn(`${s}.html`, 'Discover this project')}</div></article>`).join('\n')}
 </section>
-${marquee(FIELDS.filter((x) => x !== f).map((x) => x.short), 'wine')}
+${marquee(FIELDS.filter((x) => x !== f).map((x) => x.line), 'wine')}
 <section class="others skin-wine" data-skin><div class="others-links">${FIELDS.filter((x) => x !== f).map((x) => btn(`${x.slug}.html`, x.title)).join('')}${btn('index.html', 'Back to Home Page', 'ghost')}</div></section>`;
 
 const marquee = (parts, skin) => `<section class="marquee skin-${skin}" data-skin data-marquee aria-hidden="true"><p>${[0, 1].map(() => parts.map((t, i) => `<span class="${i % 2 ? 'alt' : ''}">${esc(t)}</span>`).join(' ')).join(' ')}</p></section>`;
@@ -245,7 +245,7 @@ cpSync('staticwebapp.config.json', 'dist/staticwebapp.config.json');
 writeFileSync('dist/icon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="90 100 860 870"><rect x="90" y="100" width="860" height="870" rx="190" fill="#FADE65"/><path fill="#792447" d="${LOGO.head}"/><path fill="#D05755" d="${LOGO.body}"/><path fill="#D05755" d="${LOGO.eye}"/></svg>`);
 
 page({ file: 'index.html', desc: `${P.name}, ${P.role}. ${P.motto}`, skin: 'butter', body: home() });
-page({ file: 'about.html', name: 'About', desc: P.bio, skin: 'coral', body: about() });
+page({ file: 'about.html', name: 'About', desc: BRAND.about, skin: 'coral', body: about() });
 FIELDS.forEach((f) => page({ file: `${f.slug}.html`, name: f.title, desc: `${f.title}: ${f.projects.map((s) => PROJECTS[s].title).join(', ')}`, skin: f.skin, body: field(f) }));
 page({ file: `${BRAND.slug}.html`, name: BRAND.title, desc: BRAND.concept, skin: BRAND.skin, body: brand() });
 Object.entries(PROJECTS).forEach(([slug, p]) => page({ file: `${slug}.html`, name: p.title, desc: p.desc, skin: p.skin, body: project(slug, p) }));

@@ -156,7 +156,7 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
 .habitat .card{flex:none;width:min(48vw,86vh)}
 @media (max-width:820px),(prefers-reduced-motion:reduce){
   .habitat-track{width:auto;height:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--pad) 90px;gap:34px}
-  .habitat .title{font-size:clamp(3.6rem,19vw,9rem)}
+  .habitat .title{font-size:clamp(3rem,16.8vw,9rem)}
   .habitat{position:relative}
   .habitat-title{position:absolute;top:84px;left:0;right:0;padding:0}
   .habitat-track{padding-top:calc(84px + min(27rem,57vw) + 56px)}
@@ -176,6 +176,7 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
 .rows a:hover .row-name,.rows a:focus-visible .row-name{color:var(--wine)}
 .rows a:hover .row-art,.rows a:focus-visible .row-art{scale:1;rotate:-5deg}
 @media (hover:none),(max-width:820px){.row-art{position:relative;right:auto;top:auto;translate:none;width:84px;scale:1;border-radius:14px;flex:none;order:3}.rows a{flex-wrap:wrap}.row-name{flex:1 1 60%}.row-count{order:4;flex-basis:100%;margin-top:-30px}}
+@media (hover:none) and (min-width:821px){.row-count{margin-top:-8px}}
 
 /* Teaser */
 .teaser{display:grid;grid-template-columns:1.1fr 1fr;gap:var(--pad);align-items:center;padding:clamp(80px,10vw,150px) var(--pad) 0;overflow:clip}
