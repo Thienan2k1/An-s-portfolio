@@ -58,6 +58,7 @@
     }
     if (!moves) return;
     e.preventDefault();
+    document.dispatchEvent(new CustomEvent('leaving')); // sound.js fades out behind the curtain
     curtain.style.animation = 'none'; curtain.style.visibility = 'visible';
     G.fromTo(curtain, { yPercent: 100 }, { yPercent: 0, duration: 0.6, ease: 'power4.inOut', onComplete: () => { location.href = a.href; } });
   });
@@ -68,13 +69,16 @@
     if (el.classList.contains('live')) return;
     e.preventDefault();
     const url = new URL(el.dataset.embed);
-    if (!url.host.includes('fliphtml5')) url.searchParams.set('autoplay', '1');
+    const film = !url.host.includes('fliphtml5');
+    if (film) url.searchParams.set('autoplay', '1');
+    if (url.host.includes('youtube')) { url.searchParams.set('enablejsapi', '1'); url.searchParams.set('origin', location.origin); }
     const box = document.createElement('div');
     box.className = el.className + ' live';
     const f = Object.assign(document.createElement('iframe'), { src: url.href, title: el.dataset.title, allowFullscreen: true });
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.referrerPolicy = 'strict-origin-when-cross-origin';
     box.append(f); el.replaceWith(box); f.focus({ preventScroll: true });
+    if (film) document.dispatchEvent(new CustomEvent('film', { detail: f })); // sound.js turns the jungle down
   }));
 
   // The button in a project's hero scrolls to the first video or book and opens it too
@@ -237,25 +241,30 @@
   // Some phones claim to have a mouse, so phones and tablets are also recognised by name and always read "Tap me".
   const ua = navigator.userAgent;
   if (navigator.userAgentData?.mobile || /Android|iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) root.classList.add('handheld');
-  const hints = $$('.hint');
+  const hints = $$('.hint:not(.sound-hint)');
   let used = false, hintTimer;
+  const pass = () => { hints.forEach((h) => h.classList.remove('on')); document.dispatchEvent(new CustomEvent('hintover')); };
   const invite = () => {
     used = false; clearTimeout(hintTimer);
     hints.forEach((h) => h.classList.remove('on', 'done'));
-    hintTimer = setTimeout(() => hints.forEach((h) => h.classList.add('on')), moves ? 1800 : 1000);
+    hintTimer = setTimeout(() => {
+      hints.forEach((h) => h.classList.add('on'));
+      if ($('.sound-hint')) hintTimer = setTimeout(pass, 5500); // on Home the sound's hint comes next: one line at a time
+    }, moves ? 1800 : 1000);
   };
   const learned = () => {
     if (used) return;
     used = true; clearTimeout(hintTimer);
+    document.dispatchEvent(new CustomEvent('hintback'));
     hints.forEach((h) => h.classList.add('on', 'done'));
-    hintTimer = setTimeout(() => hints.forEach((h) => h.classList.remove('on')), 3400);
+    hintTimer = setTimeout(pass, 3400);
   };
   $$('.cham').forEach((c) => {
     let i = 0;
     const next = () => {
       const steps = +getComputedStyle(c).getPropertyValue('--loud') > 0.5 ? [0, 80, 160, 320] : [0, 280, 320];
       i++; c.style.setProperty('--hue', `${Math.floor(i / steps.length) * 360 + steps[i % steps.length]}deg`);
-      if (!c.closest('.curtain')) learned();
+      if (!c.closest('.curtain')) { learned(); document.dispatchEvent(new CustomEvent('newcolour')); }
     };
     const button = c.closest('button');
     c.addEventListener('pointerenter', (e) => { if (!button || e.pointerType === 'mouse') next(); });

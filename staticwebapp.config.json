@@ -10,6 +10,7 @@
     { "route": "/throne-room", "redirect": "/3d", "statusCode": 301 },
     { "route": "/fonts/*", "headers": { "Cache-Control": "public, max-age=31536000, immutable" } },
     { "route": "/video/*", "headers": { "Cache-Control": "public, max-age=604800" } },
+    { "route": "/sound/*", "headers": { "Cache-Control": "public, max-age=604800" } },
     { "route": "/img/*", "headers": { "Cache-Control": "public, max-age=604800" } },
     { "route": "/logo/*", "headers": { "Cache-Control": "public, max-age=604800" } }
   ]

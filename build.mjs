@@ -103,6 +103,13 @@ const menuOf = (file) => {
   return MENU.findIndex(([h]) => h === (room ? `${room.slug}.html` : slug === BRAND.slug ? 'about.html' : file));
 };
 
+// The jungle, bottom right. It stays hidden until static/sound.js has loaded. A page about violence at home stays silent.
+const soundOf = (file) => (file === 'womens-aid.html' ? '' : `<button class="sound" type="button" data-src="sound/habitat.mp3" aria-label="Sound off" aria-pressed="false" hidden><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12.5h5l7-6v19l-7-6H5z" fill="currentColor" stroke="none"/><g class="waves-on"><path d="M20.500 12.500a5 5 0 0 1 0 7"/><path d="M23.800 9.300a9.500 9.500 0 0 1 0 13.400"/></g><path class="cross" d="M21.500 12.500l7 7m0-7l-7 7"/></svg></button>`);
+
+// Its hint takes turns with the chameleon's. Beside the button where there is room, or else in the line under the chameleon.
+const soundLine = '<p class="hint sound-hint" aria-hidden="true"><span>Tap the speaker, hear my jungle.</span><span class="hint-done">Welcome to the jungle.</span></p>';
+const soundHint = '<p class="hint sound-hint beside" aria-hidden="true"><span>Click me, hear my jungle.</span><span class="hint-done">Welcome to the jungle.</span></p>';
+
 // The chat stays hidden until static/chat.js has loaded: it cannot work without scripts.
 const chat = `<div class="chat" data-email="${P.email}" hidden>
 <button class="chat-open" type="button" aria-expanded="false" aria-controls="chat"><img src="icon.png" alt="" width="40" height="40">${esc(CHAT.button)}</button>
@@ -139,6 +146,7 @@ const page = ({ file, name, desc, skin, body }) => {
 <link rel="preload" href="fonts/lexend-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="chat.css">
+<link rel="stylesheet" href="sound.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="skin-${skin}${file === 'index.html' ? ' home' : ''}">
@@ -170,11 +178,13 @@ ${logo('footer-cham', { eye: true })}
 <p class="copy">&copy; Copyright ${new Date().getFullYear()} AN BUI. All rights reserved</p>
 </footer>
 ${chat}
+${soundOf(file)}${file === 'index.html' ? soundHint : ''}
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/lenis.min.js" defer></script>
 <script src="app.js" defer></script>
 <script src="chat.js" defer></script>
+<script src="sound.js" defer></script>
 </body>
 </html>
 `;
@@ -193,7 +203,7 @@ const hint = `<p class="hint" aria-hidden="true"><span class="hint-touch">Tap me
 const home = () => `
 <section class="hero skin-violet" data-skin>
 <button class="hero-cham" type="button" aria-label="Change the chameleon's colours">${logo('', { eye: true })}</button>
-${hint}
+<div class="hints">${hint}${soundLine}</div>
 ${title(["I'm An Bui", ['Creative Designer']], 'h1')}
 <p class="lede">${esc(P.motto)}</p>
 <div class="hero-links">${btn('#work', 'See my work')}<a class="award" href="${AWARD.project}.html">${esc(AWARD.text)}</a></div>
@@ -394,5 +404,5 @@ cpSync('static', 'dist', { recursive: true, filter: (src) => !/^static[\\/]img[\
 const mark = (path) => `${path}?v=${createHash('sha256').update(readFileSync(`dist/${path}`)).digest('hex').slice(0, 8)}`;
 const stamp = (file, pattern) => writeFileSync(`dist/${file}`, readFileSync(`dist/${file}`, 'utf8').replace(pattern, (all, before, path) => (existsSync(`dist/${path}`) ? before + mark(path) : all)));
 stamp('style.css', /(url\()((?:lines|grain)\.\w+)/g);
-for (const f of readdirSync('dist').filter((x) => x.endsWith('.html'))) stamp(f, new RegExp(`(="(?:${SITE}/)?)((?:(?:img|logo|video|share|vendor)/)?[\\w.-]+\\.(?:webp|png|jpg|mp4|css|js))(?=")`, 'g'));
+for (const f of readdirSync('dist').filter((x) => x.endsWith('.html'))) stamp(f, new RegExp(`(="(?:${SITE}/)?)((?:(?:img|logo|video|share|vendor|sound)/)?[\\w.-]+\\.(?:webp|png|jpg|mp4|mp3|css|js))(?=")`, 'g'));
 console.log(`Built ${6 + Object.keys(PROJECTS).length + 1} pages into dist/`);
