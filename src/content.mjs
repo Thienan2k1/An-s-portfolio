@@ -138,7 +138,7 @@ export const PROJECTS = {
       ['h', 'The campaign book'],
       ['book', 'https://online.fliphtml5.com/adgbw/rrzi/', 'closeup-summary', 'Open the campaign book'],
       ['h', 'The award'],
-      ['img', 'closeup-bronze', 'The real thing. Student League, Film & Integrated.', 'The bronze plaque from Vietnam Young Lions 2023', 'small'],
+      ['img', 'closeup-bronze', 'Student League, Film & Integrated.', 'The bronze plaque from Vietnam Young Lions 2023', 'small'],
       ['img', 'closeup-award', 'Bronze, as announced by RMIT University Vietnam.', 'Award announcement'],
       ['h', 'The juries'],
       ['img', 'closeup-jury-1', 'The preliminary jury called the hand coming out of the mouth interesting and unique. That sent us to the Grand Finale.', 'Preliminary round juries'],
