@@ -98,7 +98,6 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
 .menu-art>div{position:absolute;inset:0;display:grid;place-items:center;clip-path:inset(100% 0 0 0);transition:clip-path .6s var(--ease)}
 .menu-art>.on{clip-path:inset(0);z-index:1}
 .menu-art img,.menu-art .cham{width:auto;max-width:74%;height:72vh;object-fit:contain}
-.menu-art .cut-an{align-self:end}
 
 /* Award link */
 .award{text-align:center;text-wrap:balance;font-weight:700;font-size:1.1em;color:var(--fg);text-decoration-thickness:2px;text-underline-offset:6px}
@@ -120,15 +119,8 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
 /* Home hero */
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(16px,2.6vh,28px);padding:92px var(--pad) 48px;overflow:clip}
 .hero>*{position:relative;z-index:2}
-.hero-cham{width:clamp(84px,17vh,170px);flex:none}
+.hero-cham{width:clamp(110px,27vh,290px);flex:none}
 .hero .title{font-size:min(clamp(2.66rem,6.96vw,8.88rem),14.8vh)}
-.floats{position:absolute!important;inset:0;z-index:3!important;pointer-events:none}
-.float{position:absolute}.float img{width:100%}
-.f1{width:min(17vw,42vh);left:1.5vw;bottom:-3vh;rotate:-8deg}
-.f2{width:min(16.5vw,40vh);right:1vw;top:12vh;rotate:9deg}
-.f3{width:min(8vw,18vh);left:27vw;top:3vh;rotate:24deg}
-.f4{width:min(6.4vw,14vh);right:21vw;bottom:3vh;rotate:-14deg}
-.f5{width:min(14vw,30vh);left:3vw;top:17vh;rotate:-12deg}
 
 /* The chameleon changes skin */
 .adapt{height:240vh}
@@ -193,19 +185,17 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
 .teaser{display:grid;grid-template-columns:1.1fr 1fr;gap:var(--pad);align-items:center;padding:clamp(80px,10vw,150px) var(--pad) 0;overflow:clip}
 .teaser-text{display:grid;gap:28px;justify-items:start;padding-bottom:clamp(60px,9vw,140px)}
 .teaser .title{align-items:flex-start;text-align:left;font-size:clamp(2.22rem,5.48vw,5.92rem)}
-.teaser .title.fit{font-size:clamp(1.48rem,min(7.7vw,4.29rem),4.29rem)}
-@media (min-width:821px){.teaser .title.fit{font-size:clamp(1.78rem,3.7vw,4.74rem)}}
 .teaser p{max-width:32em;font-size:1.15em}
 .teaser-art{align-self:end;justify-self:center}
-.teaser-art img{max-height:92vh;width:auto}
+.teaser.solo{grid-template-columns:1fr;padding-top:clamp(110px,13vw,200px)}.teaser.solo .teaser-text{justify-items:center;text-align:center}.teaser.solo .title{align-items:center;text-align:center}
 .teaser-cham{align-self:center;width:min(70%,460px);padding-bottom:60px}
 
 /* About */
 .about-hero{position:relative;height:100svh;min-height:560px;overflow:clip}
 .about-hero .title{height:100%;flex-direction:row;justify-content:space-between;align-items:center;padding:0 var(--pad) 14vh;font-size:min(10.73vw,44.4vh)}
-.about-hero .label{z-index:3}
-.about-art{position:absolute;left:49%;bottom:0;translate:-50% 0;height:min(82%,46vw);z-index:1}
-.about-art img{height:100%;width:auto;max-width:none}
+.about-hero .label{z-index:3}.about-hero .line{position:relative;z-index:2}
+.about-art{position:absolute;left:46%;top:43%;translate:-50% -50%;height:min(62%,27vw);z-index:1}
+.about-art .cham{height:100%;width:auto;max-width:none}
 .about-note{position:absolute;bottom:clamp(28px,6vh,70px);z-index:2;font-weight:700;font-size:1.1em}
 .about-note.left{left:var(--pad)}.about-note.right{right:var(--pad);text-align:right}
 .fill{padding:clamp(100px,17vw,260px) var(--pad);display:grid;place-items:center}
@@ -299,19 +289,17 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
 .copy{font-size:.85rem;opacity:.8}
 
 .skin-pale .card-gem{display:none}
-main>.teaser.skin-peach{padding-bottom:calc(.5*clamp(90px,14vw,230px))!important}
 @media (max-width:820px){
   .hero>.waves.low{height:32vw}
   .card{aspect-ratio:1.02}.card-photo{height:64%}.card-text{height:36%}.card-cut{bottom:34%;height:76%}
   .menu{grid-template-columns:1fr}.menu-art{display:none}
   .menu-list a{font-size:min(13vw,10vh)}
-  .hero{justify-content:flex-start;padding-top:96px;padding-bottom:58vw}
+  .hero{justify-content:flex-start;padding-top:96px;padding-bottom:46vw}
   .hero .title{font-size:14.43vw}.hero .title .label{font-size:.66em}
-  .f1{width:32vw;left:3vw;bottom:-3vw}.f2{width:31vw;right:3vw;top:auto;bottom:1vw}.f3{width:17vw;left:4vw;top:88px}.f4{width:11vw;right:8vw;bottom:auto;top:96px}.f5{display:none}
   .teaser,.work,.parts{grid-template-columns:1fr}
   .teaser-text{padding-bottom:0}.work:nth-child(even) .card{order:0}
   .parts{max-width:300px;gap:50px}
-  .about-hero .title{height:auto;flex-direction:column;padding:104px 0 0;font-size:20.72vw}.about-art{left:50%;height:62%}
+  .about-hero .title{height:auto;flex-direction:column;padding:104px 0 0;font-size:20.72vw}.about-art{left:50%;top:auto;bottom:112px;translate:-50% 0;height:min(46%,92vw)}
   .about-note{bottom:18px;font-size:.9rem;padding:8px 12px;border-radius:10px;background:var(--pale);max-width:45vw}
   .field-hero .title,.field-hero .line{font-size:15.54vw}.field-hero .title.long .label{font-size:11.1vw}.field-hero .line{margin-left:0}.field-art{height:auto;width:74vw}.field-art img,.field-art .cham{width:100%;height:auto;max-height:62vh;object-fit:contain}
   .project-hero{height:auto;min-height:100svh;display:flex;flex-direction:column;align-items:center;gap:14px;padding:84px var(--pad) 40px}
@@ -329,4 +317,4 @@ main>.teaser.skin-peach{padding-bottom:calc(.5*clamp(90px,14vw,230px))!important
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}.adapt{height:auto}}
 
 /* Short laptop screens */
-@media (min-width:821px) and (max-height:720px){.hero{padding-top:64px;padding-bottom:20px;gap:10px}.hero-cham{width:13vh}.hero .title{font-size:min(6.96vw,12.95vh)}.project-hero.split{row-gap:12px}.project-hero.split .title{font-size:min(5vw,10.6vh)}.project-hero.split .project-art img{max-height:66vh}}
+@media (min-width:821px) and (max-height:720px){.hero{padding-top:64px;padding-bottom:20px;gap:10px}.hero-cham{width:19vh}.hero>.waves.low{height:11vh}.hero .title{font-size:min(6.96vw,12.95vh)}.project-hero.split{row-gap:12px}.project-hero.split .title{font-size:min(5vw,10.6vh)}.project-hero.split .project-art img{max-height:66vh}}

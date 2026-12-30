@@ -7,7 +7,9 @@ const SITE = 'https://white-glacier-0aed41510.3.azurestaticapps.net';
 const SIZES = JSON.parse(readFileSync('src/image-sizes.json', 'utf8'));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+const used = new Set(['share.jpg']); // pictures the pages show; only these are published
 const img = (file, alt = '', { cls = '', eager = false } = {}) => {
+  used.add(`${file}.webp`);
   if (!SIZES[file]) throw new Error(`Missing image: static/img/${file}.webp (run "npm run images" after adding it)`);
   const [w, h] = SIZES[file];
   return `<img${cls ? ` class="${cls}"` : ''} src="img/${file}.webp" width="${w}" height="${h}" alt="${esc(alt)}"${eager ? '' : ' loading="lazy"'} decoding="async">`;
@@ -50,7 +52,7 @@ ${p.cut ? img(p.cut, '', { cls: `card-cut ${p.cut}` }) : ''}
 
 const MENU = [
   ['index.html', 'Home', 'cut-rozy', 'apricot'],
-  ['about.html', 'About', 'cut-an', 'peach'],
+  ['about.html', 'About', null, 'dusk'],
   ...FIELDS.map((f) => [`${f.slug}.html`, f.short, f.cut, f.skin]),
   [`${BRAND.slug}.html`, 'Creative assets', null, 'mist'],
   ['#contact', 'Contact', null, 'orchid'],
@@ -132,9 +134,6 @@ ${title(["I'm An Bui", ['Creative Designer']], 'h1')}
 <p class="lede">${esc(P.degree)}<br>${esc(P.school)}</p>
 <a class="award" href="${AWARD.project}.html">${esc(AWARD.text)}</a>
 ${btn('#work', 'See my work')}
-<div class="floats" aria-hidden="true">
-${['cut-rozy', 'cut-astronaut', 'cut-mushroom', 'cut-bunny', 'cut-sofa'].map((c, i) => `<div class="float f${i + 1}" data-depth="${[1.1, 1.3, 0.6, 0.5, 0.8][i]}">${img(c, '', { eager: true })}</div>`).join('\n')}
-</div>
 </section>
 
 <section class="adapt" data-adapt>
@@ -148,7 +147,7 @@ ${logo('adapt-cham', { eye: true })}
 
 <section class="habitat skin-pale" id="work" data-skin data-habitat>
 <div class="habitat-track">
-<div class="habitat-title">${title(['Ideas in their', ['natural'], 'habitat'])}</div>
+<div class="habitat-title">${title(['Welcome to', ['my habitat']])}</div>
 ${FEATURED.map(card).join('\n')}
 </div>
 </section>
@@ -161,15 +160,14 @@ ${FIELDS.map((f) => `<li><a href="${f.slug}.html"><span class="row-name">${esc(f
 </ul>
 </section>
 
-<section class="teaser skin-peach" data-skin>
-<div class="teaser-text">${title(['Picture first.', ['Words when needed.']], 'h2', 'fit')}<p>${esc(P.bio)}</p>${btn('about.html', 'About An')}</div>
-<div class="teaser-art">${img('cut-an', 'Portrait of An Bui')}</div>
+<section class="teaser solo skin-peach" data-skin>
+<div class="teaser-text">${title(['Art is my', ['first language.']])}<p>${esc(P.bio)}</p>${btn('about.html', 'About An')}</div>
 </section>`;
 
 const about = () => `
 <section class="about-hero skin-dusk" data-skin>
 ${title(['About', ['An Bui']], 'h1')}
-<div class="about-art">${img('cut-an', 'Portrait of An Bui', { eager: true })}</div>
+<div class="about-art">${logo('', { eye: true })}</div>
 <p class="about-note left">RMIT graduate</p>
 <p class="about-note right">Bachelor of Digital Media<br>${esc(P.period)}</p>
 </section>
@@ -256,7 +254,6 @@ ${title(['The', ['Creative Assets']], 'h1', 'long')}
 <p class="center">${btn('index.html', 'Back to Home Page')}</p></section>`;
 
 mkdirSync('dist', { recursive: true });
-cpSync('static', 'dist', { recursive: true });
 cpSync('staticwebapp.config.json', 'dist/staticwebapp.config.json');
 
 page({ file: 'index.html', desc: `${P.name}, ${P.role}. ${P.motto}`, skin: 'dawn', body: home() });
@@ -265,4 +262,6 @@ FIELDS.forEach((f) => page({ file: `${f.slug}.html`, name: f.title, desc: `${f.t
 page({ file: `${BRAND.slug}.html`, name: BRAND.title, desc: BRAND.concept, skin: BRAND.skin, body: brand() });
 Object.entries(PROJECTS).forEach(([slug, p]) => page({ file: `${slug}.html`, name: p.title, desc: p.desc, skin: p.skin, body: project(slug, p) }));
 page({ file: '404.html', name: 'Page not found', desc: 'Page not found', skin: 'apricot', body: `<section class="hero skin-apricot" data-skin>${logo('hero-cham', { eye: true })}${title(['Page', ['camouflaged']], 'h1')}<p class="lede">This page doesn't exist, or it blended in too well.</p>${btn('index.html', 'Back to Home Page')}</section>` });
+// Copied last, so a picture that no page shows stays in the repository and off the site.
+cpSync('static', 'dist', { recursive: true, filter: (src) => !/^static[\\/]img[\\/]./.test(src) || used.has(src.slice('static/img/'.length)) });
 console.log(`Built ${6 + Object.keys(PROJECTS).length + 1} pages into dist/`);

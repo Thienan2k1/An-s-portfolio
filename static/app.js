@@ -139,25 +139,10 @@
     else riseTitle(t, { scrollTrigger: { trigger: t, start: 'top 82%' } });
   });
 
-  // Hero objects fly in, then drift with the pointer and the scroll
-  const floats = $$('.float');
-  if (floats.length) {
-    intro.from(floats, { yPercent: 130, rotate: (i) => (i % 2 ? 50 : -50), opacity: 0, duration: 1.3, stagger: 0.08, ease: 'expo.out' }, 0.1);
-    intro.from('.hero-cham', { scale: 0, rotate: -120, duration: 1.1, ease: 'back.out(1.5)' }, 0);
-    floats.forEach((f, i) => {
-      const d = +f.dataset.depth;
-      G.to(f, { y: () => -innerHeight * 0.55 * d, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-      G.to(f.firstElementChild, { y: 14 + 8 * d, rotate: i % 2 ? 4 : -4, duration: 2.4 + i * 0.35, yoyo: true, repeat: -1, ease: 'sine.inOut' });
-    });
-    $('.hero').addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      const x = e.clientX / innerWidth - 0.5;
-      floats.forEach((f) => G.to(f, { x: x * -60 * f.dataset.depth, duration: 1, overwrite: 'auto' }));
-    });
-  }
+  if ($('.hero-cham')) intro.from('.hero-cham', { scale: 0, rotate: -120, duration: 1.1, ease: 'back.out(1.5)' }, 0);
   $$('.project-art, .field-art, .about-art').forEach((a) => {
-    intro.from(a.firstElementChild, { yPercent: 40, rotate: a.matches('.about-art') ? 0 : 14, opacity: 0, duration: 1.1, ease: 'expo.out' }, 0.15);
-    if (innerWidth > 820) G.to(a, { yPercent: a.matches('.about-art') ? 0 : -14, scale: 1.08, ease: 'none', scrollTrigger: { trigger: a.parentElement, start: 'top top', end: 'bottom top', scrub: true } });
+    intro.from(a.firstElementChild, { yPercent: 40, rotate: 14, opacity: 0, duration: 1.1, ease: 'expo.out' }, 0.15);
+    if (innerWidth > 820) G.to(a, { yPercent: -14, scale: 1.08, ease: 'none', scrollTrigger: { trigger: a.parentElement, start: 'top top', end: 'bottom top', scrub: true } });
   });
 
   // The chameleon looks at the pointer

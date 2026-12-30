@@ -12,7 +12,7 @@ export const PERSON = {
   behance: 'https://www.behance.net/thienanbuivu',
   linkedin: 'https://www.linkedin.com/in/an-bui-932877198/',
   motto: "I'm An Bui - a chameleon, since I can adapt to any new challenge!",
-  bio: 'I turn briefs into images people remember. Then I find the few words they need.',
+  bio: 'Art direction, 3D and video, in whatever skin the idea needs.',
   closing: "Bring me a brand, a brief or half an idea. I'll bring the picture.",
 };
 
@@ -83,7 +83,7 @@ export const PROJECTS = {
   },
   'creative-concepts': {
     title: 'Creative Concepts for Advertising', role: 'Both ideas are mine', kind: 'School individual project', skin: 'pale', cover: 'concept-north-face', cut: 'cut-shoe',
-    desc: 'Two brands, two print ads, no spare words.',
+    desc: 'Two brands, two print ads, drawn in Illustrator.',
     facts: [['Design tool', 'Adobe Illustrator'], ['Brands', "The North Face, Women's Aid"]],
     marquee: ['The North Face', "Women's Aid"],
     blocks: [
