@@ -170,11 +170,22 @@
 
   // Every chameleon changes colour each time the pointer or a finger lands on it, or its button is pressed.
   // Turning the hues keeps the 3D finish and the brightness. The steps skip hues too close to the background, and olive and muddy greens on soft ones.
+  const KNOWN = 'an-chameleon-known', hints = $$('.hint');
+  let known = false;
+  try { known = localStorage.getItem(KNOWN) === '1'; } catch { /* storage can be blocked */ }
+  if (!known) setTimeout(() => { if (!known) hints.forEach((h) => h.classList.add('on')); }, calm ? 0 : 2600);
+  const learned = () => {
+    if (known) return;
+    known = true;
+    try { localStorage.setItem(KNOWN, '1'); } catch { /* the hint simply returns next time */ }
+    hints.forEach((h) => { h.classList.add('on', 'done'); setTimeout(() => h.classList.remove('on'), 3400); });
+  };
   $$('.cham').forEach((c) => {
     let i = 0;
     const next = () => {
       const steps = +getComputedStyle(c).getPropertyValue('--loud') > 0.5 ? [0, 80, 160, 320] : [0, 280, 320];
       i++; c.style.setProperty('--hue', `${Math.floor(i / steps.length) * 360 + steps[i % steps.length]}deg`);
+      learned();
     };
     const button = c.closest('button');
     c.addEventListener('pointerenter', (e) => { if (!button || e.pointerType === 'mouse') next(); });

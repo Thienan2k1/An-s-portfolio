@@ -161,9 +161,13 @@ const tabs = (open, href, skin) => `<nav class="tabs" aria-label="Rooms">${FIELD
 
 const words = (s) => s.split(' ').map((w) => `<span class="w">${esc(w)}</span>`).join(' ').replace(/ (?=<span class="w">[^ ]+$)/, NB);
 
+// Tells newcomers that the chameleon changes colour. app.js shows it until the first change, then remembers that they know.
+const hint = `<p class="hint" aria-hidden="true"><span class="hint-touch">Tap me, I change colour.</span><span class="hint-mouse">Hover me, I change colour.</span><span class="hint-done">Works on every chameleon here.</span></p>`;
+
 const home = () => `
 <section class="hero skin-violet" data-skin>
 <button class="hero-cham" type="button" aria-label="Change the chameleon's colours">${logo('', { eye: true })}</button>
+${hint}
 ${title(["I'm An Bui", ['Creative Designer']], 'h1')}
 <p class="lede">${esc(P.motto)}</p>
 <div class="hero-links">${btn('#work', 'See my work')}<a class="award" href="${AWARD.project}.html">${esc(AWARD.text)}</a></div>
@@ -306,7 +310,7 @@ const brand = () => {
   return `
 <section class="field-hero brand-hero skin-${BRAND.skin}" data-skin>
 <div class="brand-name">${title(['The', ['Creative Assets']], 'h1', 'long')}<p>${esc(BRAND.lead)}</p></div>
-<div class="field-art" aria-hidden="true">${logo('', { eye: true })}</div>
+<div class="field-art" aria-hidden="true">${logo('', { eye: true })}${hint}</div>
 </section>
 <section class="slide s-idea skin-violet" data-skin><div class="slide-head">${head(1, B.idea)}<p>${esc(B.idea[1])}</p></div>
 <button class="hero-cham" type="button" aria-label="Change the chameleon's colours">${logo('', { eye: true })}</button></section>
