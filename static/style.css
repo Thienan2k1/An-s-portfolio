@@ -171,7 +171,7 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
 /* One folder with one row of tabs. The rooms share one place, so the folder keeps its size when a tab swaps them. Without scripts they are listed one below another. */
 .rooms .tabs{height:var(--row)}
 .folder{display:grid;gap:30px}
-.js .room{grid-area:1/1}.js .room:not(.open){visibility:hidden}
+.room{scroll-margin-top:var(--row)}.js .room{grid-area:1/1}.js .room:not(.open){visibility:hidden}
 .js .room.open>*{animation:swap .25s ease-out}
 @keyframes swap{from{opacity:.2}}
 .tabs{position:relative}
@@ -203,14 +203,13 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
   .habitat .title{font-size:16.8vw}
   .rooms{--row:96px}
   .tab{left:calc(var(--pad) + var(--n)*30.4vw);width:29vw;height:46px;font-size:1.35rem;border-radius:16px 16px 0 0}.tab.shut{height:40px}.tab b{font-size:.8rem}
-  .room-body{grid-template-columns:minmax(0,1fr);gap:26px;padding:26px 0 34px;border-radius:26px}
+  .room-body{grid-template-columns:minmax(0,1fr);gap:26px;padding:26px 0 34px;border-radius:26px;align-content:start}
   .room-head{grid-template-columns:1fr auto;align-items:center;padding:0 var(--pad);gap:0 16px}
   .room-head h2{font-size:min(17vw,12vh);grid-row:2}.room-head p{grid-column:1/-1;font-size:1.05em}.room-n{grid-row:1}.room-head .btn{grid-column:2;grid-row:1/3}
-  .room-cards,.room-cards.n4{display:flex;justify-content:flex-start;align-items:center;gap:22px;overflow-x:auto;padding:0 var(--pad);scroll-snap-type:x mandatory;scrollbar-width:none}
-  .room .card{flex:none;width:min(74vw,44vh);scroll-snap-align:center}
+  .room-cards,.room-cards.n4{display:flex;justify-content:flex-start;align-items:flex-start;gap:22px;overflow-x:auto;padding:0 var(--pad);scroll-snap-type:x mandatory;scrollbar-width:none}
+  .room .card{flex:none;width:min(84vw,50vh);scroll-snap-align:center}
   .room .card-text strong{font-size:min(6vw,1.9rem)}
   .medal{left:12px;font-size:min(3.4vw,1.1rem);white-space:normal;max-width:calc(100% - 24px);border-radius:14px}.card:has(.medal) .card-text{padding-top:46px}.work .card:has(.medal){aspect-ratio:.88}
-  .room .best .card:first-child{width:min(84vw,50vh)}
 }
 
 /* Films, banners and other sites */
