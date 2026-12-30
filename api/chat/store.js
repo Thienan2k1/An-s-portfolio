@@ -19,6 +19,7 @@ const connect = () => {
       session_id uuid NOT NULL,
       visitor text NOT NULL
     )`,
+    sql`ALTER TABLE chat_messages ADD COLUMN IF NOT EXISTS error text`, // why Gemini failed, also when a later try worked
     sql`CREATE INDEX IF NOT EXISTS chat_messages_created_at ON chat_messages (created_at)`,
     sql`CREATE INDEX IF NOT EXISTS chat_messages_session ON chat_messages (session_id, id)`,
   ]).catch((e) => { ready = undefined; throw e; });
@@ -39,4 +40,4 @@ exports.open = async ({ session, visitor, page, question }) => {
   return { id: row.id, history: history.reverse(), limited: Object.keys(LIMITS).some((k) => count[k] > LIMITS[k]) };
 };
 
-exports.close = async (id, { status, answer }) => { await sql`UPDATE chat_messages SET status = ${status}, answer = ${answer} WHERE id = ${id}`; };
+exports.close = async (id, { status, answer, error = null }) => { await sql`UPDATE chat_messages SET status = ${status}, answer = ${answer}, error = ${error} WHERE id = ${id}`; };
