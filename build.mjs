@@ -111,7 +111,7 @@ const page = ({ file, name, desc, skin, body }) => {
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body class="skin-${skin}">
+<body class="skin-${skin}${file === 'index.html' ? ' home' : ''}">
 <a class="skip" href="#main">Skip to content</a>
 <div class="curtain skin-violet" aria-hidden="true">${logo('', { eye: true })}</div>
 <header class="nav">
@@ -127,7 +127,7 @@ ${body}
 </main>
 <div class="to-footer" aria-hidden="true">${waves('#3A1585')}</div>
 <footer class="footer skin-ink" id="contact" data-skin>
-${title(['Any new', ['challenge?']], 'h2')}
+${file === 'index.html' ? `${title(['Art is my', ['first language.']])}<p class="lede">${esc(P.bio)}</p>${btn('about.html', 'About An', 'round')}` : title(['Any new', ['challenge?']])}
 <a class="btn mail" href="mailto:${P.email}">${P.email}</a>
 <div class="socials">${btn(P.behance, 'Behance', 'round')}${btn(P.linkedin, 'LinkedIn', 'round')}</div>
 <div class="footer-grid">
@@ -155,25 +155,15 @@ const words = (s) => s.split(' ').map((w) => `<span class="w">${esc(w)}</span>`)
 
 const home = () => `
 <section class="hero skin-violet" data-skin>
-${logo('hero-cham', { eye: true })}
+<button class="hero-cham" type="button" aria-label="Change the chameleon's colours">${logo('', { eye: true })}</button>
 ${title(["I'm An Bui", ['Creative Designer']], 'h1')}
-<p class="lede">${esc(P.degree)}<br>${esc(P.school)}</p>
-<a class="award" href="${AWARD.project}.html">${esc(AWARD.text)}</a>
-${btn('#work', 'See my work')}
-</section>
-
-<section class="adapt" data-adapt>
-<div class="adapt-stage skin-blush">
-${logo('adapt-cham', { eye: true })}
-<p class="adapt-text">${words(P.motto)}</p>
-<div class="adapt-bg skin-violet" aria-hidden="true">${logo('adapt-cham', { eye: true })}<p class="adapt-text">${words(P.motto)}</p></div>
-</div>
+<p class="lede">${esc(P.motto)}</p>
+<div class="hero-links">${btn('#work', 'See my work')}<a class="award" href="${AWARD.project}.html">${esc(AWARD.text)}</a></div>
 </section>
 
 <section class="habitat skin-haze" id="work" data-skin>
 ${title(['Welcome to', ['my habitat']])}
 <p>${FIELDS.reduce((n, f) => n + f.projects.length, 0)} projects in ${FIELDS.length} rooms.</p>
-<div class="habitat-doors">${FIELDS.map((f) => `<a class="door skin-${f.skin}" href="#room-${f.slug}"><b>${FIELDS.indexOf(f) + 1}</b><span>${esc(f.short)}</span><small>${f.projects.length} projects</small></a>`).join('')}</div>
 </section>
 
 <div class="rooms skin-haze" data-skin>
@@ -183,11 +173,7 @@ ${FIELDS.map((f, i) => `<section class="room" data-room id="room-${f.slug}" aria
 <div class="room-head"><span class="room-n">${i + 1}<i>/${FIELDS.length}</i></span><h2>${esc(f.short)}</h2><p>${esc(f.line)}</p>${btn(`${f.slug}.html`, `See all ${f.projects.length}`)}</div>
 <div class="room-cards n${f.projects.length}${f.top ? ' best' : ''}" tabindex="0" role="region" aria-label="${esc(f.short)} projects" data-drag>${f.projects.map((s, n) => card(s, against(f.skin, CARD_SKINS.soft[n], CARD_SKINS.loud[n]))).join('\n')}</div>
 </div></section>`).join('\n')}
-</div>
-
-<section class="teaser solo skin-cream" data-skin>
-<div class="teaser-text">${title(['Art is my', ['first language.']])}<p>${esc(P.bio)}</p>${btn('about.html', 'About An')}</div>
-</section>`;
+</div>`;
 
 const about = () => `
 <section class="about-hero skin-haze" data-skin>

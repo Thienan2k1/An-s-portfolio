@@ -107,15 +107,14 @@
   });
 
   /* ---------- The logo takes the colours of whatever it sits on ---------- */
-  const nav = $('.nav'), skins = $$('[data-skin], [data-adapt]');
+  const nav = $('.nav'), skins = $$('[data-skin]');
   const camouflage = () => {
     const at = skins.find((s) => { const r = s.getBoundingClientRect(); return r.top <= 44 && r.bottom > 44; });
     if (!at) return;
-    const cs = getComputedStyle(at.matches('[data-adapt]') ? $('.adapt-stage.changed .adapt-bg') || $('.adapt-stage') : at);
-    const on = at.matches('[data-adapt]');
+    const cs = getComputedStyle(at);
     nav.style.setProperty('--loud', cs.getPropertyValue('--loud'));
     nav.style.setProperty('--burger', cs.getPropertyValue('--fg'));
-    nav.style.setProperty('--navbg', on ? 'transparent' : cs.getPropertyValue('--bg'));
+    nav.style.setProperty('--navbg', cs.getPropertyValue('--bg'));
   };
   // As the next room slides in, the ones below let go of its spare tab and fade, so nothing shows twice
   const rooms = $$('[data-room]');
@@ -131,6 +130,19 @@
     queue();
     if (Math.abs(scrollY - lastY) > 8) { nav.classList.toggle('away', scrollY > lastY && scrollY > 200); lastY = scrollY; }
   }, { passive: true }); addEventListener('resize', queue); camouflage(); stack();
+
+  // Every chameleon changes colour each time the pointer or a finger lands on it, or its button is pressed.
+  // Turning the hues keeps the 3D finish and the brightness. The steps skip the hues that sit too close to the background.
+  $$('.cham').forEach((c) => {
+    let i = 0;
+    const next = () => {
+      const steps = +getComputedStyle(c).getPropertyValue('--loud') > 0.5 ? [0, 80, 160, 320] : [0, 80, 240, 320];
+      i++; c.style.setProperty('--hue', `${Math.floor(i / 4) * 360 + steps[i % 4]}deg`);
+    };
+    const button = c.closest('button');
+    c.addEventListener('pointerenter', (e) => { if (!button || e.pointerType === 'mouse') next(); });
+    if (button) button.addEventListener('click', next);
+  });
 
   if (!moves) { lift(); return; }
 
@@ -170,10 +182,10 @@
   const heroTitle = $('main>section:first-child .title');
   const intro = heroTitle && riseTitle(heroTitle, { paused: true });
   $$('.title').filter((t) => t !== heroTitle).forEach((t) => {
-    riseTitle(t, { scrollTrigger: { trigger: t, start: 'top 82%' } });
+    G.from(t, { y: 36, opacity: 0, duration: 0.8, ease: 'power2.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: t, start: 'top 88%' } });
   });
 
-  if ($('.hero-cham')) intro.from('.hero-cham', { scale: 0, rotate: -120, duration: 1.1, ease: 'back.out(1.5)' }, 0);
+  if ($('.hero-cham')) intro.from('.hero-cham', { scale: 0.7, opacity: 0, duration: 0.9, ease: 'power2.out', clearProps: 'transform,opacity' }, 0);
   $$('.project-art, .field-art, .about-art').forEach((a) => {
     intro.from(a.firstElementChild, { yPercent: 40, rotate: 14, opacity: 0, duration: 1.1, ease: 'expo.out' }, 0.15);
     if (innerWidth > 820) G.to(a, { yPercent: -14, scale: 1.08, ease: 'none', scrollTrigger: { trigger: a.parentElement, start: 'top top', end: 'bottom top', scrub: true } });
@@ -188,18 +200,6 @@
     x(Math.cos(a) * 26); y(Math.sin(a) * 26);
   }), { passive: true });
 
-  // One scroll, one change of skin
-  const adapt = $('[data-adapt]');
-  if (adapt) {
-    const stage = $('.adapt-stage');
-    G.set('.adapt-text .w', { opacity: 0.16 });
-    const tl = G.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: adapt, start: 'top top', end: 'bottom bottom', scrub: 0.4, onUpdate: queue } });
-    // One change of skin only: more than one was hard to follow. The circle holds its own copy of the logo and the
-    // sentence in the new colours, so both change exactly at its edge.
-    tl.fromTo('.adapt-bg', { clipPath: 'circle(0% at 50% 40%)' }, { clipPath: 'circle(125% at 50% 40%)', duration: 0.8, ease: 'power1.in', onUpdate() { stage.classList.toggle('changed', this.progress() > 0.66); queue(); } }, 0.4);
-    [':scope>.adapt-text .w', '.adapt-bg .w'].forEach((q) => { const w = $$(q, stage); tl.to(w, { opacity: 1, duration: 0.2, stagger: 1.3 / w.length }, 0.05); });
-  }
-
   // Text that fills in word by word
   $$('[data-fill]').forEach((p) => G.fromTo($$('.w', p), { opacity: 0.16 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: p, start: 'top 78%', end: 'bottom 55%', scrub: true } }));
 
@@ -207,9 +207,9 @@
   $$('[data-marquee] p').forEach((p) => G.fromTo(p, { x: () => innerWidth * 0.35 }, { x: () => -p.scrollWidth * 0.5, ease: 'none', scrollTrigger: { trigger: p.parentElement, start: 'top bottom', end: 'bottom top', scrub: 0.5, invalidateOnRefresh: true } }));
 
   // Pictures and cards settle in
-  $$('.work .card, .shot, .media, .film, .site, .door, .facts>div, .parts figure, .teaser-art, .footer-cham').forEach((el) =>
-    G.from(el, { y: 90, opacity: 0, duration: 1, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: el, start: 'top 92%' } }));
-  $$('.more-track').forEach((t) => G.from($$('.card', t), { x: 260, stagger: 0.07, duration: 1.1, ease: 'expo.out', clearProps: 'transform', scrollTrigger: { trigger: t, start: 'top 85%' } }));
+  $$('.work .card, .shot, .media, .film, .site, .facts>div, .parts figure, .teaser-art, .footer-cham').forEach((el) =>
+    G.from(el, { y: 36, opacity: 0, duration: 0.8, ease: 'power2.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: el, start: 'top 92%' } }));
+  $$('.more-track').forEach((t) => G.from($$('.card', t), { x: 80, stagger: 0.05, duration: 0.8, ease: 'power2.out', clearProps: 'transform', scrollTrigger: { trigger: t, start: 'top 85%' } }));
 
   // Every image has a width and height, so nothing shifts when it loads and the pin never needs re-measuring.
 

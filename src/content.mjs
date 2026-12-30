@@ -11,7 +11,7 @@ export const PERSON = {
   place: 'District 7, HCMC, Viet Nam',
   behance: 'https://www.behance.net/thienanbuivu',
   linkedin: 'https://www.linkedin.com/in/an-bui-932877198/',
-  motto: "I'm An Bui - a chameleon, since I can adapt to any new challenge!",
+  motto: 'A chameleon, since I can adapt to any new challenge!',
   bio: 'Art direction, 3D and video, in whatever skin the idea needs.',
   closing: "Bring me a brand, a brief or half an idea. I'll bring the picture.",
 };
