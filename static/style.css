@@ -168,7 +168,7 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
 .tab b{display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--bb);color:var(--bf);font-weight:800}
 
 /* Rooms slide over each other like folders. Their numbered tabs stay side by side at the top. */
-.rooms{position:relative;--row:84px}
+.habitat{--g:linear-gradient(#FFDDEB,#DDE2FF 85%)}.rooms{position:relative;--row:84px;--g:none}
 .room{position:sticky;top:0;height:100vh;height:100svh;min-height:540px;display:grid;grid-template-rows:var(--row) minmax(0,1fr);pointer-events:none}
 .room>*>*{pointer-events:auto}
 .tabs{position:relative;pointer-events:none}
@@ -189,11 +189,13 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
   .best .card{aspect-ratio:auto;min-height:0;grid-column:span 6}
   .best .card:nth-child(-n+3){grid-column:span 8}
   .best .card:first-child{grid-column:span 10;grid-row:span 2}
-  .best .card:first-child .card-photo{height:80%}.best .card:first-child .card-text{height:20%}.best .card-award{height:80%}.best .medal{top:80%}
+  .best .card:first-child .card-photo{height:80%}.best .card:first-child .card-text{height:20%}.best .card-award{height:80%}.best .medal{top:80%;left:12px;padding:.45em .8em;font-size:clamp(11.5px,1vw,1.05rem)}
   .best .card:nth-child(n+4) .card-photo{height:63%}.best .card:nth-child(n+4) .card-text{height:37%}
+  .room-cards.best.n3{aspect-ratio:2;grid-template-rows:1fr 1fr;width:min(100%,(100svh - var(--row) - 10vh)*2)}
   .best .card-cut.cut-shoe{width:auto;height:64%;bottom:36%}
 }
 .room .card-text strong{font-size:clamp(1rem,min(1.4vw,3vh),1.8rem)}.room .card-text small{display:none}
+@media (min-width:821px) and (max-width:1150px){.best .medal{white-space:normal;width:15em;border-radius:12px;translate:0 -72%}}
 @media (min-width:821px){.room .best .card:first-child strong{font-size:clamp(1.3rem,min(1.9vw,4.1vh),2.6rem)}}
 @media (max-width:820px){
   .habitat .title{font-size:16.8vw}
@@ -205,7 +207,7 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
   .room-cards,.room-cards.n4{display:flex;justify-content:flex-start;align-items:center;gap:22px;height:100%;overflow-x:auto;padding:0 var(--pad);scroll-snap-type:x mandatory;scrollbar-width:none}
   .room .card{flex:none;width:min(74vw,44vh);scroll-snap-align:center}
   .room .card-text strong{font-size:min(6vw,1.9rem)}
-  .medal{left:12px;font-size:min(3.4vw,1.1rem)}.work .card:has(.medal){aspect-ratio:1}
+  .medal{left:12px;font-size:min(3.4vw,1.1rem);white-space:normal;max-width:calc(100% - 24px);border-radius:14px}.card:has(.medal) .card-text{padding-top:46px}.work .card:has(.medal){aspect-ratio:.88}
   .room .best .card:first-child{width:min(84vw,50vh)}
 }
 @media (max-height:539px){.room{position:relative;height:auto}}

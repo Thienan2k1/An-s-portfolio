@@ -16,7 +16,7 @@ export const PERSON = {
   closing: "Bring me a brand, a brief or half an idea. I'll bring the picture.",
 };
 
-export const AWARD = { text: 'Bronze winner, Vietnam Young Lions 2023', project: 'close-up' };
+export const AWARD = { text: 'Bronze winner, Vietnam Young Lions 2023, Student league', project: 'close-up' };
 
 // The CV section on the About page.
 export const CV = {
@@ -25,7 +25,7 @@ export const CV = {
   soft: ['Research', 'Planning', 'Problem Solving', 'Communication'],
   languages: ['Vietnamese (native)', 'English (proficient)'],
   timeline: [
-    { what: 'Bronze winner, Vietnam Young Lions 2023', role: 'Art Director', text: 'One idea, 60 seconds of film, one Bronze.', project: 'close-up' },
+    { what: 'Bronze winner, Vietnam Young Lions 2023, Student league', role: 'Art Director', text: 'One idea, 60 seconds of film, one Bronze.', project: 'close-up' },
     { what: 'JK Technologies', role: 'Team intern', text: '3D, UX and ideas for a coffee shop you visit in a headset.', project: 'central-perk' },
     { what: 'RMIT University Vietnam', role: 'Bachelor of Design (Digital Media)', when: 'Feb 2020 - Apr 2024', text: '' },
   ],
@@ -44,8 +44,8 @@ export const FIELDS = [
     projects: ['close-up', 'adidas-custom', 'brand-screens', 'tinder-passport', 'creative-concepts', 'womens-aid'],
   },
   {
-    slug: '3d', short: '3D', tag: 'to walk around', line: 'Ideas you can walk around', skin: 'blush', pic: 'central-perk-cover',
-    projects: ['rozy-walks', 'central-perk', 'post-apocalyptic', 'throne-room'],
+    slug: '3d', short: '3D', tag: 'to walk around', line: 'Ideas you can walk around', skin: 'blush', pic: 'central-perk-cover', top: 1,
+    projects: ['central-perk', 'post-apocalyptic', 'rozy-walks'],
   },
   {
     slug: 'experimental', short: 'Live', tag: 'and loud', line: 'Ideas that misbehave', skin: 'cobalt', pic: 'glitch-cover',
@@ -108,7 +108,7 @@ export const PROJECTS = {
     ],
   },
   'close-up': {
-    title: 'Let Close-Up Be Your Second Chance', role: 'Art Director, Video Creator', badge: 'Bronze winner, Vietnam Young Lions 2023', award: 'closeup-bronze', kind: 'Vietnam Young Lions 2023 - RAY team - Bronze winners', skin: 'violet', cover: 'closeup-cover', focus: '50% 0%',
+    title: 'Let Close-Up Be Your Second Chance', role: 'Art Director, Video Creator', badge: 'Bronze winner, Vietnam Young Lions 2023, Student league', award: 'closeup-bronze', kind: 'Vietnam Young Lions 2023 - RAY team - Bronze winners', skin: 'violet', cover: 'closeup-cover', focus: '50% 0%',
     desc: "Gen Z had the words. They just couldn't get them out. So we sent a hand.",
     facts: [['Competition', 'Vietnam Young Lions 2023'], ['Category', 'Film & Integrated'], ['Award', 'Bronze']],
     team: ['Bui Vu Thien An (Design - Digital Media major) - Art Director, Video Creator', 'Vu Phuong Nhung (Professional Communication major) - Copywriter, Illustrator'],
@@ -197,32 +197,19 @@ export const PROJECTS = {
       ['book', 'https://online.fliphtml5.com/cfbdi/hfxt/', 'rozy-rig', 'Open the process book'],
     ],
   },
-  'throne-room': {
-    title: 'Take a Seat', role: '3D room design, Blender and Photoshop', kind: 'Digital Media Studio 1 (school individual project)', skin: 'lilac', cover: 'throne-cover',
-    desc: 'I built a throne room in Blender, then put myself on the throne in Photoshop.',
-    facts: [['Tools', 'Blender, Photoshop']],
-    marquee: ['The throne', 'room'],
-    blocks: [
-      ['h', 'The throne room'],
-      ['img', 'throne-cover', '', 'The finished throne room'],
-      ['h', 'The making'],
-      ['img', 'throne-modeling', 'Modelled, textured and hand-painted.', 'Modeling the room in Blender'],
-      ['img', 'throne-photoshop', 'The coronation, layer by layer.', 'Photoshop layers'],
-    ],
-  },
   'central-perk': {
     title: 'Central Perk - The Experience', role: '3D, UX, Ideation', kind: 'The PC/VR Experience - Team intern - JK Technologies', skin: 'cream', cover: 'central-perk-cover',
-    cta: ['View on Behance', 'https://www.behance.net/gallery/187436979/Central-Perk-The-PCVR-Experience'],
+    cta: ['Scroll the whole project', '#page'],
     desc: 'The sofa is free. Put on a headset and sit down.',
     team: ['An Bui - 3D, UX, Ideation', 'Nhi Tran - UI/ UX, sound, 2D graphic', 'Quan Nguyen - UX, Interaction, 2D graphic', 'An Phan - 3D, visual, DX (Digital experience)'],
     marquee: ['Central Perk', 'PC/VR'],
     blocks: [
       ['h', 'The experience'],
       ['p', "You're the new waiter. Gunther left cryptic notes, and the café is full of secrets. Play on PC or in VR."],
-      ['img', 'central-perk-1', '', 'Central Perk project overview'],
+      ['site', 'https://www.behance.net/gallery/187436979/Central-Perk-The-PCVR-Experience', 'Central Perk', { pages: ['perk-page-1', 'perk-page-2', 'perk-page-3', 'perk-page-4'], note: 'Pictures of our Behance page. Open page takes you to the live one.' }],
+      ['h', 'In the café'],
       ['img', 'central-perk-2', '', 'Central Perk project detail'],
       ['img', 'central-perk-3', 'Testing with real people.', 'User testing during implementation'],
-      ['link', 'View the entire project on Behance', 'https://www.behance.net/gallery/187436979/Central-Perk-The-PCVR-Experience'],
     ],
   },
   'glitch-vj': {

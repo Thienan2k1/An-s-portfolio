@@ -217,9 +217,11 @@ const marquee = (parts, skin) => `<section class="marquee skin-${skin}" data-ski
 const media = (url, poster, label, kind) => `<a class="media ${kind}" href="${url}" target="_blank" rel="noopener" data-embed="${url}" data-title="${esc(label)}">${img(poster)}<span class="btn">${esc(label)}</span></a>`;
 
 // Someone else's page in a window that scrolls. Live where the site allows it; pictures of the page where it does not.
-const site = (url, name, still) => `<div class="site" data-site>
+const site = (url, name, still) => `<div class="site"${still.pages ? ' id="page"' : ''} data-site>
 <div class="site-bar"><i></i><i></i><i></i><span>${esc(url.replace(/^https:\/\//, '').replace(/\/$/, ''))}</span><a href="${url}" target="_blank" rel="noopener">Open page</a></div>
-<div class="site-view">${still.top
+<div class="site-view">${still.pages
+  ? `<div class="site-page" tabindex="-1" role="region" aria-label="${esc(name)} page" data-lenis-prevent>${still.pages.map((x, i) => img(x, `The ${name} project page, part ${i + 1} of ${still.pages.length}`)).join('')}</div>`
+  : still.top
   ? `<div class="site-page" tabindex="-1" role="region" aria-label="${esc(name)} page" data-lenis-prevent>${img(still.top, `Top of the ${name} site`)}<video muted loop playsinline preload="none" src="video/${still.loop}.mp4" poster="img/adidas-cover.webp" data-loop aria-hidden="true"></video>${img(still.rest, `The rest of the ${name} home page`)}</div>`
   : `<iframe src="${url}" title="${esc(name)} page" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin allow-popups" referrerpolicy="strict-origin-when-cross-origin"></iframe>${img(still.front, `The ${name} page`, { cls: 'site-front' })}`}
 <button class="site-go" type="button" aria-label="Scroll the ${esc(name)} page"><span class="btn">Scroll this page</span></button></div>
