@@ -12,7 +12,17 @@
 
   /* ---------- Menu ---------- */
   const menu = $('.menu'), burger = $('.burger');
+  const items = $$('.menu-list a'), own = items.find((a) => a.hasAttribute('aria-current')), ownKind = own && own.getAttribute('aria-current');
+  const showArt = (a) => $$('.menu-art>div').forEach((d) => d.classList.toggle('on', d.dataset.i === (a ? a.dataset.i : '0')));
+  // The menu marks where you are: this page's item, or Contact once the footer fills most of the screen.
+  const markHere = () => {
+    const low = $('#contact').getBoundingClientRect().top < innerHeight * 0.4;
+    const here = low ? items.find((a) => a.getAttribute('href') === '#contact') : own;
+    items.forEach((a) => (a === here ? a.setAttribute('aria-current', low ? 'location' : ownKind) : a.removeAttribute('aria-current')));
+    showArt(here);
+  };
   const setMenu = (open) => {
+    if (open) markHere();
     root.classList.toggle('menu-open', open);
     burger.setAttribute('aria-expanded', open);
     burger.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
@@ -23,8 +33,8 @@
   };
   burger.addEventListener('click', () => setMenu(!root.classList.contains('menu-open')));
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { setMenu(false); burger.focus(); } });
-  $$('.menu-list a').forEach((a) => ['pointerenter', 'focus'].forEach((ev) => a.addEventListener(ev, () =>
-    $$('.menu-art>div').forEach((d) => d.classList.toggle('on', d.dataset.i === a.dataset.i)))));
+  items.forEach((a) => ['pointerenter', 'focus'].forEach((ev) => a.addEventListener(ev, () => showArt(a))));
+  $('.menu-list ul').addEventListener('pointerleave', () => showArt(items.find((a) => a.hasAttribute('aria-current'))));
 
   /* ---------- Curtain between pages ---------- */
   const lift = () => {

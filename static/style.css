@@ -110,6 +110,9 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
 .menu-list a{display:block;font:400 min(clamp(2.4rem,5.4vw,5.6rem),10.5vh)/1.12 Anton,Impact,sans-serif;text-transform:uppercase;text-decoration:none;color:var(--fg);transition:opacity .3s,transform .4s var(--ease)}
 .menu-list ul:hover a:not(:hover){opacity:.28}
 .menu-list a:hover{transform:rotate(-2deg) scale(1.04)}
+/* Where you are: the same tilted label as in the titles */
+.menu-list a[aria-current]{width:fit-content;margin:.06em auto;padding:0 .22em;background:var(--accent);color:var(--pale);transform:rotate(-2deg)}
+.menu-list ul:hover a[aria-current]:not(:hover){opacity:.6}
 .menu-art{position:relative;overflow:hidden;background:#4A1590}
 .menu-art>div{position:absolute;inset:0;display:grid;place-items:center;clip-path:inset(100% 0 0 0);transition:clip-path .6s var(--ease)}
 .menu-art>.on{clip-path:inset(0);z-index:1}

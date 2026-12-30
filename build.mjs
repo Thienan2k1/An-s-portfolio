@@ -97,7 +97,14 @@ const shareImage = (file) => {
   return existsSync(`static/${f}`) ? f : 'img/share.jpg';
 };
 
+// Which menu item a page belongs to: a project belongs to its room, and The Creative Assets to About.
+const menuOf = (file) => {
+  const slug = file.replace('.html', ''), room = FIELDS.findLast((f) => f.projects.includes(slug));
+  return MENU.findIndex(([h]) => h === (room ? `${room.slug}.html` : slug === BRAND.slug ? 'about.html' : file));
+};
+
 const page = ({ file, name, desc, skin, body }) => {
+  const here = menuOf(file), art = Math.max(here, 0);
   const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -129,8 +136,8 @@ const page = ({ file, name, desc, skin, body }) => {
 <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 </header>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" inert>
-<nav class="menu-list skin-haze"><ul>${MENU.map(([h, t], i) => `<li><a href="${h}" data-i="${i}"${h === file ? ' aria-current="page"' : ''}>${esc(t)}</a></li>`).join('')}</ul></nav>
-<div class="menu-art" aria-hidden="true">${MENU.map(([, , cut, s], i) => `<div class="skin-${s}${i ? '' : ' on'}" data-i="${i}">${cut ? img(cut) : logo('', { eye: true })}</div>`).join('')}</div>
+<nav class="menu-list skin-haze"><ul>${MENU.map(([h, t], i) => `<li><a href="${h}" data-i="${i}"${i === here ? ` aria-current="${h === file ? 'page' : 'true'}"` : ''}>${esc(t)}</a></li>`).join('')}</ul></nav>
+<div class="menu-art" aria-hidden="true">${MENU.map(([, , cut, s], i) => `<div class="skin-${s}${i === art ? ' on' : ''}" data-i="${i}">${cut ? img(cut) : logo('', { eye: true })}</div>`).join('')}</div>
 </div>
 <main id="main">
 ${body}
