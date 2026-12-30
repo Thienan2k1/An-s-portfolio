@@ -12,7 +12,7 @@ export const PERSON = {
   behance: 'https://www.behance.net/thienanbuivu',
   linkedin: 'https://www.linkedin.com/in/an-bui-932877198/',
   motto: 'A chameleon, since I can adapt to any new challenge!',
-  bio: 'Art direction, 3D and video, in whatever skin the idea needs.',
+  bio: 'Mockups, 2D, 3D and video, in whatever skin the idea needs.',
   closing: "Bring me a brand, a brief or half an idea. I'll bring the picture.",
 };
 
@@ -22,7 +22,7 @@ export const AWARD = { text: 'Bronze winner, Vietnam Young Lions 2023, Student l
 export const CV = {
   // Skills, each one backed by a project here or by An's CV
   skills: [
-    ['Art direction', ['Campaign concepts', 'Visual storytelling', 'Storyboards', 'Pitching ideas', 'Brand research']],
+    ['Ideas', ['Campaign concepts', 'Visual storytelling', 'Storyboards', 'Pitching ideas', 'Brand research']],
     ['Design craft', ['Graphic design', 'Film editing', '3D modeling', 'Live visuals']],
     ['Software', ['Photoshop, Illustrator', 'Premiere, After Effects', 'Blender, Substance Painter', 'Figma, Google Slides', 'Resolume']],
     ['AI tools', ['Claude', 'ChatGPT', 'Magnific']],
@@ -138,7 +138,7 @@ export const PROJECTS = {
       ['h', 'The campaign book'],
       ['book', 'https://online.fliphtml5.com/adgbw/rrzi/', 'closeup-summary', 'Open the campaign book'],
       ['h', 'The award'],
-      ['img', 'closeup-bronze', 'The real thing. Student League, Film & Integrated.', 'The bronze plaque from Vietnam Young Lions 2023'],
+      ['img', 'closeup-bronze', 'The real thing. Student League, Film & Integrated.', 'The bronze plaque from Vietnam Young Lions 2023', 'small'],
       ['img', 'closeup-award', 'Bronze, as announced by RMIT University Vietnam.', 'Award announcement'],
       ['h', 'The juries'],
       ['img', 'closeup-jury-1', 'The preliminary jury called the hand coming out of the mouth interesting and unique. That sent us to the Grand Finale.', 'Preliminary round juries'],

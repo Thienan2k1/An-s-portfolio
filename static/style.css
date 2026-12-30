@@ -348,7 +348,7 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
 .story{padding:clamp(80px,10vw,150px) var(--pad);display:grid;grid-template-columns:minmax(0,1fr);overflow-x:clip;gap:clamp(28px,3.4vw,52px);justify-items:center}
 .story>*{max-width:1180px}
 .story .title{margin-top:clamp(30px,5vw,80px)}.story>.title:first-child{margin-top:0}
-.story .center{width:100%}
+.story .center{width:100%}.story .shot.small{width:min(72%,460px)}
 .facts{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:30px 40px}
 .facts dt{font:400 1.5rem/1.2 Anton,Impact,sans-serif;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
 .facts dd+dd{margin-top:4px}

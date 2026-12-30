@@ -161,7 +161,7 @@ const tabs = (open, href, skin) => `<nav class="tabs" aria-label="Rooms">${FIELD
 
 const words = (s) => s.split(' ').map((w) => `<span class="w">${esc(w)}</span>`).join(' ').replace(/ (?=<span class="w">[^ ]+$)/, NB);
 
-// Tells newcomers that the chameleon changes colour. app.js shows it until the first change, then remembers that they know.
+// Tells newcomers that the chameleon changes colour. app.js shows it until the first change, then hides it for the rest of that visit.
 const hint = `<p class="hint" aria-hidden="true"><span class="hint-touch">Tap me, I change colour.</span><span class="hint-mouse">Hover me, I change colour.</span><span class="hint-done">Works on every chameleon here.</span></p>`;
 
 const home = () => `
@@ -242,7 +242,7 @@ const block = (b) => {
   switch (b[0]) {
     case 'h': return title([b[1]], 'h2', 'small');
     case 'p': return `<p class="copytext">${esc(b[1])}</p>`;
-    case 'img': return `<figure class="shot">${img(b[1], b[3])}${b[2] ? `<figcaption>${esc(b[2])}</figcaption>` : ''}</figure>`;
+    case 'img': return `<figure class="shot${b[4] ? ` ${b[4]}` : ''}">${img(b[1], b[3])}${b[2] ? `<figcaption>${esc(b[2])}</figcaption>` : ''}</figure>`;
     case 'video': return media(b[1], b[2], b[3], 'video');
     case 'book': return media(b[1], b[2], b[3], 'book');
     case 'strip': return `<div class="strip" tabindex="0" role="region" aria-label="${esc(b[2])}s" data-drag>${b[1].map((f, i) => `<figure>${img(f, `${b[2]} ${i + 1}`)}<figcaption>#${i + 1}</figcaption></figure>`).join('')}</div>`;
