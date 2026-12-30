@@ -26,8 +26,6 @@ export const CV = {
   timeline: [
     { what: 'Bronze winner, Vietnam Young Lions 2023', role: 'Art Director', text: 'Developed the idea, made a 60-second commercial and presented the campaign.', project: 'close-up' },
     { what: 'JK Technologies', role: 'Team intern', text: '3D, UX and ideation for the PC/VR Experience: Central Perk.', project: 'central-perk' },
-    { what: 'Film Clinic Post House', role: 'Trainee', when: 'February 2020 and June 2020', text: 'Edited a draft demo of a drinks advertisement in Adobe After Effects to show the customer.' },
-    { what: 'Developer Club', role: 'Core member and Chief of Design', when: 'Semester 3 2020 - Semester 1 2021', text: "Designed posters for Club Day, took photos during the Linux workshop of ~20 members, and joined core members' meetings to develop the club." },
     { what: 'RMIT University Vietnam', role: 'Bachelor of Design (Digital Media)', when: 'Feb 2020 - Apr 2024', text: '' },
   ],
 };
@@ -57,6 +55,7 @@ export const PROJECTS = {
   'tinder-passport': {
     title: 'Tinder Passport in Space', role: 'Creative concept', kind: 'Personal project', skin: 'wine', cover: 'tinder-cover', cut: 'cut-astronaut',
     desc: 'This campaign connects young Vietnamese adults with astronauts using Tinder Passport, highlighting how real connections can bridge even the greatest distances.',
+    facts: [['My role', 'The whole idea and its presentation']],
     marquee: ['Tinder Passport', 'in space'],
     blocks: [
       ['h', 'The Creative Concept'],
@@ -86,7 +85,7 @@ export const PROJECTS = {
   'creative-concepts': {
     title: 'Creative Concepts for Advertising', role: 'Print ads, Illustrator', kind: 'School individual project', skin: 'coral', cover: 'concept-north-face', cut: 'cut-shoe',
     desc: "Women's Aid highlights the issue of female suicides in the UK, and the rise of social media and women's voices. The North Face promotes Vietnamese culture through shoes, encouraging young people to explore Vietnam's stunning scenery.",
-    facts: [['Design tool', 'Adobe Illustrator'], ['Brands', "The North Face, Women's Aid"]],
+    facts: [['My role', 'Both ideas, from start to finish'], ['Design tool', 'Adobe Illustrator'], ['Brands', "The North Face, Women's Aid"]],
     marquee: ['The North Face', "Women's Aid"],
     blocks: [
       ['h', 'The execution'],
@@ -100,7 +99,7 @@ export const PROJECTS = {
   'womens-aid': {
     title: "Women's Aid Campaign", role: 'Carousel ads and bumper ad', kind: 'Creative Advertising (school project) - Digital Postcard Campaign - The Ocean Team', skin: 'plum', cover: 'womens-aid-1', cut: 'cut-lego',
     desc: "This campaign for Women's Aid shows how children can come to see domestic violence as normal. It makes that risk visible and moves people to donate to help change it.",
-    facts: [['Big idea', "'Don't let children normalise domestic violence'"], ['My design tasks', 'Create 5 carousel ads on Facebook with 1 bumper ad on Youtube'], ['Lecturer', 'Soumik Parida']],
+    facts: [['My role', 'Designer'], ['Big idea', "'Don't let children normalise domestic violence'"], ['My design tasks', 'Create 6 carousel ads on Facebook with 1 bumper ad on Youtube'], ['Lecturer', 'Soumik Parida']],
     team: ['Hua Huynh Thy', 'Bui Vu Thien An', 'Le Vo Huong Huyen', 'Vu Phuong Nhung'],
     marquee: ["Don't let children", 'normalise it'],
     blocks: [
@@ -236,7 +235,7 @@ export const BRAND = {
   note: 'The slides below show my personal branding from 2023, in its original colors.',
   slides: [
     ['brand-1', 'Personal branding'], ['brand-2', 'About me and concept'], ['brand-3', 'Color palette and font'],
-    ['brand-4', 'Logo structure'], ['brand-5', 'Pattern assets'], ['brand-6', 'CV design, 2023 edition'],
-    ['brand-8', 'Business card'], ['brand-9', 'CV and letterhead'], ['brand-11', 'Website'],
+    ['brand-4', 'Logo structure'], ['brand-5', 'Pattern assets'], 
+    ['brand-8', 'Business card'], ['brand-11', 'Website'],
   ],
 };

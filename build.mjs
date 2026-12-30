@@ -142,7 +142,7 @@ ${FEATURED.map(card).join('\n')}
 ${title(['My', ['transformed'], 'abilities'])}
 <ul class="rows">
 ${FIELDS.map((f) => `<li><a href="${f.slug}.html"><span class="row-name">${esc(f.short)}</span><span class="row-count">${f.projects.length} projects</span><span class="row-art skin-${f.skin === 'wine' ? 'rose' : f.skin}">${img(f.cut)}</span></a></li>`).join('\n')}
-<li><a href="${BRAND.slug}.html"><span class="row-name">${esc(BRAND.short)}</span><span class="row-count">Logo, CV, stationery</span><span class="row-art skin-${BRAND.skin}">${logo('', { glossy: true })}</span></a></li>
+<li><a href="${BRAND.slug}.html"><span class="row-name">${esc(BRAND.short)}</span><span class="row-count">Logo, pattern, stationery</span><span class="row-art skin-${BRAND.skin}">${logo('', { glossy: true })}</span></a></li>
 </ul>
 </section>
 
