@@ -75,8 +75,9 @@
     e.preventDefault();
     document.dispatchEvent(new CustomEvent('leaving')); // sound.js fades out behind the curtain
     // The curtain already wears the colours of the project behind it
-    const camo = $(`.card[data-slug="${pathOf(url).slice(1)}"]`)?.dataset.camo;
+    const { camo, hue } = $(`.card[data-slug="${pathOf(url).slice(1)}"]`)?.dataset || {};
     if (camo) camo.split(' ').forEach((c, i) => curtain.style.setProperty(`--l${i + 1}`, c));
+    if (hue) curtain.style.setProperty('--h-loud', `${hue}deg`); // and its chameleon turns to the skin of the project
     curtain.style.animation = 'none'; curtain.style.visibility = 'visible';
     sheet.animate({ transform: covers }, { duration: 340, easing: 'cubic-bezier(.45,0,.25,1)', fill: 'both' }).finished.then(() => { location.href = a.href; });
   });
@@ -204,11 +205,14 @@
       const W = box.offsetWidth, H = box.offsetHeight, home = box.matches('.home .hero'), reach = Math.max(90, Math.min(360, W * 0.21)), clear = reach * (home ? 0.3 : 0.08);
       const boxes = $$(WORDS, box).filter((e) => e.closest('[class*="skin-"]') === box && (e.offsetWidth || e.clientWidth)).map((e) => place(e, box));
       if (innerWidth < 1024 && box.offsetTop < 40 && box === $('[data-skin]')) boxes.push([$('.nav-logo').offsetLeft, 16, 60, 60]); // the logo on top of the first section
+      // A line never ends on a ruler edge: it fades out under the bar and under the wave of the footer
+      const from = innerWidth > 820 && box === $('[data-skin]') && box.offsetTop < 40 ? 64 : box.matches('.footer') ? 0 : -1;
       const step = 8, w = Math.ceil(W / step), h = Math.ceil(H / step); // a small picture is enough, it is all blur
       const c = document.createElement('canvas'); c.width = w; c.height = h;
       const ctx = c.getContext('2d'), pic = ctx.createImageData(w, h);
       for (let y = 0, i = 3; y < h; y++) for (let x = 0; x < w; x++, i += 4) {
         let left = 1;
+        if (from >= 0) { const t = ((y + 0.5) * step - from) / 90; if (t < 1) left = t <= 0 ? 0 : t * t * (3 - 2 * t); }
         const px = (x + 0.5) * step, py = (y + 0.5) * step;
         for (const [bx, by, bw, bh] of boxes) {
           const t = (Math.hypot(Math.max(0, bx - px, px - bx - bw), Math.max(0, by - py, py - by - bh)) - clear) / reach;
@@ -321,6 +325,23 @@
       for (const ev of ['wheel', 'touchstart']) addEventListener(ev, stop, { once: true, passive: true });
       if (calm) go(); else glide = setTimeout(() => { if (!still) go(); }, 640);
     }));
+    // Resting on a need tries its skin on: the label and the chameleon turn, and turn back
+    if (matchMedia('(hover: hover)').matches) {
+      const hero = $('.hero'), hues = { concept: 320, visuals: 160, designer: 80 };
+      let trying;
+      const tryOn = (b) => {
+        clearTimeout(trying);
+        trying = setTimeout(() => {
+          const c = $('.cham', hero);
+          c.style.removeProperty('--hue');
+          if (b) { hero.style.setProperty('--lb', getComputedStyle(b).backgroundColor); hero.style.setProperty('--hue', `${hues[b.dataset.needPick]}deg`); } else { hero.style.removeProperty('--lb'); hero.style.removeProperty('--hue'); }
+        }, b ? 120 : 150);
+      };
+      $$('.need', hero).forEach((b) => {
+        for (const ev of ['pointerenter', 'focus']) b.addEventListener(ev, () => tryOn(b));
+        for (const ev of ['pointerleave', 'blur', 'click']) b.addEventListener(ev, () => tryOn(null));
+      });
+    }
     // Beside the folder: the cards are dealt again where they lie
     let dealing;
     const change = (need, words) => {

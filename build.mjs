@@ -43,7 +43,7 @@ const waves = (end, cls = '', step = 20) => {
   const W = 1200, H = 240, n = 9, colours = ['var(--l1)', '#4A1590', 'var(--l2)', '#2418A8', 'var(--l3)', '#4A1590', 'var(--l4)', '#2418A8'];
   const y = (i, x) => {
     const t = (x / W) * Math.PI * 2, k = i / (n - 1);
-    return 34 + 196 * k ** 1.25 + (1 - k * 0.72) * (17 * Math.sin(t * 2 + i * 0.5) + 13 * Math.sin(t * 3 - i * 0.75 + 1)) - (1 - k) * 12 * Math.cos(t);
+    return 40 + 188 * k ** 1.25 + (1 - k * 0.72) * (17 * Math.sin(t * 2 + i * 0.5) + 13 * Math.sin(t * 3 - i * 0.75 + 1)) - (1 - k) * 12 * Math.cos(t);
   };
   const edge = (i) => Array.from({ length: 2400 / step + 1 }, (_, j) => `${j ? 'L' : 'M'}${j * step} ${y(i, j * step).toFixed(1)}`).join('');
   return `<svg class="waves ${cls}" viewBox="0 0 ${W * 2} ${H}" preserveAspectRatio="none" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<path style="fill:${i === n - 1 ? end : colours[i % colours.length]}" d="${edge(i)}V${H + 2}H0Z"/>`).join('')}</svg>`;
@@ -81,7 +81,7 @@ const intro = ({ desc, slogan }) => (slogan ? `${slogan.match(/[^.]+\./g).map((s
 const made = (p, tag = 'span') => `<${tag} class="made">${esc(p.made)}</${tag}>`;
 const card = (slug, skin, eager = false) => {
   const p = PROJECTS[slug];
-  return `<a class="card skin-${skin}${p.award ? ' won' : ''}${p.pair ? ' paired' : ''}" href="${slug}.html" data-slug="${slug}"${p.camo ? ` data-camo="${p.camo}"` : ''}>
+  return `<a class="card skin-${skin}${p.award ? ' won' : ''}${p.pair ? ' paired' : ''}" href="${slug}.html" data-slug="${slug}"${p.camo ? ` data-camo="${p.camo}" data-hue="${p.hue}"` : ''}>
 <span class="card-face"></span>
 <span class="card-pic"${p.whole ? ` style="--whole:contain;background:${p.whole}"` : ''}>${p.frames ? `<span class="frames">${p.frames.map((f) => img(f, '')).join('')}</span>` : img(p.cover, '', { cls: 'card-photo', focus: p.focus })}${p.pair ? img(p.pair, '', { cls: 'card-photo card-pair' }) : ''}${p.award ? img(p.award, p.badge, { cls: 'card-award' }) : ''}</span>
 <span class="card-text">${p.badge ? `<span class="medal">${esc(p.badge)}</span>` : ''}<strong>${esc(p.title)}</strong><small>${esc(p.role)}</small>${made(p)}</span></a>`;
@@ -143,15 +143,15 @@ const early = (calm) => `<script>document.documentElement.classList.add('js')${c
 const page = ({ file, name, desc, skin, body }) => {
   const calm = file === 'womens-aid.html';
   const here = menuOf(file), art = Math.max(here, 0);
-  const camo = PROJECTS[file.replace('.html', '')]?.camo?.split(' '); // a project's page wears the colours of the project
+  const own = PROJECTS[file.replace('.html', '')], camo = own?.camo?.split(' '); // a project's page wears the colours of the project
   const html = `<!doctype html>
-<html lang="en"${camo ? ` style="${camo.map((c, i) => `--l${i + 1}:${c}`).join(';')};--lines:url(lines-${file.replace('.html', '.svg')})"` : ''}>
+<html lang="en"${camo ? ` style="${camo.map((c, i) => `--l${i + 1}:${c}`).join(';')};--lines:url(lines-${file.replace('.html', '.svg')});--h-loud:${own.hue}deg;--h-soft:${own.hue % 320 ? 280 : own.hue}deg"` : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(name ? `${name} | An Bui` : "An Bui's portfolio")}</title>
+<title>${esc(name ? `${name} | An Bui` : 'An Bui | Creative Designer')}</title>
 <meta name="description" content="${esc(desc)}">
-<meta property="og:title" content="${esc(name ? `${name} | An Bui` : "An Bui's portfolio")}">
+<meta property="og:title" content="${esc(name ? `${name} | An Bui` : 'An Bui | Creative Designer')}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${SITE}/${file === 'index.html' ? '' : file.replace('.html', '')}">
@@ -281,12 +281,12 @@ ${glance()}
 <section class="cv skin-cream" id="cv" data-skin>
 ${cvAward()}
 ${timeline(CV.timeline[0])}
-<div class="cv-group"><h2>What I bring</h2><dl class="cv-skills">${CV.skills.map(([k, v]) => `<div><dt>${k}</dt><dd><ul>${v.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></dd></div>`).join('')}</dl></div>
+<div class="cv-group"><h2>What I bring</h2><dl class="cv-skills">${CV.skills.filter(([k]) => k !== 'Languages').map(([k, v]) => `<div><dt>${k}</dt><dd><ul>${v.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></dd></div>`).join('')}</dl></div>
 ${CV.timeline.slice(1).map(timeline).join('\n')}
 </section>
 <section class="why skin-cobalt" data-skin>
 <div class="why-text">${title(['Why a', ['chameleon?']])}
-<p class="lede">${esc(BRAND.concept)}</p>
+<p class="lede">${esc(BRAND.concept.replace('New brief, new skin. ', ''))}</p>
 ${btn(`${BRAND.slug}.html`, BRAND.title)}</div>
 <div class="why-art">${logo('', { eye: true })}</div>
 </section>`;

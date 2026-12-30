@@ -82,7 +82,7 @@ export const GLANCE = [
 export const FIELDS = [
   {
     slug: 'advertising', short: 'Ads', title: 'Ad visuals', tag: 'that sell', line: 'Ad visuals that sell', skin: 'violet', pic: 'closeup-four', top: 3, // the first 3 are shown larger, the first one largest
-    sell: 'When you have something to sell, I find the idea, the film or the banner.',
+    sell: 'When you have something to sell, I bring the idea, the film or the banner.',
     desc: 'Ad visuals that sell: campaign ideas, films, web banners and print ads by An Bui, from Close-Up and Adidas to Red Bull and Tinder.',
     projects: ['close-up', 'adidas-custom', 'brand-screens', 'tinder-passport', 'creative-concepts', 'womens-aid'],
   },
@@ -114,8 +114,8 @@ export const WALK = ['close-up', 'adidas-custom', 'brand-screens', 'tinder-passp
 //   ['notes', [[title, text]]]   ['proof', {...}] the award   ['jump', [[label, id]]]   ['ads', [[file, caption, alt, line]]]   ['jacket', url, title, label, skin, line] a book that waits closed   ['skin', skin] starts a new section
 export const PROJECTS = {
   'adidas-custom': {
-    camo: '#FF8A3D #FFB27A #4FD0C8 #F7D9B0 #FF6B6B',
-    title: 'Adidas, Made to Order', role: 'Storyboard, editing, music', kind: 'Showcase film for the Adidas Custom site, Australia', made: 'Client work', go: 'Watch the Adidas film', skin: 'ink', cover: 'adidas-cover', heroPic: 'adidas-look',
+    hue: 0, camo: '#FF8A3D #FFB27A #4FD0C8 #F7D9B0 #FF6B6B',
+    title: 'Adidas, Made to Order', role: 'Storyboard, editing, music', kind: 'Made at TPF Vietnam for the Adidas Custom site, Australia', made: 'Client work', go: 'Watch the Adidas film', skin: 'ink', cover: 'adidas-cover', heroPic: 'adidas-look',
     slogan: 'Your brand. Your colours. Your adidas.', desc: 'Your brand. Your colours. Your adidas. I storyboarded and cut the main showcase film.',
     strip: { brief: 'A main showcase film for the Adidas Custom site in Australia.', part: 'Storyboard, editing and music.', proof: 'My film plays at the top of the Adidas Custom site.' },
     blocks: [
@@ -125,8 +125,8 @@ export const PROJECTS = {
     ],
   },
   'brand-screens': {
-    camo: '#FF4D5E #5FB0FF #FFC23D #8FE3F5 #FF8A3D',
-    title: 'From Sports Fan to Cart', role: 'Web banners, TV screens, signage', kind: 'Red Bull, Holden, WAU, Penrite, Motorsport Outlet Store', made: 'Client work', go: 'See the five brands', skin: 'cobalt', story: 'haze', cover: 'rb-store-1', focus: '70% 50%',
+    hue: 160, camo: '#FF4D5E #5FB0FF #FFC23D #8FE3F5 #FF8A3D',
+    title: 'From Sports Fan to Cart', role: 'Web banners, TV screens, signage', kind: 'Made at TPF Vietnam for Red Bull, Holden, WAU, Penrite and Motorsport Outlet Store', made: 'Client work', go: 'See the five brands', skin: 'cobalt', story: 'haze', cover: 'rb-store-1', focus: '70% 50%',
     alt: 'Fans walking past the Red Bull Ampol Racing store at the track',
     desc: 'Five sports brands, one job: get fans to grab the merch.',
     cta: ['See the banners', '#banners'],
@@ -164,7 +164,7 @@ export const PROJECTS = {
     ],
   },
   'tinder-passport': {
-    camo: '#FF6B8B #8FC7FF #FFC4D6 #5FE0F0 #FFB27A',
+    hue: 320, camo: '#FF6B8B #8FC7FF #FFC4D6 #5FE0F0 #FFB27A',
     title: 'Tinder Passport in Space', role: 'My idea, my presentation', kind: 'Personal project', made: 'Personal project', go: 'Match with an astronaut', skin: 'cobalt', cover: 'tinder-cover', focus: '50% 25%',
     desc: 'Long distance? Try 400 kilometres, straight up. Tinder Passport matches young Vietnamese adults with astronauts.',
     blocks: [
@@ -172,11 +172,11 @@ export const PROJECTS = {
     ],
   },
   'close-up': {
-    camo: '#FF7A4D #FF5FA8 #7EE2A0 #FFC23D #FFB4C8',
+    hue: 80, camo: '#FF7A4D #FF5FA8 #7EE2A0 #FFC23D #FFB4C8',
     title: 'Let Close-Up Be Your Second Chance', role: 'Art Director, Video Creator', badge: 'Bronze winner, Vietnam Young Lions 2023, Student league', award: 'closeup-bronze-card', frames: ['closeup-peace', 'closeup-wave', 'closeup-flowers'], kind: 'Vietnam Young Lions 2023 - RAY team - Bronze winners', made: 'Competition', go: 'See the Bronze winner', skin: 'violet', cover: 'closeup-cover', focus: '50% 0%', heroRatio: 1.085,
     alt: 'Three scenes from the film: a hand comes out of a mouth to make a peace sign, to wave and to hold flowers',
     desc: "Gen Z had the words. They just couldn't get them out. So we sent a hand.",
-    strip: { brief: 'Help Gen Z come closer to the one they love, with Closeup.', idea: 'The words get stuck. So a hand comes out of the mouth instead.', part: 'Art Director and Video Creator, with Vu Phuong Nhung, Copywriter and Illustrator.', proof: 'Bronze winner, Vietnam Young Lions 2023, Student league' },
+    strip: { brief: 'Help Gen Z come closer to the one they love, with Close-Up.', idea: 'The words get stuck. So a hand comes out of the mouth instead.', part: 'Art Director and Video Creator, with Vu Phuong Nhung, Copywriter and Illustrator.', proof: 'Bronze winner, Vietnam Young Lions 2023, Student league' },
     credits: [['Category', 'Film & Integrated'], ['Team', ['Bui Vu Thien An (Design - Digital Media major) - Art Director, Video Creator', 'Vu Phuong Nhung (Professional Communication major) - Copywriter, Illustrator']]],
     blocks: [
       ['video', 'https://player.vimeo.com/video/864795318', 'closeup-cover', 'Play the film', '50% 100%'],
@@ -189,11 +189,11 @@ export const PROJECTS = {
     ],
   },
   'creative-concepts': {
-    camo: '#FF5FA8 #FFB4D2 #FF6B6B #DDB6FF #8FC7FF',
+    hue: 320, camo: '#FF5FA8 #FFB4D2 #FF6B6B #DDB6FF #8FC7FF',
     title: 'Creative Concepts for Advertising', role: 'Both ideas are mine', kind: 'School individual project', made: 'School project', go: 'See both print ads', skin: 'haze', story: 'cream', cover: 'haven', pair: 'north-face-drawing', whole: '#FFDDEB', alt: "Print ad for Women's Aid: one shoe on an empty chair, one on the floor. Home is not always haven.",
     desc: 'Two brands, two print ads, drawn in Illustrator.',
     cta: ['See both print ads', '#ads'],
-    strip: { brief: 'Two brands, one print ad each.', idea: "The North Face: shoe as skyline. Women's Aid: home is not always haven.", part: 'Both ideas are mine, drawn in Illustrator.' },
+    strip: { brief: 'Two brands, one print ad each.', idea: "The North Face: the shoe becomes the skyline. Women's Aid: home is not always haven.", part: 'Both ideas are mine, drawn in Illustrator.' },
     blocks: [ // Women's Aid is about abuse: calm colours, no lines
       ['h', 'The final outcome', '', 'ads'],
       ['ads', [['concept-north-face', 'The North Face, print ad.', 'The North Face print ad: a shoe drawn as the Saigon skyline', "Don't just wear the shoes. Wear the view."], ['concept-womens-aid', "Women's Aid, print ad.", "Women's Aid print ad: Home is not always haven"]]],
@@ -215,7 +215,7 @@ export const PROJECTS = {
     ],
   },
   'post-apocalyptic': {
-    camo: '#8FC7FF #BFD7FF #DDB6FF #9FE8E0 #F7D9B0',
+    hue: 160, camo: '#8FC7FF #BFD7FF #DDB6FF #9FE8E0 #F7D9B0',
     title: 'Post-Apocalyptic World', role: '3D Modeller, VFX Artist', kind: 'Digital Media Studio 5 (school project) - A VFX scene - The Powerpuff Girls team', made: 'School project', go: 'Enter the ruins', skin: 'sky', cover: 'apocalypse-cover', close: [1.35, '62% 12%'],
     desc: 'The end of the world, modelled by hand. I worked on the 3D and the VFX.',
     strip: { brief: 'One VFX scene for Digital Media Studio 5.', idea: 'Wide shots for the scale. One ruined house to hold your eye.', part: '3D Modeller and VFX Artist, in The Powerpuff Girls team.' },
@@ -226,7 +226,7 @@ export const PROJECTS = {
     ],
   },
   'space-love-story': {
-    camo: '#FF4FB8 #C77DFF #5FE0F0 #FF9AD5 #8F9BFF',
+    hue: 320, camo: '#FF4FB8 #C77DFF #5FE0F0 #FF9AD5 #8F9BFF',
     title: 'A Butterfly for the Moon', role: 'VJ visuals, Blender and Resolume', kind: 'Realtime Events (school individual project)', made: 'School project', go: 'Fly to the moon', skin: 'ink', cover: 'space-cover', close: [1.7, '50% 10%'],
     desc: 'Cuội misses his wife, who lives on the moon. I retold their story with a butterfly.',
     strip: { brief: 'One set of visuals for the Realtime Events course.', idea: 'Cuội becomes a butterfly and flies to the place he belongs.', part: 'VJ visuals, made on my own in Blender and Resolume.' },
@@ -239,7 +239,7 @@ export const PROJECTS = {
     ],
   },
   'rozy-walks': {
-    camo: '#FF7FA8 #FFB4C8 #DDB6FF #C77DFF #FFC4A8',
+    hue: 320, camo: '#FF7FA8 #FFB4C8 #DDB6FF #C77DFF #FFC4A8',
     title: 'Rozy Walks', role: '3D character design and animation', kind: 'Digital Media Studio 3 (school individual project) - 3D Character Design', made: 'School project', go: 'Watch her walk', skin: 'blush', cover: 'rozy-cover', close: [1.8, '52% 30%'],
     desc: 'Half rose, half runway. I designed her, built her and taught her to walk.',
     strip: { brief: 'One 3D character for Digital Media Studio 3.', idea: 'A rose for a head, and a walk made for the runway.', part: 'Everything: character design, 3D model and animation.' },
@@ -250,7 +250,7 @@ export const PROJECTS = {
     ],
   },
   'central-perk': {
-    camo: '#FF8A3D #FFD166 #7EE2A0 #FF6F61 #F7B7A3',
+    hue: 0, camo: '#FF8A3D #FFD166 #7EE2A0 #FF6F61 #F7B7A3',
     title: 'Central Perk\u00a0- The Experience', role: '3D, UX, Ideation', kind: 'The PC/VR Experience - 3D Modeller Intern - JK Technologies', made: 'Internship', go: 'Visit the café', skin: 'cream', cover: 'central-perk-cover',
     cta: ['Scroll the whole project', '#page'],
     desc: 'The sofa is free. Put on a headset and sit down.',
@@ -263,7 +263,7 @@ export const PROJECTS = {
     ],
   },
   'glitch-vj': {
-    camo: '#FF4FD0 #5CF08A #FFE14D #5FE0F0 #FF8A3D',
+    hue: 80, camo: '#FF4FD0 #5CF08A #FFE14D #5FE0F0 #FF8A3D',
     title: 'Long Live the Glitch', role: 'VJ effects player', kind: 'Live VJ performance, 26 min - Team Cá mòi ba con cú (school project)', made: 'School project', go: 'Watch it break', skin: 'violet', cover: 'glitch-cover', close: [1.7, '45% 15%'],
     desc: '26 minutes of beautiful errors, live. DJ Kiim broke the music. Linh, Quang and I broke the picture.',
     strip: { brief: 'A live VJ performance, 26 minutes long.', idea: 'In mid-90s electronic music, the glitch became the point. We gave it a screen.', part: 'VJ effects player in Resolume, with Linh, Quang and DJ Kiim.', proof: 'Picked by RMIT for its school showcase.' },
@@ -273,9 +273,9 @@ export const PROJECTS = {
     ],
   },
   'mushroom-mapping': {
-    camo: '#FF4D6D #5F8BFF #5FE0F0 #FF8AD0 #C9A0FF',
-    title: 'The Gummy Mushroom Show', role: '3D animation, VJ, model making', kind: 'Projection mapping - School project - The Smurfs team', made: 'School project', go: 'See the mushroom glow', skin: 'violet', cover: 'mushroom-close', focus: '50% 0%', heroPic: 'mushroom-cover',
-    desc: 'A gummy brand, a handmade mushroom and a projector. I built it, animated it and played it live.',
+    hue: 160, camo: '#FF4D6D #5F8BFF #5FE0F0 #FF8AD0 #C9A0FF',
+    title: 'The Gummy Mushroom Show', role: '3D animation, VJ, model making', kind: 'Projection mapping - School project - The Smurfs team', made: 'School project', go: 'See the mushroom glow', skin: 'violet', cover: 'mushroom-close', focus: '50% 0%', heroPic: 'mushroom-cover', close: [1.35, '72% 34%'],
+    desc: 'A gummy brand, a handmade mushroom and a projector. I built the mushroom, animated in 3D and played the visuals live.',
     strip: { brief: 'A projection mapping show for a gummy brand.', idea: 'Skip the flat screen. Project onto a handmade mushroom.', part: 'Built the mushroom, made 3D assets and played VJ, in a team of three.' },
     credits: [['Team', ['An Bui', 'Yen Linh', 'Hoai Nga']], ['Tools', 'Blender, After Effects and Resolume'], ['Music', 'PARADIGM - Finally Free (Linn Friberg)']],
     blocks: [
@@ -283,7 +283,7 @@ export const PROJECTS = {
     ],
   },
   'rabbit-vj': {
-    camo: '#5FB0FF #5FE0F0 #BFD7FF #8F9BFF #FF8AD0',
+    hue: 160, camo: '#5FB0FF #5FE0F0 #BFD7FF #8F9BFF #FF8AD0',
     title: 'The Great Rabbit Escape', role: 'VJ player', kind: 'Live VJ performance, 5 min - The Heli Team (school project)', made: 'School project', go: 'Follow the rabbit', skin: 'cobalt', cover: 'rabbit-cover', close: [1.8, '50% 45%'],
     desc: 'One rabbit, one lab capsule, five minutes to get home.',
     strip: { brief: 'A live VJ performance, 5 minutes long.', idea: 'A rabbit breaks out of a lab capsule and heads home.', part: 'VJ player in Resolume Arena, in a team of five.' },
