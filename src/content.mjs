@@ -26,7 +26,7 @@ export const CV = {
     ['Design craft', ['Graphic design', 'Film editing', '3D worlds', 'Live visuals']],
     ['Software', ['Photoshop, Illustrator', 'Premiere, After Effects', 'Blender, Substance Painter', 'Figma, Google Slides', 'Resolume']],
     ['AI tools', ['Claude', 'ChatGPT', 'Magnific']],
-    ['Languages', ['Vietnamese (native)', 'English (IELTS 6.0)']],
+    ['Languages', ['Vietnamese (native)', 'English (professional working proficiency)']],
   ],
   // roles: [title, dates]. links: [label, project or https address]
   timeline: [

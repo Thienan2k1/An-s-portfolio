@@ -128,7 +128,7 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
 .cv-links{display:flex;flex-wrap:wrap;gap:4px 26px}
 .cv-line .cv-role+.cv-role{margin-top:6px}
 .cv-line a{display:inline-block;margin-top:10px;font-weight:700;color:var(--fg);text-underline-offset:5px}
-@media (max-width:820px){.cv-skills{grid-template-columns:1fr 1fr;gap:34px 20px}.cv-line>li{grid-template-columns:1fr}}
+@media (max-width:820px){.cv-skills{grid-template-columns:1fr 1fr;gap:34px 20px}.cv-skills>:last-child{grid-column:1/-1}.cv-line>li{grid-template-columns:1fr}}
 
 /* Home hero */
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(16px,2.6vh,28px);padding:92px var(--pad) 48px;overflow:clip}
