@@ -1,7 +1,7 @@
 // Builds the static site into dist/. No dependencies: `npm run build`.
 import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { PERSON as P, FIELDS, FEATURED, PROJECTS, BRAND, AWARD, CV, CHAT } from './src/content.mjs';
+import { PERSON as P, FIELDS, FEATURED, PROJECTS, BRAND, AWARD, CV, CHAT, NOTE } from './src/content.mjs';
 
 // Change this if the site moves to its own domain.
 const SITE = 'https://white-glacier-0aed41510.3.azurestaticapps.net';
@@ -121,6 +121,16 @@ const chat = `<div class="chat" data-email="${P.email}" hidden>
 <p class="chat-note">${esc(CHAT.note)}</p>
 </section></div>`;
 
+// The message form in the footer. It stays hidden until static/contact.js has loaded: it cannot work without scripts.
+const said = (k) => esc(NOTE[k].replace('{email}', P.email));
+const note = `<form class="note skin-haze" aria-label="Write to An" data-sent="${said('sent')}" data-busy="${said('busy')}" data-wrong="${said('wrong')}" data-failed="${said('failed')}" hidden>
+<label>${esc(NOTE.name)}<input name="name" maxlength="100" autocomplete="name" required></label>
+<label>${esc(NOTE.email)}<input name="email" type="email" maxlength="200" autocomplete="email" required></label>
+<label class="note-wide">${esc(NOTE.message)}<textarea name="message" maxlength="3000" rows="5" required data-lenis-prevent></textarea></label>
+<div class="note-extra" aria-hidden="true"><input name="extra" tabindex="-1" autocomplete="off"></div>
+<div class="note-end"><button class="btn" type="submit">${esc(NOTE.send)}</button><p class="note-said" role="status"></p></div>
+</form>`;
+
 const BYLINE = `<a class="byline" href="about.html"><strong>${esc(P.name)}</strong>${esc(P.role)}</a>`; // on wide screens it sits in the bar, on phones in the page
 const page = ({ file, name, desc, skin, body }) => {
   const here = menuOf(file), art = Math.max(here, 0);
@@ -147,6 +157,7 @@ const page = ({ file, name, desc, skin, body }) => {
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="chat.css">
 <link rel="stylesheet" href="sound.css">
+<link rel="stylesheet" href="contact.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="skin-${skin}${file === 'index.html' ? ' home' : ''}">
@@ -168,6 +179,7 @@ ${body}
 <div class="to-footer" aria-hidden="true">${waves('#3A1585')}</div>
 <footer class="footer skin-ink" id="contact" data-skin>
 ${file === 'index.html' ? `${title(['Art is my', ['first language.']])}<p class="lede">${esc(P.bio)}</p>${btn('about.html', 'About An', 'round')}` : title(['Any new', ['challenge?']])}
+${note}
 <a class="btn mail" href="mailto:${P.email}">${P.email}</a>
 <div class="socials">${btn(P.behance, 'Behance', 'round')}${btn(P.linkedin, 'LinkedIn', 'round')}</div>
 <div class="footer-grid">
@@ -182,6 +194,7 @@ ${soundOf(file)}${file === 'index.html' ? soundHint : ''}
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/lenis.min.js" defer></script>
+<script src="contact.js" defer></script>
 <script src="app.js" defer></script>
 <script src="chat.js" defer></script>
 <script src="sound.js" defer></script>

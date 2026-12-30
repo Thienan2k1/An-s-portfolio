@@ -1,22 +1,14 @@
 // POST /api/chat: { question, session, page } -> { answer, projects }
 // Settings, in Azure under Environment variables: GEMINI_API_KEY and DATABASE_URL (see README.md).
-const { createHmac } = require('node:crypto');
 const store = require('./store.js');
 const gemini = require('./gemini.js');
+const { reply, visitorCode } = require('../http.js');
 const { REFUSE, SAY } = require('./replies.js');
 const about = require('./knowledge.json'); // written by `npm run build` from src/content.mjs
 
 const MAX = 500; // characters in one question, the same as maxlength in build.mjs
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const VIETNAMESE = /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i;
-
-const reply = (status, body) => ({ status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }, body: JSON.stringify(body) });
-
-// Tells visitors apart for the limits without keeping their address: a one-way code that changes every day.
-const visitorCode = (req) => {
-  const address = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim().replace(/^(\d+\.\d+\.\d+\.\d+):\d+$/, '$1');
-  return createHmac('sha256', process.env.DATABASE_URL).update(`${address} ${new Date().toISOString().slice(0, 10)}`).digest('hex').slice(0, 16);
-};
 
 module.exports = async (context, req) => {
   const { question: q, session, page } = req.body || {};

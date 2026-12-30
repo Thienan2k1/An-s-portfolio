@@ -7,6 +7,7 @@ A static site with a chameleon that changes colour with every section.
 - Words and projects: `src/content.mjs`
 - Pictures: add a `.webp` to `static/img/`, then run `npm run images`
 - The chat: greeting and buttons in `src/content.mjs`, rules in `api/chat/gemini.js`, fixed replies in `api/chat/replies.js`
+- The message form: words in `src/content.mjs`, sending in `api/contact/index.js`
 - Look and motion: `static/style.css` and `static/app.js`
 
 Every push to `main` builds the site and deploys it.
@@ -48,6 +49,16 @@ Good to know:
 - To try another model, add the setting `GEMINI_MODEL`. The default is `gemini-3.5-flash-lite`; when it fails, the chat tries `gemini-3.1-flash-lite`.
 
 `npm test` checks the answers, refusals and limits without either service.
+
+## Set up the message form (once, free)
+
+The form at the bottom of every page emails An at the address in `src/content.mjs`, and answering that email answers the visitor. Every message is also saved in the chat's Neon database.
+
+1. Create a free [Resend](https://resend.com/signup) account **with that same address**. Without a domain of its own, Resend only delivers to the account's own address. Add no card: the free plan stops at 100 emails a day.
+2. Create an [API key](https://resend.com/api-keys) with **Sending access**.
+3. In the Azure portal, open the Static Web App, then **Environment variables**, and add `RESEND_API_KEY`. `DATABASE_URL` is already there for the chat.
+
+To read the messages, open Neon, then **Tables > contact_messages**. `status` says whether a message was sent, over the limit, from a robot or failed, and `error` says why. Limits are at the top of `api/contact/store.js`.
 
 ## Third-party parts
 
