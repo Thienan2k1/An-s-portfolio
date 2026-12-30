@@ -8,6 +8,19 @@
     get: (k) => { try { return sessionStorage.getItem(k); } catch { return null; } },
     set: (k, v) => { try { sessionStorage.setItem(k, v); } catch { /* storage blocked: the choice lasts for this page */ } },
   };
+  // The place in the loop, kept for the next page. A new browser tab has a memory of its own, so it takes the place the last tab left, for an hour.
+  const place = {
+    get: () => {
+      let at = store.get('soundAt');
+      if (at === null) { try { const [p, when] = JSON.parse(localStorage.getItem('soundAt')); if (Date.now() - when < 36e5) at = p; } catch { /* nothing kept */ } }
+      return (+at || 0) % LOOP;
+    },
+    keep: () => {
+      if (!tape || ctx.state !== 'running') return;
+      const at = +((from + ctx.currentTime - began) % LOOP).toFixed(2); store.set('soundAt', at);
+      try { localStorage.setItem('soundAt', JSON.stringify([at, Date.now()])); } catch { /* storage blocked */ }
+    },
+  };
   let ctx, out, loading, began = 0, from = 0;
   let want = false; // what the visitor chose
   let on = false; // what can be heard: a browser may block the sound until the next tap
@@ -36,7 +49,7 @@
     tape = ctx.createBufferSource();
     Object.assign(tape, { buffer, loop: true, loopStart: START, loopEnd: START + LOOP });
     tape.connect(out);
-    from = (+store.get('soundAt') || 0) % LOOP; began = ctx.currentTime;
+    from = place.get(); began = ctx.currentTime;
     tape.start(0, START + from);
   };
   const load = async () => {
@@ -44,6 +57,7 @@
     buffer = await get(button.dataset.src);
     roll();
   };
+  let rise = 0.4; // quick on a new page, so the music seems to go on. Slower when the visitor turns it on
   const apply = async () => {
     if (want) {
       if (!ctx) { ctx = new Audio(); out = ctx.createGain(); out.gain.value = 0; out.connect(ctx.destination); }
@@ -51,18 +65,20 @@
       try { if (ctx.state === 'running') await (loading ||= load()); } catch { loading = null; want = false; }
     }
     const now = want && ctx.state === 'running';
-    if (now !== on) { on = now; show(); fade(on ? 1 : 0.3); }
+    if (now !== on) { on = now; show(); fade(on ? rise : 0.3); }
   };
 
-  button.addEventListener('click', () => { want = !on; store.set('sound', want ? 'on' : 'off'); apply(); });
+  button.addEventListener('click', () => { want = !on; rise = 1; place.keep(); store.set('sound', want ? 'on' : 'off'); apply(); });
   // Chosen on an earlier page: try at once, or else with the first tap anywhere
   if (store.get('sound') === 'on') {
     want = true; apply();
     const tap = (e) => { if (on || !want) removeEventListener('click', tap, true); else if (!button.contains(e.target)) apply(); };
     addEventListener('click', tap, true);
   }
-  document.addEventListener('leaving', () => { if (on) { on = false; fade(0.5); } });
-  addEventListener('pagehide', () => { if (tape) store.set('soundAt', ((from + ctx.currentTime - began) % LOOP).toFixed(2)); });
+  document.addEventListener('leaving', () => { place.keep(); if (on) { on = false; fade(0.5); } });
+  // Some browsers open the next page before this one has closed: its place is written down all the time, not only at the end
+  setInterval(() => { if (on) place.keep(); }, 500);
+  addEventListener('pagehide', place.keep);
   // Back to a page the browser had kept: it may have been left with another choice, or at another place in the loop
   addEventListener('pageshow', async (e) => {
     if (!e.persisted) return;
