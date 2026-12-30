@@ -1,0 +1,8 @@
+{
+  "name": "an-bui-portfolio-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "engines": { "node": ">=20" },
+  "dependencies": { "@neondatabase/serverless": "1.2.2" }
+}

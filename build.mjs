@@ -1,7 +1,7 @@
 // Builds the static site into dist/. No dependencies: `npm run build`.
 import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { PERSON as P, FIELDS, FEATURED, PROJECTS, BRAND, AWARD, CV } from './src/content.mjs';
+import { PERSON as P, FIELDS, FEATURED, PROJECTS, BRAND, AWARD, CV, CHAT } from './src/content.mjs';
 
 // Change this if the site moves to its own domain.
 const SITE = 'https://white-glacier-0aed41510.3.azurestaticapps.net';
@@ -103,6 +103,17 @@ const menuOf = (file) => {
   return MENU.findIndex(([h]) => h === (room ? `${room.slug}.html` : slug === BRAND.slug ? 'about.html' : file));
 };
 
+// The chat stays hidden until static/chat.js has loaded: it cannot work without scripts.
+const chat = `<div class="chat" data-email="${P.email}" hidden>
+<button class="chat-open" type="button" aria-expanded="false" aria-controls="chat"><img src="icon.png" alt="" width="40" height="40">${esc(CHAT.button)}</button>
+<section class="chat-box skin-haze" id="chat" role="dialog" aria-label="${esc(CHAT.title)}" hidden>
+<header><h2>${esc(CHAT.title)}</h2><button class="chat-close" type="button" aria-label="Close the chat"></button></header>
+<div class="chat-log" role="log" tabindex="0" aria-label="Messages" data-lenis-prevent><p class="bot">${esc(CHAT.hello)}</p>
+<div class="chat-ideas">${CHAT.ideas.map((x) => `<button type="button"${/[^\x00-\x7f]/.test(x) ? ' lang="vi"' : ''}>${esc(x)}</button>`).join('')}</div></div>
+<form><input name="question" maxlength="500" autocomplete="off" enterkeyhint="send" required aria-label="Your question" placeholder="${esc(CHAT.placeholder)}"><button class="chat-send" type="submit" aria-label="Send"></button></form>
+<p class="chat-note">${esc(CHAT.note)}</p>
+</section></div>`;
+
 const BYLINE = `<a class="byline" href="about.html"><strong>${esc(P.name)}</strong>${esc(P.role)}</a>`; // on wide screens it sits in the bar, on phones in the page
 const page = ({ file, name, desc, skin, body }) => {
   const here = menuOf(file), art = Math.max(here, 0);
@@ -127,6 +138,7 @@ const page = ({ file, name, desc, skin, body }) => {
 <link rel="preload" href="logo/body-loud.webp" as="image">
 <link rel="preload" href="fonts/lexend-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="chat.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="skin-${skin}${file === 'index.html' ? ' home' : ''}">
@@ -157,10 +169,12 @@ ${file === 'index.html' ? `${title(['Art is my', ['first language.']])}<p class=
 ${logo('footer-cham', { eye: true })}
 <p class="copy">&copy; Copyright ${new Date().getFullYear()} AN BUI. All rights reserved</p>
 </footer>
+${chat}
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/lenis.min.js" defer></script>
 <script src="app.js" defer></script>
+<script src="chat.js" defer></script>
 </body>
 </html>
 `;
@@ -354,6 +368,25 @@ FIELDS.forEach((f) => page({ file: `${f.slug}.html`, name: f.short, desc: `${f.l
 page({ file: `${BRAND.slug}.html`, name: BRAND.title, desc: BRAND.concept, skin: BRAND.skin, body: brand() });
 Object.entries(PROJECTS).forEach(([slug, p]) => page({ file: `${slug}.html`, name: p.title, desc: p.desc, skin: p.skin, body: project(slug, p) }));
 page({ file: '404.html', name: 'Page not found', desc: 'Page not found', skin: 'violet', body: `<section class="hero skin-violet" data-skin>${logo('hero-cham', { eye: true })}${title(['Page', ['camouflaged']], 'h1')}<p class="lede">This page doesn't exist, or it blended in too well.</p>${btn('index.html', 'Back to Home Page')}</section>` });
+// What the chat knows about An: the same words as the pages, so it never goes out of date.
+const facts = () => {
+  const list = (x) => x.map((t) => `- ${t}`).join('\n');
+  return [
+    `${P.name} (full name Bui Vu Thien An). ${P.role}. ${P.degree}, ${P.school}, ${P.period}. Lives in ${P.place}.`,
+    `${BRAND.about.flat(2).join(' ')} ${P.motto} ${P.bio} ${P.closing}`,
+    `Contact: email {email}, phone {phone}, LinkedIn and Behance are linked at the bottom of every page.`,
+    `Award: ${AWARD.text}. ${CV.award.role}, ${CV.award.when}. ${CV.award.text.join(' ')}`,
+    `Skills:\n${list(CV.skills.map(([k, v]) => `${k}: ${v.join('; ')}`))}`,
+    ...CV.timeline.map(([group, items]) => `${group}, newest first:\n${list(items.map((t) => `${t.what}: ${t.roles.map((x) => x.join(', ')).join('; ')}. ${(t.text || []).join(' ')}`))}`),
+    `Projects, each with its id:\n${list(FIELDS.flatMap((f) => f.projects.map((s) => {
+      const p = PROJECTS[s];
+      return `[${s}] ${p.title}. Room: ${f.short}. An's role: ${p.role}. Type: ${p.kind}. ${p.desc}${p.badge ? ` Award: ${p.badge}.` : ''}${(p.facts || []).map(([k, v]) => ` ${k}: ${[].concat(v).join(', ')}.`).join('')}${p.team ? ` Team: ${p.team.join('; ')}.` : ''}${p.blocks.filter((b) => b[0] === 'p').map((b) => ` ${b[1]}`).join('')}`;
+    })))}`,
+    `This portfolio: ${BRAND.concept} ${BRAND.parts.map((x) => x[1]).join(' ')} The identity behind it is shown on the page ${BRAND.title}.`,
+  ].join('\n\n');
+};
+writeFileSync('api/chat/knowledge.json', JSON.stringify({ email: P.email, phone: P.phone, projects: Object.fromEntries(FIELDS.flatMap((f) => f.projects).map((s) => [s, PROJECTS[s].title])), text: facts() }));
+
 // Copied last, so a picture that no page shows stays in the repository and off the site.
 cpSync('static', 'dist', { recursive: true, filter: (src) => !/^static[\\/]img[\\/]./.test(src) || used.has(src.slice('static/img/'.length)) });
 
