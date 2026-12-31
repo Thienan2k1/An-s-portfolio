@@ -333,6 +333,7 @@ const kinds = {
   video: ([, url, poster, label, focus]) => media(url, poster, label, 'video', focus),
   // The film plays on the page. Phones get the tall cut (see app.js).
   film: ([, wide, tall, poster]) => { used.add(`${poster}.webp`); used.add(`${poster}-phone.webp`); return `<div class="film"><video controls playsinline preload="none" src="video/${wide}.mp4" data-phone="video/${tall}.mp4" poster="img/${poster}.webp" data-phone-poster="img/${poster}-phone.webp" aria-label="The film"></video><button class="btn film-go" type="button" hidden>Play the film</button></div>`; },
+  walk: ([, file, poster, label, h, p]) => { used.add(`${poster}.webp`); return `<div class="lead walk"><div class="film wide"><video controls muted playsinline preload="none" src="video/${file}.mp4" poster="img/${poster}.webp" aria-label="${esc(label)}"></video><button class="btn film-go" type="button" hidden>${esc(label)}</button></div><div class="lead-text">${title([h], 'h2', 'small')}<p>${esc(p)}</p></div></div>`; },
   site: ([, url, name, still]) => site(url, name, still),
   link: ([, label, url]) => `<p>${btn(url, label, 'ghost')}</p>`,
   // Pictures of one height, side by side: each takes the width its shape needs
@@ -382,8 +383,8 @@ const nextCard = (slug) => (slug ? `<div class="next-big">${card(slug, PROJECTS[
 
 const project = (slug, p) => {
   const f = FIELDS.findLast((x) => x.projects.includes(slug));
-  const isFilm = (b) => ['video', 'film', 'jacket'].includes(b[0]) || (b[0] === 'lead' && b[1].media[0] !== 'img');
-  const first = p.blocks.find(isFilm), label = first && (first[0] === 'film' ? 'Play the film' : ['video', 'jacket'].includes(first[0]) ? first[3] : first[1].media[3]);
+  const isFilm = (b) => ['video', 'film', 'walk', 'jacket'].includes(b[0]) || (b[0] === 'lead' && b[1].media[0] !== 'img');
+  const first = p.blocks.find(isFilm), label = first && (first[0] === 'film' ? 'Play the film' : ['video', 'walk', 'jacket'].includes(first[0]) ? first[3] : first[1].media[3]);
   // A project that starts with its film shows the film itself on the first screen
   const stage = first && first[0] === 'video' && first[2] === p.cover && !p.heroPic ? first : null;
   const next = after(slug), others = NEEDLIST.map(([k]) => [k, after(slug, k)]).filter(([, s]) => s !== next);
