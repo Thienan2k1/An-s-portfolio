@@ -385,7 +385,7 @@
       const r = a.getBoundingClientRect(), x0 = r.left + r.width / 2, y0 = r.top + r.height / 2, far = Math.hypot(Math.max(x0, W - x0), Math.max(y0, H - y0));
       const layer = document.createElement('div'), { canvas: sheet, card: pen, rgb } = pane, say = document.createElement('p');
       layer.className = 'bloom'; layer.setAttribute('aria-hidden', 'true');
-      say.className = 'bloom-name'; say.innerHTML = '<span></span>'; say.firstChild.textContent = name;
+      say.className = 'bloom-name'; say.innerHTML = '<span><b></b></span>'; $('b', say).textContent = name.replace('Be Your', 'Be\u00a0Your'); // the words lie above the paper of every line
       G.set(sheet, { clearProps: 'all' }); pen.size(W, H, dpr);
       sheet.style.visibility = 'hidden'; // the sheet still holds the last picture, until it is drawn again
       layer.append(sheet, say); document.body.append(layer);
