@@ -159,7 +159,7 @@ main:focus{outline:none}
 .media:hover .btn{transform:rotate(-3deg) scale(1.05);background:var(--deep);color:var(--pale)}
 .film{width:100%;aspect-ratio:16/9;border-radius:26px;overflow:hidden;background:var(--deep)}.film video{display:block;width:100%;height:100%;object-fit:cover}
 @media (min-width:821px){.story :is(.film,.media.video){max-height:calc(100svh - 96px)}}
-.site-view{height:min(62vh,600px)}
+.site-view{height:clamp(420px,100svh - 150px,1100px)}
 
 .row{display:flex;gap:var(--row)}
 .row>figure{flex:var(--ar) 1 0;min-width:0}.row img{width:100%;aspect-ratio:var(--ar);object-fit:cover;border-radius:20px}
