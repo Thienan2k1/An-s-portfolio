@@ -127,7 +127,7 @@ const chat = `<div class="chat" data-email="${P.email}" hidden>
 // The message form in the footer. It stays hidden until static/contact.js has loaded: it cannot work without scripts.
 const said = (k) => esc(NOTE[k].replace('{email}', P.email));
 const note = (needs) => `<form class="note skin-haze" id="write" aria-label="Write to An" data-unfinished="${said('unfinished')}"${needs ? ` data-first="${esc(JSON.stringify(Object.fromEntries(Object.entries(NEEDS).map(([k, x]) => [k, x.first]))))}"` : ''} data-sent="${said('sent')}" data-busy="${said('busy')}" data-wrong="${said('wrong')}" data-failed="${said('failed')}" hidden>
-<p class="note-why"><b>${esc(NOTE.open).replace('full-time ', 'full-time<br class="small-break"> ')}</b> ${esc(NOTE.why)}</p>
+<p class="note-why"><b>${esc(NOTE.open).replace('full-time', '<span class="whole">$&</span>')}</b> ${esc(NOTE.why)}</p>
 <label>${esc(NOTE.name)}<input name="name" maxlength="100" autocomplete="name" required></label>
 <label>${esc(NOTE.email)}<input name="email" type="email" maxlength="200" autocomplete="email" required></label>
 <label class="note-wide">${esc(NOTE.message)}<textarea name="message" maxlength="3000" rows="5" required aria-describedby="note-help" data-lenis-prevent></textarea></label>

@@ -15,7 +15,7 @@ export const PERSON = {
   bio: 'Mockups, 2D, 3D and video, in whatever skin the idea needs.',
   closing: "Bring me a role, a team or a tricky brief. I'll bring the chameleon.",
   // An looks for a full-time job. The pages and the chat both say it from here.
-  open: 'Open to a full-time agency role',
+  open: 'Open to a full-time role',
   goal: 'An is looking for a full-time job in an advertising agency, as a designer who also comes up with the concept (art-based advertising ideas).',
 };
 
@@ -71,7 +71,7 @@ export const HOME = {
 };
 // The facts a recruiter looks for first. short: also shown on phones in the folder.
 export const GLANCE = [
-  { k: 'Open to', v: 'A full-time agency role: concept and design', short: 'A full-time agency role' },
+  { k: 'Open to', v: 'A full-time role: concept and design', short: 'A full-time role' },
   { k: 'Now', v: 'Junior Graphic Designer, TPF Vietnam, Jun 2025 - Present', short: 'Junior Graphic Designer, TPF Vietnam' },
   { k: 'Before', v: 'Concept Provider Intern, Happiness Saigon, May - Aug 2024', short: 'Concept Provider Intern, Happiness Saigon' },
   { k: 'Award', v: 'Bronze winner, Vietnam Young Lions 2023, Student league' },
@@ -376,7 +376,7 @@ export const CHAT = {
 export const NOTE = {
   name: 'Your name', email: 'Your email', message: 'Your message', send: 'Send to An',
   why: PERSON.closing,
-  open: 'Open to a full-time agency role.', again: 'Now show me your brief.', // again: the end of the walk through all the work
+  open: 'Open to a full-time role.', again: 'Now show me your brief.', // again: the end of the walk through all the work
   help: 'Two lines will do: the role, the team and the city.', unfinished: 'Please finish the first line, then send it.',
   sent: 'Thank you! Your message is on its way to An.',
   busy: 'That is a lot of messages. Please try again later, or email {email}.',
