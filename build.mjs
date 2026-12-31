@@ -303,7 +303,7 @@ ${btn(`${BRAND.slug}.html`, 'See how the logo was made')}</div>
 const field = (f) => `
 <section class="field-hero pic-hero skin-${f.skin}" data-skin>
 ${title([f.title || f.short, [f.tag]], 'h1', [f.title?.length > 5 && 'wordy', f.tag.length > 9 && 'long'].filter(Boolean).join(' '))}
-<div class="field-art" aria-hidden="true">${img(f.hero, '', { eager: true, focus: f.heroFocus })}</div>
+<div class="field-art${Array.isArray(f.hero) ? ' two' : ''}" aria-hidden="true">${[f.hero].flat().map((h) => img(h, '', { eager: true, focus: f.heroFocus })).join('')}</div>
 <p class="sell">${esc(f.sell)}</p>
 ${tabs(f, (x) => `${x.slug}.html`, against(f.skin, 'haze', 'violet'))}
 </section>
