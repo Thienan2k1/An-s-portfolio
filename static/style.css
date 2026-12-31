@@ -13,17 +13,15 @@
 :root{--pale:#FFF7F2;--ink:#1F1552;--cobalt:#3A2BE0;--orange:#FF8A3D;--amber:#FFC23D;--pink:#FF5FA8;--cyan:#5FE0F0;
   --deep:#3A1585;--pad:clamp(20px,4vw,64px);--ease:cubic-bezier(.2,.8,.2,1)}
 
-/* The three skins of the site: what the visitor needs picks one (html[data-need], see app.js). Only accents, lines and the chameleon turn; backgrounds and words never do. build.mjs reads --l1 to --l5 from here. */
+/* The skins of the site: what the visitor needs picks one (html[data-need], see app.js). Only accents, lines and the chameleon turn; backgrounds and words never do. build.mjs reads --l1 to --l5 from here. */
 :root{
   --k1:#FFC23D; --k2:#FF8A3D; --k3:#5FE0F0;   /* label + button on violet | cobalt | ink sections (today's look) */
-  --ka:#FFC23D;                               /* accent TEXT on loud (pink is only 4.1:1 there, so visuals uses lilac) */
+  --ka:#FFC23D;                               /* accent TEXT on loud (pink is only 4.1:1 there) */
   --kd:#3A2BE0;                               /* label + button + accent on every soft section */
   --h-loud:0deg; --h-soft:0deg;               /* the chameleon */
   --l1:#FF8A3D; --l2:#FF5FA8; --l3:#FFC23D; --l4:#5FE0F0; --l5:#C8F04A; --lines:url(lines.svg)}
 [data-need="concept"]{--k1:#C8F04A;--k2:#C8F04A;--k3:#C8F04A;--ka:#C8F04A;--kd:#7A1FD0;--h-loud:320deg;--h-soft:0deg;
   --l1:#C8F04A;--l2:#FF8A3D;--l3:#5FE0F0;--l4:#FFC23D;--l5:#FF5FA8;--lines:url(lines-concept.svg)}
-[data-need="visuals"]{--k1:#FF5FA8;--k2:#DDB6FF;--k3:#FF5FA8;--ka:#DDB6FF;--kd:#A8176F;--h-loud:160deg;--h-soft:320deg;
-  --l1:#FF5FA8;--l2:#DDB6FF;--l3:#5FE0F0;--l4:#FF8A3D;--l5:#FFC23D;--lines:url(lines-visuals.svg)}
 [data-need="designer"]{--k1:#5FE0F0;--k2:#4FE79A;--k3:#5FE0F0;--ka:#5FE0F0;--kd:#006647;--h-loud:80deg;--h-soft:280deg;
   --l1:#5FE0F0;--l2:#4FE79A;--l3:#C8F04A;--l4:#DDB6FF;--l5:#FF5FA8;--lines:url(lines-designer.svg)}
 

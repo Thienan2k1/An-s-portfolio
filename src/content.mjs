@@ -54,15 +54,14 @@ export const CV = {
   ],
 };
 
-// What a visitor may need. Picking one changes the site's skin (see "The three skins" in static/style.css) and marks three projects.
+// What a visitor may need. Picking one changes the site's skin (see "The skins" in static/style.css) and marks three projects.
 // ask: the button. title, text: the answer. Women's Aid lies beside these titles: keep them calm. first: the prepared first line of a message. picks: the three projects to start with, in order.
 export const NEEDS = {
   concept: { ask: 'New ideas', title: "Here's a hand.", text: 'Words got stuck, so a hand came out. A shoe became a skyline. A date went into orbit.', first: 'Hi An, our team needs ad ideas. The role is ', picks: ['close-up', 'creative-concepts', 'tinder-passport'] },
-  visuals: { ask: 'New visuals', title: 'No two alike.', text: 'A film for Adidas, signs for Red Bull, a hand for Close-Up. Each in its own skin.', first: 'Hi An, our team needs ad visuals. The role is ', picks: ['adidas-custom', 'brand-screens', 'close-up'] },
-  designer: { ask: 'A new designer', title: 'Idea included.', text: 'One person for the idea and the design. One less meeting.', first: "Hi An, we're looking for a full-time designer. The role is ", picks: ['brand-screens', 'adidas-custom', 'close-up'] },
+  designer: { ask: 'A new designer', title: 'Idea included.', text: 'Signs for Red Bull, a film for Adidas, a hand for Close-Up. One person for the idea and the design.', first: "Hi An, we're looking for a full-time designer. The role is ", picks: ['brand-screens', 'adidas-custom', 'close-up'] },
 };
 export const HOME = {
-  // The hero line is true to the letter: An's own print ad for The North Face, a school project. A press on the words shows it.
+  // The hero line is An's own idea for Tinder Passport. A press on the words shows it.
   offer: ['I sent ', 'Tinder to space', '.'], plain: 'Ads, from idea to design.',
   peek: { to: 'tinder-passport.html', pic: 'tinder-cover', alt: 'An astronaut reaching out to a woman in a white dress, in orbit above Earth', text: 'My own idea for Tinder Passport.', link: 'See the idea' }, ask: 'What do you need?',
   names: 'Junior Graphic Designer, TPF Vietnam',

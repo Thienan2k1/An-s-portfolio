@@ -227,11 +227,11 @@ const words = (s) => s.split(' ').map((w) => `<span class="w">${esc(w)}</span>`)
 const line = (cls, verb) => `<span class="hint-${cls}"><i>${verb} me, I change colour. <br>With sound on, I play stone chimes.</i><i>${verb} me, I change colour <br>and play stone chimes.</i></span>`;
 const hint = `<p class="hint" aria-hidden="true">${line('touch', 'Tap')}${line('mouse', 'Hover')}<span class="hint-done">Works on every chameleon here.</span></p>`;
 
-// The three needs, as links into the folder (the hero) or as switches that stay beside it (the folder)
+// The needs, as links into the folder (the hero) or as switches that stay beside it (the folder)
 const NEEDLIST = Object.entries(NEEDS);
 const span = (s) => esc(s).replace(/[A-Z][a-z]{2}(?: \d{4})? - (?:[A-Z][a-z]{2} \d{4}|Present)/g, '<span class="whole">$&</span>'); // a stretch of time never breaks
 const glance = (cls = '', list = GLANCE.filter((g) => !g.later)) => `<dl class="glance ${cls}">${list.map((g) => `<div><dt>${esc(g.k)}</dt><dd>${g.k === 'Languages' ? g.v.split(', ').map((x) => `<span class="own-line">${esc(x)}</span>`).join(' ') : span(cls === 'brief' ? g.short : g.v)}</dd></div>`).join('')}${cls === 'brief' ? '' : `<div><dt>Contact</dt><dd><a href="mailto:${P.email}">${P.email}</a><span class="own-line"><a href="${P.linkedin}" target="_blank" rel="noopener">LinkedIn</a> <a href="${P.behance}" target="_blank" rel="noopener">Behance</a></span></dd></div>`}</dl>`;
-// What the Ads room says to each need. Scripts show one answer at a time; without them all three are there to read.
+// What the Ads room says to each need. Scripts show one answer at a time; without them all are there to read.
 const answers = `<div class="answer" data-for="none"><p>${esc(HOME.start)}</p></div>
 ${NEEDLIST.map(([k, n]) => `<div class="answer" id="need-${k}" data-for="${k}" tabindex="-1"><h3><b>${esc(n.title)}</b></h3><p>${n.text.match(/[^.]+\./g).map((s) => `<span class="sent">${esc(s.trim())}</span>`).join(' ')}</p>${k === 'designer' ? glance('brief', GLANCE.filter((g) => g.short)) : ''}<ol class="picks">${n.picks.map((s) => `<li><a href="${s}.html">${esc(PROJECTS[s].title)}</a></li>`).join('')}</ol></div>`).join('\n')}`;
 // The picture that hides in the lines behind an answer: the first project of that answer, wide and tall
@@ -450,11 +450,11 @@ const brand = () => {
 };
 
 mkdirSync('dist', { recursive: true });
-// One drawing of the lines for each of the three skins, in the colours --l1 to --l5 of static/style.css
+// One drawing of the lines for each skin, in the colours --l1 to --l5 of static/style.css
 const css = readFileSync('static/style.css', 'utf8');
 const coloursOf = (need) => [1, 2, 3, 4, 5].map((i) => css.match(new RegExp(`${need ? `\\[data-need="${need}"\\]` : ':root'}\\{[^}]*--l${i}:(#\\w+)`))[1]);
 for (const [slug, p] of Object.entries(PROJECTS)) if (p.camo) writeFileSync(`dist/lines-${slug}.svg`, lines(p.camo.split(' ')));
-for (const need of ['', 'concept', 'visuals', 'designer']) writeFileSync(`dist/lines${need && `-${need}`}.svg`, lines(coloursOf(need)));
+for (const need of ['', 'concept', 'designer']) writeFileSync(`dist/lines${need && `-${need}`}.svg`, lines(coloursOf(need)));
 cpSync('staticwebapp.config.json', 'dist/staticwebapp.config.json');
 
 page({ file: 'index.html', desc: `${P.name}, ${P.role} in HCMC. I make the idea and the design. ${P.open}. ${AWARD.text}.`, skin: 'violet', body: home() });
