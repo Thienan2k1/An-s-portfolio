@@ -11,7 +11,7 @@ export const PERSON = {
   place: 'District 7, HCMC, Viet Nam',
   behance: 'https://www.behance.net/thienanbuivu',
   linkedin: 'https://www.linkedin.com/in/an-bui-932877198/',
-  motto: 'It changes with every brief, whether it is a VR café or a race track.', // it: the habitat, named in the heading above. The café is Central Perk, the race track is Red Bull's store
+  motto: 'Every brief is a new habitat. For Close-Up, a hand that speaks for the shy. For Friends fans, a café in VR.', // the café is Central Perk
   bio: 'Mockups, 2D, 3D and video, in whatever skin the idea needs.',
   closing: "Bring me a role, a team or a tricky brief. I'll bring the chameleon.",
   // An looks for a full-time job. The pages and the chat both say it from here.
