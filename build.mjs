@@ -76,7 +76,7 @@ const btn = (href, text, cls = '') => `<a class="btn ${cls}" href="${href}"${/^h
 const CARD_SKINS = { soft: ['blush', 'sky', 'cream', 'lilac', 'haze', 'sky'], loud: ['violet', 'cobalt', 'ink', 'violet'] };
 
 // A project's description. A slogan that opens it stands on its own line and only breaks between sentences.
-const intro = ({ desc, slogan }) => (slogan ? `${slogan.match(/[^.]+\./g).map((s) => `<span class="say">${esc(s.trim())}</span>`).join(' ')}<br>${esc(desc.slice(slogan.length).trim())}` : esc(desc));
+const intro = ({ desc, slogan }) => (slogan ? `${slogan.match(/[^.]+\./g).map((s) => `<span class="say">${esc(s.trim())}</span>`).join(' ')}<br>${esc(desc.replace(slogan, '').trim())}` : esc(desc));
 // What kind of work it is, said on every card and at the top of every project
 const made = (p, tag = 'span') => `<${tag} class="made">${esc(p.made)}</${tag}>`;
 const card = (slug, skin, eager = false) => {
@@ -189,7 +189,7 @@ ${body}
 </main>
 <div class="to-footer" aria-hidden="true">${waves('#3A1585')}</div>
 <footer class="footer skin-ink" id="contact" data-skin${calm ? '' : ' data-living'}>
-${file === 'index.html' ? `${title(['Art is my', ['first language.']])}<p class="lede">${esc(P.bio)}</p>${btn('about.html', 'About An', 'round')}` : title(['Any new', ['challenge?']])}
+${file === 'index.html' ? `${title(['Art is my', ['first language.']])}<p class="lede">${esc(P.bio)}</p>${btn('about.html', 'About An', 'round')}` : file === 'womens-aid.html' ? title(['Write', ['to An']]) : title(['Any new', ['challenge?']])}
 ${note(!calm)}
 <a class="btn mail" href="mailto:${P.email}">${P.email}</a>
 <div class="socials">${btn(P.behance, 'Behance', 'round')}${btn(P.linkedin, 'LinkedIn', 'round')}</div>
@@ -233,7 +233,7 @@ const span = (s) => esc(s).replace(/[A-Z][a-z]{2}(?: \d{4})? - (?:[A-Z][a-z]{2} 
 const glance = (cls = '', list = GLANCE) => `<dl class="glance ${cls}">${list.map((g) => `<div><dt>${esc(g.k)}</dt><dd>${g.k === 'Languages' ? g.v.split(', ').map((x) => `<span class="own-line">${esc(x)}</span>`).join(' ') : span(cls === 'brief' ? g.short : g.v)}</dd></div>`).join('')}${cls === 'brief' ? '' : `<div><dt>Contact</dt><dd><a href="mailto:${P.email}">${P.email}</a><span class="own-line"><a href="${P.linkedin}" target="_blank" rel="noopener">LinkedIn</a> <a href="${P.behance}" target="_blank" rel="noopener">Behance</a></span></dd></div>`}</dl>`;
 // What the Ads room says to each need. Scripts show one answer at a time; without them all three are there to read.
 const answers = `<div class="answer" data-for="none"><p>${esc(HOME.start)}</p></div>
-${NEEDLIST.map(([k, n]) => `<div class="answer" id="need-${k}" data-for="${k}" tabindex="-1"><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p>${k === 'designer' ? glance('brief', GLANCE.filter((g) => g.short)) : ''}<ol class="picks">${n.picks.map((s) => `<li><a href="${s}.html">${esc(PROJECTS[s].title)}</a></li>`).join('')}</ol></div>`).join('\n')}`;
+${NEEDLIST.map(([k, n]) => `<div class="answer" id="need-${k}" data-for="${k}" tabindex="-1"><h3><span class="still">${esc(HOME.still)}</span> <b>${esc(n.title)}</b></h3><p>${n.text.match(/[^.]+\./g).map((s) => `<span class="sent">${esc(s.trim())}</span>`).join(' ')}</p>${k === 'designer' ? glance('brief', GLANCE.filter((g) => g.short)) : ''}<ol class="picks">${n.picks.map((s) => `<li><a href="${s}.html">${esc(PROJECTS[s].title)}</a></li>`).join('')}</ol></div>`).join('\n')}`;
 // The picture that hides in the lines behind an answer: the first project of that answer, wide and tall
 const bloom = (slug) => {
   const wide = existsSync(`static/img/bloom-${slug}.webp`) ? `bloom-${slug}` : PROJECTS[slug].cover, tall = `bloom-${slug}-phone`;
@@ -245,9 +245,10 @@ const home = () => `
 <button class="hero-cham" type="button" aria-label="Change the chameleon's colours">${logo('', { eye: true })}</button>
 <div class="hints">${hint}${soundLine}</div>
 ${title(["I'm An Bui", ['Creative Designer']], 'h1')}
-<p class="lede">${esc(HOME.offer)}</p>
+<p class="lede">${esc(HOME.offer[0])}<a class="peek" href="creative-concepts.html#north-face" aria-controls="peek">${esc(HOME.offer[1])}</a>${HOME.offer[2]}<span class="plain">${esc(HOME.plain)}</span></p>
+<div class="peek-card" id="peek" hidden><button class="peek-close" type="button" aria-label="Close the picture">×</button>${img(HOME.peek.pic, HOME.peek.alt)}<p>${esc(HOME.peek.text)} <a href="creative-concepts.html#north-face">${esc(HOME.peek.link)}</a></p></div>
 <div class="proofs"><a class="award" href="${AWARD.project}.html">${esc(AWARD.text)}</a><p class="names">${esc(HOME.names)}</p></div>
-<div class="ask" role="group" aria-labelledby="ask-q"><p class="open-to">${esc(P.open)}.</p><p class="ask-q" id="ask-q">${esc(HOME.ask)}</p>
+<div class="ask" role="group" aria-labelledby="ask-q"><p class="open-to">${esc(P.open)}.</p><p class="ask-q" id="ask-q">${esc(HOME.dare)} ${esc(HOME.ask)}</p>
 <ul class="needs">${NEEDLIST.map(([k, n]) => `<li><a class="btn need" href="#need-${k}" data-need-pick="${k}" ${bloom(n.picks[0])}>${esc(n.ask)}</a></li>`).join('')}</ul></div>
 </section>
 
@@ -292,7 +293,7 @@ ${CV.timeline.slice(1).map(timeline).join('\n')}
 </section>
 <section class="why skin-cobalt" data-skin>
 <div class="why-text">${title(['Why a', ['chameleon?']])}
-<p class="lede">${esc(BRAND.concept.replace('New brief, new skin. ', ''))}</p>
+<p class="lede">${esc(BRAND.why).replace('It changes.', '<span class="whole">$&</span>')}</p>
 ${btn(`${BRAND.slug}.html`, 'See how the logo was made')}</div>
 <div class="why-art">${logo('', { eye: true })}</div>
 </section>`;
@@ -358,7 +359,7 @@ const kinds = {
   // A book that waits closed, in a jacket of the project's own lines. It opens in the same place.
   jacket: ([, url, h, label, skin, say]) => `<a class="media book jacket skin-${skin}" href="${url}" target="_blank" rel="noopener" data-embed="${url}" data-title="${esc(label)}"><span class="jacket-name">${esc(h)}</span><b>${say.match(/[^.?]+[.?]/g).map((x) => `<span>${esc(x.trim())}</span>`).join(' ')}</b><span class="btn">${esc(label)}</span></a>`,
   notes: ([, list]) => `<dl class="notes">${list.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`,
-  ads: ([, list]) => `<div class="ads">${list.map(([f, cap, alt, say]) => `<figure>${img(f, alt)}<figcaption>${say ? `<b>${esc(say)}</b>` : ''}${esc(cap)}</figcaption></figure>`).join('')}</div>`,
+  ads: ([, list]) => `<div class="ads">${list.map(([f, cap, alt, say]) => `<figure id="${f.replace('concept-', '')}">${img(f, alt)}<figcaption>${say ? `<b>${esc(say)}</b>` : ''}${esc(cap)}</figcaption></figure>`).join('')}</div>`,
   jump: ([, list]) => `<nav class="jump" aria-label="Brands">${list.map(([t, id]) => `<a class="chip" href="#${id}">${esc(t)}</a>`).join('')}</nav>`,
   proof: ([, x]) => `<div class="proof"><figure class="proof-plaque">${img(...x.plaque)}</figure><div class="proof-text">${title([x.h], 'h2', 'small')}<p class="pull">${esc(x.pull[0])}<b>${esc(x.pull[1])}</b></p><p>${esc(x.p)}</p><div class="proof-pics">${x.pics.map(([f, cap, alt, focus, ar]) => `<figure style="--ar:${ar}">${img(f, alt, { focus })}<figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div><p><a class="textlink" href="${x.link[1]}" target="_blank" rel="noopener">${esc(x.link[0])}</a></p></div></div>`,
   // Starts a new section in another skin, for work that needs a different mood.
@@ -406,7 +407,7 @@ ${p.blocks.filter((b) => b !== stage).map((b) => (b === first && !p.cta ? `<div 
 ${credits(p)}
 </section>
 <section class="next skin-${(p.story || against(p.skin, 'haze', 'violet')) === 'cream' ? 'haze' : 'cream'}" data-skin>
-<div class="next-head">${title([next ? 'Next' : 'You saw it all'], 'h2', 'small')}${btn(`${f.slug}.html`, `All ${f.short}`, 'ghost')}</div>
+<div class="next-head">${title([next ? 'Next' : 'Last stop'], 'h2', 'small')}${btn(`${f.slug}.html`, `All ${f.short}`, 'ghost')}</div>
 <div class="next-one">${nextCard(next)}</div>
 ${slug === 'womens-aid' ? '' : others.map(([k, s]) => `<template data-next="${k}">${nextCard(s)}</template>`).join('')}
 <p class="next-more"><span>Or see</span>${more.map((s) => `<a class="chip" href="${s}.html" data-slug="${s}">${esc(PROJECTS[s].title)}</a>`).join('')}</p>
@@ -458,7 +459,7 @@ for (const [slug, p] of Object.entries(PROJECTS)) if (p.camo) writeFileSync(`dis
 for (const need of ['', 'concept', 'visuals', 'designer']) writeFileSync(`dist/lines${need && `-${need}`}.svg`, lines(coloursOf(need)));
 cpSync('staticwebapp.config.json', 'dist/staticwebapp.config.json');
 
-page({ file: 'index.html', desc: `${P.name}, ${P.role} in HCMC. I come up with the ad, then I design it. ${P.open}. ${AWARD.text}.`, skin: 'violet', body: home() });
+page({ file: 'index.html', desc: `${P.name}, ${P.role} in HCMC. I make the idea and the design. ${P.open}. ${AWARD.text}.`, skin: 'violet', body: home() });
 page({ file: 'about.html', name: 'About', desc: `Meet ${P.name}, Junior Graphic Designer at TPF Vietnam and RMIT graduate. See the work, the award and the skills behind the chameleon.`, skin: 'haze', body: about() });
 FIELDS.forEach((f) => page({ file: `${f.slug}.html`, name: f.short, desc: f.desc, skin: f.skin, body: field(f) }));
 page({ file: `${BRAND.slug}.html`, name: BRAND.title, desc: BRAND.concept, skin: BRAND.skin, body: brand() });
@@ -479,7 +480,7 @@ const facts = () => {
       const p = PROJECTS[s];
       return `[${s}] ${p.title}. Room: ${f.short}. An's role: ${p.role}. Type: ${p.made}, ${p.kind}. ${p.desc}${p.badge ? ` Award: ${p.badge}.` : ''}${STRIP.filter(([k]) => p.strip?.[k]).map(([k, t]) => ` ${t === 'My part' ? "An's part" : t}: ${[p.strip[k]].flat().map((x) => [x].flat().join(': ')).join(' ')}`).join('')}${(p.credits || []).map(([k, v]) => ` ${k}: ${[].concat(v).join('; ')}.`).join('')}${p.blocks.filter((b) => b[0] === 'h' && b[2]).map((b) => ` ${b[2]}`).join('')}`;
     })))}`,
-    `This portfolio: ${BRAND.concept} ${BRAND.parts.map((x) => x[1]).join(' ')} The identity behind it is shown on the page ${BRAND.title}.`,
+    `This portfolio: ${BRAND.concept} Why a chameleon: ${BRAND.why} ${BRAND.parts.map((x) => x[1]).join(' ')} The identity behind it is shown on the page ${BRAND.title}.`,
   ].join('\n\n');
 };
 writeFileSync('api/chat/knowledge.json', JSON.stringify({ email: P.email, phone: P.phone, projects: Object.fromEntries(FIELDS.flatMap((f) => f.projects).map((s) => [s, PROJECTS[s].title])), text: facts() }));

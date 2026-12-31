@@ -11,7 +11,7 @@ export const PERSON = {
   place: 'District 7, HCMC, Viet Nam',
   behance: 'https://www.behance.net/thienanbuivu',
   linkedin: 'https://www.linkedin.com/in/an-bui-932877198/',
-  motto: 'A chameleon, since I can adapt to any new challenge!',
+  motto: 'Any challenge, from race track to moon. I change on the way.', // the race track is Red Bull's store, the moon is A Butterfly for the Moon
   bio: 'Mockups, 2D, 3D and video, in whatever skin the idea needs.',
   closing: "Bring me a role, a team or a tricky brief. I'll bring the chameleon.",
   // An looks for a full-time job. The pages and the chat both say it from here.
@@ -55,17 +55,19 @@ export const CV = {
 };
 
 // What a visitor may need. Picking one changes the site's skin (see "The three skins" in static/style.css) and marks three projects.
-// ask: the button. title, text: the answer. first: the prepared first line of a message. picks: the three projects to start with, in order.
+// ask: the button. title, text: the answer, under HOME.still, the small line that stays while the title changes. Women's Aid lies beside these titles: keep them calm. first: the prepared first line of a message. picks: the three projects to start with, in order.
 export const NEEDS = {
-  concept: { ask: 'Ad ideas', title: "Ad ideas? I'm in.", text: 'You get the idea in one second, and the picture stays with you. See these three.', first: 'Hi An, our team needs ad ideas. The role is ', picks: ['close-up', 'creative-concepts', 'tinder-passport'] },
-  visuals: { ask: 'Ad visuals', title: "Ad visuals? I'm in.", text: 'On film, on a website, at the race track. All made to sell. See these three.', first: 'Hi An, our team needs ad visuals. The role is ', picks: ['adidas-custom', 'brand-screens', 'close-up'] },
-  designer: { ask: 'A designer', title: "A designer? I'm in.", text: 'One who brings the idea too. See these three.', first: "Hi An, we're looking for a full-time designer. The role is ", picks: ['brand-screens', 'adidas-custom', 'close-up'] },
+  concept: { ask: 'New ideas', title: "Here's a hand.", text: 'Words got stuck, so a hand came out. A shoe became a skyline. A date went into orbit.', first: 'Hi An, our team needs ad ideas. The role is ', picks: ['close-up', 'creative-concepts', 'tinder-passport'] },
+  visuals: { ask: 'New visuals', title: 'No two alike.', text: 'A film for Adidas, signs for Red Bull, a hand for Close-Up. Each in its own skin.', first: 'Hi An, our team needs ad visuals. The role is ', picks: ['adidas-custom', 'brand-screens', 'close-up'] },
+  designer: { ask: 'A new designer', title: 'Idea included.', text: 'One person for the idea and the design. One less meeting.', first: "Hi An, we're looking for a full-time designer. The role is ", picks: ['brand-screens', 'adidas-custom', 'close-up'] },
 };
 export const HOME = {
-  offer: 'I come up with the ad. Then I design it.',
-  ask: "What's your team missing?",
-  names: 'Day job at TPF Vietnam: layouts and film for Adidas, Red Bull, Holden, WAU and Penrite.',
-  start: 'Short on time? Start with Close-Up. It won Bronze.', // the folder, before anything is picked
+  // The hero line is true to the letter: An's own print ad for The North Face, a school project. A press on the words shows it.
+  offer: ['I turned a ', 'shoe into Saigon', '.'], plain: 'I make ads: the idea and the design.',
+  peek: { pic: 'shoe-ad', alt: "An's print ad for The North Face: a shoe whose upper is the Saigon skyline, with one red tower", text: 'My print ad for The North Face. Idea and drawing, both mine. School project.', link: 'See the ad' },
+  dare: 'Try me.', ask: 'What do you need?', still: 'Good timing.',
+  names: 'Now at TPF Vietnam: film for Adidas, layouts for Red Bull, Holden, WAU and Penrite.',
+  start: 'Short on time? Start with the hand.', // the folder, before anything is picked
   stamps: ['Start here', 'Then this', 'And this'],
   clear: 'Start over', more: 'More about me',
 };
@@ -87,19 +89,19 @@ export const GLANCE = [
 export const FIELDS = [
   {
     slug: 'advertising', short: 'Ads', title: 'Ad visuals', tag: 'that sell', line: 'Ad visuals that sell', skin: 'violet', pic: 'closeup-four', hero: 'adidas-look', top: 3, // the first 3 are shown larger, the first one largest
-    sell: 'When you have something to sell, I bring the idea, the film or the banner.',
+    sell: 'Toothpaste, team shirts, a date in space. What do you sell?',
     desc: 'Ad visuals that sell: campaign ideas, films, web banners and print ads by An Bui, from Close-Up and Adidas to Red Bull and Tinder.',
     projects: ['close-up', 'adidas-custom', 'brand-screens', 'tinder-passport', 'creative-concepts', 'womens-aid'],
   },
   {
     slug: '3d', short: '3D', tag: 'to walk around', line: 'Ideas you can walk around', skin: 'blush', pic: 'central-perk-cover', hero: 'rozy-cover', heroFocus: '53% 30%', top: 1,
-    sell: 'When a flat picture is not enough, I build the world, the character or the café.',
+    sell: 'Almost nothing in here is real. Come in anyway.',
     desc: 'Ideas you can walk around: a café in VR, a ruined world and a rose on the runway. 3D work by An Bui, Creative Designer.',
     projects: ['central-perk', 'post-apocalyptic', 'rozy-walks'],
   },
   {
     slug: 'experimental', short: 'VJ', title: 'Live', tag: 'and loud', line: 'Ideas that misbehave', skin: 'cobalt', pic: 'glitch-cover', hero: 'rabbit-cover',
-    sell: 'When the music needs a picture, I play the visuals live.',
+    sell: 'There is no undo in a live show. I like that.',
     desc: 'Ideas that misbehave: live visuals and projection mapping by An Bui, with a glitch, a gummy mushroom, a rabbit and a butterfly.',
     projects: ['glitch-vj', 'mushroom-mapping', 'rabbit-vj', 'space-love-story'],
   },
@@ -124,7 +126,7 @@ export const PROJECTS = {
   'adidas-custom': {
     hue: 0, camo: '#FF8A3D #FFB27A #4FD0C8 #F7D9B0 #FF6B6B',
     title: 'Adidas, Made to Order', role: 'Storyboard, editing, music', kind: 'Made at TPF Vietnam for the Adidas Custom site, Australia', made: 'Client work', go: 'Watch the Adidas film', skin: 'ink', cover: 'adidas-look', focus: '50% 45%',
-    slogan: 'Your brand. Your colours. Your adidas.', desc: 'Your brand. Your colours. Your adidas. I storyboarded and cut the main showcase film.',
+    slogan: 'Your brand. Your colours. Your adidas.', desc: 'The player stays. The kit keeps changing. Storyboard, editing and music by me.',
     strip: { brief: 'The main showcase film for the Adidas Custom site in Australia.', part: 'Storyboard, editing and music.', proof: 'My film plays at the top of the Adidas Custom site.' },
     blocks: [
       ['film', 'adidas-film', 'adidas-film-phone', 'adidas-cover'],
@@ -227,7 +229,7 @@ export const PROJECTS = {
   'creative-concepts': {
     hue: 320, camo: '#FF5FA8 #FFB4D2 #FF6B6B #DDB6FF #8FC7FF',
     title: 'Creative Concepts for Advertising', role: 'Both ideas are mine', kind: 'Individual school project', made: 'School project', go: 'See both print ads', skin: 'haze', story: 'cream', cover: 'haven', pair: 'north-face-drawing', whole: '#FFDDEB', alt: "Print ad for Women's Aid: one shoe on an empty chair, one on the floor. Home is not always haven.",
-    desc: 'Two brands, two print ads, drawn in Illustrator.',
+    desc: "Two print ads. In one, a shoe becomes a skyline. The other speaks up for Women's Aid.",
     cta: ['See both print ads', '#ads'],
     strip: { brief: 'Two brands, one print ad each.', idea: [['The North Face', 'The shoe becomes the skyline.'], ["Women's Aid", 'Home is not always haven.']], part: 'Both ideas are mine, drawn in Illustrator.' },
     blocks: [ // Women's Aid is about abuse: calm colours, no lines
@@ -258,8 +260,8 @@ export const PROJECTS = {
     strip: { brief: 'One VFX scene for Digital Media Studio 5.', idea: 'Wide shots for the scale. One ruined house to hold your eye.', part: '3D Modeller and VFX Artist, in The Powerpuff Girls team.' },
     blocks: [
       ['video', 'https://www.youtube-nocookie.com/embed/cWa69Viu-vE', 'apocalypse-cover', 'Play the scene'],
-      ['lead', { media: ['video', 'https://www.youtube-nocookie.com/embed/78Nmq3ADzuY', 'apocalypse-model', 'Play the breakdown'], h: 'The VFX breakdown', p: 'How the scene was put together.' }],
-      ['lead', { media: ['book', 'https://online.fliphtml5.com/cfbdi/yary/', 'apocalypse-compositing', 'Open the process document'], h: 'The process document', p: 'How the scene was made, page by page.', flip: true }],
+      ['lead', { media: ['video', 'https://www.youtube-nocookie.com/embed/78Nmq3ADzuY', 'apocalypse-model', 'Play the breakdown'], h: 'The VFX breakdown', p: 'The end of the world, layer by layer.' }],
+      ['lead', { media: ['book', 'https://online.fliphtml5.com/cfbdi/yary/', 'apocalypse-compositing', 'Open the process document'], h: 'The process document', p: 'How to build a ruin, page by page.', flip: true }],
     ],
   },
   'space-love-story': {
@@ -269,7 +271,7 @@ export const PROJECTS = {
     strip: { brief: 'One set of visuals for the Realtime Events course.', idea: 'Cuội becomes a butterfly and flies to where he belongs.', part: 'VJ visuals, made on my own in Blender and Resolume.' },
     credits: [['Music', '"LoveSigns" by Makaih Beats']],
     blocks: [
-      ['h', 'The love story', 'In the Vietnamese folk tale, Cuội longs for Hằng Nga on the moon. Here he is a butterfly, a symbol of lasting love, who leaves his companion to fly to the place he belongs.'],
+      ['h', 'The love story', 'In the Vietnamese folk tale, Cuội longs for Hằng Nga on the moon. Here he is a butterfly, a symbol of lasting love. He flies over the full moon, then lands on it, alone.'],
       ['video', 'https://www.youtube-nocookie.com/embed/huzheLuI8W4', 'space-cover', 'Play the visuals'],
       ['h', 'The making'],
       ['row', [['space-modifiers', 'Blender geometry setup', 'Many objects, one setup: geometry modifiers in Blender.'], ['space-shading', 'Blender shading nodes', 'Shading, node by node.', 1.2, '50% 0%']]],
@@ -283,7 +285,7 @@ export const PROJECTS = {
     credits: [['Tools', 'Blender, Illustrator, Substance Painter']],
     blocks: [
       ['video', 'https://www.youtube-nocookie.com/embed/-Ax4t2Oh_8I', 'rozy-cover', 'Play the walk'],
-      ['lead', { media: ['book', 'https://online.fliphtml5.com/cfbdi/hfxt/', 'rozy-rig', 'Open the process book'], h: 'The process', p: 'How Rozy was made, page by page.' }],
+      ['lead', { media: ['book', 'https://online.fliphtml5.com/cfbdi/hfxt/', 'rozy-rig', 'Open the process book'], h: 'The process', p: 'From rose to runway, page by page.' }],
     ],
   },
   'central-perk': {
@@ -337,18 +339,19 @@ export const BRAND = {
   slug: 'creative-assets', title: 'The Creative Assets', short: 'Personal branding', line: 'The chameleon behind it all', skin: 'lilac',
   // Headline, sentence, punchline. The sentence and the punchline break between their items.
   about: ['New brief, new skin.', ["I'm An.", 'I turn advertising ideas into art,', 'whether it is a poster, a video', 'or an experience you can see, hear and play.'], ['The style changes.', 'The idea leads.']],
-  concept: 'New brief, new skin. A chameleon adapts to wherever it lands, and so do I.',
+  concept: 'New brief, new skin. Always the same two letters. Everything else can change.',
+  why: "It never asks the forest to change. It changes. That's how I meet any challenge.", // About, under Why a chameleon?
   parts: [
     ['A', "A is for An, and the chameleon's head."],
     ['B', 'B is for Bui, and the body that follows.'],
   ],
   // The brand book. The slides are drawn by brand() in build.mjs; the colours are the ones in static/style.css.
-  lead: 'The identity behind this portfolio.',
+  lead: 'Everything the chameleon wears.',
   book: {
-    idea: ['New brief, new skin', 'A chameleon adapts to wherever it lands, and so do I.'],
+    idea: ['New brief, new skin', 'Always the same two letters. Everything else can change.'],
     logo: ['A + B = chameleon', ['A is for An, and the head.', 'B is for Bui, and the body.', 'Both are drawn from circles.']],
     moods: ['Two moods', ['Soft whispers.', 'Loud shouts.']],
-    skins: ['Pick a skin', 'Same chameleon, different mood.'],
+    skins: ['Pick a skin', 'One chameleon, eight skins.'],
     voices: ['Two voices', [['Anton', 'Anton shouts.'], ['Lexend', 'Lexend explains.']]],
     stripes: ['The stripes', "The chameleon's skin, unrolled."],
     wild: ['Out in the wild', 'Mockups'],

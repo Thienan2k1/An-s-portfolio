@@ -59,7 +59,7 @@
   let rise = 0.4; // quick on a new page, so the music seems to go on. Slower when the visitor turns it on
   const apply = async () => {
     if (want) {
-      if (!ctx) { ctx = new Audio(); out = ctx.createGain(); out.gain.value = 0; out.connect(ctx.destination); }
+      if (!ctx) { ctx = new Audio(); ctx.addEventListener('statechange', () => { if (ctx.state === 'running' && want && !on && !document.hidden) apply(); }); out = ctx.createGain(); out.gain.value = 0; out.connect(ctx.destination); }
       await Promise.race([ctx.resume(), new Promise((r) => { setTimeout(r, 500); })]);
       try { if (ctx.state === 'running') await (loading ||= load()); } catch { loading = null; want = false; }
     }
@@ -71,8 +71,10 @@
   // Chosen on an earlier page: try at once, or else with the first tap anywhere
   if (store.get('sound') === 'on') {
     want = true; apply();
-    const tap = (e) => { if (on || !want) removeEventListener('click', tap, true); else if (!button.contains(e.target)) apply(); };
-    addEventListener('click', tap, true);
+    // A slow phone may need longer than apply() waits: 'statechange' above then starts the sound. Any touch counts, not only a click on something.
+    const taps = ['pointerup', 'touchend', 'click', 'keydown'];
+    const tap = (e) => { if (on || !want) taps.forEach((t) => removeEventListener(t, tap, true)); else if (!button.contains(e.target)) apply(); };
+    taps.forEach((t) => addEventListener(t, tap, { capture: true, passive: true }));
   }
   document.addEventListener('leaving', () => { place.keep(); if (on) { on = false; fade(0.5); } });
   // Some browsers open the next page before this one has closed: its place is written down all the time, not only at the end
