@@ -290,8 +290,8 @@ export const PROJECTS = {
   'rozy-walks': {
     hue: 320, camo: '#FF7FA8 #FFB4C8 #DDB6FF #C77DFF #FFC4A8',
     title: 'Rozy Walks', role: '3D character design and animation', made: 'School project', go: 'Watch her walk', skin: 'blush', cover: 'rozy-cover', close: [1.8, '52% 30%'],
-    desc: 'A model with a rose for a head. I taught her to walk.',
-    full: 'Digital Media Studio 3 (individual school project) - 3D Character Design. A model with a rose for a head. I designed her, built her and taught her to walk.',
+    desc: 'A model with a rose head and cat eyes. I taught her to walk.',
+    full: 'Digital Media Studio 3 (individual school project) - 3D Character Design. A model with a rose head and cat eyes. I designed her, built her and taught her to walk.',
     strip: { idea: 'A rose for a head, and a walk made for the runway.', part: 'Everything: character design, 3D model and animation.' },
     credits: [['Project', 'Individual school project, Digital Media Studio 3'], ['Tools', 'Blender, Illustrator, Substance Painter']],
     blocks: [
