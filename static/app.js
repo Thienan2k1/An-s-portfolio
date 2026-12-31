@@ -343,50 +343,49 @@
     const tall = () => innerWidth <= 820 && innerHeight > innerWidth;
     const pictureOf = (a) => {
       const src = tall() ? a.dataset.tall : a.dataset.wide;
-      if (!pictures[src]) { const p = pictures[src] = new Image(); p.src = src; p.decode().then(() => { p.ready = true; }, () => {}); }
+      if (!pictures[src]) { const p = pictures[src] = new Image(); p.src = src; p.decode().then(() => { p.ready = true; pane?.card.keep(p); }, () => {}); }
       return pictures[src];
     };
-    let ending = null;
+    let ending = null, pane = null;
     const become = (a, picture, done) => {
       const slug = picks[a.dataset.needPick][0], name = $('strong', cards.find((c) => c.dataset.slug === slug)).textContent;
       const W = innerWidth, H = innerHeight, dpr = Math.min(devicePixelRatio || 1, phoneLike ? 1.25 : 1.5);
       const r = a.getBoundingClientRect(), x0 = r.left + r.width / 2, y0 = r.top + r.height / 2, far = Math.hypot(Math.max(x0, W - x0), Math.max(y0, H - y0));
-      const layer = document.createElement('div'), sheet = document.createElement('canvas'), say = document.createElement('p');
+      const layer = document.createElement('div'), { canvas: sheet, card: pen, rgb } = pane, say = document.createElement('p');
       layer.className = 'bloom'; layer.setAttribute('aria-hidden', 'true');
-      sheet.width = Math.round(W * dpr); sheet.height = Math.round(H * dpr);
       say.className = 'bloom-name'; say.innerHTML = '<span></span>'; say.firstChild.textContent = name;
+      G.set(sheet, { clearProps: 'all' }); pen.size(W, H, dpr);
       layer.append(sheet, say); document.body.append(layer);
-      const pen = sheet.getContext('2d');
       const f = Math.max(W / picture.naturalWidth, H / picture.naturalHeight), w = picture.naturalWidth * f, h = picture.naturalHeight * f;
-      const rim = pen.createLinearGradient(0, 0, W, H * 0.6), inks = palette();
-      [0, 1, 2, 3, 0, 1].forEach((k, i) => rim.addColorStop(i / 5, inks[k]));
+      const inks = palette().slice(0, 4).map(rgb), box = hero.getBoundingClientRect(), left = box.left, top = box.top;
       const paint = (p) => {
-        const box = hero.getBoundingClientRect(), z = 1.06 - 0.06 * p; // the picture settles while it opens
-        pen.setTransform(dpr, 0, 0, dpr, 0, 0); pen.clearRect(0, 0, W, H); pen.save();
+        const z = 1.06 - 0.06 * p, passes = []; // the picture settles while it opens
+        pen.clear();
         if (p < 0.985) {
-          pen.translate(box.left, box.top);
-          lines.trace(pen, (x, y, half) => {
-            const t = Math.max(0, Math.min(1, p * 1.7 - 0.7 * Math.hypot(x + box.left - x0, y + box.top - y0) / far));
+          lines.trace((x, y, half) => {
+            const t = Math.max(0, Math.min(1, p * 1.7 - 0.7 * Math.hypot(x + left - x0, y + top - y0) / far));
             return half * Math.min(1, t * 9) + t * t * t * H * 0.24;
+          }, (px, py, half, n) => {
+            if (top || left) for (let j = 0; j < n; j++) { px[j] += left; py[j] += top; }
+            pen.add(px, py, half, n);
           });
-          pen.globalAlpha = Math.min(1, p / 0.05); // the lines come up softly, once the words have gone
-          pen.strokeStyle = rim; pen.lineWidth = 9 * (1 - p); pen.stroke(); // each window keeps a rim in the colours of the site
-          pen.clip(); pen.translate(-box.left, -box.top);
+          const up = Math.min(1, p / 0.05); // the lines come up softly, once the words have gone
+          passes.push({ mode: 1, alpha: up, grow: 4.5 * (1 - p) }, { mode: 2, alpha: up }); // each window keeps a rim in the colours of the site
         }
-        pen.drawImage(picture, (W - w * z) / 2, (H - h * z) / 2, w * z, h * z);
-        pen.restore();
-        const rest = Math.max(0, Math.min(1, (p - 0.72) / 0.16)); // the last islands of purple melt instead of closing like holes
-        if (rest && p < 0.985) { pen.globalAlpha = rest; pen.drawImage(picture, (W - w * z) / 2, (H - h * z) / 2, w * z, h * z); pen.globalAlpha = 1; }
+        const melt = Math.max(0, Math.min(1, (p - 0.72) / 0.16)); // the last islands of purple melt instead of closing like holes
+        if (melt) { pen.whole(); passes.push({ mode: 2, alpha: melt, whole: true }); }
+        pen.draw(passes, { picture, box: [(W - w * z) / 2, (H - h * z) / 2, w * z, h * z], inks });
       };
       const state = { p: 0 }, first = !store.get('bloomed');
       store.set('bloomed', '1');
       root.classList.add('blooming');
+      lines.rest(true);
       const t = G.timeline();
       const events = ['wheel', 'touchstart', 'keydown', 'pointerdown', 'resize'];
       const over = () => {
         if (!ending) return;
         ending = null; t.kill(); events.forEach((ev) => removeEventListener(ev, skip));
-        root.classList.remove('blooming'); layer.remove();
+        root.classList.remove('blooming'); layer.remove(); lines.rest(false);
       };
       const skip = (e) => { if (e.type === 'keydown' && ['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) return; if (!landed) { landed = true; done(); } over(); };
       let landed = false;
@@ -405,7 +404,7 @@
         }, `+=${first ? 0.65 : 0.3}`);
       setTimeout(() => { if (ending === over) events.forEach((ev) => addEventListener(ev, skip, { passive: true })); }, 60);
     };
-    if (!calm) addEventListener('load', () => setTimeout(() => $$('.need').forEach(pictureOf), 900));
+    if (!calm) addEventListener('load', () => setTimeout(() => { if (moves && lines?.trace) pane = window.pictureSheet?.() || null; $$('.need').forEach(pictureOf); }, 900));
 
     // In the hero: the colour runs through the lines from the button, the lines open into the ad, and the page is at the answer
     $$('.need').forEach((a) => a.addEventListener('click', (e) => {
@@ -413,7 +412,7 @@
       e.preventDefault();
       const need = a.dataset.needPick, r = a.getBoundingClientRect();
       ending?.();
-      const picture = pictureOf(a), opens = moves && lines?.trace && picture.ready && scrollY < innerHeight * 0.3;
+      const picture = pictureOf(a), opens = moves && pane?.card.has(picture) && scrollY < innerHeight * 0.3;
       root.style.setProperty('--late', opens ? '1900ms' : '1000ms');
       wear(need); openRoom(0);
       recolour(r.left + r.width / 2, r.top + r.height / 2);

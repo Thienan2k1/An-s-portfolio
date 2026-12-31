@@ -389,7 +389,7 @@ body:has(.quiet) .to-footer .waves path{fill:#4A1590!important}body:has(.quiet) 
 /* The cards of a room end with their words: the picture takes the spare height */
 @media (max-width:820px){.room-cards.best .card:not(.won) .card-pic{contain:size;flex:1 0 auto;aspect-ratio:auto;min-height:calc(min(84vw,50vh)*.625)}.room-cards.best .card:not(.won) .card-text{flex:none}}
 /* The medal of a small winner on one line, and its picture as tall as its neighbour's */
-@media (min-width:1280px){.best .won:not(:first-child) .medal{max-width:100%!important;white-space:nowrap;font-size:clamp(9.5px,.74vw,.86rem);margin:0 0 .5em!important}.room .best .won:not(:first-child) small{display:none}}
+@media (min-width:1280px){.best .won:not(:first-child) .medal{max-width:100%!important;white-space:nowrap;font-size:clamp(8px,2.6cqw,.86rem);margin:0 0 .5em!important}.room .best .won:not(:first-child) small{display:none}}
 /* Tinder on a phone: the filter first, the other places in a row to swipe */
 @media (max-width:560px){.steps{display:flex;gap:16px;margin-inline:calc(-1*var(--pad));padding:0 var(--pad) 8px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}.steps li{flex:none;width:78vw;scroll-snap-align:center}}
 /* The button of a page in a window stands in its bar, never on the page's words */
@@ -410,3 +410,4 @@ body:has(.quiet) .to-footer .waves path{fill:#4A1590!important}body:has(.quiet) 
 /* A recording as wide as it is sharp, with words beside it */
 .walk{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.film.wide{aspect-ratio:16/9;width:100%}
 @media (max-width:820px){.walk{grid-template-columns:minmax(0,1fr)}.film.wide .film-go{bottom:14px}}
+@media (min-width:1280px){.best .won:not(:first-child) .card-text{container-type:inline-size}}
