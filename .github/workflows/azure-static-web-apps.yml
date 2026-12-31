@@ -3,13 +3,17 @@ name: Deploy to Azure Static Web Apps
 on:
   push:
     branches: [main]
+  # A pull request gets its own preview address. The live site only changes when main does.
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: azure-static-web-apps
+  group: azure-static-web-apps-${{ github.event_name == 'pull_request' && 'preview' || 'live' }}
   cancel-in-progress: true
 
 jobs:

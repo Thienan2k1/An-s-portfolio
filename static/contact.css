@@ -14,3 +14,8 @@
 @media (max-width:620px){.note{grid-template-columns:minmax(0,1fr)}.note-end{flex-direction:column;align-items:stretch}.note-said{text-align:center}.note-said:empty{display:none}}
 /* On a phone the two floating buttons step aside while someone writes */
 @media (max-width:820px){body:has(.note :is(input,textarea):focus) :is(.chat,.sound){visibility:hidden}}
+.note-why{grid-column:1/-1;font-size:1.2em;font-weight:600;text-wrap:balance}.why-designer{display:none}
+.why-designer{display:none}[data-need=designer] p:has(>.why-designer)>.why-any{display:none}[data-need=designer] .why-designer{display:inline}
+/* Who reads About is mostly looking for a person to hire */
+html:not([data-need]) .about p:has(>.why-designer)>.why-any{display:none}html:not([data-need]) .about .why-designer{display:inline}
+.note-help{grid-column:1/-1;margin-top:-8px;font-size:.95rem}

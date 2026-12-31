@@ -7,6 +7,10 @@
   const moves = !calm && window.gsap && window.ScrollTrigger;
   const G = window.gsap, ST = window.ScrollTrigger;
   let lenis;
+  const store = { // storage can be blocked: then a choice lasts for this page only
+    get: (k) => { try { return sessionStorage.getItem(k); } catch { return null; } },
+    set: (k, v) => { try { if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch { /* blocked */ } },
+  };
 
   const topOf = (el) => el.getBoundingClientRect().top + scrollY;
 
@@ -37,30 +41,45 @@
   $('.menu-list ul').addEventListener('pointerleave', () => showArt(items.find((a) => a.hasAttribute('aria-current'))));
 
   /* ---------- Curtain between pages ---------- */
+  // Stripes lead, violet follows, stripes trail: one sheet that moves once
+  const sheet = $('.sheet'), covers = ['translateY(calc(100% + 26svh))', 'none'], clears = ['none', 'translateY(calc(-100% - 26svh))'];
   const lift = () => {
     invite();
     if (!moves) { curtain.style.display = 'none'; return; }
-    G.to(curtain, { yPercent: -100, duration: 0.8, ease: 'power4.inOut', onComplete: () => { curtain.style.visibility = 'hidden'; } });
+    sheet.animate({ transform: clears }, { duration: 420, easing: 'cubic-bezier(.6,0,.3,1)', fill: 'both' }).finished.then(() => { curtain.style.visibility = 'hidden'; });
   };
+  // Goes to a part of this page, and takes the keyboard along
+  const goTo = (goal, y = topOf(goal), secs = 1.1) => {
+    if (lenis) lenis.scrollTo(y, { duration: secs }); else scrollTo({ top: y, behavior: calm ? 'auto' : 'smooth' });
+    if (goal === document.body) return;
+    if (!goal.matches('a,button,input,textarea,[tabindex]')) goal.tabIndex = -1;
+    goal.focus({ preventScroll: true });
+  };
+  const pathOf = (url) => url.pathname.replace(/\/index(\.html)?$/, '/').replace(/\.html$/, '');
+  // Contact opens on the form, whole, just under the heading
+  const landing = (goal) => { const f = goal.id === 'contact' && $('.note:not([hidden])'); return f ? topOf(f) - 40 : topOf(goal) - (parseFloat(getComputedStyle(goal).scrollMarginTop) || 0); };
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href]');
     if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === '_blank') return;
     const url = new URL(a.href);
     if (url.origin !== location.origin || !/^https?:|^file:/.test(url.protocol)) return;
-    if (url.pathname === location.pathname) {
+    if (pathOf(url) === pathOf(location)) {
       const goal = url.hash ? document.getElementById(url.hash.slice(1)) : document.body;
       if (!goal) return;
       e.preventDefault(); setMenu(false);
       if (url.hash) history.pushState(null, '', url.hash);
-      const y = topOf(goal);
-      if (lenis) lenis.scrollTo(y, { duration: 1.4 }); else scrollTo({ top: y, behavior: calm ? 'auto' : 'smooth' });
+      goTo(goal, goal === document.body ? 0 : landing(goal));
       return;
     }
     if (!moves) return;
     e.preventDefault();
     document.dispatchEvent(new CustomEvent('leaving')); // sound.js fades out behind the curtain
+    // The curtain already wears the colours of the project behind it
+    const { camo, hue } = $(`.card[data-slug="${pathOf(url).slice(1)}"]`)?.dataset || {};
+    if (camo) camo.split(' ').forEach((c, i) => curtain.style.setProperty(`--l${i + 1}`, c));
+    if (hue) curtain.style.setProperty('--h-loud', `${hue}deg`); // and its chameleon turns to the skin of the project
     curtain.style.animation = 'none'; curtain.style.visibility = 'visible';
-    G.fromTo(curtain, { yPercent: 100 }, { yPercent: 0, duration: 0.6, ease: 'power4.inOut', onComplete: () => { location.href = a.href; } });
+    sheet.animate({ transform: covers }, { duration: 340, easing: 'cubic-bezier(.45,0,.25,1)', fill: 'both' }).finished.then(() => { location.href = a.href; });
   });
   addEventListener('pageshow', (e) => { if (e.persisted) { setMenu(false); lift(); } });
 
@@ -81,10 +100,31 @@
     if (film) document.dispatchEvent(new CustomEvent('film', { detail: f })); // sound.js turns the jungle down
   }));
 
+  // A book in a lead has its button beside it
+  $$('[data-opens]').forEach((b) => b.addEventListener('click', () => $('.media', b.closest('.lead')).click()));
+
   // The button in a project's hero scrolls to the first video or book and opens it too
   $$('.project-cta[href="#watch"]').forEach((a) => a.addEventListener('click', () => {
     const m = $('#watch .media:not(.live)'), v = $('#watch video');
     if (m) m.click(); else if (v) v.play().catch(() => { /* the person can press play */ });
+  }));
+  // A still of the film plays it from that second
+  $$('.moments [data-at]').forEach((b) => b.addEventListener('click', () => {
+    const v = $('.film video'), at = +b.dataset.at, once = { once: true };
+    const from = () => {
+      const s = v.seekable;
+      if (s.length && s.end(s.length - 1) >= at) { v.currentTime = at; return; }
+      // The server only sends the film from its start: take it whole, then jump
+      v.pause();
+      fetch(v.currentSrc).then((r) => r.blob()).then((film) => {
+        v.addEventListener('loadedmetadata', () => { v.currentTime = at; v.play().catch(() => {}); }, once);
+        v.src = URL.createObjectURL(film);
+      }).catch(() => v.play());
+    };
+    if (v.readyState) from(); else { v.addEventListener('loadedmetadata', from, once); v.preload = 'auto'; }
+    const r = v.getBoundingClientRect();
+    goTo(v, r.top + scrollY - Math.max(20, (innerHeight - r.height) / 2), 0.8);
+    v.play().catch(() => { /* the person can press play */ });
   }));
   if (innerWidth <= 820) $$('video[data-phone]').forEach((v) => { v.src = v.dataset.phone; v.poster = v.dataset.phonePoster; });
 
@@ -147,6 +187,7 @@
     openRoom(Math.max(0, rooms.findIndex((r) => `#${r.id}` === location.hash)));
   }
 
+
   /* ---------- Drag to scroll ---------- */
   $$('[data-drag]').forEach((el) => {
     let from = null, start = 0, moved = false;
@@ -164,8 +205,8 @@
   /* ---------- The coloured lines melt away around the words ---------- */
   // Every text of a section becomes a box; the lines are gone on every box and come back slowly with the distance to it.
   const LOUD = ':is(.skin-violet,.skin-cobalt,.skin-ink)';
-  const bands = $$(`:is(.hero,.field-hero,.project-hero,.fill,.why,.abilities,.works,.story,.more,.others,.footer)${LOUD}`);
-  const WORDS = '.title .line,.title .label,.lede,.hint,.award,.intro,.byline,.project-kind,.project-desc,.copytext,.facts,figcaption,.row-name,.row-count,.work-text,.footer-grid ul,.copy,.btn,.cham';
+  const bands = $$(`:is(.hero,.field-hero,.project-hero,.fill,.why,.works,.story,.next,.others,.footer)${LOUD}`);
+  const WORDS = '.title .line,.title .label,.lede,.sell,.hint,.award,.names,.ask-q,.intro,.byline,.made,.project-kind,.project-desc,.copytext,.strip>div,.credits>div,.notes dt,.notes dd,.pull,.proof-text>p,.lead-text p,figcaption,.work-text,.others>p,.next-end p,.footer-grid ul,.copy,.btn,.cham';
   const place = (el, box) => { // where it rests in the section, whatever the entrance animations are doing
     if (el.matches('.cham')) {
       const c = el.getBoundingClientRect(), s = box.getBoundingClientRect(), w = el.clientWidth, h = el.clientHeight;
@@ -182,11 +223,14 @@
       const W = box.offsetWidth, H = box.offsetHeight, home = box.matches('.home .hero'), reach = Math.max(90, Math.min(360, W * 0.21)), clear = reach * (home ? 0.3 : 0.08);
       const boxes = $$(WORDS, box).filter((e) => e.closest('[class*="skin-"]') === box && (e.offsetWidth || e.clientWidth)).map((e) => place(e, box));
       if (innerWidth < 1024 && box.offsetTop < 40 && box === $('[data-skin]')) boxes.push([$('.nav-logo').offsetLeft, 16, 60, 60]); // the logo on top of the first section
+      // A line never ends on a ruler edge: it fades out under the bar and under the wave of the footer
+      const from = innerWidth > 820 && box === $('[data-skin]') && box.offsetTop < 40 ? 64 : box.matches('.footer') ? 0 : -1;
       const step = 8, w = Math.ceil(W / step), h = Math.ceil(H / step); // a small picture is enough, it is all blur
       const c = document.createElement('canvas'); c.width = w; c.height = h;
       const ctx = c.getContext('2d'), pic = ctx.createImageData(w, h);
       for (let y = 0, i = 3; y < h; y++) for (let x = 0; x < w; x++, i += 4) {
         let left = 1;
+        if (from >= 0) { const t = ((y + 0.5) * step - from) / 90; if (t < 1) left = t <= 0 ? 0 : t * t * (3 - 2 * t); }
         const px = (x + 0.5) * step, py = (y + 0.5) * step;
         for (const [bx, by, bw, bh] of boxes) {
           const t = (Math.hypot(Math.max(0, bx - px, px - bx - bw), Math.max(0, by - py, py - by - bh)) - clear) / reach;
@@ -219,6 +263,7 @@
     if (!at) return;
     const cs = getComputedStyle(at);
     nav.style.setProperty('--loud', cs.getPropertyValue('--loud')); // the logo, on the left
+    nav.style.setProperty('--hue', cs.getPropertyValue('--hue'));
     nav.style.setProperty('--navbg', cs.getPropertyValue('--bg'));
     const right = getComputedStyle(under.at(-1)); // differs only where two moods stand side by side
     nav.style.setProperty('--navbg2', right.getPropertyValue('--bg')); 
@@ -233,7 +278,136 @@
     queue();
     if (Math.abs(scrollY - lastY) > 8) { nav.classList.toggle('away', scrollY > lastY && scrollY > 200); lastY = scrollY; }
   }, { passive: true }); addEventListener('resize', queue); camouflage();
-  if (location.hash) nav.classList.add('away'); // a direct link to a room: the bar must not cover its tabs
+  if (/^#(room|need)/.test(location.hash)) nav.classList.add('away'); // a direct link to a room: the bar must not cover its tabs
+
+  /* ---------- New brief, new skin: the visitor says what they need, and the site changes for them ---------- */
+  const needOf = (hash) => (/^#need-(\w+)$/.exec(hash) || [])[1];
+  const folder = $('.folder'), picks = folder && JSON.parse(folder.dataset.picks), stamps = folder && JSON.parse(folder.dataset.stamps);
+  const best = $('.room-cards.best'), cards = best ? $$('.card', best) : [], order = [...cards]; // An's own order
+  const living = $$('[data-living]').map((el) => window.livingLines && window.livingLines(el)).filter(Boolean);
+  const palette = () => { const c = getComputedStyle(root); return [1, 2, 3, 4, 2, 5].map((i) => c.getPropertyValue(`--l${i}`).trim()); };
+  const recolour = (x, y) => living.forEach((l) => l.ripple(x, y, palette()));
+  if (root.dataset.need) recolour(0, 0);
+  // The new colour leaves the pressed button as a soft wave of light behind the words; the lines change where it passes
+  const glow = (x, y) => {
+    const hero = $('.hero'), box = hero.getBoundingClientRect(), far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y - box.top, box.bottom - y)) * 1.3;
+    const c = document.createElement('i');
+    c.className = 'glow';
+    Object.assign(c.style, { width: `${2 * far}px`, left: `${x - box.left - far}px`, top: `${y - box.top - far}px` });
+    hero.append(c);
+    c.animate({ transform: ['scale(0)', 'scale(1)'], opacity: [1, 0.9, 0] }, { duration: 1000, easing: 'cubic-bezier(.2,.5,.5,1)', fill: 'both' }).finished.then(() => c.remove());
+  };
+  // Three cards move to the front and get a stamp. Without a need, An's own order comes back.
+  const deal = (need) => {
+    const three = need ? picks[need] : [];
+    [...three.map((s) => order.find((c) => c.dataset.slug === s)), ...order.filter((c) => !three.includes(c.dataset.slug))].forEach((c, i) => {
+      best.append(c);
+      $('.stamp', c)?.remove();
+      if (i >= three.length) return;
+      const b = document.createElement('b'), w = document.createElement(i ? 'span' : 'i');
+      b.className = 'stamp in'; b.style.setProperty('--i', i); b.append(`${i + 1} `);
+      w.textContent = stamps[i]; if (i) w.className = 'unseen'; // the words stand on the first card; the others say them to screen readers
+      b.append(w); c.prepend(b);
+    });
+    best.scrollLeft = 0;
+  };
+  const wear = (need) => {
+    if (need) root.dataset.need = need; else delete root.dataset.need;
+    $$('.chip[data-need-pick]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.needPick === need));
+    $$('.cham').forEach((c) => { c.style.removeProperty('--hue'); });
+    if (best) deal(need);
+    store.set('need', need || null);
+    document.dispatchEvent(new CustomEvent('need')); // contact.js offers a first line
+    camouflage();
+  };
+  let glide = 0;
+  if (folder) {
+    const bar = $('.switch'), said = $('#need-said');
+    const landingOf = () => (innerWidth > 820 ? topOf($('.rooms')) : topOf(bar) - 12);
+    bar.hidden = false;
+    if (root.dataset.need) wear(root.dataset.need); else $$('.chip[data-need-pick]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    // In the hero: the colour runs through the lines from the button, then the page glides to the answer
+    $$('.need').forEach((a) => a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      const need = a.dataset.needPick, r = a.getBoundingClientRect();
+      root.style.setProperty('--late', '1000ms');
+      wear(need); openRoom(0);
+      recolour(r.left + r.width / 2, r.top + r.height / 2);
+      if (!calm) glow(r.left + r.width / 2, r.top + r.height / 2);
+      document.dispatchEvent(new CustomEvent('newcolour'));
+      if (needOf(location.hash) !== need) history.pushState(null, '', a.hash);
+      clearTimeout(glide);
+      const go = () => goTo($(`#need-${need}`), landingOf(), 0.9);
+      let still = false; const stop = () => { still = true; };
+      for (const ev of ['wheel', 'touchstart']) addEventListener(ev, stop, { once: true, passive: true });
+      if (calm) go(); else glide = setTimeout(() => { if (!still) go(); }, 640);
+    }));
+    // Resting on a need tries its skin on: the label and the chameleon turn, and turn back
+    if (matchMedia('(hover: hover)').matches) {
+      const hero = $('.hero'), hues = { concept: 320, visuals: 160, designer: 80 };
+      let trying;
+      const tryOn = (b) => {
+        clearTimeout(trying);
+        trying = setTimeout(() => {
+          const c = $('.cham', hero);
+          c.style.removeProperty('--hue');
+          if (b) { hero.style.setProperty('--lb', getComputedStyle(b).backgroundColor); hero.style.setProperty('--hue', `${hues[b.dataset.needPick]}deg`); } else { hero.style.removeProperty('--lb'); hero.style.removeProperty('--hue'); }
+        }, b ? 120 : 150);
+      };
+      $$('.need', hero).forEach((b) => {
+        for (const ev of ['pointerenter', 'focus']) b.addEventListener(ev, () => tryOn(b));
+        for (const ev of ['pointerleave', 'blur', 'click']) b.addEventListener(ev, () => tryOn(null));
+      });
+    }
+    // Beside the folder: the cards are dealt again where they lie
+    let dealing;
+    const change = (need, words) => {
+      dealing?.skipTransition(); // a second press does not wait for the first
+      root.style.setProperty('--late', '260ms');
+      const swap = () => { wear(need); openRoom(0); recolour(innerWidth / 2, 0); };
+      if (document.startViewTransition && !calm && room === 0) {
+        cards.forEach((c, i) => { c.style.viewTransitionName = `card-${i}`; });
+        const t = dealing = document.startViewTransition(swap);
+        t.ready.catch(() => {}); t.finished.catch(() => {}).then(() => { if (dealing !== t) return; dealing = null; cards.forEach((c) => { c.style.viewTransitionName = ''; }); });
+      } else swap();
+      document.dispatchEvent(new CustomEvent('newcolour'));
+      history.replaceState(null, '', need ? `#need-${need}` : '#rooms');
+      said.textContent = words;
+    };
+    $$('.chip[data-need-pick]').forEach((b) => b.addEventListener('click', () => {
+      if (root.dataset.need === b.dataset.needPick) { openRoom(0); return; }
+      change(b.dataset.needPick, `${b.textContent}: the Ads room is open. Three projects are marked to start with.`);
+    }));
+    $('.clear').addEventListener('click', () => { change(null, 'Showing everything.'); $('.chip[data-need-pick]').focus({ preventScroll: true }); });
+    addEventListener('popstate', () => {
+      const need = needOf(location.hash);
+      if (need && picks[need]) { wear(need); openRoom(0); goTo($(`#need-${need}`), landingOf()); }
+    });
+    // Back from a project: the same card, where the visitor left it
+    folder.addEventListener('click', (e) => {
+      const c = e.target.closest('.card');
+      if (c) store.set('left', JSON.stringify({ slug: c.dataset.slug, room, x: c.parentElement.scrollLeft, y: scrollY }));
+    });
+  }
+  // The cards' pictures are ready before anyone gets to them
+  if (folder) addEventListener('load', () => setTimeout(() => $$('img[loading]', folder).forEach((i) => { i.loading = 'eager'; i.decode?.().catch(() => {}); }), 400));
+  const back = folder && performance.getEntriesByType('navigation')[0]?.type === 'back_forward' && JSON.parse(store.get('left') || 'null');
+  if (back) openRoom(back.room);
+  const comeBack = () => {
+    if (!back) return false;
+    const c = $(`.card[data-slug="${back.slug}"]`);
+    scrollTo(0, back.y); c.parentElement.scrollLeft = back.x; c.focus({ preventScroll: true });
+    return true;
+  };
+  // The next project follows the visitor's need
+  const turn = $(`template[data-next="${root.dataset.need}"]`);
+  if (turn) {
+    const was = $('.next-one .card'); // the project that would have been next moves to the small ones
+    $('.next-one').replaceChildren(turn.content.cloneNode(true));
+    const to = $('.next-one .card')?.dataset.slug;
+    $$('.next-more .card').forEach((c) => { if (c.dataset.slug === to && was) c.replaceWith(was); });
+  }
 
   // Every chameleon changes colour each time the pointer or a finger lands on it, or its button is pressed.
   // Turning the hues keeps the 3D finish and the brightness. The steps skip hues too close to the background, and olive and muddy greens on soft ones.
@@ -244,7 +418,7 @@
   const hints = $$('.hint:not(.sound-hint)');
   let used = false, hintTimer;
   const pass = () => { hints.forEach((h) => h.classList.remove('on')); document.dispatchEvent(new CustomEvent('hintover')); };
-  const invite = (wait = moves ? 1800 : 1000) => {
+  const invite = (wait = moves ? 1400 : 1000) => {
     used = false; clearTimeout(hintTimer);
     hints.forEach((h) => h.classList.remove('on', 'done'));
     hintTimer = setTimeout(() => {
@@ -261,10 +435,11 @@
     hintTimer = setTimeout(pass, 3400);
   };
   $$('.cham').forEach((c) => {
-    let i = 0;
-    const next = () => {
-      const steps = +getComputedStyle(c).getPropertyValue('--loud') > 0.5 ? [0, 80, 160, 320] : [0, 280, 320];
-      i++; c.style.setProperty('--hue', `${Math.floor(i / steps.length) * 360 + steps[i % steps.length]}deg`);
+    const next = () => { // on to the next hue, always forwards, from whatever the visitor's skin or the last touch gave it
+      const cs = getComputedStyle(c), steps = +cs.getPropertyValue('--loud') > 0.5 ? [0, 80, 160, 320] : [0, 280, 320];
+      const now = parseFloat(c.style.getPropertyValue('--hue') || cs.getPropertyValue('--hue')) || 0, round = Math.floor(now / 360) * 360;
+      c.style.setProperty('--hue', `${round + (steps.find((h) => h > now - round + 1) ?? 360)}deg`);
+      if (c.closest('.hero') && living[0]) { const r = c.getBoundingClientRect(); living[0].ripple(r.left + r.width / 2, r.top + r.height / 2); } // the lines feel the touch too
       if (!c.closest('.curtain')) { learned(); document.dispatchEvent(new CustomEvent('newcolour')); }
     };
     const button = c.closest('button');
@@ -272,7 +447,36 @@
     if (button) button.addEventListener('click', next);
   });
 
-  if (!moves) { lift(); return; }
+  // A direct link lands on its part of the page, and in the folder the bar stays out of the way of the tabs
+  const arrive = (g) => {
+    const inside = g.closest('.rooms');
+    scrollTo(0, inside ? topOf(innerWidth > 820 ? inside : $('.switch')) - (innerWidth > 820 ? 0 : 12) : landing(g));
+    if (inside) setTimeout(() => { lastY = scrollY; nav.classList.add('away'); }, 80);
+  };
+
+  /* ---------- The round buttons make room: the chat becomes its icon after the first screen, and both step aside for the form and the email ---------- */
+  const chat = $('.chat'), sound = $('.sound'), opening = $('main>section');
+  if (chat) {
+    const busy = [$('.note'), $('.btn.mail')].filter(Boolean);
+    const facts = $$('.about-hero .glance, .room-cards .card-text, .field-hero .tabs a, .strip, .next-big .card-text, .next-big .work-text'); // on a phone these need the whole width
+    const tidy = () => {
+      const y = scrollY, gone = y > opening.offsetHeight * 0.6;
+      const wide = innerWidth >= 1100; // from here on the buttons have the margin to themselves
+      if (gone || (!document.body.matches('.home') && (!wide || $('.field-hero')))) chat.classList.add('small'); else if (y < 40) chat.classList.remove('small');
+      const aside = busy.some((b) => { const r = b.getBoundingClientRect(); return r.height && r.top < innerHeight - (wide ? 90 : 20) && r.bottom > (wide ? innerHeight - 90 : 80); })
+        || (!wide && facts.some((f) => { const r = f.getBoundingClientRect(); return r.width && r.left < innerWidth - 60 && r.right > 20 && r.top < innerHeight - 12 && r.bottom > innerHeight - 66 && getComputedStyle(f).visibility !== 'hidden'; }));
+      // On a phone they leave with the bar while someone reads on, and come back with it
+      const reading = !wide && nav.classList.contains('away');
+      for (const b of [chat, sound]) b?.classList.toggle('reading', reading && !chat.classList.contains('on') && !b.contains(document.activeElement));
+      chat.classList.toggle('aside', aside && !chat.classList.contains('on') && !chat.contains(document.activeElement));
+      if (sound) sound.classList.toggle('aside', aside && !wide && sound !== document.activeElement);
+    };
+    let due = 0; const soon = () => { due ||= requestAnimationFrame(() => { due = 0; tidy(); }); };
+    addEventListener('scroll', soon, { passive: true }); addEventListener('resize', soon); chat.addEventListener('focusout', soon);
+    document.addEventListener('need', () => setTimeout(soon, 700)); $$('.tab').forEach((t) => t.addEventListener('click', () => setTimeout(soon, 700))); soon();
+  }
+
+  if (!moves) { lift(); if (!comeBack() && location.hash) { const g = document.getElementById(location.hash.slice(1)); if (g) setTimeout(() => arrive(g)); } return; }
 
   /* ---------- Motion ---------- */
   G.registerPlugin(ST);
@@ -331,23 +535,21 @@
   // Text that fills in word by word
   $$('[data-fill]').forEach((p) => G.fromTo($$('.w', p), { opacity: 0.16 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: p, start: 'top 78%', end: 'bottom 55%', scrub: true } }));
 
-  // Marquees slide with the scroll
-  $$('[data-marquee] p').forEach((p) => G.fromTo(p, { x: () => innerWidth * 0.35 }, { x: () => -p.scrollWidth * 0.5, ease: 'none', scrollTrigger: { trigger: p.parentElement, start: 'top bottom', end: 'bottom top', scrub: 0.5, invalidateOnRefresh: true } }));
-
   // Pictures and cards settle in
-  $$('.work .card, .shot, .media, .film, .site, .facts>div, .parts figure, .teaser-art, .footer-cham').forEach((el) =>
-    G.from(el, { y: 36, opacity: 0, duration: 0.8, ease: 'power2.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: el, start: 'top 92%' } }));
-  $$('.more-track').forEach((t) => G.from($$('.card', t), { x: 80, stagger: 0.05, duration: 0.8, ease: 'power2.out', clearProps: 'transform', scrollTrigger: { trigger: t, start: 'top 85%' } }));
+  $$('.work, .row, .media, .film, .site, .lead-text, .grid6, .phones, .ads figure, .proof-plaque, .proof-pics, .why-art, .next-big, .footer-cham').forEach((el) =>
+    G.from(el, { y: 36, opacity: 0, duration: 0.7, ease: 'power2.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: el, start: 'top 94%' } }));
+  // The case strip is dealt cell by cell
+  $$('.strip').forEach((el) => G.from(el.children, { y: 26, opacity: 0, duration: 0.6, stagger: 0.09, ease: 'power2.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: el, start: 'top 92%' } }));
 
   // Every image has a width and height, so nothing shifts when it loads and the pin never needs re-measuring.
 
   // Show the page once the fonts are in, after a short look at the chameleon
   let first = true;
   try { first = !sessionStorage.seen; sessionStorage.seen = 1; } catch { /* storage blocked */ }
-  const wait = new Promise((r) => setTimeout(r, first ? 1100 : 250));
+  const wait = new Promise((r) => setTimeout(r, first ? 650 : 60));
   Promise.race([Promise.all([document.fonts.ready, wait]), new Promise((r) => setTimeout(r, 3500))]).then(() => {
     ST.refresh();
-    if (location.hash) { const g = document.getElementById(location.hash.slice(1)); if (g) scrollTo(0, topOf(g.closest('.rooms') || g)); }
-    lift(); if (intro) intro.play(0.001).delay(0.35);
+    if (!comeBack() && location.hash) { const g = document.getElementById(location.hash.slice(1)); if (g) arrive(g); }
+    lift(); if (intro) intro.play(0.001).delay(0.2);
   });
 })();

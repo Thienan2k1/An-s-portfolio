@@ -35,7 +35,6 @@
   const show = () => {
     document.documentElement.classList.toggle('singing', on);
     button.setAttribute('aria-pressed', on);
-    button.setAttribute('aria-label', on ? 'Sound on' : 'Sound off');
     button.title = on ? 'Turn the sound off' : 'Turn the sound on';
   };
   // The jungle goes on where it stopped, on the last page or in this one
