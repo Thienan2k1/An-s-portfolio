@@ -325,7 +325,7 @@ export const PROJECTS = {
     strip: { idea: 'In mid-90s electronic music, the glitch became the point. We turned it into live visuals.', part: 'VJ effects player in Resolume, with Linh, Quang and DJ Kiim.' },
     blocks: [
       ['video', 'https://www.youtube-nocookie.com/embed/ybXWMWi5z6k', 'glitch-cover', 'Play the full performance'],
-      ['lead', { media: ['img', 'glitch-showcase', 'The performance in the RMIT showcase'], h: 'On display', p: 'Picked by RMIT for its school showcase, 4 April 2023.' }],
+      ['lead', { media: ['img', 'glitch-showcase', 'The performance in the RMIT showcase'], h: 'On display', p: 'Picked by RMIT for its school showcase, 4 April 2023.', flip: true }],
     ],
   },
   'mushroom-mapping': {

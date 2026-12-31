@@ -495,3 +495,5 @@ body:has(.quiet) .to-footer .waves path{fill:#4A1590!important}body:has(.quiet) 
    On the deep skins the pale letters are what makes it visible. */
 .title .label>span,.answer b{box-shadow:.02em -.05em .13em rgb(16 9 48/.36)}
 :is(.skin-violet,.skin-cobalt,.skin-ink):not(body) :is(.title .label>span,.answer b){box-shadow:.02em -.06em .15em rgb(5 1 22/.62)}
+/* An idea and one fact: side by side, so the page does not lean to the left */
+@media (min-width:821px){.strip.n2:not(.quiet):has(.is-idea):not(:has(i)){grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:end}.strip.n2:not(.quiet):not(:has(i)) .is-idea{grid-column:auto}.strip.n2:not(:has(i)) .is-idea+div{padding-bottom:.5em}}
