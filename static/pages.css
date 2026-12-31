@@ -491,7 +491,7 @@ body:has(.quiet) .to-footer .waves path{fill:#4A1590!important}body:has(.quiet) 
   .answer b{position:relative;top:-.13em;transform:rotate(-1.2deg)}}
 @media (max-width:820px){.hero .label{--over:.215em}.home .hero .label{--over:.263em}.pic-hero .title.long .label{--over:.257em}
   .habitat .label{--over:.163em}.about-top .label{--over:.115em}.brand-name .title .label{--over:.255em}}
-/* The label lies on the letters like a paper strip: a soft shadow falls to the bottom right */
-.title .label>span,.answer b{box-shadow:.05em .07em .14em rgb(16 9 48/.36)}
-/* On the deep skins the same shadow would drown: darker, a little further out */
-:is(.skin-violet,.skin-cobalt,.skin-ink):not(body) :is(.title .label>span,.answer b){box-shadow:.07em .09em .12em rgb(5 1 22/.62)}
+/* The label lies on the letters like a paper strip, lit from below: its shadow falls up, across the letters it covers.
+   On the deep skins the pale letters are what makes it visible. */
+.title .label>span,.answer b{box-shadow:.02em -.05em .13em rgb(16 9 48/.36)}
+:is(.skin-violet,.skin-cobalt,.skin-ink):not(body) :is(.title .label>span,.answer b){box-shadow:.02em -.06em .15em rgb(5 1 22/.62)}
