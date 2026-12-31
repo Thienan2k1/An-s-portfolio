@@ -85,7 +85,7 @@ export const GLANCE = [
 // skin: soft = blush | haze | sky | cream | lilac, loud = violet | cobalt | ink (see "skins" in static/style.css)
 export const FIELDS = [
   {
-    slug: 'advertising', short: 'Ads', title: 'Ad visuals', tag: 'that sell', line: 'Ad visuals that sell', skin: 'violet', pic: 'closeup-four', hero: 'adidas-look', top: 3, // the first 3 are shown larger, the first one largest
+    slug: 'advertising', short: 'Ads', title: 'Ad visuals', tag: 'that sell', line: 'Ad visuals that sell', skin: 'violet', pic: 'closeup-four', hero: ['rb-bathurst-phone', 'rb-polo-phone'], top: 3, // the first 3 are shown larger, the first one largest
     sell: 'Toothpaste, race merch, a date with an astronaut. What do you sell?',
     desc: 'Ad visuals that sell: campaign ideas, films, web banners and print ads by An Bui, from Close-Up and Adidas to Red Bull and Tinder.',
     projects: ['close-up', 'adidas-custom', 'brand-screens', 'tinder-passport', 'creative-concepts', 'womens-aid'],
