@@ -498,3 +498,74 @@ body:has(.quiet) .to-footer .waves path{fill:#4A1590!important}body:has(.quiet) 
 :is(.skin-violet,.skin-cobalt,.skin-ink):not(body) :is(.title .label>span,.answer b){box-shadow:.02em -.06em .15em rgb(5 1 22/.62)}
 /* An idea and one fact: side by side, so the page does not lean to the left */
 @media (min-width:821px){.strip.n2:not(.quiet):has(.is-idea):not(:has(i)){grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:end}.strip.n2:not(.quiet):not(:has(i)) .is-idea{grid-column:auto}.strip.n2:not(:has(i)) .is-idea+div{padding-bottom:.5em}}
+/* ---------- Even edges, even gaps ---------- */
+/* Shadows: one depth for every panel, none where two of them would run together */
+.site,.cv-award,.note,.jacket{box-shadow:0 14px 40px rgb(31 21 82/.22)}
+.ads img,.skins li{box-shadow:none}
+/* The award pill fits its two lines */
+:is(.next,.works,.best,.room-cards) .won:is(:first-child,.top,*) .medal{max-width:min(100%,17.9em)}
+/* Every block of a story keeps the same distance */
+.story.story>.part+:is(.credits,.lead){margin-top:0}.story+.story>.steps+.credits{margin-top:clamp(24px,3vw,44px)}
+/* The CV: the last row of a group adds no room of its own */
+.cv-line>li:last-child{border-bottom:0;padding-bottom:0}
+.cv-links{margin-top:10px;row-gap:0}.cv-line .cv-links a{margin-top:0}
+.strip.quiet .is-idea dt{margin-bottom:6px}
+@media (min-width:821px){
+  /* The folder's last tab ends on the right margin, and the room pages share the edges of the project pages on a wide screen */
+  .tab{left:auto;right:calc(var(--pad) + (2 - var(--n))*13.4vw)}
+  .works{padding-inline:max(var(--pad),(100vw - 1600px)/2)}
+  .field-hero.pic-hero{--edge:max(var(--pad),(100vw - 1600px)/2);padding-inline:var(--edge)}.field-hero.pic-hero .sell{left:var(--edge)!important}.field-hero.pic-hero .field-art{right:var(--edge)}
+  .field-hero.pic-hero .tab{right:calc(var(--edge) + (2 - var(--n))*13.4vw)}
+  .pic-hero .field-art.whole-ad{justify-content:flex-end}.pic-hero .field-art.whole-ad img{margin-right:1vw}
+  /* A web banner and its phone end on the same line */
+  .row:has(>.phone)>figure:not(.phone) img{height:100%;aspect-ratio:auto}
+}
+/* The bar covers the top 64px of a project's opening, so the picture is centred in what is left */
+@media (min-width:1024px) and (min-height:761px){.project-hero{padding-block:128px 64px}}
+/* The footer has two columns: words on the left edge, links under the form */
+@media (min-width:1024px){body:not(.home) .footer>.title{align-items:flex-start}
+  body:not(.home) .footer>:is(.footer-grid,.copy){margin-left:calc((min(100vw - 2*var(--pad),1600px) + clamp(32px,5vw,80px))/2)}}
+@media (max-width:820px){
+  html:not([data-need]) .rooms{padding-top:0} /* no room for answers that are not there yet */
+  .credits{flex-direction:column}
+  .proof-plaque{width:100%}
+  .row:not(.banner):has(figcaption),.moments,.proof-pics{row-gap:28px} /* a caption stays with its own picture */
+  .phones:not(.one){padding-inline:calc(var(--pad) + 6px);scroll-padding-left:calc(var(--pad) + 6px)}
+  .about-hero .glance>div{grid-template-columns:98px 1fr}
+  .sum>b:first-of-type{translate:-9.5px 0}
+  .strip.quiet .is-idea+div{border-top:1px solid color-mix(in srgb,var(--fg) 26%,transparent)!important}
+}
+@media (max-width:599px){.ads{grid-template-columns:minmax(0,1fr)}.story .film:not(.wide){width:100%}}
+/* ---------- One type scale ---------- */
+/* Desktop. Anton: 60 the idea and Next, 52 a section, 44 the next project, 30 a card, 24 a step. Lexend: 22 a lead line, 20 reading, 18 facts and buttons, 16 labels, 15 copyright.
+   The tilted titles, the project titles and the small cards on Home keep their own sizes. */
+@media (min-width:821px){
+  .strip:not(.quiet) .is-idea dd:not(:has(i)){font-size:clamp(2.1rem,min(4.2vw,10.7svh),4.6rem)}
+  .next.next .next-head .title.small{font-size:clamp(2.4rem,4.2vw,4.4rem)}
+  .next-big.next-big .card-text strong{font-size:clamp(1.8rem,3.06vw,3rem)}
+  .works .work:not(.top) .card-text strong,.ads figcaption b,.fit-text h3{font-size:clamp(1.45rem,2.08vw,2.1rem)}
+  .steps h3{font-size:1.5rem}
+  .habitat>p,.next-end>p,.project-kind strong,.brand-name p,.slide .slide-head p,.mood .slide-head p,.note .note-why,.room-head .room-line{font-size:1.375rem}
+  .project-text .project-desc,.lead-text p,.part .copytext,.why .lede,.works .work .work-text p,.cv-role,.others>p,.open-to.open-to,.hero .ask-q,.next-big.next-big .card-text small,.fit-text li b{font-size:1.25rem}
+  .strip:not(.quiet)>:not(.is-idea) dd,.strip.quiet dd,.about-hero .glance dd,.room .answer>p,.cv-role span,.works .card-text small{font-size:1.125rem}
+  .credits,.proof figcaption,.cv-quote figcaption,.about-hero .glance dt,.project-text .made,.works .card-text .made,.next-big .card-text .made,.note .note-help,.hint.hint,.site-bar,.site-note{font-size:1rem}
+  .footer .copy{font-size:.9375rem}
+}
+@media (min-width:821px) and (min-height:821px){.hero>.lede,.field-hero.field-hero .sell{font-size:1.375rem}.hero .lede .plain{font-size:1.25rem}} /* a low window shrinks these to fit */
+/* Phone. Anton: 36 the idea and Next, 32 a section, 28 a CV group, 24 a card. Lexend: 20 a lead line, 18 a sentence, 16 reading and buttons, 14 labels. */
+@media (max-width:820px){
+  :root{--t1:14px;--t2:16px;--t3:18px;--t4:20px;--h3:24px;--h2:32px;--h1:36px}
+  body,.footer{font-size:var(--t2)}
+  .hero .lede,.field-hero.pic-hero .sell,.brand-name>p,.project-desc,.part .copytext,.lead-text p,.why .lede,.others p,.cv-role,.fit-text li b{font-size:var(--t3)}
+  .work .work-text,.glance dd,.strip:not(#x) :is(.is-brief,.is-part,.is-proof,.is-feedback) dd,.strip.quiet .is-idea dd,.credits,.story figcaption,.proof figcaption,.note .note-help,.cv-skills li,.swatches li,.room .card .card-text small,.cv-role span,.jacket .jacket-name,.byline strong,main .btn:not(.need),.chip{font-size:var(--t2)}
+  .byline,.made,.project-text .made,.card .medal.medal.medal,.room .best .won .medal,.footer .copy,.glance dt,.cv-quote figcaption,.hint,.site-bar,.site-note,.tab b{font-size:var(--t1)}
+  .project-kind strong,.intro .intro-line,.habitat>p,.next-end>p,.note .note-why,.room-line,.slide-head p,.mood .slide-head p,.strip dt,.cv-skills dt{font-size:var(--t4)}
+  .card .card-text.card-text strong,.steps h3,.ads figcaption b,.fit-text h3,.pull,.cv-line h3,.cv-award-text>h2,.voice p{font-size:var(--h3)}.cv-group h2{font-size:28px}
+  .strip:not(.quiet) .is-idea dd{font-size:clamp(2rem,9.2vw,var(--h1))}.strip:not(.quiet) .is-idea dd:has(i),.jacket b{font-size:min(8.15vw,var(--h2))!important}.next .title.small{font-size:var(--h1)}
+  .cv-line .cv-links{margin-top:0}
+  .footer-grid{gap:0}.footer-grid ul li{height:44px;line-height:24px;display:grid;place-items:center}.footer-grid ul a{padding-block:10px}
+}
+@media (max-width:820px) and (min-height:701px){.hero .lede .plain,.hero .proofs .award,.hero .ask :is(.open-to,.ask-q),.hero .need{font-size:var(--t2)}.hero .proofs .names{font-size:var(--t1)}}
+@media (max-width:820px) and (min-height:601px) and (max-height:700px){.hero .hero-cham{width:80px!important}} /* the chat button stays clear of the two choices */
+@media (min-width:1024px){body:not(.home) .footer:not(.calm) .label{--over:.162em}} /* flush left, the label meets the first letter lower down */
+@media (max-width:349px){.about-hero .glance>div{grid-template-columns:minmax(0,1fr);gap:2px}}
