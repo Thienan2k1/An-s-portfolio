@@ -57,7 +57,7 @@ export const CV = {
 // What a visitor may need. Picking one changes the site's skin (see "The skins" in static/style.css) and marks three projects.
 // ask: the button. title, text: the answer. Women's Aid lies beside these titles: keep them calm. first: the prepared first line of a message. picks: the three projects to start with, in order.
 export const NEEDS = {
-  concept: { ask: 'New ideas', title: 'Need a hand?', text: 'Close-Up got a hand, The North Face a skyline, Tinder an astronaut.', first: 'Hi An, our team needs ad ideas. The role is ', picks: ['close-up', 'creative-concepts', 'tinder-passport'] },
+  concept: { ask: 'New ideas', title: 'Need a hand?', text: 'Close-Up did, so we gave it one. The North Face got Saigon on a shoe, Tinder a date in space.', first: 'Hi An, our team needs ad ideas. The role is ', picks: ['close-up', 'creative-concepts', 'tinder-passport'] },
   designer: { ask: 'New design', title: 'Idea included.', text: 'Banners for Red Bull, films for Adidas and Close-Up. Each one designed around what the brand needs.', first: "Hi An, we're looking for a full-time designer. The role is ", picks: ['brand-screens', 'adidas-custom', 'close-up'] },
 };
 export const HOME = {
