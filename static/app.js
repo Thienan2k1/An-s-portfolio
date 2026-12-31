@@ -577,6 +577,12 @@
   if (chat) {
     const busy = [$('.note'), $('.btn.mail')].filter(Boolean);
     const facts = $$('.about-hero .glance, .room-cards .card-text, .field-hero .tabs a, .strip, .next-big .card-text, .next-big .work-text'); // on a phone these need the whole width
+    // On the first screen of a project each button hides only if it would lie on the words themselves
+    const words = $$('.project-desc, .project-text .project-cta');
+    const covers = (b) => {
+      const left = b === chat ? 0 : innerWidth - 76, right = b === chat ? 76 : innerWidth, top = innerHeight - 76;
+      return words.some((w) => { const range = document.createRange(); range.selectNodeContents(w); return [...(w.matches('.btn') ? w : range).getClientRects()].some((q) => q.right > left && q.left < right && q.bottom > top && q.top < innerHeight - 10); });
+    };
     const tidy = () => {
       const y = scrollY, gone = y > opening.offsetHeight * 0.6;
       const wide = innerWidth >= 1100; // from here on the buttons have the margin to themselves
@@ -586,8 +592,8 @@
       // On a phone they leave with the bar while someone reads on, and come back with it
       const reading = !wide && nav.classList.contains('away');
       for (const b of [chat, sound]) b?.classList.toggle('reading', reading && !chat.classList.contains('on') && !b.contains(document.activeElement));
-      chat.classList.toggle('aside', aside && !chat.classList.contains('on') && !chat.contains(document.activeElement));
-      if (sound) sound.classList.toggle('aside', aside && !wide && sound !== document.activeElement);
+      chat.classList.toggle('aside', (aside || (!wide && covers(chat))) && !chat.classList.contains('on') && !chat.contains(document.activeElement));
+      if (sound) sound.classList.toggle('aside', !wide && (aside || covers(sound)) && sound !== document.activeElement);
     };
     let due = 0; const soon = () => { due ||= requestAnimationFrame(() => { due = 0; tidy(); }); };
     addEventListener('scroll', soon, { passive: true }); addEventListener('resize', soon); chat.addEventListener('focusout', soon);
