@@ -46,7 +46,7 @@ export const CV = {
         text: ['Ideas for Dat Bike, Highlands Coffee, Spotify and Tinder, pitched to the creative directors.', 'I did the research for the Phosphalugel recap video.'],
         links: [['See the Tinder idea', 'tinder-passport'], ['See the Phosphalugel post', 'https://www.linkedin.com/feed/update/urn:li:activity:7219196192449024001/']] },
       { what: 'JK Technologies', roles: [['3D Modeller Intern', 'Oct - Dec 2023']],
-        text: ['A coffee shop you visit in a headset. I worked on the 3D, the UX and the ideas.'],
+        text: ['A coffee shop you visit in virtual reality. I worked on the 3D, the UX and the ideas.'],
         links: [['See Central Perk', 'central-perk']] },
     ]],
     ['Education', [
