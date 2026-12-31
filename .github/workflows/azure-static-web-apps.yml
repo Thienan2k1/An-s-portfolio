@@ -36,11 +36,17 @@ jobs:
       max-parallel: 1
       fail-fast: false
     steps:
-      - run: jq '.number=${{ matrix.number }} | .pull_request.number=${{ matrix.number }} | .action="closed"' "$GITHUB_EVENT_PATH" > /tmp/event.json && cp /tmp/event.json "$GITHUB_EVENT_PATH"
-      - uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          action: close
+      - env:
+          INPUT_AZURE_STATIC_WEB_APPS_API_TOKEN: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          INPUT_ACTION: close
+          N: ${{ matrix.number }}
+        run: |
+          jq --argjson n "$N" '.number=$n | .pull_request.number=$n | .action="closed"' "$GITHUB_EVENT_PATH" > "$RUNNER_TEMP/event.json"
+          git clone -q --depth 1 https://github.com/Azure/static-web-apps-deploy.git "$RUNNER_TEMP/client"
+          docker build -q -t client "$RUNNER_TEMP/client"
+          env | grep -oE '^(GITHUB_|RUNNER_)[A-Z_]+' | grep -vE '^GITHUB_(REF|REF_NAME|EVENT_PATH|TOKEN)$' | sort -u > "$RUNNER_TEMP/names"
+          docker run --rm --env-file "$RUNNER_TEMP/names" -v "$RUNNER_TEMP/event.json:/event.json" -e CI=true -e GITHUB_EVENT_PATH=/event.json \
+            -e GITHUB_REF="refs/pull/$N/merge" -e GITHUB_REF_NAME="$N/merge" -e INPUT_AZURE_STATIC_WEB_APPS_API_TOKEN -e INPUT_ACTION client
   deploy:
     needs: leftovers
     if: ${{ !cancelled() && github.event.action != 'closed' }}
