@@ -227,7 +227,7 @@ const words = (s) => s.split(' ').map((w) => `<span class="w">${esc(w)}</span>`)
 
 // Tells newcomers that the chameleon changes colour. app.js fades it in on every page load, until the first change.
 // Two lines on a phone, one on a wide screen. The chimes need the sound, so the line says so while it is off (sound.css picks)
-const line = (cls, verb) => `<span class="hint-${cls}"><i>${verb} me, I change colour. <br>With sound on, I play stone chimes.</i><i>${verb} me, I change colour <br>and play stone chimes.</i></span>`;
+const line = (cls, verb) => `<span class="hint-${cls}"><i>${verb} me, I change colour. <br><b>With sound on, I play stone chimes.</b></i><i>${verb} me, I change colour <br>and play stone chimes.</i></span>`;
 const hint = `<p class="hint" aria-hidden="true">${line('touch', 'Tap')}${line('mouse', 'Hover')}<span class="hint-done">Works on every chameleon here.</span></p>`;
 
 // The needs, as links into the folder (the hero) or as switches that stay beside it (the folder)
