@@ -301,3 +301,6 @@ figcaption{margin-top:12px;font-size:1rem;line-height:1.4}
 .moments img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:20px}.moments figcaption{font-weight:600}
 /* Small landscape tablets have height to spare: taller cards, so the pictures are pictures */
 @media (min-width:821px) and (max-width:1099px) and (min-height:721px){.room-cards.best.n6{aspect-ratio:1.18;width:100%;grid-template-rows:5fr 5fr 4.4fr}.best .won:not(:first-child) .medal{margin-top:0}.room .best .card:nth-child(-n+3):not(:first-child) .card-text small{display:none}}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(30px,3.4vw,52px) var(--row);margin:0;padding:0;list-style:none}
+.steps img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:20px}.steps h3{margin:16px 0 6px;font:400 clamp(1.35rem,1.8vw,1.75rem)/1.15 Anton,Impact,sans-serif;text-transform:uppercase}.steps p{margin:0;max-width:34ch;text-wrap:balance}
+@media (max-width:820px){.steps{grid-template-columns:1fr 1fr}}@media (max-width:560px){.steps{grid-template-columns:1fr}.steps img{border-radius:16px}}

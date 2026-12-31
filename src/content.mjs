@@ -56,7 +56,7 @@ export const CV = {
 export const NEEDS = {
   concept: { ask: 'An ad concept', title: 'You need an ad concept', text: 'You get one clear idea and the picture that carries it. Start with these three.', first: 'Hi An, I need an ad concept for ', picks: ['close-up', 'creative-concepts', 'tinder-passport'] },
   visuals: { ask: 'Ad visuals', title: 'You need ad visuals', text: 'You get visuals made to sell, from film to web banner to signage. Start here.', first: 'Hi An, I need ad visuals for ', picks: ['adidas-custom', 'brand-screens', 'close-up'] },
-  designer: { ask: 'A designer', title: 'You need a designer', text: 'You get one designer for the idea, the film and the banners. Start here.', first: "Hi An, I'm looking for a designer for ", picks: ['close-up', 'adidas-custom', 'brand-screens'] },
+  designer: { ask: 'A designer', title: 'You need a designer', text: 'You get one designer for the banners, the film and the idea. Start here.', first: "Hi An, I'm looking for a designer for ", picks: ['brand-screens', 'adidas-custom', 'close-up'] },
 };
 export const HOME = {
   offer: 'Advertising concepts and art design for agencies and brands.',
@@ -174,7 +174,24 @@ export const PROJECTS = {
     hue: 320, camo: '#FF6B8B #8FC7FF #FFC4D6 #5FE0F0 #FFB27A',
     title: 'Tinder Passport in Space', role: 'My idea, my presentation', kind: 'Pitched during my internship at Happiness Saigon', made: 'Personal idea', go: 'Match with an astronaut', skin: 'cobalt', cover: 'tinder-cover', focus: '50% 25%',
     desc: 'Long distance? Try 400 kilometres, straight up. Tinder Passport matches young Vietnamese adults with astronauts.',
+    cta: ['See the idea', '#idea'],
+    // The words and pictures come from An's concept book, February 2025
+    strip: { brief: 'Show that with Tinder Passport, a connection knows no borders.', idea: 'Find a connection in a place no one thought of before: space.', proof: 'Feedback from the creative director at Happiness Saigon helped shape it.' },
     blocks: [
+      ['h', 'Take it to the sky', '', 'idea'],
+      ['row', [['tinder-astronaut', 'An astronaut looking at a phone in a space station', 'Astronauts use Tinder Passport from space.'], ['tinder-cafe', 'An astronaut and a young woman in a café', 'Real connections bridge the greatest border.']]],
+      ['skin', 'violet'],
+      ['h', 'One idea, six places'],
+      ['steps', [
+        ['tinder-filter', 'Space Match Filter', 'A profile filter that lets you match with astronauts.', 'Two phones: the Space Match Filter and the profile of Orion, 30, an astronaut'],
+        ['tinder-live', 'A live swipe', 'Astronauts swipe from space in a live stream, and passers-by swipe back.', 'A live stream: an astronaut on a phone, next to a Tinder profile'],
+        ['tinder-billboard', 'Billboard live stream', "The astronaut writes the match's name on a flag, live on a billboard.", 'A billboard at night: an astronaut plants a flag that says Linh and Ryan'],
+        ['tinder-post', 'User-generated content', 'Couples share their dating moments, and those become conversations.', 'A post: in a relationship with Orion Chase'],
+        ['tinder-series', 'YouTube Q&A series', "The couples' moments live on YouTube, so others try the filter.", 'A couple on YouTube: a young woman and an astronaut'],
+        ['tinder-reward', 'Matching reward', 'After a year of dating, the couple wins a trip to a space centre.', 'The couple in astronaut suits, laughing'],
+      ]],
+      ['p', 'The people in these pictures are made with AI.'],
+      ['skin', 'haze'],
       ['jacket', 'https://online.fliphtml5.com/cfbdi/ptsr/', 'The Creative Concept', 'Open the concept book', 'cobalt', 'Match with an astronaut.'],
     ],
   },
