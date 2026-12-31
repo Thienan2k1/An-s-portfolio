@@ -243,12 +243,12 @@ export const PROJECTS = {
   },
   'womens-aid': {
     quiet: true, // its idea stays small and calm
-    title: "Women's Aid Campaign", role: 'Designer', made: 'School project', go: 'See the campaign', skin: 'sky', story: 'cream', cover: 'womens-aid-1', focus: '50% 62%', heroFocus: '50% 0%',
+    title: "Women's Aid Campaign", role: '3D Designer', made: 'School project', go: 'See the campaign', skin: 'sky', story: 'cream', cover: 'womens-aid-1', focus: '50% 62%', heroFocus: '50% 0%',
     alt: "The first carousel ad of the Women's Aid campaign",
     desc: 'Children copy what they see. This campaign asks people to act before violence starts to look normal.',
     full: 'Creative Advertising (school project) - Digital Postcard Campaign - The Ocean Team. Children copy what they see. This campaign asks people to act before violence starts to look normal.',
     cta: ['See the campaign', '#ads'],
-    strip: { brief: "A digital postcard campaign for Women's Aid.", idea: "Don't let children normalise domestic violence.", part: 'Designer: 6 carousel ads for Facebook and 1 bumper ad for YouTube.' },
+    strip: { brief: "A digital postcard campaign for Women's Aid.", idea: "Don't let children normalise domestic violence.", part: '3D Designer: 6 carousel ads for Facebook and 1 bumper ad for YouTube.' },
     credits: [['Course', 'Creative Advertising'], ['Team', ['The Ocean Team', 'Hua Huynh Thy', 'Bui Vu Thien An', 'Le Vo Huong Huyen', 'Vu Phuong Nhung']], ['Lecturer', 'Soumik Parida']],
     blocks: [
       ['h', 'Carousel ads', '', 'ads'],
