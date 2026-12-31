@@ -63,7 +63,7 @@ export const NEEDS = {
 };
 export const HOME = {
   // The hero line is true to the letter: An's own print ad for The North Face, a school project. A press on the words shows it.
-  offer: ['I sent ', 'Tinder to space', '.'], plain: 'I make ads: idea and design.',
+  offer: ['I sent ', 'Tinder to space', '.'], plain: 'Ads, from idea to design.',
   peek: { to: 'tinder-passport.html', pic: 'tinder-cover', alt: 'An astronaut reaching out to a woman in a white dress, in orbit above Earth', text: 'My own idea for Tinder Passport.', link: 'See the idea' }, ask: 'What do you need?', still: 'Good timing.',
   names: 'Junior Graphic Designer, TPF Vietnam',
   start: 'Short on time? Start with the hand.', // the folder, before anything is picked
