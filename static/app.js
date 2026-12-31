@@ -576,7 +576,7 @@
   const chat = $('.chat'), sound = $('.sound'), opening = $('main>section');
   if (chat) {
     const busy = [$('.note'), $('.btn.mail')].filter(Boolean);
-    const facts = $$('.about-hero .glance, .room-cards .card-text, .field-hero .tabs a, .strip, .next-big .card-text, .next-big .work-text'); // on a phone these need the whole width
+    const facts = $$('.about-hero .glance, .project-desc, .project-cta, .room-cards .card-text, .field-hero .tabs a, .strip, .next-big .card-text, .next-big .work-text'); // on a phone these need the whole width
     const tidy = () => {
       const y = scrollY, gone = y > opening.offsetHeight * 0.6;
       const wide = innerWidth >= 1100; // from here on the buttons have the margin to themselves
