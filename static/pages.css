@@ -637,5 +637,5 @@ body:not(.home) .footer:not(.calm) .label{--over:.052em}.home .footer .label{--o
 /* An upright film fills a phone from edge to edge once it plays */
 @media (max-width:820px) and (orientation:portrait){.media.upright.live.live{width:min(100vw,(100svh - 16px)*9/16);aspect-ratio:9/16;max-height:none;margin-left:50%;translate:-50% 0;border-radius:0}}
 /* On a phone the lines beside the chameleon are one side and its mirror, so it stands in the middle of them */
-@media (max-width:820px){.melted .why.why.why::before{clip-path:inset(0 0 0 50%)}
-  .melted .why::after{content:"";position:absolute;inset:0;z-index:-1;transform:scaleX(-1);clip-path:inset(0 0 0 50%);background:var(--lines) 50% 0/max(100vw,1100px) auto;-webkit-mask:var(--calm,none) 0 0/100% 100% no-repeat;mask:var(--calm,none) 0 0/100% 100% no-repeat}}
+@media (max-width:820px){.melted .why.why.why::before{clip-path:inset(0 0 0 50%);background-position-y:var(--lift,0px);background-repeat:no-repeat}
+  .melted .why::after{content:"";position:absolute;inset:0;z-index:-1;transform:scaleX(-1);clip-path:inset(0 0 0 50%);background:var(--lines) 50% var(--lift,0px)/max(100vw,1100px) auto no-repeat;-webkit-mask:var(--calm,none) 0 0/100% 100% no-repeat;mask:var(--calm,none) 0 0/100% 100% no-repeat}}
