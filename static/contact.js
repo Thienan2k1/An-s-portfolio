@@ -25,6 +25,6 @@
     } catch { /* offline: the line below says so */ }
     send.disabled = false; send.textContent = label;
     said.textContent = form.dataset[status === 200 ? 'sent' : status === 429 ? 'busy' : status === 400 ? 'wrong' : 'failed'];
-    if (status === 200) form.reset(); // after a failure the words stay, ready for another try
+    if (status === 200) { form.reset(); document.dispatchEvent(new CustomEvent('sent')); } // the chameleon and two stones say thank you; after a failure the words stay, ready for another try
   });
 })();
