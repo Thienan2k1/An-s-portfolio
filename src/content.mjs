@@ -16,6 +16,8 @@ export const PERSON = {
   closing: "Bring me a role, a team or a tricky brief. I'll bring the chameleon.",
   // An looks for a full-time job. The pages and the chat both say it from here.
   open: 'Open to a full-time role',
+  // For the chat: what An loves doing, in An's own words
+  loves: 'coming up with ideas, design, and VJ (live visuals for music, made in Blender and Resolume)',
   goal: 'An is looking for a full-time job in an advertising agency, as a designer who also comes up with the concept (art-based advertising ideas).',
 };
 
