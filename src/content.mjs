@@ -58,7 +58,7 @@ export const CV = {
 // ask: the button. title, text: the answer. Women's Aid lies beside these titles: keep them calm. first: the prepared first line of a message. picks: the three projects to start with, in order.
 export const NEEDS = {
   concept: { ask: 'New ideas', title: 'Need a hand?', text: 'Close-Up got a hand, The North Face a skyline, Tinder an astronaut.', first: 'Hi An, our team needs ad ideas. The role is ', picks: ['close-up', 'creative-concepts', 'tinder-passport'] },
-  designer: { ask: 'New design', title: 'Idea included.', text: 'Signs for Red Bull, films for Adidas and Close-Up. Each one designed around what the brand needs.', first: "Hi An, we're looking for a full-time designer. The role is ", picks: ['brand-screens', 'adidas-custom', 'close-up'] },
+  designer: { ask: 'New design', title: 'Idea included.', text: 'Banners for Red Bull, films for Adidas and Close-Up. Each one designed around what the brand needs.', first: "Hi An, we're looking for a full-time designer. The role is ", picks: ['brand-screens', 'adidas-custom', 'close-up'] },
 };
 export const HOME = {
   // The hero line is An's own idea for Tinder Passport. A press on the words shows it.
