@@ -18,11 +18,6 @@ export const PERSON = {
   open: 'Open to a full-time role',
   // For the chat: what An loves doing, in An's own words
   loves: 'coming up with ideas, design, and VJ (live visuals for music, made in Blender and Resolume)',
-  // For the chat: who can speak for An. {hellmut} and {soumik} stand for their email addresses, which live in Azure (REFEREES) because this repository is public.
-  referees: [
-    ['Dr. Hellmut Monz', 'Associate Program Manager of Digital Media (Interaction & Sound) at RMIT University Vietnam, taught and mentored An in digital media', '{hellmut}'],
-    ['Soumik Parida, Ph.D', 'Associate Program Manager of the Professional Communication Program at RMIT University Vietnam, taught An Creative Advertising', '{soumik}'],
-  ],
   goal: 'An is looking for a full-time job in an advertising agency, as a designer who also comes up with the concept (art-based advertising ideas).',
 };
 
