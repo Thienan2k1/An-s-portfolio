@@ -120,9 +120,10 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
   .links{position:absolute;right:calc(var(--pad) - 12px);top:10px;display:flex;gap:clamp(8px,1vw,16px)}
   /* One solid purple bar across every page, the same on soft and loud sections */
   .nav{height:64px;--loud:1!important;--hue:var(--h-loud)!important;--fg:var(--pale)!important;--lb:var(--k1)!important;--lf:var(--ink)!important}
-  .nav::before{inset:0;opacity:1;background:#4A1590;mask-image:none;-webkit-mask-image:none}
+  /* .999: under a bar that covers fully, Chrome also cuts the same height off the bottom of the moving lines */
+  .nav::before{inset:0;opacity:.999;background:#4A1590;mask-image:none;-webkit-mask-image:none}
   .nav-logo{top:5px;width:54px}.nav-logo::before{display:none}
-  .nav .byline{display:block;top:11px;color:var(--pale)}.nav .byline strong{color:inherit}main .byline{display:none}
+  .nav .byline{display:block;top:33px;color:var(--pale)}.nav .byline strong{color:inherit}.nav .byline:is(:hover,:focus-visible) strong{color:var(--amber)}main .byline{display:none}
   .links a{padding:0 12px;font-weight:700;font-size:1.05rem;line-height:44px;color:var(--fg,var(--pale));text-decoration:none;transition:color .4s,background-color .4s,transform .4s var(--ease)}
   .links a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
   .links a[aria-current]{background:var(--lb,var(--amber));color:var(--lf,var(--ink));transform:rotate(-2deg);text-decoration:none}
@@ -314,9 +315,9 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
 /* The chameleon is the subject here, so nothing covers it */
 @media (min-width:821px){.brand-hero .title.long{font-size:min(7.4vw,24vh);align-self:center!important;justify-content:center!important}.brand-hero .title>*{font-size:1em;margin:0;align-self:flex-start!important}.brand-hero .field-art{left:auto;right:6vw;translate:0 -47%;height:min(74vh,36vw)}}
 
-.byline{position:absolute;z-index:4;left:calc(var(--pad) + 68px);top:22px;text-align:left;text-decoration:none;font-size:clamp(.82rem,1.1vw,1rem);line-height:1.3;color:var(--text)}
-.byline strong{display:block;font-size:1.2em;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
-.byline:hover strong{color:var(--fg)}
+.byline{position:absolute;z-index:4;left:calc(var(--pad) + 68px);top:47px;translate:0 -50%;padding-block:6px;text-align:left;text-decoration:none;font-size:clamp(.82rem,1.1vw,1rem);line-height:1.15;color:var(--text)}
+.byline strong{display:block;font-size:1.2em;transition:color .2s}
+.byline:is(:hover,:focus-visible) strong{color:var(--fg)}
 
 .say{white-space:nowrap}
 
