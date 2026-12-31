@@ -97,7 +97,7 @@ export const FIELDS = [
     projects: ['central-perk', 'post-apocalyptic', 'rozy-walks'],
   },
   {
-    slug: 'experimental', short: 'VJ', title: 'Seen', tag: 'and felt', line: 'Music you can see', skin: 'cobalt', pic: 'glitch-cover', hero: 'rabbit-cover',
+    slug: 'experimental', short: 'VJ', title: 'Seen', tag: 'and felt', line: 'Music you can see', skin: 'cobalt', pic: 'glitch-cover', hero: 'space-cover',
     sell: 'There is no undo in a live show. One of these ran for 26 minutes, with DJ Kiim.',
     desc: 'VJ sets and projection mapping by An Bui, with a glitch, a gummy mushroom, a rabbit and a butterfly.',
     projects: ['glitch-vj', 'mushroom-mapping', 'rabbit-vj', 'space-love-story'],

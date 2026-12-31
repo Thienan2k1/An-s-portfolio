@@ -85,6 +85,16 @@
       s.buffer = stones; g.gain.value = 0.42; s.connect(g).connect(ctx.destination);
       s.start(0, slab * 2 + 0.045, 1.9); // one slab every two seconds in the file
     };
+    // A message has been sent: two of the slabs, A then D, answer softly
+    const thank = () => {
+      if (!on || films.size || hush || !stones) return;
+      [3, 5].forEach((which, i) => {
+        const t = ctx.currentTime + 0.02 + i * 0.14, s = ctx.createBufferSource(), g = ctx.createGain();
+        s.buffer = stones; s.connect(g).connect(ctx.destination);
+        g.gain.setValueAtTime(0.3, t + 0.5); g.gain.linearRampToValueAtTime(0, t + 1.2);
+        s.start(t, which * 2 + 0.045, 1.2);
+      });
+    };
     // Chosen earlier: try at once, or else with the first touch anywhere. A slow phone may need longer than apply() waits: 'statechange' then starts the sound.
     if (choice.get() === 'on') { want = true; apply(); }
 
@@ -125,7 +135,7 @@
 
     window.habitat = {
       get stays() { return !stage && want && matchMedia('(pointer: coarse)').matches; }, // the next page opens on the stage
-      get want() { return want; }, get on() { return on; }, film, strike, watchers, show,
+      get want() { return want; }, get on() { return on; }, film, strike, thank, watchers, show,
       toggle: () => { want = !on; rise = 1; place.keep(); choice.set(want ? 'on' : 'off'); apply(); },
       wake: () => { if (want && !on) apply(); },
       // Follows a link with the music on. False: the page may open in the usual way.
@@ -197,6 +207,7 @@
 
   /* ---------- Each new colour of the chameleon strikes one of the six slabs of a dan da, the Vietnamese stone chimes ---------- */
   document.addEventListener('newcolour', habitat.strike);
+  document.addEventListener('sent', habitat.thank);
 
   /* ---------- The button never covers the tabs of the rooms: it moves up over them ---------- */
   const tabs = [...document.querySelectorAll('.tabs')];

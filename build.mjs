@@ -190,7 +190,7 @@ ${PROJECTS[file.replace('.html', '')] ? BYLINE : ''}
 ${body}
 </main>
 <div class="to-footer" aria-hidden="true">${waves('#3A1585')}</div>
-<footer class="footer skin-ink" id="contact" data-skin${calm ? '' : ' data-living'}>
+<footer class="footer skin-ink${file === 'womens-aid.html' ? ' calm' : ''}" id="contact" data-skin${calm ? '' : ' data-living'}>
 ${file === 'index.html' ? `${title(['Art is my', ['first language.']])}<p class="lede">${esc(P.bio)}</p>${btn('about.html', 'About An', 'round')}` : file === 'womens-aid.html' ? title(['Write', ['to An']]) : title(['Got a', ['new brief?']])}
 ${note(!calm)}
 <a class="btn mail" href="mailto:${P.email}">${P.email}</a>

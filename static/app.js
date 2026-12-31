@@ -553,11 +553,15 @@
     hintTimer = setTimeout(pass, 3400);
   };
   $$('.cham').forEach((c) => {
-    const next = () => { // on to the next hue, always forwards, from whatever the visitor's skin or the last touch gave it
+    const change = () => { // on to the next hue, always forwards, from whatever the visitor's skin or the last touch gave it
       const cs = getComputedStyle(c), steps = +cs.getPropertyValue('--loud') > 0.5 ? [0, 80, 160, 320] : [0, 280, 320];
       const now = parseFloat(c.style.getPropertyValue('--hue') || cs.getPropertyValue('--hue')) || 0, round = Math.floor(now / 360) * 360;
       c.style.setProperty('--hue', `${round + (steps.find((h) => h > now - round + 1) ?? 360)}deg`);
       if (c.closest('.hero') && living[0]) { const r = c.getBoundingClientRect(); living[0].ripple(r.left + r.width / 2, r.top + r.height / 2); } // the lines feel the touch too
+    };
+    if (c.closest('.footer')) document.addEventListener('sent', change); // a message has arrived
+    const next = () => {
+      change();
       if (!c.closest('.curtain')) { learned(); document.dispatchEvent(new CustomEvent('newcolour')); }
     };
     const button = c.closest('button');
@@ -627,7 +631,7 @@
     const tl = G.timeline(opts);
     $$('.line, .label', t).forEach((part, i) => {
       if (part.classList.contains('label')) {
-        tl.fromTo(part, { clipPath: 'polygon(0 -10%,0 -10%,0 110%,0 110%)' }, { clipPath: 'polygon(0 -10%,100% -10%,100% 110%,0 110%)', duration: 0.8, ease: 'power4.inOut', clearProps: 'clipPath' }, i * 0.16);
+        tl.fromTo(part, { clipPath: 'polygon(-5% -10%,-5% -10%,-5% 130%,-5% 130%)' }, { clipPath: 'polygon(-5% -10%,110% -10%,110% 130%,-5% 130%)', duration: 0.8, ease: 'power4.inOut', clearProps: 'clipPath' }, i * 0.16);
       } else {
         tl.from(split(part), { yPercent: 70, rotate: 9, opacity: 0, duration: 0.7, stagger: 0.022, ease: 'back.out(1.6)' }, i * 0.16);
       }
