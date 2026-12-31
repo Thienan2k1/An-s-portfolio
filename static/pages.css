@@ -411,8 +411,8 @@ body:has(.quiet) .to-footer .waves path{fill:#4A1590!important}body:has(.quiet) 
 .walk{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.film.wide{aspect-ratio:16/9;width:100%}
 @media (max-width:820px){.walk{grid-template-columns:minmax(0,1fr)}.film.wide .film-go{bottom:14px}}
 @media (min-width:1280px){.best .won:not(:first-child) .card-text{container-type:inline-size}}
-/* The answers: a small line that stays, and a label that takes the pressed button's colour. All three start at one height. */
-.answer h3{display:grid;justify-items:start;gap:.2em}.answer .still{font-size:.6em;line-height:1.1}
+/* The answers: a label that takes the pressed button's colour. All three start at one height. */
+.answer h3{display:grid;justify-items:start}
 .answer b{--tag:#C8F04A;font-weight:400;padding:.04em .2em .1em;background:var(--tag);color:var(--ink);white-space:nowrap;transform:rotate(-2.5deg);transform-origin:0 100%}
 #need-visuals b{--tag:#FF5FA8}#need-designer b{--tag:#5FE0F0}
 @media (prefers-reduced-motion:no-preference){.answer b{animation:tag .26s cubic-bezier(.3,1.4,.5,1) backwards}@keyframes tag{from{transform:none;opacity:0}}}
