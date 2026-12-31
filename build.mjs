@@ -331,6 +331,8 @@ const kinds = {
   link: ([, label, url]) => `<p>${btn(url, label, 'ghost')}</p>`,
   // Pictures of one height, side by side: each takes the width its shape needs
   moments: ([, list]) => `<div class="moments">${list.map(([f, at, cap, alt]) => `<figure><button type="button" data-at="${at}" aria-label="Play the film from: ${esc(cap.replace('.', ''))}">${img(f, alt)}</button><figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div>`,
+  // One idea in several places: picture, name, one sentence
+  steps: ([, list]) => `<ol class="steps">${list.map(([f, name, say, alt]) => `<li>${img(f, alt)}<h3>${esc(name)}</h3><p>${esc(say)}</p></li>`).join('')}</ol>`,
   row: ([, pics, cls = '']) => `<div class="row ${cls}">${pics.map(([f, alt, cap, ar, focus]) => `<figure${f.endsWith('-phone') ? ' class="phone"' : ''} style="--ar:${ar || ratio(f)}">${img(f, alt, { focus })}${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}</figure>`).join('')}</div>`,
   banner: ([, f, alt, cls = '']) => `<div class="row banner wide-only ${cls}"><figure style="--ar:${ratio(f)}">${img(f, alt)}</figure>${phone(f, 'The same banner on a phone').replace('<figure class="phone"', `<figure class="phone wide-only" style="--ar:${ratio(`${f}-phone`)}"`)}</div>`,
   // On phones: every phone banner, to swipe. On wide screens: only those that do not already stand beside their web banner.

@@ -206,7 +206,7 @@
   // Every text of a section becomes a box; the lines are gone on every box and come back slowly with the distance to it.
   const LOUD = ':is(.skin-violet,.skin-cobalt,.skin-ink)';
   const bands = $$(`:is(.hero,.field-hero,.project-hero,.fill,.why,.works,.story,.next,.others,.footer)${LOUD}`);
-  const WORDS = '.title .line,.title .label,.lede,.sell,.hint,.award,.names,.ask-q,.intro,.byline,.made,.project-kind,.project-desc,.copytext,.strip>div,.credits>div,.notes dt,.notes dd,.pull,.proof-text>p,.lead-text p,figcaption,.work-text,.others>p,.next-end p,.footer-grid ul,.copy,.btn,.cham';
+  const WORDS = '.title .line,.title .label,.lede,.sell,.hint,.award,.names,.ask-q,.intro,.byline,.made,.project-kind,.project-desc,.copytext,.strip>div,.credits>div,.notes dt,.notes dd,.pull,.proof-text>p,.lead-text p,figcaption,.steps h3,.steps p,.work-text,.others>p,.next-end p,.footer-grid ul,.copy,.btn,.cham';
   const place = (el, box) => { // where it rests in the section, whatever the entrance animations are doing
     if (el.matches('.cham')) {
       const c = el.getBoundingClientRect(), s = box.getBoundingClientRect(), w = el.clientWidth, h = el.clientHeight;
