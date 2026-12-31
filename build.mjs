@@ -298,7 +298,7 @@ ${CV.timeline.slice(1).map(timeline).join('\n')}
 </section>
 <section class="why skin-cobalt" data-skin>
 <div class="why-text">${title(['Why a', ['chameleon?']])}
-<p class="lede">${BRAND.why.split('\n').map((l) => `<span class="pair">${l.match(/[^.;]+[.;]/g).map((x) => `<span class="turn">${esc(x.trim())}</span>`).join(' ')}</span>`).join(' ')}</p>
+<p class="lede">${BRAND.why.split('\n').map((l) => `<span class="pair">${l.split('|').map((x) => `<span class="turn">${esc(x.trim())}</span>`).join(' ')}</span>`).join(' ')}</p>
 ${btn(`${BRAND.slug}.html`, 'See how the logo was made')}</div>
 <div class="why-art">${logo('', { eye: true })}</div>
 </section>`;
@@ -484,7 +484,7 @@ const facts = () => {
       const p = PROJECTS[s];
       return `[${s}] ${p.title}. Room: ${f.short}. An's role: ${p.role}. Type: ${p.made}, ${p.full}${p.badge ? ` Award: ${p.badge}.` : ''}${STRIP.filter(([k]) => p.strip?.[k]).map(([k, t]) => ` ${t === 'My part' ? "An's part" : t}: ${[p.strip[k]].flat().map((x) => [x].flat().join(': ')).join(' ')}`).join('')}${(p.credits || []).map(([k, v]) => ` ${k}: ${[].concat(v).join('; ')}.`).join('')}${p.blocks.filter((b) => b[0] === 'h' && b[2]).map((b) => ` ${b[2]}`).join('')}`;
     })))}`,
-    `This portfolio: ${BRAND.concept} Why a chameleon: ${BRAND.why.replace('\n', ' ')} ${BRAND.parts.map((x) => x[1]).join(' ')} The identity behind it is shown on the page ${BRAND.title}.`,
+    `This portfolio: ${BRAND.concept} Why a chameleon: ${BRAND.why.replaceAll(' |', '').replace('\n', ' ')} ${BRAND.parts.map((x) => x[1]).join(' ')} The identity behind it is shown on the page ${BRAND.title}.`,
   ].join('\n\n');
 };
 writeFileSync('api/chat/knowledge.json', JSON.stringify({ email: P.email, phone: P.phone, projects: Object.fromEntries(FIELDS.flatMap((f) => f.projects).map((s) => [s, PROJECTS[s].title])), text: facts() }));
