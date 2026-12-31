@@ -66,7 +66,7 @@ export const NEEDS = {
 };
 export const HOME = {
   // The hero line is An's own idea for Tinder Passport. A press on the words shows it.
-  offer: ['I sent ', 'Tinder to space', '.'], plain: 'Ads, from idea to design.',
+  offer: ['I sent ', 'Tinder to space', '.'],
   peek: { to: 'tinder-passport.html', pic: 'tinder-cover', alt: 'An astronaut reaching out to a woman in a white dress, in orbit above Earth', text: 'My own idea for Tinder Passport.', link: 'See the idea' }, ask: 'Your next brief needs…',
   names: 'Junior Graphic Designer, TPF Vietnam',
   start: 'Short on time? The Close-Up film takes 60 seconds.', // the folder, before anything is picked
