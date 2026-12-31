@@ -188,6 +188,16 @@
   }
 
 
+  /* ---------- A film on the page: one big button until it plays ---------- */
+  $$('.film').forEach((box) => {
+    const v = $('video', box), go = $('.film-go', box);
+    go.hidden = false; v.controls = false; // the player's own bar comes with the film
+    v.addEventListener('play', () => { v.controls = true; }, { once: true });
+    go.addEventListener('click', () => { v.play().catch(() => {}); v.focus({ preventScroll: true }); });
+    v.addEventListener('play', () => { go.hidden = true; });
+    v.addEventListener('ended', () => { go.hidden = false; });
+  });
+
   /* ---------- Drag to scroll ---------- */
   $$('[data-drag]').forEach((el) => {
     let from = null, start = 0, moved = false;
@@ -206,7 +216,7 @@
   // Every text of a section becomes a box; the lines are gone on every box and come back slowly with the distance to it.
   const LOUD = ':is(.skin-violet,.skin-cobalt,.skin-ink)';
   const bands = $$(`:is(.hero,.field-hero,.project-hero,.fill,.why,.works,.story,.next,.others,.footer)${LOUD}`);
-  const WORDS = '.title .line,.title .label,.lede,.sell,.hint,.award,.names,.ask-q,.intro,.byline,.made,.project-kind,.project-desc,.copytext,.strip>div,.credits>div,.notes dt,.notes dd,.pull,.proof-text>p,.lead-text p,figcaption,.steps h3,.steps p,.work-text,.others>p,.next-end p,.footer-grid ul,.copy,.btn,.cham';
+  const WORDS = '.title .line,.title .label,.lede,.sell,.hint,.award,.names,.ask-q,.open-to,.intro,.byline,.made,.project-kind,.project-desc,.copytext,.strip>div,.credits>div,.notes dt,.notes dd,.pull,.proof-text>p,.lead-text p,figcaption,.steps h3,.steps p,.work-text,.others>p,.next-end p,.footer-grid ul,.copy,.btn,.cham';
   const place = (el, box) => { // where it rests in the section, whatever the entrance animations are doing
     if (el.matches('.cham')) {
       const c = el.getBoundingClientRect(), s = box.getBoundingClientRect(), w = el.clientWidth, h = el.clientHeight;
@@ -321,23 +331,102 @@
     camouflage();
   };
   let glide = 0;
+  const phoneLike = matchMedia('(hover: none)').matches;
   if (folder) {
     const bar = $('.switch'), said = $('#need-said');
     const landingOf = () => (innerWidth > 820 ? topOf($('.rooms')) : topOf(bar) - 12);
     bar.hidden = false;
     if (root.dataset.need) wear(root.dataset.need); else $$('.chip[data-need-pick]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
-    // In the hero: the colour runs through the lines from the button, then the page glides to the answer
+    /* ---------- The lines become the ad ----------
+       An's own picture hides in the lines. An answer makes them swell until they are one picture; it holds, and lands in the folder as the first card. */
+    const hero = $('.hero'), lines = living[0], pictures = {};
+    const tall = () => innerWidth <= 820 && innerHeight > innerWidth;
+    const pictureOf = (a) => {
+      const src = tall() ? a.dataset.tall : a.dataset.wide;
+      if (!pictures[src]) { const p = pictures[src] = new Image(); p.src = src; p.decode().then(() => { p.ready = true; pane?.card.keep(p); }, () => {}); }
+      return pictures[src];
+    };
+    let ending = null, pane = null;
+    const become = (a, picture, done) => {
+      const slug = picks[a.dataset.needPick][0], name = $('strong', cards.find((c) => c.dataset.slug === slug)).textContent;
+      const W = innerWidth, H = innerHeight, dpr = Math.min(devicePixelRatio || 1, phoneLike ? 1.25 : 1.5);
+      const r = a.getBoundingClientRect(), x0 = r.left + r.width / 2, y0 = r.top + r.height / 2, far = Math.hypot(Math.max(x0, W - x0), Math.max(y0, H - y0));
+      const layer = document.createElement('div'), { canvas: sheet, card: pen, rgb } = pane, say = document.createElement('p');
+      layer.className = 'bloom'; layer.setAttribute('aria-hidden', 'true');
+      say.className = 'bloom-name'; say.innerHTML = '<span></span>'; say.firstChild.textContent = name;
+      G.set(sheet, { clearProps: 'all' }); pen.size(W, H, dpr);
+      sheet.style.visibility = 'hidden'; // the sheet still holds the last picture, until it is drawn again
+      layer.append(sheet, say); document.body.append(layer);
+      const f = Math.max(W / picture.naturalWidth, H / picture.naturalHeight), w = picture.naturalWidth * f, h = picture.naturalHeight * f;
+      const inks = palette().slice(0, 4).map(rgb), box = hero.getBoundingClientRect(), left = box.left, top = box.top;
+      const paint = (p) => {
+        const z = 1.06 - 0.06 * p, passes = []; // the picture settles while it opens
+        pen.clear();
+        if (p < 0.985) {
+          lines.trace((x, y, half) => {
+            const t = Math.max(0, Math.min(1, p * 1.7 - 0.7 * Math.hypot(x + left - x0, y + top - y0) / far));
+            return half * Math.min(1, t * 9) + t * t * t * H * 0.24;
+          }, (px, py, half, n) => {
+            if (top || left) for (let j = 0; j < n; j++) { px[j] += left; py[j] += top; }
+            pen.add(px, py, half, n);
+          });
+          const up = Math.min(1, p / 0.05); // the lines come up softly, once the words have gone
+          passes.push({ mode: 1, alpha: up, grow: 4.5 * (1 - p) }, { mode: 2, alpha: up }); // each window keeps a rim in the colours of the site
+        }
+        const melt = Math.max(0, Math.min(1, (p - 0.72) / 0.16)); // the last islands of purple melt instead of closing like holes
+        if (melt) { pen.whole(); passes.push({ mode: 2, alpha: melt, whole: true }); }
+        if (p) sheet.style.visibility = '';
+        pen.draw(passes, { picture, box: [(W - w * z) / 2, (H - h * z) / 2, w * z, h * z], inks });
+      };
+      const state = { p: 0 }, first = !store.get('bloomed');
+      store.set('bloomed', '1');
+      root.classList.add('blooming');
+      lines.rest(true);
+      const t = G.timeline();
+      const events = ['wheel', 'touchstart', 'keydown', 'pointerdown', 'resize'];
+      const over = () => {
+        if (!ending) return;
+        ending = null; t.kill(); events.forEach((ev) => removeEventListener(ev, skip));
+        root.classList.remove('blooming'); layer.remove(); lines.rest(false);
+      };
+      const skip = (e) => { if (e.type === 'keydown' && ['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) return; if (!landed) { landed = true; done(); } over(); };
+      let landed = false;
+      ending = over;
+      t.to(state, { p: 1, duration: tall() ? 0.85 : 1, ease: 'power1.inOut', onUpdate: () => paint(state.p) }, 0.22)
+        .add(() => { layer.classList.add('named'); }, '-=0.22')
+        .add(() => {
+          landed = true; done(); // behind the picture the page is already at the folder
+          const card = $('.card', best), pic = $('.card-pic', card), b = pic.getBoundingClientRect(), c = getComputedStyle(pic);
+          layer.classList.remove('named');
+          const cx = b.width / W, cy = b.height / H, k = Math.max(cx, cy); // the picture shrinks evenly and its frame closes to the card
+          const ix = (W - b.width / k) / 2, iy = (H - b.height / k) / 2;
+          t.fromTo(sheet, { clipPath: 'inset(0px 0px round 0px)' }, { clipPath: `inset(${iy}px ${ix}px round ${parseFloat(c.borderTopLeftRadius) / k}px)`, x: b.left + b.width / 2 - W / 2, y: b.top + b.height / 2 - H / 2, scale: k, duration: 0.62, ease: 'power3.inOut' })
+            .to(sheet, { opacity: 0, duration: 0.2, ease: 'none' }, '-=0.06')
+            .add(over);
+        }, `+=${first ? 0.65 : 0.3}`);
+      setTimeout(() => { if (ending === over) events.forEach((ev) => addEventListener(ev, skip, { passive: true })); }, 60);
+    };
+    if (!calm) addEventListener('load', () => setTimeout(() => { if (moves && lines?.trace) pane = window.pictureSheet?.() || null; $$('.need').forEach(pictureOf); }, 900));
+
+    // In the hero: the colour runs through the lines from the button, the lines open into the ad, and the page is at the answer
     $$('.need').forEach((a) => a.addEventListener('click', (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       const need = a.dataset.needPick, r = a.getBoundingClientRect();
-      root.style.setProperty('--late', '1000ms');
+      ending?.();
+      const picture = pictureOf(a), opens = moves && pane?.card.has(picture) && scrollY < innerHeight * 0.3;
+      root.style.setProperty('--late', opens ? '1900ms' : '1000ms');
       wear(need); openRoom(0);
       recolour(r.left + r.width / 2, r.top + r.height / 2);
       if (!calm) glow(r.left + r.width / 2, r.top + r.height / 2);
       document.dispatchEvent(new CustomEvent('newcolour'));
       if (needOf(location.hash) !== need) history.pushState(null, '', a.hash);
       clearTimeout(glide);
+      if (opens) {
+        lines.lean(false);
+        become(a, picture, () => { const y = landingOf(); if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo({ top: y, behavior: 'instant' }); $(`#need-${need}`).focus({ preventScroll: true }); });
+        return;
+      }
       const go = () => goTo($(`#need-${need}`), landingOf(), 0.9);
       let still = false; const stop = () => { still = true; };
       for (const ev of ['wheel', 'touchstart']) addEventListener(ev, stop, { once: true, passive: true });
@@ -345,14 +434,14 @@
     }));
     // Resting on a need tries its skin on: the label and the chameleon turn, and turn back
     if (matchMedia('(hover: hover)').matches) {
-      const hero = $('.hero'), hues = { concept: 320, visuals: 160, designer: 80 };
+      const hues = { concept: 320, visuals: 160, designer: 80 };
       let trying;
       const tryOn = (b) => {
         clearTimeout(trying);
         trying = setTimeout(() => {
           const c = $('.cham', hero);
           c.style.removeProperty('--hue');
-          if (b) { hero.style.setProperty('--lb', getComputedStyle(b).backgroundColor); hero.style.setProperty('--hue', `${hues[b.dataset.needPick]}deg`); } else { hero.style.removeProperty('--lb'); hero.style.removeProperty('--hue'); }
+          if (b) { pictureOf(b); lines?.lean(true); hero.style.setProperty('--lb', getComputedStyle(b).backgroundColor); hero.style.setProperty('--hue', `${hues[b.dataset.needPick]}deg`); } else { lines?.lean(false); hero.style.removeProperty('--lb'); hero.style.removeProperty('--hue'); }
         }, b ? 120 : 150);
       };
       $$('.need', hero).forEach((b) => {
@@ -403,10 +492,13 @@
   // The next project follows the visitor's need
   const turn = $(`template[data-next="${root.dataset.need}"]`);
   if (turn) {
-    const was = $('.next-one .card'); // the project that would have been next moves to the small ones
+    const was = $('.next-one .card'); // the project that would have been next moves to the small links
     $('.next-one').replaceChildren(turn.content.cloneNode(true));
     const to = $('.next-one .card')?.dataset.slug;
-    $$('.next-more .card').forEach((c) => { if (c.dataset.slug === to && was) c.replaceWith(was); });
+    $$('.next-more a').forEach((a) => {
+      if (a.dataset.slug !== to || !was) return;
+      a.href = `${was.dataset.slug}.html`; a.dataset.slug = was.dataset.slug; a.textContent = $('strong', was).textContent;
+    });
   }
 
   // Every chameleon changes colour each time the pointer or a finger lands on it, or its button is pressed.

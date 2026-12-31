@@ -83,7 +83,7 @@ const card = (slug, skin, eager = false) => {
   const p = PROJECTS[slug];
   return `<a class="card skin-${skin}${p.award ? ' won' : ''}${p.pair ? ' paired' : ''}" href="${slug}.html" data-slug="${slug}"${p.camo ? ` data-camo="${p.camo}" data-hue="${p.hue}"` : ''}>
 <span class="card-face"></span>
-<span class="card-pic"${p.whole ? ` style="--whole:contain;background:${p.whole}"` : ''}>${p.frames ? `<span class="frames">${p.frames.map((f) => img(f, '')).join('')}</span>` : img(p.cover, '', { cls: 'card-photo', focus: p.focus })}${p.pair ? img(p.pair, '', { cls: 'card-photo card-pair' }) : ''}${p.award ? img(p.award, p.badge, { cls: 'card-award' }) : ''}</span>
+<span class="card-pic"${p.whole ? ` style="--whole:contain;background:${p.whole}"` : ''}>${p.frames ? `<span class="frames">${p.frames.map((f) => img(f, '')).join('')}</span>` : img(p.cover, '', { cls: 'card-photo', focus: p.focus })}${p.pair ? img(p.pair, '', { cls: 'card-photo card-pair' }) : ''}${p.award ? img(p.award, p.badge, { cls: 'card-award' }) : ''}${p.front ? `<span class="front">${img(p.front, '')}</span>` : ''}</span>
 <span class="card-text">${p.badge ? `<span class="medal">${esc(p.badge)}</span>` : ''}<strong>${esc(p.title)}</strong><small>${esc(p.role)}</small>${made(p)}</span></a>`;
 };
 
@@ -127,11 +127,11 @@ const chat = `<div class="chat" data-email="${P.email}" hidden>
 // The message form in the footer. It stays hidden until static/contact.js has loaded: it cannot work without scripts.
 const said = (k) => esc(NOTE[k].replace('{email}', P.email));
 const note = (needs) => `<form class="note skin-haze" id="write" aria-label="Write to An" data-unfinished="${said('unfinished')}"${needs ? ` data-first="${esc(JSON.stringify(Object.fromEntries(Object.entries(NEEDS).map(([k, x]) => [k, x.first]))))}"` : ''} data-sent="${said('sent')}" data-busy="${said('busy')}" data-wrong="${said('wrong')}" data-failed="${said('failed')}" hidden>
-<p class="note-why"><span class="why-any">${esc(NOTE.why)}</span>${needs ? `<span class="why-designer">${esc(NOTE.whyDesigner)}</span>` : ''}</p>
+<p class="note-why"><b>${esc(NOTE.open).replace('full-time', '<span class="whole">$&</span>')}</b> ${esc(NOTE.why)}</p>
 <label>${esc(NOTE.name)}<input name="name" maxlength="100" autocomplete="name" required></label>
 <label>${esc(NOTE.email)}<input name="email" type="email" maxlength="200" autocomplete="email" required></label>
 <label class="note-wide">${esc(NOTE.message)}<textarea name="message" maxlength="3000" rows="5" required aria-describedby="note-help" data-lenis-prevent></textarea></label>
-<p class="note-help" id="note-help"><span class="why-any">${esc(NOTE.help)}</span>${needs ? `<span class="why-designer">${esc(NOTE.helpDesigner)}</span>` : ''}</p>
+<p class="note-help" id="note-help">${esc(NOTE.help)}</p>
 <div class="note-extra" aria-hidden="true"><input name="extra" tabindex="-1" autocomplete="off"></div>
 <div class="note-end"><button class="btn" type="submit">${esc(NOTE.send)}</button><p class="note-said" role="status"></p></div>
 </form>`;
@@ -230,19 +230,25 @@ const hint = `<p class="hint" aria-hidden="true">${line('touch', 'Tap')}${line('
 // The three needs, as links into the folder (the hero) or as switches that stay beside it (the folder)
 const NEEDLIST = Object.entries(NEEDS);
 const span = (s) => esc(s).replace(/[A-Z][a-z]{2}(?: \d{4})? - (?:[A-Z][a-z]{2} \d{4}|Present)/g, '<span class="whole">$&</span>'); // a stretch of time never breaks
-const glance = (cls = '', list = GLANCE) => `<dl class="glance ${cls}">${list.map((g) => `<div><dt>${esc(g.k)}</dt><dd>${span(cls === 'brief' ? g.short : g.v)}</dd></div>`).join('')}${cls === 'brief' ? '' : `<div><dt>Email</dt><dd><a href="mailto:${P.email}">${P.email}</a></dd></div><div><dt>Links</dt><dd><a href="${P.linkedin}" target="_blank" rel="noopener">LinkedIn</a> <a href="${P.behance}" target="_blank" rel="noopener">Behance</a></dd></div>`}</dl>`;
+const glance = (cls = '', list = GLANCE) => `<dl class="glance ${cls}">${list.map((g) => `<div><dt>${esc(g.k)}</dt><dd>${g.k === 'Languages' ? g.v.split(', ').map((x) => `<span class="own-line">${esc(x)}</span>`).join(' ') : span(cls === 'brief' ? g.short : g.v)}</dd></div>`).join('')}${cls === 'brief' ? '' : `<div><dt>Contact</dt><dd><a href="mailto:${P.email}">${P.email}</a><span class="own-line"><a href="${P.linkedin}" target="_blank" rel="noopener">LinkedIn</a> <a href="${P.behance}" target="_blank" rel="noopener">Behance</a></span></dd></div>`}</dl>`;
 // What the Ads room says to each need. Scripts show one answer at a time; without them all three are there to read.
 const answers = `<div class="answer" data-for="none"><p>${esc(HOME.start)}</p></div>
 ${NEEDLIST.map(([k, n]) => `<div class="answer" id="need-${k}" data-for="${k}" tabindex="-1"><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p>${k === 'designer' ? glance('brief', GLANCE.filter((g) => g.short)) : ''}<ol class="picks">${n.picks.map((s) => `<li><a href="${s}.html">${esc(PROJECTS[s].title)}</a></li>`).join('')}</ol></div>`).join('\n')}`;
+// The picture that hides in the lines behind an answer: the first project of that answer, wide and tall
+const bloom = (slug) => {
+  const wide = existsSync(`static/img/bloom-${slug}.webp`) ? `bloom-${slug}` : PROJECTS[slug].cover, tall = `bloom-${slug}-phone`;
+  used.add(`${wide}.webp`); used.add(`${tall}.webp`);
+  return `data-wide="img/${wide}.webp" data-tall="img/${tall}.webp"`;
+};
 const home = () => `
 <section class="hero skin-violet" data-skin data-living>
 <button class="hero-cham" type="button" aria-label="Change the chameleon's colours">${logo('', { eye: true })}</button>
 <div class="hints">${hint}${soundLine}</div>
 ${title(["I'm An Bui", ['Creative Designer']], 'h1')}
 <p class="lede">${esc(HOME.offer)}</p>
-<div class="ask" role="group" aria-labelledby="ask-q"><p class="ask-q" id="ask-q">${esc(HOME.ask)}</p>
-<ul class="needs">${NEEDLIST.map(([k, n]) => `<li><a class="btn need" href="#need-${k}" data-need-pick="${k}">${esc(n.ask)}</a></li>`).join('')}</ul></div>
 <div class="proofs"><a class="award" href="${AWARD.project}.html">${esc(AWARD.text)}</a><p class="names">${esc(HOME.names)}</p></div>
+<div class="ask" role="group" aria-labelledby="ask-q"><p class="open-to">${esc(P.open)}.</p><p class="ask-q" id="ask-q">${esc(HOME.ask)}</p>
+<ul class="needs">${NEEDLIST.map(([k, n]) => `<li><a class="btn need" href="#need-${k}" data-need-pick="${k}" ${bloom(n.picks[0])}>${esc(n.ask)}</a></li>`).join('')}</ul></div>
 </section>
 
 <section class="habitat skin-haze" id="work" data-skin>
@@ -287,14 +293,14 @@ ${CV.timeline.slice(1).map(timeline).join('\n')}
 <section class="why skin-cobalt" data-skin>
 <div class="why-text">${title(['Why a', ['chameleon?']])}
 <p class="lede">${esc(BRAND.concept.replace('New brief, new skin. ', ''))}</p>
-${btn(`${BRAND.slug}.html`, BRAND.title)}</div>
+${btn(`${BRAND.slug}.html`, 'See how the logo was made')}</div>
 <div class="why-art">${logo('', { eye: true })}</div>
 </section>`;
 
 const field = (f) => `
 <section class="field-hero pic-hero skin-${f.skin}" data-skin>
 ${title([f.title || f.short, [f.tag]], 'h1', f.title?.length > 5 ? 'wordy' : f.tag.length > 9 ? 'long' : '')}
-<div class="field-art" aria-hidden="true">${img(f.pic, '', { eager: true })}</div>
+<div class="field-art" aria-hidden="true">${img(f.hero, '', { eager: true, focus: f.heroFocus })}</div>
 <p class="sell">${esc(f.sell)}</p>
 ${tabs(f, (x) => `${x.slug}.html`, against(f.skin, 'haze', 'violet'))}
 </section>
@@ -326,7 +332,8 @@ const kinds = {
   p: ([, t]) => `<p class="copytext">${esc(t)}</p>`,
   video: ([, url, poster, label, focus]) => media(url, poster, label, 'video', focus),
   // The film plays on the page. Phones get the tall cut (see app.js).
-  film: ([, wide, tall, poster]) => { used.add(`${poster}-phone.webp`); return `<div class="film"><video controls playsinline preload="none" src="video/${wide}.mp4" data-phone="video/${tall}.mp4" poster="img/${poster}.webp" data-phone-poster="img/${poster}-phone.webp" aria-label="The film"></video></div>`; },
+  film: ([, wide, tall, poster]) => { used.add(`${poster}.webp`); used.add(`${poster}-phone.webp`); return `<div class="film"><video controls playsinline preload="none" src="video/${wide}.mp4" data-phone="video/${tall}.mp4" poster="img/${poster}.webp" data-phone-poster="img/${poster}-phone.webp" aria-label="The film"></video><button class="btn film-go" type="button" hidden>Play the film</button></div>`; },
+  walk: ([, file, poster, label, h, p]) => { used.add(`${poster}.webp`); return `<div class="lead walk"><div class="film wide"><video controls muted playsinline preload="none" src="video/${file}.mp4" poster="img/${poster}.webp" aria-label="${esc(label)}"></video><button class="btn film-go" type="button" hidden>${esc(label)}</button></div><div class="lead-text">${title([h], 'h2', 'small')}<p>${esc(p)}</p></div></div>`; },
   site: ([, url, name, still]) => site(url, name, still),
   link: ([, label, url]) => `<p>${btn(url, label, 'ghost')}</p>`,
   // Pictures of one height, side by side: each takes the width its shape needs
@@ -340,6 +347,12 @@ const kinds = {
     const paired = new Set(p.blocks.flatMap((b) => (b[0] === 'banner' ? [b[1]] : b[0] === 'row' ? b[1].map(([f]) => f.replace(/-phone$/, '')).filter((f, i, a) => b[1][i][0].endsWith('-phone')) : []))), all = list.every(([f]) => paired.has(f));
     return `<div class="phones${all ? ' small-only' : ''}${list.length > 1 ? '' : ' one'}" ${list.length > 1 ? `tabindex="0" role="region" aria-label="${esc(name)} phone banners" data-drag` : ''}>${list.map(([f, alt]) => phone(f, `Phone banner: ${alt}`).replace('class="phone"', `class="phone${paired.has(f) ? ' small-only' : ''}"`)).join('')}</div>`;
   },
+  fit: ([, { file, alt, h, parts }]) => {
+    const marks = (k) => parts.map((x, i) => `<b class="mark" aria-hidden="true" style="left:${x[k][0]}%;top:${x[k][1]}%">${i + 1}</b>`).join('');
+    return `<div class="fit"><figure class="fit-wide" style="--ar:${ratio(file)}">${img(file, alt)}${marks(2)}</figure><figure class="fit-phone phone" style="--ar:${ratio(`${file}-phone`)}">${img(`${file}-phone`, 'The same banner on a phone')}${marks(3)}</figure>
+<div class="fit-text"><h3>${esc(h)}</h3><ol>${parts.map(([t, say]) => `<li><b>${esc(t)}</b><span>${esc(say)}</span></li>`).join('')}</ol></div></div>`;
+  },
+  reel: ([, list, name, cls = '']) => `<div class="reel ${cls}" tabindex="0" role="region" aria-label="${esc(name)}" data-drag>${list.map(([f, alt]) => `<figure${f.endsWith('-phone') ? ' class="tall"' : ''} style="--ar:${ratio(f)}">${img(f, alt)}</figure>`).join('')}</div>`,
   grid: ([, list, label]) => `<div class="grid6" tabindex="0" role="region" aria-label="${esc(label)}s" data-drag>${list.map((f, i) => `<figure>${img(f, `${label} ${i + 1}`)}</figure>`).join('')}</div>`,
   lead: ([, { media: m, focus, h, p, flip, button }]) => `<div class="lead${flip ? ' flip' : ''}${m[0] === 'book' ? ' booked' : ''}"><div class="lead-pic">${m[0] === 'img' ? `<figure>${img(m[1], m[2])}</figure>` : media(m[1], m[2], m[3], m[0], focus, m[0] === 'book')}</div><div class="lead-text">${title([h], 'h2', 'small')}<p>${esc(p)}</p>${m[0] === 'book' ? `<button class="btn" type="button" data-opens>${esc(m[3])}</button>` : button ? btn(button[1], button[0]) : ''}</div></div>`,
   // A book that waits closed, in a jacket of the project's own lines. It opens in the same place.
@@ -354,11 +367,11 @@ const kinds = {
 const block = (b, p) => { if (!kinds[b[0]]) throw new Error(`Unknown block type: ${b[0]}`); return kinds[b[0]](b, p); };
 
 // The case in four lines, so nobody has to dig for what An did
-const STRIP = [['brief', 'Brief'], ['idea', 'Idea'], ['part', 'My part'], ['proof', 'Proof']];
+const STRIP = [['brief', 'Brief'], ['idea', 'Idea'], ['part', 'My part'], ['proof', 'Proof'], ['feedback', 'Feedback']];
 const strip = (p) => {
   if (!p.strip) return ''; // the first screen already says it all
-  const cells = STRIP.filter(([k]) => p.strip[k]);
-  return `<dl class="strip n${cells.length}">${cells.map(([k, t]) => `<div class="is-${k}"><dt>${t}</dt><dd>${esc(p.strip[k])}</dd></div>`).join('')}</dl>`;
+  const cells = STRIP.filter(([k]) => p.strip[k]).sort((a, b) => (b[0] === 'idea') - (a[0] === 'idea')); // the idea is the headline
+  return `<dl class="strip n${cells.length}${p.quiet ? ' quiet' : ''}">${cells.map(([k, t]) => `<div class="is-${k}"><dt>${t}</dt><dd${/[^\x00-\x7f]/.test(p.strip[k]) ? ' class="accents"' : ''}>${Array.isArray(p.strip[k]) ? p.strip[k].map(([who, say]) => `<span><i>${esc(who)}</i>${esc(say)}</span>`).join(' ') : esc(p.strip[k])}</dd></div>`).join('')}</dl>`;
 };
 const credits = (p) => (p.credits ? `<dl class="credits">${p.credits.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${[].concat(v).map(esc).join('<br>')}</dd></div>`).join('')}</dl>` : '');
 
@@ -366,15 +379,17 @@ const credits = (p) => (p.credits ? `<dl class="credits">${p.credits.map(([k, v]
 const walkOf = (need) => (need ? [...NEEDS[need].picks, ...WALK.filter((s) => !NEEDS[need].picks.includes(s))] : WALK);
 const after = (slug, need) => { const w = walkOf(need); return w[w.indexOf(slug) + 1]; };
 const nextCard = (slug) => (slug ? `<div class="next-big">${card(slug, PROJECTS[slug].skin)}<div class="work-text"><p>${intro(PROJECTS[slug])}</p>${btn(`${slug}.html`, PROJECTS[slug].go)}</div></div>`
-  : `<div class="next-end"><p>${esc(P.closing)}</p>${btn('#contact', 'Send An a brief')}</div>`);
+  : `<div class="next-end"><p>${esc(NOTE.again)}</p>${btn('#contact', 'Write to An')}</div>`);
 
 const project = (slug, p) => {
   const f = FIELDS.findLast((x) => x.projects.includes(slug));
-  const isFilm = (b) => ['video', 'film', 'jacket'].includes(b[0]) || (b[0] === 'lead' && b[1].media[0] !== 'img');
-  const first = p.blocks.find(isFilm), label = first && (first[0] === 'film' ? 'Play the film' : ['video', 'jacket'].includes(first[0]) ? first[3] : first[1].media[3]);
+  const isFilm = (b) => ['video', 'film', 'walk', 'jacket'].includes(b[0]) || (b[0] === 'lead' && b[1].media[0] !== 'img');
+  const first = p.blocks.find(isFilm), label = first && (first[0] === 'film' ? 'Play the film' : ['video', 'walk', 'jacket'].includes(first[0]) ? first[3] : first[1].media[3]);
+  // A project that starts with its film shows the film itself on the first screen
+  const stage = first && first[0] === 'video' && first[2] === p.cover && !p.heroPic ? first : null;
   const next = after(slug), others = NEEDLIST.map(([k]) => [k, after(slug, k)]).filter(([, s]) => s !== next);
   const more = [...f.projects, ...WALK].filter((s, i, a) => s !== slug && s !== next && a.indexOf(s) === i).slice(0, 3); // the same room first
-  const hero = p.heroPic || p.cover, [w, h] = SIZES[hero], shape = w / h >= 1.3 ? 'wide' : 'tall';
+  const hero = p.heroPic || p.cover, [w, h] = SIZES[hero], shape = stage || w / h >= 1.3 ? 'wide' : 'tall';
   return `
 <section class="project-hero ${shape} skin-${p.skin}" data-skin>
 ${BYLINE}
@@ -383,18 +398,18 @@ ${BYLINE}
 <p class="project-kind"><strong>${esc(p.role)}</strong>${p.kind === p.made ? '' : esc(p.kind).replaceAll(' - ', `${NB}- `)}</p>
 <p class="project-desc">${intro(p)}</p>
 ${p.cta ? btn(p.cta[1], p.cta[0], 'project-cta') : btn('#watch', label, 'project-cta')}</div>
-<div class="project-art">${p.close ? `<span class="close-crop" style="--close:${p.close[0]};--from:${p.close[1]}">` : ''}${img(hero, p.alt || '', { eager: true, focus: p.heroFocus }).replace(/>$/, p.heroRatio ? ` data-cut style="--cut:${p.heroRatio}">` : '>')}${p.close ? '</span>' : ''}</div>
+<div class="project-art${p.front ? ' fronted' : ''}"${stage ? ' id="watch"' : ''}>${stage ? block([...stage.slice(0, 4), stage[4] || p.close?.[1] || p.focus || ''], p) : `${p.close ? `<span class="close-crop" style="--close:${p.close[0]};--from:${p.close[1]}">` : ''}${img(hero, p.alt || '', { eager: true, focus: p.heroFocus }).replace(/>$/, p.heroRatio ? ` data-cut style="--cut:${p.heroRatio}">` : '>')}${p.close ? '</span>' : ''}${p.front ? `<span class="front">${img(p.front, p.frontAlt, { eager: true })}</span>` : ''}`}</div>
 </section>
 <section class="story skin-${p.story || against(p.skin, 'haze', 'violet')}" data-skin>
 ${strip(p)}
-${p.blocks.map((b) => (b === first && !p.cta ? `<div id="watch">${block(b, p)}</div>` : block(b, p))).join('\n')}
+${p.blocks.filter((b) => b !== stage).map((b) => (b === first && !p.cta ? `<div id="watch">${block(b, p)}</div>` : block(b, p))).join('\n')}
 ${credits(p)}
 </section>
 <section class="next skin-${(p.story || against(p.skin, 'haze', 'violet')) === 'cream' ? 'haze' : 'cream'}" data-skin>
 <div class="next-head">${title([next ? 'Next' : 'You saw it all'], 'h2', 'small')}${btn(`${f.slug}.html`, `All ${f.short}`, 'ghost')}</div>
 <div class="next-one">${nextCard(next)}</div>
 ${slug === 'womens-aid' ? '' : others.map(([k, s]) => `<template data-next="${k}">${nextCard(s)}</template>`).join('')}
-<div class="next-more" tabindex="0" role="region" aria-label="More projects" data-drag>${more.map((s) => card(s, PROJECTS[s].skin)).join('\n')}</div>
+<p class="next-more"><span>Or see</span>${more.map((s) => `<a class="chip" href="${s}.html" data-slug="${s}">${esc(PROJECTS[s].title)}</a>`).join('')}</p>
 </section>`;
 };
 
@@ -443,7 +458,7 @@ for (const [slug, p] of Object.entries(PROJECTS)) if (p.camo) writeFileSync(`dis
 for (const need of ['', 'concept', 'visuals', 'designer']) writeFileSync(`dist/lines${need && `-${need}`}.svg`, lines(coloursOf(need)));
 cpSync('staticwebapp.config.json', 'dist/staticwebapp.config.json');
 
-page({ file: 'index.html', desc: `${P.name}, ${P.role} in HCMC. Ad concepts and art design for agencies and brands. ${AWARD.text}.`, skin: 'violet', body: home() });
+page({ file: 'index.html', desc: `${P.name}, ${P.role} in HCMC. I come up with the ad, then I design it. ${P.open}. ${AWARD.text}.`, skin: 'violet', body: home() });
 page({ file: 'about.html', name: 'About', desc: `Meet ${P.name}, Junior Graphic Designer at TPF Vietnam and RMIT graduate. See the work, the award and the skills behind the chameleon.`, skin: 'haze', body: about() });
 FIELDS.forEach((f) => page({ file: `${f.slug}.html`, name: f.short, desc: f.desc, skin: f.skin, body: field(f) }));
 page({ file: `${BRAND.slug}.html`, name: BRAND.title, desc: BRAND.concept, skin: BRAND.skin, body: brand() });
@@ -455,13 +470,14 @@ const facts = () => {
   return [
     `${P.name} (full name Bui Vu Thien An). ${P.role}. ${P.degree}, ${P.school}, ${P.period}. Lives in ${P.place}.`,
     `${BRAND.about.flat(2).join(' ')} ${P.motto} ${P.bio} ${P.closing}`,
+    `What An is looking for: ${P.goal}`,
     `Contact: email {email}, phone {phone}, LinkedIn and Behance are linked at the bottom of every page.`,
     `Award: ${AWARD.text}. ${CV.award.role}, ${CV.award.when}. ${CV.award.text.join(' ')}`,
     `Skills:\n${list(CV.skills.map(([k, v]) => `${k}: ${v.join('; ')}`))}`,
     ...CV.timeline.map(([group, items]) => `${group}, newest first:\n${list(items.map((t) => `${t.what}: ${t.roles.map((x) => x.join(', ')).join('; ')}. ${(t.text || []).join(' ')}`))}`),
     `Projects, each with its id:\n${list(FIELDS.flatMap((f) => f.projects.map((s) => {
       const p = PROJECTS[s];
-      return `[${s}] ${p.title}. Room: ${f.short}. An's role: ${p.role}. Type: ${p.made}, ${p.kind}. ${p.desc}${p.badge ? ` Award: ${p.badge}.` : ''}${STRIP.filter(([k]) => p.strip?.[k]).map(([k, t]) => ` ${t === 'My part' ? "An's part" : t}: ${p.strip[k]}`).join('')}${(p.credits || []).map(([k, v]) => ` ${k}: ${[].concat(v).join('; ')}.`).join('')}${p.blocks.filter((b) => b[0] === 'h' && b[2]).map((b) => ` ${b[2]}`).join('')}`;
+      return `[${s}] ${p.title}. Room: ${f.short}. An's role: ${p.role}. Type: ${p.made}, ${p.kind}. ${p.desc}${p.badge ? ` Award: ${p.badge}.` : ''}${STRIP.filter(([k]) => p.strip?.[k]).map(([k, t]) => ` ${t === 'My part' ? "An's part" : t}: ${[p.strip[k]].flat().map((x) => [x].flat().join(': ')).join(' ')}`).join('')}${(p.credits || []).map(([k, v]) => ` ${k}: ${[].concat(v).join('; ')}.`).join('')}${p.blocks.filter((b) => b[0] === 'h' && b[2]).map((b) => ` ${b[2]}`).join('')}`;
     })))}`,
     `This portfolio: ${BRAND.concept} ${BRAND.parts.map((x) => x[1]).join(' ')} The identity behind it is shown on the page ${BRAND.title}.`,
   ].join('\n\n');
@@ -477,4 +493,7 @@ const stamp = (file, pattern) => writeFileSync(`dist/${file}`, readFileSync(`dis
 stamp('style.css', /(url\()((?:lines[\w-]*|grain)\.\w+)/g);
 for (const f of readdirSync('dist').filter((x) => x.endsWith('.html'))) stamp(f, /(url\()(lines-[\w-]+\.svg)/g);
 for (const f of readdirSync('dist').filter((x) => x.endsWith('.html'))) stamp(f, new RegExp(`(="(?:${SITE}/)?)((?:(?:img|logo|video|share|vendor|sound)/)?[\\w.-]+\\.(?:webp|png|jpg|mp4|mp3|css|js))(?=")`, 'g'));
+for (const f of readdirSync('dist').filter((x) => x.endsWith('.html'))) for (const [, path] of readFileSync(`dist/${f}`, 'utf8').matchAll(/="((?:img|logo|video|share|vendor|sound|fonts)\/[^"?]+)/g)) if (!existsSync(`dist/${path}`)) throw new Error(`${f} needs ${path}, which is not on the site`);
+// Any wrong address shows this page, also one with folders in it, so its own files are asked for from the top of the site
+writeFileSync('dist/404.html', readFileSync('dist/404.html', 'utf8').replace(/ (href|src|data-src|data-stones)="(?!https?:|#|\/|mailto:|tel:|data:)/g, ' $1="/'));
 console.log(`Built ${3 + FIELDS.length + 1 + Object.keys(PROJECTS).length} pages into dist/`);

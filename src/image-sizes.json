@@ -51,6 +51,26 @@
   1498,
   845
  ],
+ "bloom-adidas-custom-phone": [
+  900,
+  1950
+ ],
+ "bloom-brand-screens-phone": [
+  900,
+  1950
+ ],
+ "bloom-brand-screens": [
+  1600,
+  1066
+ ],
+ "bloom-close-up-phone": [
+  900,
+  1954
+ ],
+ "bloom-close-up": [
+  1600,
+  967
+ ],
  "brand-1": [
   1600,
   900
@@ -102,6 +122,10 @@
  "central-perk-cover": [
   957,
   590
+ ],
+ "central-perk-film": [
+  1024,
+  576
  ],
  "closeup-award": [
   1600,

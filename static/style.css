@@ -188,7 +188,7 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
 .field-art .hint{position:absolute;left:50%;top:calc(100% + 12px);translate:-50% 0}
 
 .home .waves{animation:none}.home .rooms{padding-bottom:clamp(90px,14vw,230px)}
-.home .footer{gap:26px;padding-top:clamp(40px,5vw,80px)}.home .footer .title{font-size:min(max(8vw,3.2rem),13vw,18vh)}.home .footer-grid{margin-top:0}
+.home .footer{gap:26px;padding-top:clamp(16px,2vw,32px)}.home .footer .title{font-size:min(max(8vw,3.2rem),13vw,18vh)}.home .footer-grid{margin-top:0}
 
 .cham{fill:none}
 
