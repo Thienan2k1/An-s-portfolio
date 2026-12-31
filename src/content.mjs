@@ -40,7 +40,7 @@ export const CV = {
       { what: 'Happiness Saigon', roles: [['Concept Provider Intern', 'May - Aug 2024']],
         text: ['Ideas for Dat Bike, Highland, Spotify and Tinder, pitched to the creative directors.', 'Research for the Phosphalugel recap video.'],
         links: [['See the Tinder idea', 'tinder-passport'], ['See the Phosphalugel post', 'https://www.linkedin.com/feed/update/urn:li:activity:7219196192449024001/']] },
-      { what: 'JK Technologies', roles: [['3D Modeller Intern']],
+      { what: 'JK Technologies', roles: [['3D Modeller Intern', 'Oct - Dec 2023']],
         text: ['3D, UX and ideas for a coffee shop you visit in a headset.'],
         links: [['See Central Perk', 'central-perk']] },
     ]],
@@ -137,7 +137,7 @@ export const PROJECTS = {
     alt: 'Fans walking past the Red Bull Ampol Racing store at the track',
     desc: 'Five sports brands, one job: get fans to grab the merch.',
     cta: ['See the banners', '#red-bull'],
-    strip: { brief: 'Turn the fans of five sports brands into merch buyers.', idea: 'For Red Bull: one look, from web banner to signage at the track.', part: 'Web banners, TV screens and signage.', proof: 'See it at the track, in the Red Bull Ampol Racing store.' },
+    strip: { brief: 'Turn the fans of five sports brands into merch buyers.', idea: 'For Red Bull: one look, from web banner to signage at the track.', part: 'The full layout: where the price and the clothes go, and which colours fit the brand. Copy and product pictures were supplied.', proof: 'See it at the track, in the Red Bull Ampol Racing store.' },
     blocks: [
       ['jump', [['Red Bull', 'red-bull'], ['Holden', 'holden'], ['WAU', 'wau'], ['Penrite', 'penrite'], ['Motorsport Outlet Store', 'mos']]],
       ['h', 'Red Bull', '', 'red-bull'],
@@ -172,7 +172,7 @@ export const PROJECTS = {
   },
   'tinder-passport': {
     hue: 320, camo: '#FF6B8B #8FC7FF #FFC4D6 #5FE0F0 #FFB27A',
-    title: 'Tinder Passport in Space', role: 'My idea, my presentation', kind: 'Personal project', made: 'Personal project', go: 'Match with an astronaut', skin: 'cobalt', cover: 'tinder-cover', focus: '50% 25%',
+    title: 'Tinder Passport in Space', role: 'My idea, my presentation', kind: 'Pitched at Happiness Saigon, as Concept Provider Intern', made: 'Internship pitch', go: 'Match with an astronaut', skin: 'cobalt', cover: 'tinder-cover', focus: '50% 25%',
     desc: 'Long distance? Try 400 kilometres, straight up. Tinder Passport matches young Vietnamese adults with astronauts.',
     blocks: [
       ['jacket', 'https://online.fliphtml5.com/cfbdi/ptsr/', 'The Creative Concept', 'Open the concept book', 'cobalt', 'Match with an astronaut.'],
@@ -264,7 +264,7 @@ export const PROJECTS = {
     strip: { brief: 'A coffee shop you can visit on PC or in VR.', idea: "You're the new waiter. Gunther left cryptic notes in a café full of secrets.", part: '3D, UX and ideation, in a team of four.', proof: 'Tested with real people.' },
     credits: [['Team', ['An Bui - 3D, UX, Ideation', 'Nhi Tran - UI/ UX, sound, 2D graphic', 'Quan Nguyen - UX, Interaction, 2D graphic', 'An Phan - 3D, visual, DX (Digital experience)']]],
     blocks: [
-      ['row', [['central-perk-2', 'Central Perk project detail', 'In the café.'], ['central-perk-3', 'User testing during implementation', 'Testing with real people.']]],
+      ['row', [['central-perk-2', 'Central Perk project detail', 'In the café.'], ['central-perk-3', 'User testing during implementation', 'A player in the café, during user testing.']]],
       ['h', 'The whole project', '', 'page'],
       ['site', 'https://www.behance.net/gallery/187436979/Central-Perk-The-PCVR-Experience', 'Central Perk', { pages: ['perk-page-1', 'perk-page-2', 'perk-page-3', 'perk-page-4'], note: 'Pictures of our Behance page. Open page takes you to the live one.' }],
     ],
