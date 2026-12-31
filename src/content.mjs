@@ -29,6 +29,11 @@ export const CV = {
   award: { role: 'Art Director', when: 'Mar - Apr 2023', pic: 'closeup-bronze-card', alt: 'The bronze plaque from Vietnam Young Lions 2023',
     text: ['One idea, 60 seconds of film, one Bronze.', 'Pitched to about 400 people and 9 creative directors, from agencies like Ogilvy and Publicis.'] },
   // Skills, each one backed by a project here or by An's CV
+  // Public recommendations on An's LinkedIn page, in their own words. Cuts are marked with …
+  voices: { title: 'From teammates', link: 'Read them in full on LinkedIn', list: [
+    ['…many of the concepts she helped spark became successful outcomes in my own projects.', 'Nhi Tran', 'Digital Media classmate, RMIT'],
+    ['An has eagle eye for detail and great texture painting skills. … Truly an asset to the team.', 'Alley To', 'Digital Media classmate, RMIT'],
+  ] },
   skills: [
     ['Ideas', ['Campaign concepts', 'Storyboards']],
     ['Design craft', ['Graphic design', 'Film editing', '3D modelling', 'Live visuals']],
