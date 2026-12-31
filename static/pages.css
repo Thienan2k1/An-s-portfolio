@@ -23,7 +23,7 @@ main:focus{outline:none}
 .proofs{display:flex;align-items:center;justify-content:center;gap:4px 22px;font-size:1rem}
 .proofs .award{font-size:1em;display:flex;align-items:center;min-height:44px}
 .names{text-align:center;text-wrap:balance;font-weight:500}
-@media (min-width:821px) and (max-width:1180px){.proofs{flex-direction:column;gap:0}}
+@media (min-width:821px){.proofs{flex-direction:column;gap:0}}
 @media (min-width:821px) and (max-height:820px){.hero{padding-top:70px;gap:9px}.hero .hero-cham{width:19.5vh}.hero .title{font-size:min(8.2vw,15vh)}}
 @media (max-width:820px){
   .hero{padding-top:80px;gap:12px;justify-content:space-evenly}
@@ -444,7 +444,7 @@ body:has(.quiet) .to-footer .waves path{fill:#4A1590!important}body:has(.quiet) 
 @media (max-width:820px){.project-desc{order:2}.project-text .project-cta{order:3}
   .ask{flex-flow:row wrap;gap:0 8px}.ask .needs{flex-basis:100%}.names{display:block!important}.hero .hero-cham{width:min(17svh,150px)!important}.open-to,.ask-q{font-size:clamp(.84rem,3.75vw,1rem)}.project-art.fronted{margin-bottom:26px}}
 @media (max-width:820px) and (max-height:600px){.hero .hero-cham{width:72px!important}}
-.proofs .names{font-size:1rem}
+.proofs .names{font-size:1rem;font-weight:400;opacity:.9}
 @media (min-width:821px){.next-big{grid-template-columns:minmax(0,2.1fr) minmax(0,1fr)}.next-big .card-pic{aspect-ratio:2.15}}
 @media (min-width:821px){.next-big{align-items:end}.next-big .work-text{padding-bottom:26px}}
 @media (min-width:821px) and (min-height:821px) and (max-height:1000px){.hero .hero-cham{width:min(16.5vh,150px)}.hero .title{font-size:min(8.2vw,13.2vh)}}
