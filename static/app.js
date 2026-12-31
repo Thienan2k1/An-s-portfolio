@@ -244,6 +244,7 @@
       if (!W || !H) return; // hidden while another page plays over this one
       const boxes = $$(WORDS, box).filter((e) => e.closest('[class*="skin-"]') === box && (e.offsetWidth || e.clientWidth)).map((e) => place(e, box));
       if (innerWidth < 1024 && box.offsetTop < 40 && box === $('[data-skin]')) boxes.push([$('.nav-logo').offsetLeft, 16, 60, 60]); // the logo on top of the first section
+      if (innerWidth <= 820 && box.matches('.why')) { const c = $('.why-art .cham', box), [x, y, w] = place(c, box); boxes.push([x, y, w, H - y], [W / 2 - 20, 0, 40, 40]); } // the lines keep to the two sides: none passes under the chameleon or over the title
       // A line never ends on a ruler edge: it fades out under the bar and under the wave of the footer
       const from = innerWidth > 820 && box === $('[data-skin]') && box.offsetTop < 40 ? 64 : box.matches('.footer') ? 0 : -1;
       const shape = [W, H, from, ...boxes].join();
