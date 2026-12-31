@@ -460,7 +460,7 @@
     }));
     // Resting on a need tries its skin on: the label and the chameleon turn, and turn back
     if (matchMedia('(hover: hover)').matches) {
-      const hues = { concept: 320, visuals: 160, designer: 80 };
+      const hues = { concept: 320, designer: 80 };
       let trying;
       const tryOn = (b) => {
         clearTimeout(trying);
