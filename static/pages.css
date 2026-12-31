@@ -477,11 +477,13 @@ body:has(.quiet) .to-footer .waves path{fill:#4A1590!important}body:has(.quiet) 
 .pic-hero .field-art.whole-ad{display:flex;justify-content:center;align-items:center}
 .pic-hero .field-art.whole-ad img{flex:none;width:auto;height:100%;aspect-ratio:640/757;border-radius:clamp(18px,1.7vw,28px);box-shadow:0 18px 50px rgb(31 21 82/.5);transform:rotate(3deg)}
 @media (min-width:821px){.pic-hero .field-art.whole-ad{height:min(56vh,43vw)!important}}
-/* A title's label always covers the feet of the letters above it by the same bit: it turns round its top right corner,
-   and --over says how far that corner climbs, in the label's own size (a smaller label climbs more of its own ems) */
-.title .label{--over:.18em;transform-origin:100% 0;top:calc(var(--over)*-1)}
-@media (min-width:821px){.field-hero.pic-hero .label{--over:.37em}
-  .title:is(.habitat>*,.about-top>*) .label{--over:0em;transform-origin:50% 50%}} /* beside the first line, not under it */
-@media (max-width:820px){.hero .label,.title.long .label{--over:.28em}}
-.brand-name .title .label{--over:.45em} /* "The" is short: the label has to climb more to reach it */
-@media (min-width:821px){.answer b{position:relative;top:-.12em}#need-designer b{top:-.15em}}
+/* A title's label hugs the letters above it, with no gap at either end. It leans a little and turns round its top right corner.
+   --over is how far that corner climbs, in the label's own size: more under a long line or a smaller label. */
+.title .label{--over:.2em;transform:rotate(-2deg);transform-origin:100% 0;top:calc(var(--over)*-1)}
+.hero .label,.why .label{--over:.265em}
+.home .footer .label{--over:.25em}
+.brand-name .title .label{--over:.36em}
+@media (min-width:821px){.field-hero.pic-hero .label{--over:.4em}
+  .title:is(.habitat>*,.about-top>*) .label{--over:0em;transform-origin:50% 50%} /* beside the first line, not under it */
+  .answer b{position:relative;top:-.13em;transform:rotate(-2deg)}#need-designer b{top:-.15em}}
+@media (max-width:820px){.hero .label{--over:.345em}.pic-hero .title.long .label{--over:.36em}.habitat .label{--over:.24em}}
