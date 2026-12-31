@@ -631,7 +631,7 @@
     const tl = G.timeline(opts);
     $$('.line, .label', t).forEach((part, i) => {
       if (part.classList.contains('label')) {
-        tl.fromTo(part, { clipPath: 'polygon(-5% -10%,-5% -10%,-5% 130%,-5% 130%)' }, { clipPath: 'polygon(-5% -10%,110% -10%,110% 130%,-5% 130%)', duration: 0.8, ease: 'power4.inOut', clearProps: 'clipPath' }, i * 0.16);
+        tl.fromTo(part, { clipPath: 'polygon(-5% -30%,-5% -30%,-5% 130%,-5% 130%)' }, { clipPath: 'polygon(-5% -30%,110% -30%,110% 130%,-5% 130%)', duration: 0.8, ease: 'power4.inOut', clearProps: 'clipPath' }, i * 0.16);
       } else {
         tl.from(split(part), { yPercent: 70, rotate: 9, opacity: 0, duration: 0.7, stagger: 0.022, ease: 'back.out(1.6)' }, i * 0.16);
       }
