@@ -67,16 +67,14 @@ export const HOME = {
   names: 'Junior Graphic Designer, TPF Vietnam',
   start: 'Short on time? The Close-Up film takes 60 seconds.', // the folder, before anything is picked
   stamps: ['Start here', 'Then this', 'And this'],
-  clear: 'Start over', more: 'More about me',
+  clear: 'Start over',
 };
-// The facts a recruiter looks for first. short: also shown on phones in the folder.
-// later: the work and education lists below say it, so the top of About leaves it out
+// The facts a recruiter looks for first.
+// Earlier work and the degree stand in the lists below them on About.
 export const GLANCE = [
-  { k: 'Open to', v: 'A full-time role: concept and design', short: 'A full-time role' },
-  { k: 'Now', v: 'Junior Graphic Designer, TPF Vietnam, Jun 2025 - Present', short: 'Junior Graphic Designer, TPF Vietnam' },
-  { k: 'Before', later: true, v: 'Concept Provider Intern, Happiness Saigon, May - Aug 2024', short: 'Concept Provider Intern, Happiness Saigon' },
+  { k: 'Open to', v: 'A full-time role: concept and design' },
+  { k: 'Now', v: 'Junior Graphic Designer, TPF Vietnam, Jun 2025 - Present' },
   { k: 'Award', v: 'Bronze winner, Vietnam Young Lions 2023, Student league' },
-  { k: 'Degree', later: true, v: 'Bachelor of Design (Digital Media), RMIT', short: 'Bachelor of Design (Digital Media), RMIT' },
   { k: 'Languages', v: 'Vietnamese (native), English (professional working proficiency)' },
   { k: 'Based in', v: PERSON.place },
 ];
