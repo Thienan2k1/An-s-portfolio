@@ -110,11 +110,13 @@ export const WALK = ['close-up', 'adidas-custom', 'brand-screens', 'tinder-passp
 // made: what kind of work it is, said honestly on every card. go: the button on the room's page. cta: the main button, when it is not the first film or book
 // camo: five colours from the work itself. The chameleon hides in it: they colour the lines, the stripes and the curtain of the project's page
 // strip: the case in four lines: brief, idea, part (An's own), proof. Leave a line out when there is no fact for it. credits: the small row under it
+// front: a phone banner that stands in front of the cover, on the card and on the project's page
 // whole: show the whole cover on this colour, never cropped. pair: a second drawing beside the cover on the short, wide card on Home. alt: describes the cover at the top of the project's page.
 // focus: which part of the cover stays in view when it is cropped, as 'x y'
 // blocks: ['h', heading, sentence] ['p', text] ['film', file, phone file, poster] ['video', url, poster, label] ['site', url, name, pictures] ['link', label, url]
 //   ['row', [[file, alt]]] pictures of one height   ['banner', file, alt] a web banner with its phone version   ['phones', [[file, alt]], name] phone banners
 //   ['grid', [files], label]   ['lead', { media, h, p, flip }] a picture, film or book with words beside it; media is ['img', file, alt], ['video', ...] or ['book', url, poster, label]
+//   ['fit', {...}] one banner on a wide screen and on a phone, with numbers on its parts   ['reel', [[file, alt]], name] banners of every shape in one row to drag
 //   ['notes', [[title, text]]]   ['moments', [[file, second, caption, alt]]] stills of the film above: a press plays it from there   ['proof', {...}] the award   ['jump', [[label, id]]]   ['ads', [[file, caption, alt, line]]]   ['jacket', url, title, label, skin, line] a book that waits closed   ['skin', skin] starts a new section
 export const PROJECTS = {
   'adidas-custom': {
@@ -137,17 +139,21 @@ export const PROJECTS = {
   },
   'brand-screens': {
     hue: 160, camo: '#FF4D5E #5FB0FF #FFC23D #8FE3F5 #FF8A3D',
-    title: 'From Sports Fan to Cart', role: 'Web banners, TV screens, signage', kind: 'Made at TPF Vietnam for Red Bull, Holden, WAU, Penrite and Motorsport Outlet Store', made: 'Client work', go: 'See the five brands', skin: 'cobalt', story: 'haze', cover: 'rb-store-1', focus: '70% 50%',
+    title: 'From Sports Fan to Cart', role: 'Web banners, TV screens, signage', kind: 'Made at TPF Vietnam for Red Bull, Holden, WAU, Penrite and Motorsport Outlet Store', made: 'Client work', go: 'See the five brands', skin: 'cobalt', story: 'haze', cover: 'rb-store-1', focus: '70% 50%', front: 'rb-truefans-phone',
     alt: 'Fans walking past the Red Bull Ampol Racing store at the track',
+    frontAlt: 'Phone banner: Only for the true fans',
     desc: 'Five sports brands, one job: get fans to grab the merch.',
     cta: ['See the banners', '#red-bull'],
     strip: { brief: 'Turn the fans of five sports brands into merch buyers.', idea: 'For Red Bull: one look, from web banner to signage at the track.', part: 'The whole layout: where the price and the clothes go, and which colours fit the brand. The words and product pictures came from others.', proof: 'See it at the track, in the Red Bull Ampol Racing store.' },
     blocks: [
       ['jump', [['Red Bull', 'red-bull'], ['Holden', 'holden'], ['WAU', 'wau'], ['Penrite', 'penrite'], ['Motorsport Outlet Store', 'mos']]],
       ['h', 'Red Bull', '', 'red-bull'],
-      ['banner', 'rb-eofy', 'Red Bull Ampol Racing web banner: EOFY sale is on'],
-      ['row', [['rb-trackside', 'Web banner: Trackside style starts here'], ['rb-truefans', 'Web banner: Only for the true fans'], ['rb-flannel', "Web banner: Fresh flannel vibes, Dixxon's new arrivals"]], 'wide-only'],
-      ['phones', [['rb-eofy', 'EOFY sale'], ['rb-bathurst', 'Gear up for Bathurst'], ['rb-polo', 'Cap and polo set'], ['rb-outfit', 'Upgrade your outfit'], ['rb-legacy', 'Legacy of excellence framed print'], ['rb-flannel', 'Fresh flannel vibes'], ['rb-trackside', 'Trackside style'], ['rb-truefans', 'Only for the true fans']], 'Red Bull'],
+      // where: the numbers on the two banners, as [across %, down %] on the wide one and on the phone one
+      ['fit', { file: 'rb-truefans', alt: 'Red Bull Ampol Racing web banner: Only for the true fans, Whincup 7X champion tee, $65', h: 'Same parts, new places', parts: [
+        ['The line', 'Wide screen: on the left. Phone: on top.', [2.2, 56], [6, 33]],
+        ['The clothes', 'In the middle, front and back, on both.', [62.5, 62], [91, 66]],
+        ['The price', 'Always right beside the shirt.', [33.6, 47], [5, 80]]] }],
+      ['reel', [['rb-trackside', 'Web banner: Trackside style starts here'], ['rb-bathurst-phone', 'Phone banner: Gear up for Bathurst'], ['rb-polo-phone', 'Phone banner: Cap and polo set'], ['rb-flannel', "Web banner: Fresh flannel vibes, Dixxon's new arrivals"], ['rb-outfit-phone', 'Phone banner: Upgrade your outfit'], ['rb-legacy-phone', 'Phone banner: Legacy of excellence framed print'], ['rb-trackside-phone', 'Phone banner: Trackside style'], ['rb-eofy', 'Web banner: EOFY sale is on'], ['rb-eofy-phone', 'Phone banner: EOFY sale is on'], ['rb-flannel-phone', 'Phone banner: Fresh flannel vibes']], 'More Red Bull banners'],
       ['skin', 'cream'],
       ['h', 'Off the screen', 'Same look, full size: TV screens and signage at the track.'],
       ['row', [['rb-store-3', 'The Red Bull Ampol Racing store from above, with a TV screen showing the Legends range'], ['rb-store-2', 'The Red Bull Ampol Racing store at the track, with a TV screen showing watches']]],
@@ -161,7 +167,7 @@ export const PROJECTS = {
       ['skin', 'sky'],
       ['h', 'WAU', '', 'wau'],
       ['banner', 'wau-movement', 'Walkinshaw Andretti United web banner: Designed for movement, styled for expression'],
-      ['banner', 'wau-style', "Web banner: Elevate your style with Mostert's new arrivals", 'second'],
+      ['banner', 'wau-style', "Web banner: Elevate your style with Mostert's new arrivals", 'second flip'],
       ['phones', [['wau-movement', 'Designed for movement'], ['wau-style', "Mostert's new arrivals"]], 'WAU'],
       ['skin', 'cream'],
       ['h', 'Penrite', '', 'penrite'],
@@ -201,8 +207,8 @@ export const PROJECTS = {
   },
   'close-up': {
     hue: 80, camo: '#FF7A4D #FF5FA8 #7EE2A0 #FFC23D #FFB4C8',
-    title: 'Let Close-Up Be Your Second Chance', role: 'Art Director, Video Creator', badge: 'Bronze winner, Vietnam Young Lions 2023, Student league', award: 'closeup-bronze-card', frames: ['closeup-peace', 'closeup-wave', 'closeup-flowers'], kind: 'Vietnam Young Lions 2023 - RAY team - Bronze winners', made: 'Competition', go: 'See the Bronze winner', skin: 'violet', cover: 'closeup-cover', focus: '50% 0%', heroRatio: 1.085,
-    alt: 'Three scenes from the film: a hand comes out of a mouth to make a peace sign, to wave and to hold flowers',
+    title: 'Let Close-Up Be Your Second Chance', role: 'Art Director, Video Creator', badge: 'Bronze winner, Vietnam Young Lions 2023, Student league', award: 'closeup-bronze-card', frames: ['closeup-peace', 'closeup-wave', 'closeup-flowers'], kind: 'Vietnam Young Lions 2023 - RAY team - Bronze winners', made: 'Competition', go: 'See the Bronze winner', skin: 'violet', cover: 'closeup-cover', focus: '50% 0%', heroPic: 'bloom-close-up',
+    alt: 'A scene from the film: a hand comes out of a mouth and makes a peace sign',
     desc: "Gen Z had the words. They just couldn't get them out. So we sent a hand.",
     strip: { brief: 'Help Gen Z come closer to the one they love, with Close-Up.', idea: 'The words get stuck. So a hand comes out of the mouth instead.', part: 'Art Director and Video Creator, with Vu Phuong Nhung, Copywriter and Illustrator.', proof: 'Bronze winner, Vietnam Young Lions 2023, Student league' },
     credits: [['Category', 'Film & Integrated'], ['Team', ['Bui Vu Thien An (Design - Digital Media major) - Art Director, Video Creator', 'Vu Phuong Nhung (Professional Communication major) - Copywriter, Illustrator']]],
@@ -229,6 +235,7 @@ export const PROJECTS = {
     ],
   },
   'womens-aid': {
+    quiet: true, // its idea stays small and calm
     title: "Women's Aid Campaign", role: 'Designer', kind: 'Creative Advertising (school project) - Digital Postcard Campaign - The Ocean Team', made: 'School project', go: 'See the campaign', skin: 'sky', story: 'cream', cover: 'womens-aid-1', focus: '50% 62%', heroFocus: '50% 0%',
     alt: "The first carousel ad of the Women's Aid campaign",
     desc: 'Children copy what they see. This campaign asks people to act before violence starts to look normal.',

@@ -188,6 +188,15 @@
   }
 
 
+  /* ---------- A film on the page: one big button until it plays ---------- */
+  $$('.film').forEach((box) => {
+    const v = $('video', box), go = $('.film-go', box);
+    go.hidden = false;
+    go.addEventListener('click', () => { v.play().catch(() => {}); v.focus({ preventScroll: true }); });
+    v.addEventListener('play', () => { go.hidden = true; });
+    v.addEventListener('ended', () => { go.hidden = false; });
+  });
+
   /* ---------- Drag to scroll ---------- */
   $$('[data-drag]').forEach((el) => {
     let from = null, start = 0, moved = false;
@@ -478,10 +487,13 @@
   // The next project follows the visitor's need
   const turn = $(`template[data-next="${root.dataset.need}"]`);
   if (turn) {
-    const was = $('.next-one .card'); // the project that would have been next moves to the small ones
+    const was = $('.next-one .card'); // the project that would have been next moves to the small links
     $('.next-one').replaceChildren(turn.content.cloneNode(true));
     const to = $('.next-one .card')?.dataset.slug;
-    $$('.next-more .card').forEach((c) => { if (c.dataset.slug === to && was) c.replaceWith(was); });
+    $$('.next-more a').forEach((a) => {
+      if (a.dataset.slug !== to || !was) return;
+      a.href = `${was.dataset.slug}.html`; a.dataset.slug = was.dataset.slug; a.textContent = $('strong', was).textContent;
+    });
   }
 
   // Every chameleon changes colour each time the pointer or a finger lands on it, or its button is pressed.

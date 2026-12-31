@@ -83,7 +83,7 @@ const card = (slug, skin, eager = false) => {
   const p = PROJECTS[slug];
   return `<a class="card skin-${skin}${p.award ? ' won' : ''}${p.pair ? ' paired' : ''}" href="${slug}.html" data-slug="${slug}"${p.camo ? ` data-camo="${p.camo}" data-hue="${p.hue}"` : ''}>
 <span class="card-face"></span>
-<span class="card-pic"${p.whole ? ` style="--whole:contain;background:${p.whole}"` : ''}>${p.frames ? `<span class="frames">${p.frames.map((f) => img(f, '')).join('')}</span>` : img(p.cover, '', { cls: 'card-photo', focus: p.focus })}${p.pair ? img(p.pair, '', { cls: 'card-photo card-pair' }) : ''}${p.award ? img(p.award, p.badge, { cls: 'card-award' }) : ''}</span>
+<span class="card-pic"${p.whole ? ` style="--whole:contain;background:${p.whole}"` : ''}>${p.frames ? `<span class="frames">${p.frames.map((f) => img(f, '')).join('')}</span>` : img(p.cover, '', { cls: 'card-photo', focus: p.focus })}${p.pair ? img(p.pair, '', { cls: 'card-photo card-pair' }) : ''}${p.award ? img(p.award, p.badge, { cls: 'card-award' }) : ''}${p.front ? `<span class="front">${img(p.front, '')}</span>` : ''}</span>
 <span class="card-text">${p.badge ? `<span class="medal">${esc(p.badge)}</span>` : ''}<strong>${esc(p.title)}</strong><small>${esc(p.role)}</small>${made(p)}</span></a>`;
 };
 
@@ -332,7 +332,7 @@ const kinds = {
   p: ([, t]) => `<p class="copytext">${esc(t)}</p>`,
   video: ([, url, poster, label, focus]) => media(url, poster, label, 'video', focus),
   // The film plays on the page. Phones get the tall cut (see app.js).
-  film: ([, wide, tall, poster]) => { used.add(`${poster}.webp`); used.add(`${poster}-phone.webp`); return `<div class="film"><video controls playsinline preload="none" src="video/${wide}.mp4" data-phone="video/${tall}.mp4" poster="img/${poster}.webp" data-phone-poster="img/${poster}-phone.webp" aria-label="The film"></video></div>`; },
+  film: ([, wide, tall, poster]) => { used.add(`${poster}.webp`); used.add(`${poster}-phone.webp`); return `<div class="film"><video controls playsinline preload="none" src="video/${wide}.mp4" data-phone="video/${tall}.mp4" poster="img/${poster}.webp" data-phone-poster="img/${poster}-phone.webp" aria-label="The film"></video><button class="btn film-go" type="button" hidden>Play the film</button></div>`; },
   site: ([, url, name, still]) => site(url, name, still),
   link: ([, label, url]) => `<p>${btn(url, label, 'ghost')}</p>`,
   // Pictures of one height, side by side: each takes the width its shape needs
@@ -346,6 +346,12 @@ const kinds = {
     const paired = new Set(p.blocks.flatMap((b) => (b[0] === 'banner' ? [b[1]] : b[0] === 'row' ? b[1].map(([f]) => f.replace(/-phone$/, '')).filter((f, i, a) => b[1][i][0].endsWith('-phone')) : []))), all = list.every(([f]) => paired.has(f));
     return `<div class="phones${all ? ' small-only' : ''}${list.length > 1 ? '' : ' one'}" ${list.length > 1 ? `tabindex="0" role="region" aria-label="${esc(name)} phone banners" data-drag` : ''}>${list.map(([f, alt]) => phone(f, `Phone banner: ${alt}`).replace('class="phone"', `class="phone${paired.has(f) ? ' small-only' : ''}"`)).join('')}</div>`;
   },
+  fit: ([, { file, alt, h, parts }]) => {
+    const marks = (k) => parts.map((x, i) => `<b class="mark" aria-hidden="true" style="left:${x[k][0]}%;top:${x[k][1]}%">${i + 1}</b>`).join('');
+    return `<div class="fit"><figure class="fit-wide" style="--ar:${ratio(file)}">${img(file, alt)}${marks(2)}</figure><figure class="fit-phone phone" style="--ar:${ratio(`${file}-phone`)}">${img(`${file}-phone`, 'The same banner on a phone')}${marks(3)}</figure>
+<div class="fit-text"><h3>${esc(h)}</h3><ol>${parts.map(([t, say]) => `<li><b>${esc(t)}</b><span>${esc(say)}</span></li>`).join('')}</ol></div></div>`;
+  },
+  reel: ([, list, name]) => `<div class="reel" tabindex="0" role="region" aria-label="${esc(name)}" data-drag>${list.map(([f, alt]) => `<figure${f.endsWith('-phone') ? ' class="tall"' : ''} style="--ar:${ratio(f)}">${img(f, alt)}</figure>`).join('')}</div>`,
   grid: ([, list, label]) => `<div class="grid6" tabindex="0" role="region" aria-label="${esc(label)}s" data-drag>${list.map((f, i) => `<figure>${img(f, `${label} ${i + 1}`)}</figure>`).join('')}</div>`,
   lead: ([, { media: m, focus, h, p, flip, button }]) => `<div class="lead${flip ? ' flip' : ''}${m[0] === 'book' ? ' booked' : ''}"><div class="lead-pic">${m[0] === 'img' ? `<figure>${img(m[1], m[2])}</figure>` : media(m[1], m[2], m[3], m[0], focus, m[0] === 'book')}</div><div class="lead-text">${title([h], 'h2', 'small')}<p>${esc(p)}</p>${m[0] === 'book' ? `<button class="btn" type="button" data-opens>${esc(m[3])}</button>` : button ? btn(button[1], button[0]) : ''}</div></div>`,
   // A book that waits closed, in a jacket of the project's own lines. It opens in the same place.
@@ -363,8 +369,8 @@ const block = (b, p) => { if (!kinds[b[0]]) throw new Error(`Unknown block type:
 const STRIP = [['brief', 'Brief'], ['idea', 'Idea'], ['part', 'My part'], ['proof', 'Proof'], ['feedback', 'Feedback']];
 const strip = (p) => {
   if (!p.strip) return ''; // the first screen already says it all
-  const cells = STRIP.filter(([k]) => p.strip[k]);
-  return `<dl class="strip n${cells.length}">${cells.map(([k, t]) => `<div class="is-${k}"><dt>${t}</dt><dd>${esc(p.strip[k])}</dd></div>`).join('')}</dl>`;
+  const cells = STRIP.filter(([k]) => p.strip[k]).sort((a, b) => (b[0] === 'idea') - (a[0] === 'idea')); // the idea is the headline
+  return `<dl class="strip n${cells.length}${p.quiet ? ' quiet' : ''}">${cells.map(([k, t]) => `<div class="is-${k}"><dt>${t}</dt><dd>${esc(p.strip[k])}</dd></div>`).join('')}</dl>`;
 };
 const credits = (p) => (p.credits ? `<dl class="credits">${p.credits.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${[].concat(v).map(esc).join('<br>')}</dd></div>`).join('')}</dl>` : '');
 
@@ -389,7 +395,7 @@ ${BYLINE}
 <p class="project-kind"><strong>${esc(p.role)}</strong>${p.kind === p.made ? '' : esc(p.kind).replaceAll(' - ', `${NB}- `)}</p>
 <p class="project-desc">${intro(p)}</p>
 ${p.cta ? btn(p.cta[1], p.cta[0], 'project-cta') : btn('#watch', label, 'project-cta')}</div>
-<div class="project-art">${p.close ? `<span class="close-crop" style="--close:${p.close[0]};--from:${p.close[1]}">` : ''}${img(hero, p.alt || '', { eager: true, focus: p.heroFocus }).replace(/>$/, p.heroRatio ? ` data-cut style="--cut:${p.heroRatio}">` : '>')}${p.close ? '</span>' : ''}</div>
+<div class="project-art${p.front ? ' fronted' : ''}">${p.close ? `<span class="close-crop" style="--close:${p.close[0]};--from:${p.close[1]}">` : ''}${img(hero, p.alt || '', { eager: true, focus: p.heroFocus }).replace(/>$/, p.heroRatio ? ` data-cut style="--cut:${p.heroRatio}">` : '>')}${p.close ? '</span>' : ''}${p.front ? `<span class="front">${img(p.front, p.frontAlt, { eager: true })}</span>` : ''}</div>
 </section>
 <section class="story skin-${p.story || against(p.skin, 'haze', 'violet')}" data-skin>
 ${strip(p)}
@@ -400,7 +406,7 @@ ${credits(p)}
 <div class="next-head">${title([next ? 'Next' : 'You saw it all'], 'h2', 'small')}${btn(`${f.slug}.html`, `All ${f.short}`, 'ghost')}</div>
 <div class="next-one">${nextCard(next)}</div>
 ${slug === 'womens-aid' ? '' : others.map(([k, s]) => `<template data-next="${k}">${nextCard(s)}</template>`).join('')}
-<div class="next-more" tabindex="0" role="region" aria-label="More projects" data-drag>${more.map((s) => card(s, PROJECTS[s].skin)).join('\n')}</div>
+<p class="next-more"><span>Or see</span>${more.map((s) => `<a class="chip" href="${s}.html" data-slug="${s}">${esc(PROJECTS[s].title)}</a>`).join('')}</p>
 </section>`;
 };
 
