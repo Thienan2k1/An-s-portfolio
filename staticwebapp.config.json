@@ -7,6 +7,7 @@
     "Referrer-Policy": "strict-origin-when-cross-origin"
   },
   "routes": [
+    { "route": "/an-bui-portfolio*", "rewrite": "/index.html" },
     { "route": "/throne-room", "redirect": "/3d", "statusCode": 301 },
     { "route": "/fonts/*", "headers": { "Cache-Control": "public, max-age=31536000, immutable" } },
     { "route": "/video/*", "headers": { "Cache-Control": "public, max-age=604800" } },

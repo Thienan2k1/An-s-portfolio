@@ -55,7 +55,7 @@
     if (!goal.matches('a,button,input,textarea,[tabindex]')) goal.tabIndex = -1;
     goal.focus({ preventScroll: true });
   };
-  const pathOf = (url) => url.pathname.replace(/\/index(\.html)?$/, '/').replace(/\.html$/, '');
+  const pathOf = (url) => url.pathname.replace(/\/(index(\.html)?|an-bui-portfolio\/?)$/, '/').replace(/\.html$/, '');
   // Contact opens on the form, whole, just under the heading
   const landing = (goal) => { const f = goal.id === 'contact' && $('.note:not([hidden])'); return f ? topOf(f) - 40 : topOf(goal) - (parseFloat(getComputedStyle(goal).scrollMarginTop) || 0); };
   // With the music on, a phone opens the page over the one that plays (sound.js). A page shown that way leaves it once the music is off.
@@ -239,6 +239,7 @@
   const melt = () => {
     bands.forEach((box) => {
       const W = box.offsetWidth, H = box.offsetHeight, home = box.matches('.home .hero'), reach = Math.max(90, Math.min(360, W * 0.21)), clear = reach * (home ? 0.3 : 0.08);
+      if (!W || !H) return; // hidden while another page plays over this one
       const boxes = $$(WORDS, box).filter((e) => e.closest('[class*="skin-"]') === box && (e.offsetWidth || e.clientWidth)).map((e) => place(e, box));
       if (innerWidth < 1024 && box.offsetTop < 40 && box === $('[data-skin]')) boxes.push([$('.nav-logo').offsetLeft, 16, 60, 60]); // the logo on top of the first section
       // A line never ends on a ruler edge: it fades out under the bar and under the wave of the footer

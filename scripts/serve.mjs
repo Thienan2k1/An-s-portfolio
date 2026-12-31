@@ -17,6 +17,7 @@ createServer(async (req, res) => {
   const fn = req.method === 'POST' && req.url.match(/^\/api\/(chat|contact)$/);
   if (fn) { await api(fn[1], req, res); return; }
   let p = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^(\.\.[/\\])+/, '');
+  if (p.startsWith('/an-bui-portfolio')) p = '/index.html'; // as in staticwebapp.config.json
   if (p.endsWith('/')) p += 'index.html';
   if (!extname(p)) p += '.html';
   try {
