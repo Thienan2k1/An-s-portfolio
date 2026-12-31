@@ -31,8 +31,8 @@ export const CV = {
   // Skills, each one backed by a project here or by An's CV
   // Public recommendations on An's LinkedIn page, in their own words. Cuts are marked with …
   voices: { title: 'From teammates', link: 'Read them in full on LinkedIn', list: [
-    ['…many of the concepts she helped spark became successful outcomes in my own projects.', 'Nhi Tran', 'Digital Media classmate, RMIT'],
-    ['An has eagle eye for detail and great texture painting skills. … Truly an asset to the team.', 'Alley To', 'Digital Media classmate, RMIT'],
+    ['…many of the concepts she helped spark became successful outcomes in my own projects.', 'Nhi Tran', 'Digital Media teammate, RMIT'],
+    ['An has eagle eye for detail and great texture painting skills. … Truly an asset to the team.', 'Alley To', 'Digital Media teammate, RMIT'],
   ] },
   skills: [
     ['Ideas', ['Campaign concepts', 'Storyboards']],
