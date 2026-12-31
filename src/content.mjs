@@ -206,7 +206,6 @@ export const PROJECTS = {
         ['tinder-series', 'YouTube Q&A series', 'The couples answer questions, and more people try the filter.', 'A couple on YouTube: a young woman and an astronaut'],
         ['tinder-reward', 'Matching reward', 'After a year of dating, the couple wins a trip to a space centre.', 'The couple in astronaut suits, laughing'],
       ]],
-      ['p', 'The people in these pictures are made with AI.'],
     ],
   },
   'close-up': {
@@ -238,7 +237,7 @@ export const PROJECTS = {
     full: "Individual school project. Print ads for The North Face and Women's Aid. One ad puts Saigon on a shoe. The other shows what a home can hide.",
     cta: ['See both print ads', '#ads'],
     credits: [['Project', 'Individual school project']],
-    strip: { idea: [['The North Face', 'The shoe becomes the skyline.'], ["Women's Aid", 'Home is not always haven.']], part: 'Concept and drawing, in Illustrator.' },
+    strip: { idea: [['The North Face', 'The shoe becomes Saigon.'], ["Women's Aid", 'Home is not always haven.']], part: 'Concept and drawing, in Illustrator.' },
     blocks: [ // Women's Aid is about abuse: calm colours, no lines
       ['h', 'The final outcome', '', 'ads'],
       ['ads', [['concept-north-face', 'The North Face, print ad.', 'The North Face print ad: a shoe drawn as the Saigon skyline', "Don't just wear the shoes. Wear the view."], ['concept-womens-aid', "Women's Aid, print ad.", "Women's Aid print ad: Home is not always haven"]]],
