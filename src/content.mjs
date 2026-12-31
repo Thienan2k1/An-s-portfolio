@@ -11,7 +11,7 @@ export const PERSON = {
   place: 'District 7, HCMC, Viet Nam',
   behance: 'https://www.behance.net/thienanbuivu',
   linkedin: 'https://www.linkedin.com/in/an-bui-932877198/',
-  motto: 'From race track signs to a VR café, the brief picks the style.', // the signs are Red Bull's store, the café is Central Perk
+  motto: 'It changes with every brief. Yesterday a VR café, today a race track.', // it: the habitat, named in the heading above. The café is Central Perk, the race track is Red Bull's store
   bio: 'Mockups, 2D, 3D and video, in whatever skin the idea needs.',
   closing: "Bring me a role, a team or a tricky brief. I'll bring the chameleon.",
   // An looks for a full-time job. The pages and the chat both say it from here.
@@ -41,7 +41,7 @@ export const CV = {
         text: ['Adidas: storyboard, edit and music for the main showcase film.', 'Red Bull, Holden, WAU, Penrite and Motorsport Outlet Store: web banners, TV screens and signage.', 'mber+: presentations restyled for rugby and football clubs in the UK.'],
         links: [['See the Adidas film', 'adidas-custom'], ['See the banners', 'brand-screens']] },
       { what: 'Happiness Saigon', roles: [['Concept Provider Intern', 'May - Aug 2024']],
-        text: ['Ideas for Dat Bike, Highland, Spotify and Tinder, pitched to the creative directors.', 'I did the research for the Phosphalugel recap video.'],
+        text: ['Ideas for Dat Bike, Highlands Coffee, Spotify and Tinder, pitched to the creative directors.', 'I did the research for the Phosphalugel recap video.'],
         links: [['See the Tinder idea', 'tinder-passport'], ['See the Phosphalugel post', 'https://www.linkedin.com/feed/update/urn:li:activity:7219196192449024001/']] },
       { what: 'JK Technologies', roles: [['3D Modeller Intern', 'Oct - Dec 2023']],
         text: ['A coffee shop you visit in a headset. I worked on the 3D, the UX and the ideas.'],
@@ -57,7 +57,7 @@ export const CV = {
 // What a visitor may need. Picking one changes the site's skin (see "The skins" in static/style.css) and marks three projects.
 // ask: the button. title, text: the answer. Women's Aid lies beside these titles: keep them calm. first: the prepared first line of a message. picks: the three projects to start with, in order.
 export const NEEDS = {
-  concept: { ask: 'New ideas', title: 'Need a hand?', text: 'A hand for Close-Up. A shoe skyline for The North Face. Astronauts for Tinder.', first: 'Hi An, our team needs ad ideas. The role is ', picks: ['close-up', 'creative-concepts', 'tinder-passport'] },
+  concept: { ask: 'New ideas', title: 'Need a hand?', text: 'Close-Up got a hand, The North Face a skyline, Tinder an astronaut.', first: 'Hi An, our team needs ad ideas. The role is ', picks: ['close-up', 'creative-concepts', 'tinder-passport'] },
   designer: { ask: 'New design', title: 'Idea included.', text: 'Signs for Red Bull, films for Adidas and Close-Up. I work on the idea and the design.', first: "Hi An, we're looking for a full-time designer. The role is ", picks: ['brand-screens', 'adidas-custom', 'close-up'] },
 };
 export const HOME = {
@@ -65,7 +65,7 @@ export const HOME = {
   offer: ['I sent ', 'Tinder to space', '.'], plain: 'Ads, from idea to design.',
   peek: { to: 'tinder-passport.html', pic: 'tinder-cover', alt: 'An astronaut reaching out to a woman in a white dress, in orbit above Earth', text: 'My own idea for Tinder Passport.', link: 'See the idea' }, ask: 'What do you need?',
   names: 'Junior Graphic Designer, TPF Vietnam',
-  start: 'Short on time? Start with the Close-Up film.', // the folder, before anything is picked
+  start: 'Short on time? The Close-Up film takes 60 seconds.', // the folder, before anything is picked
   stamps: ['Start here', 'Then this', 'And this'],
   clear: 'Start over', more: 'More about me',
 };
@@ -88,19 +88,19 @@ export const GLANCE = [
 export const FIELDS = [
   {
     slug: 'advertising', short: 'Ads', title: 'Ad visuals', tag: 'that sell', line: 'Ad visuals that sell', skin: 'violet', pic: 'closeup-four', hero: 'adidas-look', top: 3, // the first 3 are shown larger, the first one largest
-    sell: 'Toothpaste, sportswear, race merch, a dating app. What do you sell?',
+    sell: 'Toothpaste, race merch, a date with an astronaut. What do you sell?',
     desc: 'Ad visuals that sell: campaign ideas, films, web banners and print ads by An Bui, from Close-Up and Adidas to Red Bull and Tinder.',
     projects: ['close-up', 'adidas-custom', 'brand-screens', 'tinder-passport', 'creative-concepts', 'womens-aid'],
   },
   {
-    slug: '3d', short: '3D', title: '3D worlds', tag: 'and characters', line: 'Ideas built in 3D', skin: 'blush', pic: 'central-perk-cover', hero: 'rozy-cover', heroFocus: '53% 30%', top: 1,
-    sell: 'A café in VR, a ruined world and a rose that walks.',
+    slug: '3d', short: '3D', title: '3D worlds', tag: 'and characters', line: 'Two worlds and a walking rose', skin: 'blush', pic: 'central-perk-cover', hero: 'rozy-cover', heroFocus: '53% 30%', top: 1,
+    sell: 'Almost nothing here is real. Players still visited the café, and a rose learned to walk.',
     desc: '3D worlds and characters: a café in VR, a ruined world and a rose that walks. 3D work by An Bui, Creative Designer.',
     projects: ['central-perk', 'post-apocalyptic', 'rozy-walks'],
   },
   {
-    slug: 'experimental', short: 'VJ', title: 'Live', tag: 'and loud', line: 'Visuals made for live shows', skin: 'cobalt', pic: 'glitch-cover', hero: 'rabbit-cover',
-    sell: 'Three of these were played live, one on a handmade mushroom. No undo.',
+    slug: 'experimental', short: 'VJ', title: 'Live', tag: 'and loud', line: 'Music you can see', skin: 'cobalt', pic: 'glitch-cover', hero: 'rabbit-cover',
+    sell: 'There is no undo in a live show. Three of these were played live.',
     desc: 'Visuals made for live shows: VJ sets and projection mapping by An Bui, with a glitch, a gummy mushroom, a rabbit and a butterfly.',
     projects: ['glitch-vj', 'mushroom-mapping', 'rabbit-vj', 'space-love-story'],
   },
@@ -128,7 +128,7 @@ export const PROJECTS = {
     title: 'Adidas, Made to Order', role: 'Storyboard, editing, music', kind: 'Made at TPF Vietnam', made: 'Client work', go: 'Watch the Adidas film', skin: 'ink', cover: 'adidas-look', focus: '50% 45%',
     slogan: 'Your brand. Your colours. Your adidas.', desc: '',
     full: 'Made at TPF Vietnam for the Adidas Custom site, Australia. Your brand. Your colours. Your adidas. The player stays. The kit keeps changing. Storyboard, editing and music by me.',
-    strip: { brief: 'The main showcase film for the Adidas Custom site in Australia.', part: 'Storyboard, editing and music.', proof: 'My film plays at the top of the Adidas Custom site.' },
+    strip: { brief: 'The main showcase film for the Adidas Custom site in Australia.', part: 'Storyboard, editing and music.', proof: 'The film plays at the top of the Adidas Custom site.' },
     blocks: [
       ['film', 'adidas-film', 'adidas-film-phone', 'adidas-cover'],
       ['h', 'New kit, new skin', 'The player stays. The kit keeps changing.'],
@@ -189,15 +189,15 @@ export const PROJECTS = {
   'tinder-passport': {
     hue: 320, camo: '#FF6B8B #8FC7FF #FFC4D6 #5FE0F0 #FFB27A',
     title: 'Tinder Passport in Space', role: 'My idea, my presentation', made: 'Personal idea', go: 'Match with an astronaut', skin: 'cobalt', cover: 'tinder-cover', focus: '50% 25%',
-    desc: 'Long distance? With Tinder Passport, your match is an astronaut.',
+    desc: 'Long distance? Try 400 kilometres, straight up. Your match is an astronaut.',
     full: 'Pitched during my internship at Happiness Saigon. Tinder Passport matches young Vietnamese adults with astronauts.',
     cta: ['See the idea', '#idea'],
     // The words and pictures come from An's concept book, February 2025
-    strip: { brief: 'Show that with Tinder Passport, a connection knows no borders.', idea: "Find a match in the last place you'd look: space.", feedback: 'The creative director at Happiness Saigon gave feedback that helped shape it.' },
+    strip: { brief: 'Show how far a Tinder Passport match can reach.', idea: "Find a match in the last place you'd look: space.", feedback: 'The creative director at Happiness Saigon gave feedback that helped shape it.' },
     credits: [['Pitched', 'During my internship at Happiness Saigon']],
     blocks: [
-      ['h', 'The idea in pictures', 'Tinder Passport matches young Vietnamese adults with astronauts.', 'idea'],
-      ['row', [['tinder-astronaut', 'An astronaut looking at a phone in a space station', 'Astronauts use Tinder Passport from space.'], ['tinder-cafe', 'An astronaut and a young woman in a café', 'The astronaut and the match, in a café.']]],
+      ['h', 'From orbit to first date', 'Tinder Passport matches young Vietnamese adults with astronauts.', 'idea'],
+      ['row', [['tinder-astronaut', 'An astronaut looking at a phone in a space station', 'Astronauts use Tinder Passport from space.'], ['tinder-cafe', 'An astronaut and a young woman in a café', 'Back on Earth, over coffee.']]],
       ['skin', 'violet'],
       ['h', 'One idea, six places'],
       ['steps', [
@@ -262,21 +262,21 @@ export const PROJECTS = {
   'post-apocalyptic': {
     hue: 160, camo: '#8FC7FF #BFD7FF #DDB6FF #9FE8E0 #F7D9B0',
     title: 'Post-Apocalyptic World', role: '3D Modeller, VFX Artist', made: 'School project', go: 'Enter the ruins', skin: 'sky', cover: 'apocalypse-cover', close: [1.35, '62% 12%'],
-    desc: 'A ruined world, built in 3D for one VFX scene.',
-    full: 'Digital Media Studio 5 (school project) - A VFX scene - The Powerpuff Girls team. A ruined world, built in 3D for one VFX scene. I worked on the 3D and the VFX.',
+    desc: 'The end of the world, built in 3D for one VFX scene.',
+    full: 'Digital Media Studio 5 (school project) - A VFX scene - The Powerpuff Girls team. The end of the world, built in 3D for one VFX scene. I worked on the 3D and the VFX.',
     credits: [['Project', 'One VFX scene for Digital Media Studio 5']],
     strip: { idea: 'Wide shots for the scale. One ruined house to hold your eye.', part: '3D Modeller and VFX Artist, in The Powerpuff Girls team.' },
     blocks: [
       ['video', 'https://www.youtube-nocookie.com/embed/cWa69Viu-vE', 'apocalypse-cover', 'Play the scene'],
-      ['lead', { media: ['video', 'https://www.youtube-nocookie.com/embed/78Nmq3ADzuY', 'apocalypse-model', 'Play the breakdown'], h: 'The VFX breakdown', p: 'The VFX scene, layer by layer.' }],
+      ['lead', { media: ['video', 'https://www.youtube-nocookie.com/embed/78Nmq3ADzuY', 'apocalypse-model', 'Play the breakdown'], h: 'The VFX breakdown', p: 'Take the ruin apart, layer by layer.' }],
       ['lead', { media: ['book', 'https://online.fliphtml5.com/cfbdi/yary/', 'apocalypse-compositing', 'Open the process document'], h: 'The process document', p: 'How to build a ruin, page by page.', flip: true }],
     ],
   },
   'space-love-story': {
     hue: 320, camo: '#FF4FB8 #C77DFF #5FE0F0 #FF9AD5 #8F9BFF',
     title: 'A Butterfly for the Moon', role: 'VJ visuals, Blender and Resolume', made: 'School project', go: 'Fly to the moon', skin: 'ink', cover: 'space-cover', close: [1.7, '50% 10%'],
-    desc: 'The folk tale of Cuội and the moon, retold with a butterfly.',
-    full: 'Realtime Events (individual school project). Cuội misses his wife, who lives on the moon. I retold their story with a butterfly.',
+    desc: 'Cuội misses Hằng Nga, up on the moon. So I gave him wings.',
+    full: 'Realtime Events (individual school project). Cuội misses Hằng Nga, up on the moon. I retold their folk tale with a butterfly.',
     strip: { idea: 'Cuội becomes a butterfly and flies to the moon.', part: 'VJ visuals, made on my own in Blender and Resolume.' },
     credits: [['Project', 'Individual school project, Realtime Events course'], ['Music', '"LoveSigns" by Makaih Beats']],
     blocks: [
@@ -328,13 +328,13 @@ export const PROJECTS = {
   'mushroom-mapping': {
     hue: 160, camo: '#FF4D6D #5F8BFF #5FE0F0 #FF8AD0 #C9A0FF',
     title: 'The Gummy Mushroom Show', role: '3D animation, VJ, model making', made: 'School project', go: 'See the mushroom glow', skin: 'violet', cover: 'mushroom-close', focus: '50% 0%',
-    desc: 'A gummy brand, a handmade mushroom and a projector.',
+    desc: 'A handmade mushroom, lit up live for a gummy brand.',
     full: 'Projection mapping - School project - The Smurfs team. A gummy brand, a handmade mushroom and a projector. I built the mushroom, animated in 3D and played the visuals live.',
     strip: { brief: 'A projection mapping show for a gummy brand.', idea: 'Skip the flat screen. Project onto a handmade mushroom.', part: 'Built the mushroom, made 3D assets and played the visuals live, in a team of three.' },
     credits: [['Team', ['The Smurfs team', 'An Bui', 'Yen Linh', 'Hoai Nga']], ['Tools', 'Blender, After Effects and Resolume'], ['Music', 'PARADIGM - Finally Free (Linn Friberg)']],
     blocks: [
       ['video', 'https://player.vimeo.com/video/865267863', 'mushroom-close', 'Play the projection', '50% 0%'],
-      ['h', 'The projection', 'The mushroom is handmade. The colours are projected.'],
+      ['h', 'The projection', 'You can touch the mushroom. The colours are only light.'],
     ],
   },
   'rabbit-vj': {
@@ -356,7 +356,7 @@ export const BRAND = {
   // Headline, sentence, punchline. The sentence and the punchline break between their items.
   about: ['New brief, new skin.', ["I'm An.", 'I turn advertising ideas into art,', 'whether it is a poster, a video', 'or an experience you can see, hear and play.'], ['The style changes.', 'The idea leads.']],
   concept: 'New brief, new skin. Always the same two letters. Everything else can change.',
-  why: "It changes colour to fit the place. I change style to fit the brief.", // About, under Why a chameleon?
+  why: "It never asks the forest to change; it changes colour.\nI never ask a brief to fit me; I change style.", // About, under Why a chameleon?
   parts: [
     ['A', "A is for An, and the chameleon's head."],
     ['B', 'B is for Bui, and the body that follows.'],
