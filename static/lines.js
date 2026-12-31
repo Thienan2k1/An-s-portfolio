@@ -308,11 +308,12 @@
       draw();
     };
     const run = () => {
-      const go = seen && !still.matches;
+      const go = seen && !still.matches && !document.documentElement.classList.contains('shelved');
       if (go && !frame) { last = performance.now(); frame = requestAnimationFrame(tick); }
       if (!go) { cancelAnimationFrame(frame); frame = 0; mouse.on = false; settle(); draw(); }
     };
     still.addEventListener('change', run);
+    for (const kind of ['shelved', 'unshelved']) document.addEventListener(kind, run); // another page lies over this one
 
     const ripple = (x, y, next) => {
       const to = next ? read(next) : null;
