@@ -189,7 +189,7 @@ ${body}
 </main>
 <div class="to-footer" aria-hidden="true">${waves('#3A1585')}</div>
 <footer class="footer skin-ink" id="contact" data-skin${calm ? '' : ' data-living'}>
-${file === 'index.html' ? `${title(['Art is my', ['first language.']])}<p class="lede">${esc(P.bio)}</p>${btn('about.html', 'About An', 'round')}` : file === 'womens-aid.html' ? title(['Write', ['to An']]) : title(['Any new', ['challenge?']])}
+${file === 'index.html' ? `${title(['Print, screen', ['or stage.']])}<p class="lede">${esc(P.bio)}</p>${btn('about.html', 'About An', 'round')}` : file === 'womens-aid.html' ? title(['Write', ['to An']]) : title(['Got a', ['new brief?']])}
 ${note(!calm)}
 <a class="btn mail" href="mailto:${P.email}">${P.email}</a>
 <div class="socials">${btn(P.behance, 'Behance', 'round')}${btn(P.linkedin, 'LinkedIn', 'round')}</div>
@@ -300,7 +300,7 @@ ${btn(`${BRAND.slug}.html`, 'See how the logo was made')}</div>
 
 const field = (f) => `
 <section class="field-hero pic-hero skin-${f.skin}" data-skin>
-${title([f.title || f.short, [f.tag]], 'h1', f.title?.length > 5 ? 'wordy' : f.tag.length > 9 ? 'long' : '')}
+${title([f.title || f.short, [f.tag]], 'h1', [f.title?.length > 5 && 'wordy', f.tag.length > 9 && 'long'].filter(Boolean).join(' '))}
 <div class="field-art" aria-hidden="true">${img(f.hero, '', { eager: true, focus: f.heroFocus })}</div>
 <p class="sell">${esc(f.sell)}</p>
 ${tabs(f, (x) => `${x.slug}.html`, against(f.skin, 'haze', 'violet'))}
