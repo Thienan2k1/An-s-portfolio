@@ -22,7 +22,7 @@
   window.livingLines = (section, { palette = PALETTE } = {}) => {
     const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
     let colours = read(palette);
-    if (!ctx) return { ripple() {}, shine() {} }; // the still drawing stays
+    if (!ctx) return { ripple() {}, lean() {} }; // the still drawing stays
     canvas.setAttribute('aria-hidden', 'true');
     canvas.style.cssText = 'position:absolute;left:0;top:0;z-index:-1;pointer-events:none;-webkit-mask:var(--calm,none) 0 0/100% 100% no-repeat;mask:var(--calm,none) 0 0/100% 100% no-repeat';
 
@@ -67,12 +67,12 @@
     // At time 0 this is lines.svg to the pixel. Then the bands travel, breathe, and turn like ribbons of silk.
     const shape = () => {
       const left = (W - TILE * scale) / 2;
-      const travel = time * 0.125, sway = 0.5 * sin(time * 0.17), breath = time * 0.19;
+      const travel = time * 0.125, sway = 0.5 * sin(time * 0.17), sigh = time * 0.19;
       BASES.forEach((base, c) => {
         for (let j = 0; j < n; j++) {
           const t = (X[j] - left) / scale / TILE * TURN;
           mid[c][j] = base + 78 * sin(t + travel + c * 2.1) + 34 * sin(2 * (t + travel) + c * 1.3 + 0.6 + sway);
-          fan[c][j] = 27 + 17 * sin(t * 2 + c * 1.7 - breath);
+          fan[c][j] = 27 + 17 * sin(t * 2 + c * 1.7 - sigh);
         }
       });
     };
@@ -131,18 +131,9 @@
         outline(pen, 0);
       }
     };
-    // While a pointer rests on an answer, a picture shines through the lines
-    let shown = null, glass = 0, goal = 0;
-    const shine = (picture) => { if (picture) shown = picture; goal = picture ? 1 : 0; };
-    const window_ = () => {
-      ctx.save();
-      trace(ctx, (x, y, w) => w * (1 + glass * 2.6) - 2.6); // a thin rim keeps the colour of the line
-      ctx.clip();
-      ctx.globalAlpha = glass;
-      const high = min(H, innerHeight), f = max(W / shown.naturalWidth, high / shown.naturalHeight), w = shown.naturalWidth * f, h = shown.naturalHeight * f;
-      ctx.drawImage(shown, (W - w) / 2, (high - h) / 2, w, h);
-      ctx.restore();
-    };
+    // While a pointer rests on an answer, the lines draw breath: they are about to open
+    let breath = 0, held = 0;
+    const lean = (on) => { held = on ? 1 : 0; };
 
     const draw = () => {
       ctx.clearRect(0, 0, W, H);
@@ -160,7 +151,7 @@
             x += dx * move; y += dy * move;
             grow *= 1 + max(-0.25, swell) * w.push / 38;
           }
-          px[j] = x; py[j] = y; half[j] = width * scale / 2 * grow * (1 + glass * 2.6);
+          px[j] = x; py[j] = y; half[j] = width * scale / 2 * grow * (1 + breath * 1.5);
           if (y < top) top = y;
           if (y > low) low = y;
         }
@@ -169,7 +160,6 @@
         ctx.globalAlpha = 0.13; ribbon((HALO - width) / 2 * scale);
         ctx.globalAlpha = 1; ribbon(0);
       }
-      if (shown && glass > 0.01) window_();
     };
 
     /* ---------- The pointer ---------- */
@@ -209,7 +199,7 @@
       life = min(1, life + dt / 3); // it starts from rest, so nobody sees the still drawing go
       time += dt * soft(life);
       waves.forEach((w) => { w.age += dt; });
-      glass += (goal - glass) * min(1, dt * 9);
+      breath += (held - breath) * min(1, dt * 7);
       while (waves.length && waves[0].age >= WAVE) colours = waves.shift().colours || colours;
       if (!phone.matches) { part(dt / 2); part(dt / 2); }
       draw();
@@ -234,6 +224,6 @@
     section.classList.add('living');
     new ResizeObserver(() => { const w = W, h = H; measure(); if (W && (w !== W || h !== H)) draw(); }).observe(section);
     new IntersectionObserver(([x]) => { seen = x.isIntersecting; run(); }).observe(section);
-    return { ripple, canvas, trace, shine };
+    return { ripple, canvas, trace, lean };
   };
 })();

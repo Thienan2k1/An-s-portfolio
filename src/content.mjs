@@ -38,10 +38,10 @@ export const CV = {
   timeline: [
     ['Work', [
       { what: 'TPF Vietnam', roles: [['Junior Graphic Designer', 'Jun 2025 - Present'], ['Graphic Designer Intern', 'Mar - Jun 2025']],
-        text: ['Adidas: storyboard, edit and music for the main showcase film.', 'Red Bull, Holden, WAU, Penrite and Motorsport Outlet Store: web banners, TV screens and signage.', 'mber+: presentations reskinned for rugby and football clubs in the UK.'],
+        text: ['Adidas: storyboard, edit and music for the main showcase film.', 'Red Bull, Holden, WAU, Penrite and Motorsport Outlet Store: web banners, TV screens and signage.', 'mber+: presentations restyled for rugby and football clubs in the UK.'],
         links: [['See the Adidas film', 'adidas-custom'], ['See the banners', 'brand-screens']] },
       { what: 'Happiness Saigon', roles: [['Concept Provider Intern', 'May - Aug 2024']],
-        text: ['Ideas for Dat Bike, Highland, Spotify and Tinder, pitched to the creative directors.', 'Research for the Phosphalugel recap video.'],
+        text: ['Ideas for Dat Bike, Highland, Spotify and Tinder, pitched to the creative directors.', 'I did the research for the Phosphalugel recap video.'],
         links: [['See the Tinder idea', 'tinder-passport'], ['See the Phosphalugel post', 'https://www.linkedin.com/feed/update/urn:li:activity:7219196192449024001/']] },
       { what: 'JK Technologies', roles: [['3D Modeller Intern', 'Oct - Dec 2023']],
         text: ['A coffee shop you visit in a headset. I worked on the 3D, the UX and the ideas.'],
@@ -64,7 +64,7 @@ export const NEEDS = {
 export const HOME = {
   offer: 'I come up with the ad. Then I design it.',
   ask: "What's your team missing?",
-  names: 'At TPF Vietnam I design for Adidas, Red Bull, Holden, WAU and Penrite.',
+  names: 'Day job at TPF Vietnam: layouts and film for Adidas, Red Bull, Holden, WAU and Penrite.',
   start: 'Short on time? Start with Close-Up. It won Bronze.', // the folder, before anything is picked
   stamps: ['Start here', 'Then this', 'And this'],
   clear: 'Start over', more: 'More about me',
@@ -81,23 +81,24 @@ export const GLANCE = [
 ];
 
 // The three rooms, in menu order. Each project belongs to one room only.
+// hero: the picture at the top of the room's page, never the same as its first card
 // title: the big title on the room's own page, when it is not the short name. tag: finishes that title. sell: the line under it. desc: for search engines
 // skin: soft = blush | haze | sky | cream | lilac, loud = violet | cobalt | ink (see "skins" in static/style.css)
 export const FIELDS = [
   {
-    slug: 'advertising', short: 'Ads', title: 'Ad visuals', tag: 'that sell', line: 'Ad visuals that sell', skin: 'violet', pic: 'closeup-four', top: 3, // the first 3 are shown larger, the first one largest
+    slug: 'advertising', short: 'Ads', title: 'Ad visuals', tag: 'that sell', line: 'Ad visuals that sell', skin: 'violet', pic: 'closeup-four', hero: 'adidas-look', top: 3, // the first 3 are shown larger, the first one largest
     sell: 'When you have something to sell, I bring the idea, the film or the banner.',
     desc: 'Ad visuals that sell: campaign ideas, films, web banners and print ads by An Bui, from Close-Up and Adidas to Red Bull and Tinder.',
     projects: ['close-up', 'adidas-custom', 'brand-screens', 'tinder-passport', 'creative-concepts', 'womens-aid'],
   },
   {
-    slug: '3d', short: '3D', tag: 'to walk around', line: 'Ideas you can walk around', skin: 'blush', pic: 'central-perk-cover', top: 1,
+    slug: '3d', short: '3D', tag: 'to walk around', line: 'Ideas you can walk around', skin: 'blush', pic: 'central-perk-cover', hero: 'rozy-cover', heroFocus: '53% 30%', top: 1,
     sell: 'When a flat picture is not enough, I build the world, the character or the café.',
     desc: 'Ideas you can walk around: a café in VR, a ruined world and a rose on the runway. 3D work by An Bui, Creative Designer.',
     projects: ['central-perk', 'post-apocalyptic', 'rozy-walks'],
   },
   {
-    slug: 'experimental', short: 'VJ', title: 'Live', tag: 'and loud', line: 'Ideas that misbehave', skin: 'cobalt', pic: 'glitch-cover',
+    slug: 'experimental', short: 'VJ', title: 'Live', tag: 'and loud', line: 'Ideas that misbehave', skin: 'cobalt', pic: 'glitch-cover', hero: 'rabbit-cover',
     sell: 'When the music needs a picture, I play the visuals live.',
     desc: 'Ideas that misbehave: live visuals and projection mapping by An Bui, with a glitch, a gummy mushroom, a rabbit and a butterfly.',
     projects: ['glitch-vj', 'mushroom-mapping', 'rabbit-vj', 'space-love-story'],
@@ -150,9 +151,9 @@ export const PROJECTS = {
       ['h', 'Red Bull', '', 'red-bull'],
       // where: the numbers on the two banners, as [across %, down %] on the wide one and on the phone one
       ['fit', { file: 'rb-truefans', alt: 'Red Bull Ampol Racing web banner: Only for the true fans, Whincup 7X champion tee, $65', h: 'Same parts, new places', parts: [
-        ['The line', 'Wide screen: on the left. Phone: on top.', [2.2, 56], [6, 33]],
+        ['The headline', 'Wide screen: on the left. Phone: on top.', [2.2, 56], [6, 33]],
         ['The clothes', 'In the middle, front and back, on both.', [62.5, 62], [91, 66]],
-        ['The price', 'Always right beside the shirt.', [33.6, 47], [5, 80]]] }],
+        ['The price', 'Next to the shirt, on both.', [33.4, 32], [6, 71]]] }],
       ['reel', [['rb-trackside', 'Web banner: Trackside style starts here'], ['rb-bathurst-phone', 'Phone banner: Gear up for Bathurst'], ['rb-polo-phone', 'Phone banner: Cap and polo set'], ['rb-flannel', "Web banner: Fresh flannel vibes, Dixxon's new arrivals"], ['rb-outfit-phone', 'Phone banner: Upgrade your outfit'], ['rb-legacy-phone', 'Phone banner: Legacy of excellence framed print'], ['rb-trackside-phone', 'Phone banner: Trackside style'], ['rb-eofy', 'Web banner: EOFY sale is on'], ['rb-eofy-phone', 'Phone banner: EOFY sale is on'], ['rb-flannel-phone', 'Phone banner: Fresh flannel vibes']], 'More Red Bull banners'],
       ['skin', 'cream'],
       ['h', 'Off the screen', 'Same look, full size: TV screens and signage at the track.'],
@@ -167,7 +168,7 @@ export const PROJECTS = {
       ['skin', 'sky'],
       ['h', 'WAU', '', 'wau'],
       ['banner', 'wau-movement', 'Walkinshaw Andretti United web banner: Designed for movement, styled for expression'],
-      ['banner', 'wau-style', "Web banner: Elevate your style with Mostert's new arrivals", 'second flip'],
+      ['reel', [['wau-style', "Web banner: Elevate your style with Mostert's new arrivals"], ['wau-style-phone', "Phone banner: Mostert's new arrivals"]], 'More WAU banners', 'wide-only'],
       ['phones', [['wau-movement', 'Designed for movement'], ['wau-style', "Mostert's new arrivals"]], 'WAU'],
       ['skin', 'cream'],
       ['h', 'Penrite', '', 'penrite'],
@@ -177,7 +178,7 @@ export const PROJECTS = {
       ['h', 'Motorsport Outlet Store', '', 'mos'],
       ['banner', 'mos-cooler', 'Motorsport Outlet Store web banner: Free Red Bull Ampol Racing can cooler with any order'],
       ['phones', [['mos-cooler', 'Free can cooler with any order']], 'Motorsport Outlet Store'],
-      ['row', [['mos-new-products', 'Motorsport Outlet Store web banner: 60+ new products added to site, up to 70% off']], 'second'],
+      ['row', [['mos-new-products', 'Motorsport Outlet Store web banner: 60+ new products added to site, up to 70% off']], 'second small'],
     ],
   },
   'tinder-passport': {
@@ -214,7 +215,7 @@ export const PROJECTS = {
     credits: [['Category', 'Film & Integrated'], ['Team', ['Bui Vu Thien An (Design - Digital Media major) - Art Director, Video Creator', 'Vu Phuong Nhung (Professional Communication major) - Copywriter, Illustrator']]],
     blocks: [
       ['video', 'https://player.vimeo.com/video/864795318', 'closeup-cover', 'Play the film', '50% 100%'],
-      ['notes', [['The challenge', 'Anyone can fall for anyone. The hard part is knowing when to take a step closer.'], ['The insight', 'Gen Z fears rejection. Worse, they fear the awkwardness that slowly takes the person away.']]],
+      ['notes', [['The challenge', 'Anyone can fall for anyone. The hard part is knowing when to take a step closer.'], ['The insight', 'Gen Z fears rejection. Worse, they fear it gets awkward, and the person slowly drifts away.']]],
       ['lead', { media: ['book', 'https://online.fliphtml5.com/adgbw/rrzi/', 'closeup-summary', 'Open the campaign book'], h: 'The campaign book', p: 'One film, social posts, Instagram bumper ads and a TikTok filter.', flip: true }],
       ['proof', { h: 'The award', plaque: ['closeup-bronze', 'The bronze plaque from Vietnam Young Lions 2023'],
         pull: ['The preliminary jury called the hand coming out of the mouth ', 'interesting and unique.'], p: 'Pitched to about 400 people and 9 creative directors, from agencies like Ogilvy and Publicis.',
@@ -227,7 +228,7 @@ export const PROJECTS = {
     title: 'Creative Concepts for Advertising', role: 'Both ideas are mine', kind: 'School individual project', made: 'School project', go: 'See both print ads', skin: 'haze', story: 'cream', cover: 'haven', pair: 'north-face-drawing', whole: '#FFDDEB', alt: "Print ad for Women's Aid: one shoe on an empty chair, one on the floor. Home is not always haven.",
     desc: 'Two brands, two print ads, drawn in Illustrator.',
     cta: ['See both print ads', '#ads'],
-    strip: { brief: 'Two brands, one print ad each.', idea: "The North Face: the shoe becomes the skyline. Women's Aid: home is not always haven.", part: 'Both ideas are mine, drawn in Illustrator.' },
+    strip: { brief: 'Two brands, one print ad each.', idea: [['The North Face', 'The shoe becomes the skyline.'], ["Women's Aid", 'Home is not always haven.']], part: 'Both ideas are mine, drawn in Illustrator.' },
     blocks: [ // Women's Aid is about abuse: calm colours, no lines
       ['h', 'The final outcome', '', 'ads'],
       ['ads', [['concept-north-face', 'The North Face, print ad.', 'The North Face print ad: a shoe drawn as the Saigon skyline', "Don't just wear the shoes. Wear the view."], ['concept-womens-aid', "Women's Aid, print ad.", "Women's Aid print ad: Home is not always haven"]]],
@@ -309,12 +310,13 @@ export const PROJECTS = {
   },
   'mushroom-mapping': {
     hue: 160, camo: '#FF4D6D #5F8BFF #5FE0F0 #FF8AD0 #C9A0FF',
-    title: 'The Gummy Mushroom Show', role: '3D animation, VJ, model making', kind: 'Projection mapping - School project - The Smurfs team', made: 'School project', go: 'See the mushroom glow', skin: 'violet', cover: 'mushroom-close', focus: '50% 0%', heroPic: 'mushroom-cover', close: [1.35, '72% 34%'],
+    title: 'The Gummy Mushroom Show', role: '3D animation, VJ, model making', kind: 'Projection mapping - School project - The Smurfs team', made: 'School project', go: 'See the mushroom glow', skin: 'violet', cover: 'mushroom-close', focus: '50% 0%',
     desc: 'A gummy brand, a handmade mushroom and a projector. I built the mushroom, animated in 3D and played the visuals live.',
     strip: { brief: 'A projection mapping show for a gummy brand.', idea: 'Skip the flat screen. Project onto a handmade mushroom.', part: 'Built the mushroom, made 3D assets and played VJ, in a team of three.' },
     credits: [['Team', ['An Bui', 'Yen Linh', 'Hoai Nga']], ['Tools', 'Blender, After Effects and Resolume'], ['Music', 'PARADIGM - Finally Free (Linn Friberg)']],
     blocks: [
-      ['lead', { media: ['video', 'https://player.vimeo.com/video/865267863', 'mushroom-close', 'Play the projection'], focus: '50% 0%', h: 'The projection', p: 'A model you can touch, wearing light you cannot.' }],
+      ['video', 'https://player.vimeo.com/video/865267863', 'mushroom-close', 'Play the projection', '50% 0%'],
+      ['lead', { media: ['img', 'mushroom-cover', 'The handmade mushroom under the projection'], h: 'The projection', p: 'A model you can touch, wearing light you cannot.' }],
     ],
   },
   'rabbit-vj': {
@@ -372,6 +374,7 @@ export const CHAT = {
 export const NOTE = {
   name: 'Your name', email: 'Your email', message: 'Your message', send: 'Send to An',
   why: PERSON.closing,
+  open: 'Open to a full-time agency role.', again: 'Now show me your brief.', // again: the end of the walk through all the work
   help: 'Two lines will do: the role, the team and the city.', unfinished: 'Please finish the first line, then send it.',
   sent: 'Thank you! Your message is on its way to An.',
   busy: 'That is a lot of messages. Please try again later, or email {email}.',

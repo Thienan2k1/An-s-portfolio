@@ -191,7 +191,8 @@
   /* ---------- A film on the page: one big button until it plays ---------- */
   $$('.film').forEach((box) => {
     const v = $('video', box), go = $('.film-go', box);
-    go.hidden = false;
+    go.hidden = false; v.controls = false; // the player's own bar comes with the film
+    v.addEventListener('play', () => { v.controls = true; }, { once: true });
     go.addEventListener('click', () => { v.play().catch(() => {}); v.focus({ preventScroll: true }); });
     v.addEventListener('play', () => { go.hidden = true; });
     v.addEventListener('ended', () => { go.hidden = false; });
@@ -368,11 +369,14 @@
             const t = Math.max(0, Math.min(1, p * 1.7 - 0.7 * Math.hypot(x + box.left - x0, y + box.top - y0) / far));
             return half * Math.min(1, t * 9) + t * t * t * H * 0.24;
           });
+          pen.globalAlpha = Math.min(1, p / 0.05); // the lines come up softly, once the words have gone
           pen.strokeStyle = rim; pen.lineWidth = 9 * (1 - p); pen.stroke(); // each window keeps a rim in the colours of the site
           pen.clip(); pen.translate(-box.left, -box.top);
         }
         pen.drawImage(picture, (W - w * z) / 2, (H - h * z) / 2, w * z, h * z);
         pen.restore();
+        const rest = Math.max(0, Math.min(1, (p - 0.72) / 0.16)); // the last islands of purple melt instead of closing like holes
+        if (rest && p < 0.985) { pen.globalAlpha = rest; pen.drawImage(picture, (W - w * z) / 2, (H - h * z) / 2, w * z, h * z); pen.globalAlpha = 1; }
       };
       const state = { p: 0 }, first = !store.get('bloomed');
       store.set('bloomed', '1');
@@ -387,7 +391,7 @@
       const skip = (e) => { if (e.type === 'keydown' && ['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) return; if (!landed) { landed = true; done(); } over(); };
       let landed = false;
       ending = over;
-      t.to(state, { p: 1, duration: tall() ? 0.85 : 1, ease: 'power1.inOut', onUpdate: () => paint(state.p) }, 0.12)
+      t.to(state, { p: 1, duration: tall() ? 0.85 : 1, ease: 'power1.inOut', onUpdate: () => paint(state.p) }, 0.22)
         .add(() => { layer.classList.add('named'); }, '-=0.22')
         .add(() => {
           landed = true; done(); // behind the picture the page is already at the folder
@@ -398,7 +402,7 @@
           t.fromTo(sheet, { clipPath: 'inset(0px 0px round 0px)' }, { clipPath: `inset(${iy}px ${ix}px round ${parseFloat(c.borderTopLeftRadius) / k}px)`, x: b.left + b.width / 2 - W / 2, y: b.top + b.height / 2 - H / 2, scale: k, duration: 0.62, ease: 'power3.inOut' })
             .to(sheet, { opacity: 0, duration: 0.2, ease: 'none' }, '-=0.06')
             .add(over);
-        }, `+=${first ? 0.75 : 0.35}`);
+        }, `+=${first ? 0.65 : 0.3}`);
       setTimeout(() => { if (ending === over) events.forEach((ev) => addEventListener(ev, skip, { passive: true })); }, 60);
     };
     if (!calm) addEventListener('load', () => setTimeout(() => $$('.need').forEach(pictureOf), 900));
@@ -418,7 +422,7 @@
       if (needOf(location.hash) !== need) history.pushState(null, '', a.hash);
       clearTimeout(glide);
       if (opens) {
-        lines.shine(null);
+        lines.lean(false);
         become(a, picture, () => { const y = landingOf(); if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo({ top: y, behavior: 'instant' }); $(`#need-${need}`).focus({ preventScroll: true }); });
         return;
       }
@@ -436,7 +440,7 @@
         trying = setTimeout(() => {
           const c = $('.cham', hero);
           c.style.removeProperty('--hue');
-          if (b) { const p = pictureOf(b); if (p.ready) lines?.shine(p); hero.style.setProperty('--lb', getComputedStyle(b).backgroundColor); hero.style.setProperty('--hue', `${hues[b.dataset.needPick]}deg`); } else { lines?.shine(null); hero.style.removeProperty('--lb'); hero.style.removeProperty('--hue'); }
+          if (b) { pictureOf(b); lines?.lean(true); hero.style.setProperty('--lb', getComputedStyle(b).backgroundColor); hero.style.setProperty('--hue', `${hues[b.dataset.needPick]}deg`); } else { lines?.lean(false); hero.style.removeProperty('--lb'); hero.style.removeProperty('--hue'); }
         }, b ? 120 : 150);
       };
       $$('.need', hero).forEach((b) => {
