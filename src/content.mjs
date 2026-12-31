@@ -223,7 +223,11 @@ export const PROJECTS = {
       ['lead', { media: ['book', 'https://online.fliphtml5.com/adgbw/rrzi/', 'closeup-summary', 'Open the campaign book'], h: 'The campaign book', p: 'One film, social posts, Instagram bumper ads and a TikTok filter.', flip: true }],
       ['proof', { h: 'The award', plaque: ['closeup-bronze', 'The bronze plaque from Vietnam Young Lions 2023'],
         pull: ['The preliminary jury called the hand coming out of the mouth ', 'interesting and unique.'], p: 'Pitched to about 400 people and 9 creative directors, from agencies like Ogilvy and Publicis.',
-        pics: [['closeup-jury-1', 'The preliminary jury', 'Preliminary round juries', '50% 13%', 1.6], ['closeup-jury-2', 'The final round jury', 'Final round juries', '50% 13%', 1.6], ['closeup-award', 'Announced by RMIT', 'The announcement of the Bronze by RMIT University Vietnam', '0 50%', 1]],
+        news: ['closeup-award', 'Announced by RMIT', 'The announcement of the Bronze by RMIT University Vietnam'],
+        pics: [ // whole: the names, titles and agencies are on the posters
+          ['closeup-jury-1', 'The preliminary jury', 'Preliminary round jury, Film and Integrated: Trần Đức Anh, Publicis. Livio Grossi, Dentsu Redder. Bùi Minh Ngọc, Circus. Đỗ Đăng Thường, Purpose.Ant. Vũ Trần Tuấn Đăng, MullenLowe Mishra Vietnam.'],
+          ['closeup-jury-2', 'The final round jury', 'Final round jury, Film and Integrated: Bạc Cầm Tiến, VMLY&R. Rajapreyar Chandu, Leo Burnett Vietnam. Nguyễn Hữu Thịnh, Dentsu, jury president. Nguyễn Lan Hương, T&A Ogilvy.'],
+        ],
         link: ['View this project on the RMIT Student Online Showcase', 'https://www.rmitvn-showcase.com/scd/student-award/en/let-close-up-be-your-second-chance'] }],
     ],
   },
