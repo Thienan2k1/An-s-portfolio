@@ -76,7 +76,9 @@ const btn = (href, text, cls = '') => `<a class="btn ${cls}" href="${href}"${/^h
 const CARD_SKINS = { soft: ['blush', 'sky', 'cream', 'lilac', 'haze', 'sky'], loud: ['violet', 'cobalt', 'ink', 'violet'] };
 
 // A project's description. A slogan that opens it stands on its own line and only breaks between sentences.
-const intro = ({ desc, slogan }) => (slogan ? `${slogan.match(/[^.]+\./g).map((s) => `<span class="say">${esc(s.trim())}</span>`).join(' ')}${desc ? `<br>${esc(desc)}` : ''}` : esc(desc));
+// A short last sentence stays in one piece: it is the turn of the line
+const turned = (s) => { const [, a, b] = s.match(/^(.*[.?!]) ([^.?!]{3,30}[.?!])$/) || []; return b ? `${esc(a)} <span class="say">${esc(b)}</span>` : esc(s); };
+const intro = ({ desc, slogan }) => (slogan ? `${slogan.match(/[^.]+\./g).map((s) => `<span class="say">${esc(s.trim())}</span>`).join(' ')}${desc ? `<br>${turned(desc)}` : ''}` : turned(desc));
 // What kind of work it is, said on every card and at the top of every project
 const made = (p, tag = 'span') => `<${tag} class="made">${esc(p.made)}</${tag}>`;
 const card = (slug, skin, eager = false) => {
@@ -189,7 +191,7 @@ ${body}
 </main>
 <div class="to-footer" aria-hidden="true">${waves('#3A1585')}</div>
 <footer class="footer skin-ink" id="contact" data-skin${calm ? '' : ' data-living'}>
-${file === 'index.html' ? `${title(['Print, screen', ['or stage.']])}<p class="lede">${esc(P.bio)}</p>${btn('about.html', 'About An', 'round')}` : file === 'womens-aid.html' ? title(['Write', ['to An']]) : title(['Got a', ['new brief?']])}
+${file === 'index.html' ? `${title(['Art is my', ['first language.']])}<p class="lede">${esc(P.bio)}</p>${btn('about.html', 'About An', 'round')}` : file === 'womens-aid.html' ? title(['Write', ['to An']]) : title(['Got a', ['new brief?']])}
 ${note(!calm)}
 <a class="btn mail" href="mailto:${P.email}">${P.email}</a>
 <div class="socials">${btn(P.behance, 'Behance', 'round')}${btn(P.linkedin, 'LinkedIn', 'round')}</div>
@@ -293,7 +295,7 @@ ${CV.timeline.slice(1).map(timeline).join('\n')}
 </section>
 <section class="why skin-cobalt" data-skin>
 <div class="why-text">${title(['Why a', ['chameleon?']])}
-<p class="lede">${esc(BRAND.why).replace('It changes.', '<span class="whole">$&</span>')}</p>
+<p class="lede">${BRAND.why.split('\n').map((l) => `<span class="pair">${l.match(/[^.;]+[.;]/g).map((x) => `<span class="turn">${esc(x.trim())}</span>`).join(' ')}</span>`).join(' ')}</p>
 ${btn(`${BRAND.slug}.html`, 'See how the logo was made')}</div>
 <div class="why-art">${logo('', { eye: true })}</div>
 </section>`;
@@ -468,7 +470,7 @@ const facts = () => {
   const list = (x) => x.map((t) => `- ${t}`).join('\n');
   return [
     `${P.name} (full name Bui Vu Thien An). ${P.role}. ${P.degree}, ${P.school}, ${P.period}. Lives in ${P.place}.`,
-    `${BRAND.about.flat(2).join(' ')} ${P.motto} ${P.bio} ${P.closing}`,
+    `${BRAND.about.flat(2).join(' ')} An's habitat: ${P.motto} ${P.bio} ${P.closing}`,
     `What An is looking for: ${P.goal}`,
     `Contact: email {email}, phone {phone}, LinkedIn and Behance are linked at the bottom of every page.`,
     `Award: ${AWARD.text}. ${CV.award.role}, ${CV.award.when}. ${CV.award.text.join(' ')}`,
@@ -478,7 +480,7 @@ const facts = () => {
       const p = PROJECTS[s];
       return `[${s}] ${p.title}. Room: ${f.short}. An's role: ${p.role}. Type: ${p.made}, ${p.full}${p.badge ? ` Award: ${p.badge}.` : ''}${STRIP.filter(([k]) => p.strip?.[k]).map(([k, t]) => ` ${t === 'My part' ? "An's part" : t}: ${[p.strip[k]].flat().map((x) => [x].flat().join(': ')).join(' ')}`).join('')}${(p.credits || []).map(([k, v]) => ` ${k}: ${[].concat(v).join('; ')}.`).join('')}${p.blocks.filter((b) => b[0] === 'h' && b[2]).map((b) => ` ${b[2]}`).join('')}`;
     })))}`,
-    `This portfolio: ${BRAND.concept} Why a chameleon: ${BRAND.why} ${BRAND.parts.map((x) => x[1]).join(' ')} The identity behind it is shown on the page ${BRAND.title}.`,
+    `This portfolio: ${BRAND.concept} Why a chameleon: ${BRAND.why.replace('\n', ' ')} ${BRAND.parts.map((x) => x[1]).join(' ')} The identity behind it is shown on the page ${BRAND.title}.`,
   ].join('\n\n');
 };
 writeFileSync('api/chat/knowledge.json', JSON.stringify({ email: P.email, phone: P.phone, projects: Object.fromEntries(FIELDS.flatMap((f) => f.projects).map((s) => [s, PROJECTS[s].title])), text: facts() }));
