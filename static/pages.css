@@ -230,6 +230,7 @@ figcaption{margin-top:12px;font-size:1rem;line-height:1.4}
 .cv{gap:clamp(44px,4.5vw,68px)!important;padding-block:clamp(64px,7vw,104px)!important}
 .cv-skills{display:grid;grid-template-columns:1fr 1fr 1.4fr .7fr;gap:clamp(18px,2.4vw,40px);border-top:2px solid var(--fg);padding-top:22px}
 .cv-skills dt{font:400 1.3rem/1.2 Anton,Impact,sans-serif;text-transform:uppercase;color:var(--fg);margin-bottom:8px}.cv-skills li{padding:2px 0}
+.cv-quote{margin:16px 0 0;padding-left:16px;border-left:3px solid var(--fg);max-width:46ch}.cv-quote blockquote{margin:0;text-wrap:pretty}.cv-quote figcaption{margin-top:6px;font-size:.9em}.cv-quote figcaption span{display:inline-block}
 .cv-links a{min-height:44px;display:inline-flex!important;align-items:center}
 .why{display:grid;grid-template-columns:7fr 5fr;gap:var(--pad);align-items:center;padding:clamp(56px,6vw,96px) max(var(--pad),(100vw - 1180px)/2)}
 .why-text{display:grid;gap:24px;justify-items:start}.why .title{align-items:flex-start;text-align:left;font-size:clamp(2.8rem,6vw,6rem)}.why .lede{text-align:left;font-size:1.15em}.why .pair{display:block}.why .pair+.pair{margin-top:.5em}.why .turn{display:inline-block}
