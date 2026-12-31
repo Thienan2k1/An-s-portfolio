@@ -105,6 +105,7 @@
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.referrerPolicy = 'strict-origin-when-cross-origin';
     box.append(f); el.replaceWith(box); f.focus({ preventScroll: true });
+    if (box.matches('.upright') && innerWidth <= 820) { const r = box.getBoundingClientRect(); goTo(box, r.top + scrollY - Math.max(0, (innerHeight - r.height) / 2), 0.6); } // it has grown: the whole of it on the screen
     if (film) document.dispatchEvent(new CustomEvent('film', { detail: f })); // sound.js turns the jungle down
   }));
 
