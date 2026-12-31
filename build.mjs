@@ -492,6 +492,12 @@ writeFileSync('api/chat/knowledge.json', JSON.stringify({ email: P.email, phone:
 // Copied last, so a picture that no page shows stays in the repository and off the site.
 cpSync('static', 'dist', { recursive: true, filter: (src) => !/^static[\\/]img[\\/]./.test(src) || used.has(src.slice('static/img/'.length)) });
 
+// The notes for whoever reads the code stay in the repository: the browser gets the code alone.
+for (const f of readdirSync('dist')) {
+  if (f.endsWith('.css')) writeFileSync(`dist/${f}`, readFileSync(`dist/${f}`, 'utf8').replace(/\/\*[^]*?\*\//g, '').replace(/^\s+/gm, ''));
+  if (f.endsWith('.js')) writeFileSync(`dist/${f}`, readFileSync(`dist/${f}`, 'utf8').replace(/^[ \t]*\/\/.*\n/gm, '').replace(/^[ \t]*\/\*[^]*?\*\/[ \t]*\n/gm, ''));
+}
+
 // Every file address carries a mark of its contents, so a browser can never pair an old page with a new stylesheet or picture.
 const mark = (path) => `${path}?v=${createHash('sha256').update(readFileSync(`dist/${path}`)).digest('hex').slice(0, 8)}`;
 const stamp = (file, pattern) => writeFileSync(`dist/${file}`, readFileSync(`dist/${file}`, 'utf8').replace(pattern, (all, before, path) => (existsSync(`dist/${path}`) ? before + mark(path) : all)));

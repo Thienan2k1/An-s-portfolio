@@ -236,6 +236,7 @@
     const w = Math.min(el.offsetWidth, r.getBoundingClientRect().width + 4), free = el.offsetWidth - w; // the words, not the empty end of the row
     return [x + (getComputedStyle(el).textAlign === 'center' ? free / 2 : 0), y, w, el.offsetHeight];
   };
+  const shapes = new Map(); // the shape each section wears: it is drawn again only when a word has moved
   const melt = () => {
     bands.forEach((box) => {
       const W = box.offsetWidth, H = box.offsetHeight, home = box.matches('.home .hero'), reach = Math.max(90, Math.min(360, W * 0.21)), clear = reach * (home ? 0.3 : 0.08);
@@ -244,6 +245,9 @@
       if (innerWidth < 1024 && box.offsetTop < 40 && box === $('[data-skin]')) boxes.push([$('.nav-logo').offsetLeft, 16, 60, 60]); // the logo on top of the first section
       // A line never ends on a ruler edge: it fades out under the bar and under the wave of the footer
       const from = innerWidth > 820 && box === $('[data-skin]') && box.offsetTop < 40 ? 64 : box.matches('.footer') ? 0 : -1;
+      const shape = [W, H, from, ...boxes].join();
+      if (shapes.get(box) === shape) return;
+      shapes.set(box, shape);
       const step = 8, w = Math.ceil(W / step), h = Math.ceil(H / step); // a small picture is enough, it is all blur
       const c = document.createElement('canvas'); c.width = w; c.height = h;
       const ctx = c.getContext('2d'), pic = ctx.createImageData(w, h);
