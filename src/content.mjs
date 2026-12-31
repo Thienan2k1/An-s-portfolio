@@ -14,11 +14,11 @@ export const PERSON = {
   motto: 'Every brief is a new habitat. For Close-Up, a hand that speaks for the shy. For Friends fans, a café in VR.', // the café is Central Perk
   bio: 'Mockups, 2D, 3D and video, in whatever skin the idea needs.',
   closing: "Bring me a role, a team or a tricky brief. I'll bring the chameleon.",
-  // An looks for a full-time job. The pages and the chat both say it from here.
-  open: 'Open to a full-time role',
+  // An looks for a senior role. The pages and the chat both say it from here.
+  open: 'Open to a senior role',
   // For the chat: what An loves doing, in An's own words
   loves: 'coming up with ideas, design, and VJ (live visuals for music, made in Blender and Resolume)',
-  goal: 'An is looking for a full-time job in an advertising agency, as a designer who also comes up with the concept (art-based advertising ideas).',
+  goal: 'An is looking for a senior role in an advertising agency, as a designer who also comes up with the concept (art-based advertising ideas).',
 };
 
 export const AWARD = { text: 'Bronze winner, Vietnam Young Lions 2023, Student league', project: 'close-up' };
@@ -67,7 +67,7 @@ export const CV = {
 // ask: the button. title, text: the answer. Women's Aid lies beside these titles: keep them calm. first: the prepared first line of a message. picks: the three projects to start with, in order.
 export const NEEDS = {
   concept: { ask: 'New ideas', title: 'Need a hand?', text: 'Close-Up did, so we gave it one. Tinder got a date in space, The North Face Saigon on a shoe.', first: 'Hi An, our team needs ad ideas. The role is ', picks: ['close-up', 'tinder-passport', 'creative-concepts'] },
-  designer: { ask: 'New design', title: 'Idea included.', text: 'Banners for Red Bull, films for Adidas and Close-Up. Each one designed around what the brand needs.', first: "Hi An, we're looking for a full-time designer. The role is ", picks: ['brand-screens', 'adidas-custom', 'close-up'] },
+  designer: { ask: 'New design', title: 'Idea included.', text: 'Banners for Red Bull, films for Adidas and Close-Up. Each one designed around what the brand needs.', first: "Hi An, we're looking for a senior designer. The role is ", picks: ['brand-screens', 'adidas-custom', 'close-up'] },
 };
 export const HOME = {
   // The hero line is An's own idea for Tinder Passport. A press on the words shows it.
@@ -81,7 +81,7 @@ export const HOME = {
 // The facts a recruiter looks for first.
 // Earlier work and the degree stand in the lists below them on About.
 export const GLANCE = [
-  { k: 'Open to', v: 'A full-time role: concept and design' },
+  { k: 'Open to', v: 'A senior role: concept and design' },
   { k: 'Now', v: 'Junior Graphic Designer, TPF Vietnam, Jun 2025 - Present' },
   { k: 'Award', v: 'Bronze winner, Vietnam Young Lions 2023, Student league' },
   { k: 'Languages', v: 'Vietnamese (native), English (professional working proficiency)' },
@@ -405,7 +405,7 @@ export const CHAT = {
 export const NOTE = {
   name: 'Your name', email: 'Your email', message: 'Your message', send: 'Send to An',
   why: PERSON.closing,
-  open: 'Open to a full-time role.', again: 'Now show me your brief.', // again: the end of the walk through all the work
+  open: 'Open to a senior role.', again: 'Now show me your brief.', // again: the end of the walk through all the work
   help: 'Two lines will do: the role, the team and the city.', unfinished: 'Please finish the first line, then send it.',
   sent: 'Thank you! Your message is on its way to An.',
   busy: 'That is a lot of messages. Please try again later, or email {email}.',
