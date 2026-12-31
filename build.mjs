@@ -242,20 +242,13 @@ const bloom = (slug) => {
   used.add(`${wide}.webp`); used.add(`${tall}.webp`);
   return `data-wide="img/${wide}.webp" data-tall="img/${tall}.webp"`;
 };
-// The two drawings beside An's proofs: a heart with a planet's ring, and a bronze medal. Flat shapes in the site's own colours.
-const heartPlanet = `<svg class="sticker" viewBox="0 0 96 96" aria-hidden="true"><g transform="rotate(-18 48 48)"><path d="M4 50a44 13 0 0 1 88 0" fill="none" stroke="#5FE0F0" stroke-width="5" stroke-linecap="round"/>
-<path d="M48 82C26 67 17 55 17 41c0-10 7-17 16-17 7 0 12 4 15 10 3-6 8-10 15-10 9 0 16 7 16 17 0 14-9 26-31 41z" fill="#FF5FA8"/><path d="M26 41c0-5 3-8 7-9" fill="none" stroke="#FFF6EC" stroke-width="4.5" stroke-linecap="round"/>
-<path d="M4 50a44 13 0 0 0 88 0" fill="none" stroke="#5FE0F0" stroke-width="5" stroke-linecap="round"/><circle cx="76" cy="60.5" r="6" fill="#FFC23C"/></g>
-<path d="M82 6l2.6 6.4L91 15l-6.4 2.6L82 24l-2.6-6.4L73 15l6.4-2.6zM13 72l2 4.8 4.8 2-4.8 2-2 4.8-2-4.8-4.8-2 4.8-2z" fill="#FFC23C"/></svg>`;
-const medal = `<svg class="sticker" viewBox="0 0 96 96" aria-hidden="true"><path d="M20 4h20l14 34-16 8z" fill="#5FE0F0"/><path d="M76 4H56L42 38l16 8z" fill="#FF5FA8"/>
-<circle cx="48" cy="62" r="30" fill="#D9833F"/><circle cx="48" cy="62" r="22.5" fill="none" stroke="#FFD9A8" stroke-width="3"/><path d="M48 46.5l4.7 9.9 10.8 1.4-7.9 7.5 2 10.7-9.6-5.2-9.6 5.2 2-10.7-7.9-7.5 10.8-1.4z" fill="#1F1552"/></svg>`;
 const home = () => `
 <section class="hero skin-violet" data-skin data-living>
 <button class="hero-cham" type="button" aria-label="Change the chameleon's colours">${logo('', { eye: true })}</button>
 <div class="hints">${hint}${soundLine}</div>
 ${title(["I'm An Bui", ['Creative Designer']], 'h1')}
-<div class="shots"><div class="shot">${heartPlanet}<p class="lede">${esc(HOME.offer[0])}<a class="peek" href="${HOME.peek.to}" aria-controls="peek">${esc(HOME.offer[1])}</a>${HOME.offer[2]}<span class="plain">${esc(HOME.plain)}</span></p></div>
-<div class="shot flip"><p class="proofs"><a class="award" href="${AWARD.project}.html">${esc(AWARD.text)}</a><span class="names">${esc(HOME.names)}</span></p>${medal}</div></div>
+<div class="bill"><p class="lede shout"><span>${esc(HOME.offer[0])}</span><a class="peek" href="${HOME.peek.to}" aria-controls="peek">${HOME.offer[1].replace(/^(\S+ )(.*)$/, (m, a, b) => `<span>${esc(a)}</span><span>${esc(b)}${HOME.offer[2]}</span>`)}</a></p>
+<div class="facts"><a class="award" href="${AWARD.project}.html">${AWARD.text.replace('Vietnam Young ', 'Vietnam <br class="tiny">Young <br class="slim">').replace('2023, ', '2023, <br class="wide tiny">')}</a><p class="names">${HOME.names.replace(', ', ', <br class="slim">')}</p></div></div>
 <div class="peek-card" id="peek" hidden><button class="peek-close" type="button" aria-label="Close the picture">×</button>${img(HOME.peek.pic, HOME.peek.alt)}<p>${esc(HOME.peek.text)} <a href="${HOME.peek.to}">${esc(HOME.peek.link)}</a></p></div>
 <div class="ask" role="group" aria-labelledby="ask-q"><p class="open-to">${esc(P.open)}.</p><p class="ask-q" id="ask-q">${esc(HOME.ask)}</p>
 <ul class="needs">${NEEDLIST.map(([k, n]) => `<li><a class="btn need" href="#need-${k}" data-need-pick="${k}" ${bloom(n.picks[0])}>${esc(n.ask)}</a></li>`).join('')}</ul></div>

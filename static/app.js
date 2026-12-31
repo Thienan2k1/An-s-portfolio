@@ -224,7 +224,7 @@
   // Every text of a section becomes a box; the lines are gone on every box and come back slowly with the distance to it.
   const LOUD = ':is(.skin-violet,.skin-cobalt,.skin-ink)';
   const bands = $$(`:is(.hero,.field-hero,.project-hero,.fill,.why,.works,.story,.next,.others,.footer)${LOUD}`);
-  const WORDS = '.title .line,.title .label,.lede,.sell,.hint,.shot,.ask-q,.open-to,.intro,.byline,.made,.project-kind,.project-desc,.copytext,.strip>div,.credits>div,.notes dt,.notes dd,.pull,.proof-text>p,.lead-text p,figcaption,.steps h3,.steps p,.work-text,.others>p,.next-end p,.footer-grid ul,.copy,.btn,.cham';
+  const WORDS = '.title .line,.title .label,.lede,.sell,.hint,.bill,.ask-q,.open-to,.intro,.byline,.made,.project-kind,.project-desc,.copytext,.strip>div,.credits>div,.notes dt,.notes dd,.pull,.proof-text>p,.lead-text p,figcaption,.steps h3,.steps p,.work-text,.others>p,.next-end p,.footer-grid ul,.copy,.btn,.cham';
   const place = (el, box) => { // where it rests in the section, whatever the entrance animations are doing
     if (el.matches('.cham')) {
       const c = el.getBoundingClientRect(), s = box.getBoundingClientRect(), w = el.clientWidth, h = el.clientHeight;
@@ -344,7 +344,7 @@
     const show = (on) => {
       proof.hidden = !on; peek.setAttribute('aria-expanded', on); root.classList.toggle('peeking', on);
       if (!on) return;
-      const box = $('.hero').getBoundingClientRect(), p = $('.hero .shot').getBoundingClientRect(), t = $$('.hero .title span').pop().getBoundingClientRect(), w = proof.offsetWidth;
+      const box = $('.hero').getBoundingClientRect(), p = $('.hero .bill').getBoundingClientRect(), t = $$('.hero .title span').pop().getBoundingClientRect(), w = proof.offsetWidth;
       const beside = box.right - t.right > w + 24;
       proof.style.left = `${beside ? t.right + (box.right - t.right - w) / 2 - box.left : p.left + p.width / 2 - w / 2 - box.left}px`;
       proof.style.top = `${beside ? t.top - box.top - 110 : Math.min(p.bottom + 8, innerHeight - proof.offsetHeight - 14) - box.top}px`;

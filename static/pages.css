@@ -418,7 +418,6 @@ body:has(.quiet) .to-footer .waves path{fill:#4A1590!important}body:has(.quiet) 
 @media (prefers-reduced-motion:no-preference){.answer b{animation:tag .26s cubic-bezier(.3,1.4,.5,1) backwards}@keyframes tag{from{transform:none;opacity:0}}}
 @media (min-width:821px){.answer h3{font-size:min(3.2vw,7.4vh)}.js[data-need] .asks{align-self:start;padding-top:max(0px,calc((100svh - 700px)*.36))}}
 /* The hero line, its proof behind the underlined words, and the plain fact */
-.lede .plain{display:block;margin-top:.3em;font-size:.82em;font-weight:500}
 .peek{color:inherit;text-decoration:underline;text-decoration-color:var(--l3);text-decoration-thickness:2px;text-underline-offset:.24em;cursor:pointer}
 .peek:hover,.peek[aria-expanded=true]{color:var(--l3)}
 .peek-card{position:absolute;z-index:4;width:min(320px,86vw);padding:12px;border-radius:20px;background:#FFF6EC;color:var(--ink);transform:rotate(2deg);box-shadow:0 14px 34px rgb(31 21 82/.4);text-align:left}
@@ -541,7 +540,7 @@ body:has(.quiet) .to-footer .waves path{fill:#4A1590!important}body:has(.quiet) 
   .credits,.proof figcaption,.cv-quote figcaption,.about-hero .glance dt,.project-text .made,.works .card-text .made,.next-big .card-text .made,.note .note-help,.hint.hint,.site-bar,.site-note{font-size:1rem}
   .footer .copy{font-size:.9375rem}
 }
-@media (min-width:821px) and (min-height:821px){.hero>.lede,.field-hero.field-hero .sell{font-size:1.375rem}.hero .lede .plain{font-size:1.25rem}} /* a low window shrinks these to fit */
+@media (min-width:821px) and (min-height:821px){.hero>.lede,.field-hero.field-hero .sell{font-size:1.375rem}} /* a low window shrinks these to fit */
 /* Phone. Anton: 36 the idea and Next, 32 a section, 28 a CV group, 24 a card. Lexend: 20 a lead line, 18 a sentence, 16 reading and buttons, 14 labels. */
 @media (max-width:820px){
   :root{--t1:14px;--t2:16px;--t3:18px;--t4:20px;--h3:24px;--h2:32px;--h1:36px}
@@ -555,7 +554,7 @@ body:has(.quiet) .to-footer .waves path{fill:#4A1590!important}body:has(.quiet) 
   .cv-line .cv-links{margin-top:0}
   .footer-grid{gap:0}.footer-grid ul li{height:44px;line-height:24px;display:grid;place-items:center}.footer-grid ul a{padding-block:10px}
 }
-@media (max-width:820px) and (min-height:701px){.hero .lede .plain,.hero .proofs .award,.hero .ask :is(.open-to,.ask-q),.hero .need{font-size:var(--t2)}.hero .proofs .names{font-size:var(--t1)}}
+@media (max-width:820px) and (min-height:701px){.hero .proofs .award,.hero .ask :is(.open-to,.ask-q),.hero .need{font-size:var(--t2)}.hero .proofs .names{font-size:var(--t1)}}
 @media (max-width:820px) and (min-height:601px) and (max-height:700px){.hero .hero-cham{width:80px!important}} /* the chat button stays clear of the two choices */
 @media (max-width:349px){.about-hero .glance>div{grid-template-columns:minmax(0,1fr);gap:2px}}
 /* Every title: the label leans a little and stands just clear of the line above, which can be read in full. --over evens out the gap for long, short and smaller labels. */
@@ -570,21 +569,23 @@ body:not(.home) .footer:not(.calm) .label{--over:.052em}.home .footer .label{--o
 @media (max-width:820px){.hero .label{--over:.038em}.home .hero .label{--over:.04em}.pic-hero .label{--over:.02em}.pic-hero .title.long .label{--over:.023em}
   .why .label{--over:.08em}.habitat .label{--over:.007em}.about-top .label{--over:.008em}.brand-name .title .label{--over:.115em}
   .home .footer .label{--over:.043em}.footer.calm .label{--over:.019em}}
-/* Under An's name: two drawings, each with its own words. They face each other on a wide screen and step from side to side on a phone.
-   The whole pair answers a press, not only the underlined words. */
-.shots{--shot:clamp(62px,10.4vh,96px);display:grid;grid-template-columns:auto auto;justify-content:center;gap:clamp(36px,4vw,60px);margin-block:clamp(10px,2.4vh,26px) clamp(6px,1.8vh,20px)}
-.shot{position:relative;display:flex;align-items:center;gap:16px;text-align:left}.shot.flip{text-align:right}
-.sticker{flex:none;width:var(--shot);height:var(--shot);rotate:-4deg;transition:rotate .5s var(--ease)}.shot.flip .sticker{rotate:6deg}.shot:hover .sticker{rotate:0deg}
-.hero .shot .lede,.hero .shot .proofs{margin:0;max-width:none;text-align:inherit}
-.hero .shot .proofs{display:block;font-size:1rem;line-height:1.4}.hero .shot .award{display:block;min-height:0;font-size:1.0625rem;line-height:1.45;max-width:17.6em;margin-left:auto;text-align:inherit;text-wrap:balance;text-decoration-color:var(--l3);border-color:var(--l3)}
-.hero .shot .names{display:block;margin-top:.3em;text-align:inherit;font-size:1rem;white-space:nowrap}
-.shot a::after{content:"";position:absolute;inset:-4px}
-@media (max-width:820px){
-  .shots{--shot:66px;grid-template-columns:minmax(0,1fr);gap:12px;width:min(100%,348px);margin-block:8px 10px}
-  .shot{gap:12px;justify-content:flex-start}.shot.flip{justify-content:flex-end}
-  .hero .shot .lede{font-size:18px;line-height:1.4}.hero .shot .lede .plain{font-size:15px;margin-top:2px}
-  .hero .shot .award{font-size:15px;line-height:1.35}.hero .shot .names{font-size:14px;margin-top:2px}
-}
-@media (max-width:820px) and (max-height:720px){.shots{--shot:58px;gap:8px;margin-block:4px 6px}}
-@media (max-width:374px){.hero .shot .names{font-size:13.5px}.shot{gap:8px}.shots{--shot:52px}.hero .shot .award{font-size:14.5px}}
-@media (max-width:340px){.shots{--shot:42px}.hero .shot .award{font-size:14px;max-width:none}.hero .shot .names{font-size:13px;letter-spacing:-.01em}}
+/* Under An's name, set like a poster's date and note: three lines cut to one width, a thin rule, then two facts in small type.
+   --w is the width of the big block. Each line's size is that width divided by the line's own length in Anton, so both its edges are straight
+   and the space on each side of the rule is the same. The whole block stays narrower than the label above it. */
+.bill{--w:84px;--gap:24px;display:flex;justify-content:center;align-items:stretch;margin-block:clamp(14px,3.2vh,34px) clamp(12px,2.8vh,28px);text-align:left}
+.hero .bill .lede{margin:0;max-width:none;width:var(--w);flex:none;display:flex;flex-direction:column;gap:calc(var(--w)*.055);font:400 1rem/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:0;text-align:left;color:color-mix(in srgb,var(--pale) 86%,#4A1590)}
+.shout span{display:block;white-space:nowrap;line-height:.874}.shout>span{font-size:calc(var(--w)*.453);margin-left:-.0156em}
+.shout .peek{display:flex;flex-direction:column;gap:inherit;text-decoration:none;color:inherit;border-bottom:1.5px solid var(--l3);padding-bottom:4px;position:relative}.shout .peek::after{content:"";position:absolute;inset:-34px -8px -6px}
+.shout .peek span:first-child{font-size:calc(var(--w)*.401)}.shout .peek span:last-child{font-size:calc(var(--w)*.277)}
+.facts{border-left:1.5px solid color-mix(in srgb,var(--pale) 55%,transparent);margin-left:var(--gap);padding-left:var(--gap);display:flex;flex-direction:column;justify-content:center;gap:14px;font-size:1.0625rem;line-height:1.4}
+.hero .facts p,.hero .facts .award{margin:0;font-size:inherit;line-height:inherit;text-align:left;max-width:none;white-space:nowrap}
+.hero .facts .award{display:block;min-height:0;text-decoration-color:var(--l3);text-decoration-thickness:1.5px;text-underline-offset:4px;position:relative}.facts .award::after{content:"";position:absolute;inset:-4px -6px}
+.hero .facts .names{color:var(--pale)}
+@media (min-width:821px){.slim{display:none}}
+@media (min-width:375px) and (max-width:820px){.wide{display:none}}
+@media (max-width:820px){.bill{--w:58px;--gap:9px;margin-block:20px 18px}.facts{font-size:14px;line-height:1.25;gap:7px}
+  /* Here the facts can be the taller side: the three lines share the extra height evenly */
+  @supports (grid-template-rows:subgrid){.hero .bill .lede{display:grid;grid-template-rows:repeat(3,auto);align-content:space-between;gap:3px 0}.shout .peek{display:grid;grid-row:span 2;grid-template-rows:subgrid;gap:inherit}}}
+@media (min-width:821px){.tiny:not(.wide){display:none}}@media (min-width:375px) and (max-width:820px){.tiny{display:none}}
+@media (max-width:374px){.award .slim{display:none}.bill{--w:62px;margin-block:14px 12px}.hero .bill .lede{align-self:center}}
+.shout .peek:focus-visible{outline:0}.shout .peek:focus-visible::after{outline:3px solid var(--pale);border-radius:4px}
