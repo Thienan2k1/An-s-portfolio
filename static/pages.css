@@ -470,7 +470,7 @@ body:has(.quiet) .to-footer .waves path{fill:#4A1590!important}body:has(.quiet) 
   .asks h2{font-size:min(62cqw,38vh)}
   .answer h3{font-size:min(29.5cqw,23vh);line-height:1}#need-designer h3{font-size:min(23cqw,16vh)}
   .answer b{padding:.02em .12em .06em;margin-top:.03em}
-  .answer>p{font-size:clamp(1.1rem,min(4.6cqw,2.9vh),1.7rem);max-width:none;text-wrap:balance}#need-concept>p{font-size:clamp(1.15rem,min(6cqw,3.8vh),2.1rem);line-height:1.35;margin-block:.3em}
+  .answer>p{font-size:clamp(1.05rem,min(3.9cqw,2.4vh),1.35rem);line-height:1.45;max-width:27em;text-wrap:balance}#need-concept>p{margin-block:.4em}
 }
 @media (max-width:820px){.answer h3{display:flex;align-items:center;gap:.18em}}
 @media (min-width:821px) and (max-height:820px){.room-body:has(.n6){--air:19vh}}
