@@ -56,7 +56,7 @@ export const CV = {
 export const NEEDS = {
   concept: { ask: 'An ad concept', title: 'You need an ad concept', text: 'You get one clear idea and the picture that carries it. Start with these three.', first: 'Hi An, I need an ad concept for ', picks: ['close-up', 'creative-concepts', 'tinder-passport'] },
   visuals: { ask: 'Ad visuals', title: 'You need ad visuals', text: 'You get visuals made to sell, from film to web banner to signage. Start here.', first: 'Hi An, I need ad visuals for ', picks: ['adidas-custom', 'brand-screens', 'close-up'] },
-  designer: { ask: 'A designer', title: 'You need a designer', text: 'You get one designer for the idea, the film and the banners. Start here.', first: "Hi An, I'm looking for a designer for ", picks: ['close-up', 'adidas-custom', 'brand-screens'] },
+  designer: { ask: 'A designer', title: 'You need a designer', text: 'You get one designer for the banners, the film and the idea. Start here.', first: "Hi An, I'm looking for a designer for ", picks: ['brand-screens', 'adidas-custom', 'close-up'] },
 };
 export const HOME = {
   offer: 'Advertising concepts and art design for agencies and brands.',
