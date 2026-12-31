@@ -38,17 +38,6 @@ test('answers about An, fills in the address, links real projects and saves both
   assert.ok(!JSON.stringify(asked).includes('thienan.buivu@gmail.com'), 'contact details are not sent to Google');
 });
 
-test('gives the lecturers\' addresses for a referral, or says to ask An while they are not set', async () => {
-  says({ on_topic: true, language: 'en', answer: 'Write to {hellmut} or {soumik}.', projects: [] });
-  process.env.REFEREES = 'soumik@uni.example, hellmut@uni.example';
-  assert.equal((await ask('Any referrals?')).answer, 'Write to hellmut@uni.example or soumik@uni.example.');
-  assert.ok(JSON.stringify(asked).includes('{hellmut}') && !JSON.stringify(asked).includes('uni.example'), 'their addresses are not sent to Google');
-  delete process.env.REFEREES;
-  says({ on_topic: true, language: 'en', answer: 'Ask An at {email}.', projects: [] });
-  await ask('Any referrals?');
-  assert.ok(!JSON.stringify(asked).includes('{hellmut}') && JSON.stringify(asked).includes('ask An at {email}'));
-});
-
 test('refuses anything else in our own words, in the language of the question', async () => {
   says({ on_topic: false, language: 'vi', answer: 'Hà Nội', projects: ['close-up'] });
   const r = await ask('Thủ đô Việt Nam là gì?');

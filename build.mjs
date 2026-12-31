@@ -474,7 +474,6 @@ const facts = () => {
     `What An loves doing, all three alike: ${P.loves}. This is what An enjoys; the job An is looking for comes next.`,
     `What An is looking for: ${P.goal}`,
     `Contact: email {email}, phone {phone}, LinkedIn and Behance are linked at the bottom of every page.`,
-    `References (referrals), two lecturers who taught An:\n${list(P.referees.map(([name, who, mail]) => `${name}, ${who}. Their email: ${mail}`))}`,
     `Award: ${AWARD.text}. ${CV.award.role}, ${CV.award.when}. ${CV.award.text.join(' ')}`,
     `Skills:\n${list(CV.skills.map(([k, v]) => `${k}: ${v.join('; ')}`))}`,
     ...CV.timeline.map(([group, items]) => `${group}, newest first:\n${list(items.map((t) => `${t.what}: ${t.roles.map((x) => x.join(', ')).join('; ')}. ${(t.text || []).join(' ')}`))}`),
