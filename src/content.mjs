@@ -18,6 +18,11 @@ export const PERSON = {
   open: 'Open to a full-time role',
   // For the chat: what An loves doing, in An's own words
   loves: 'coming up with ideas, design, and VJ (live visuals for music, made in Blender and Resolume)',
+  // For the chat: who can speak for An. {hellmut} and {soumik} stand for their email addresses, which live in Azure (REFEREES) because this repository is public.
+  referees: [
+    ['Dr. Hellmut Monz', 'Associate Program Manager of Digital Media (Interaction & Sound) at RMIT University Vietnam, taught and mentored An in digital media', '{hellmut}'],
+    ['Soumik Parida, Ph.D', 'Associate Program Manager of the Professional Communication Program at RMIT University Vietnam, taught An Creative Advertising', '{soumik}'],
+  ],
   goal: 'An is looking for a full-time job in an advertising agency, as a designer who also comes up with the concept (art-based advertising ideas).',
 };
 
@@ -51,7 +56,9 @@ export const CV = {
     ]],
     ['Education', [
       { what: 'VietnamMarcom Academy', roles: [['CMO Marketing Manager course', 'Sep - Nov 2024']] },
-      { what: 'RMIT University Vietnam', roles: [['Bachelor of Design (Digital Media)', 'Feb 2020 - Apr 2024']] },
+      { what: 'RMIT University Vietnam', roles: [['Bachelor of Design (Digital Media)', 'Feb 2020 - Apr 2024']],
+        // From the lecturer's letter, word for word
+        quote: ['…my Creative Advertising class, where she secured high marks and stood out amongst other students.', 'Soumik Parida, Ph.D', 'RMIT University Vietnam'] },
     ]],
   ],
 };

@@ -278,7 +278,7 @@ const cvAward = () => {
 ${btn(`${AWARD.project}.html`, 'See the campaign')}</div></article>`;
 };
 
-const timeline = ([group, items]) => `<div class="cv-group"><h2>${esc(group)}</h2><ol class="cv-line">${items.map((t) => `<li><h3>${esc(t.what)}</h3><div>${t.roles.map(([r, when]) => `<p class="cv-role">${esc(r)}${when ? `<span>${esc(when)}</span>` : ''}</p>`).join('')}${t.text ? `<ul>${t.text.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${t.links ? `<p class="cv-links">${t.links.map(([l, s]) => `<a href="${/^http/.test(s) ? `${s}" target="_blank" rel="noopener` : `${s}.html`}">${esc(l)}</a>`).join('')}</p>` : ''}</div></li>`).join('')}</ol></div>`;
+const timeline = ([group, items]) => `<div class="cv-group"><h2>${esc(group)}</h2><ol class="cv-line">${items.map((t) => `<li><h3>${esc(t.what)}</h3><div>${t.roles.map(([r, when]) => `<p class="cv-role">${esc(r)}${when ? `<span>${esc(when)}</span>` : ''}</p>`).join('')}${t.text ? `<ul>${t.text.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${t.links ? `<p class="cv-links">${t.links.map(([l, s]) => `<a href="${/^http/.test(s) ? `${s}" target="_blank" rel="noopener` : `${s}.html`}">${esc(l)}</a>`).join('')}</p>` : ''}${t.quote ? `<figure class="cv-quote"><blockquote>“${esc(t.quote[0])}”</blockquote><figcaption><b>${esc(t.quote[1])}</b>, <span>${esc(t.quote[2])}</span></figcaption></figure>` : ''}</div></li>`).join('')}</ol></div>`;
 const about = () => `
 <section class="about-hero skin-haze" data-skin>
 <div class="about-top">${title(['About', ['An Bui']], 'h1')}
@@ -474,6 +474,7 @@ const facts = () => {
     `What An loves doing, all three alike: ${P.loves}. This is what An enjoys; the job An is looking for comes next.`,
     `What An is looking for: ${P.goal}`,
     `Contact: email {email}, phone {phone}, LinkedIn and Behance are linked at the bottom of every page.`,
+    `References (referrals), two lecturers who taught An:\n${list(P.referees.map(([name, who, mail]) => `${name}, ${who}. Their email: ${mail}`))}`,
     `Award: ${AWARD.text}. ${CV.award.role}, ${CV.award.when}. ${CV.award.text.join(' ')}`,
     `Skills:\n${list(CV.skills.map(([k, v]) => `${k}: ${v.join('; ')}`))}`,
     ...CV.timeline.map(([group, items]) => `${group}, newest first:\n${list(items.map((t) => `${t.what}: ${t.roles.map((x) => x.join(', ')).join('; ')}. ${(t.text || []).join(' ')}`))}`),

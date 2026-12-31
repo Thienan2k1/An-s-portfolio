@@ -40,6 +40,7 @@ The chat answers questions about An only, from the words in `src/content.mjs`. I
 1. Create a [Gemini API key](https://aistudio.google.com/apikey). Leave billing off, so it can never cost money.
 2. Create a free [Neon](https://console.neon.tech) project and copy its connection string from **Connect**.
 3. In the Azure portal, open the Static Web App, then **Environment variables**, and add `GEMINI_API_KEY` and `DATABASE_URL` with those values. Never put them in this repository.
+4. In the same place, add `REFEREES`: the email addresses of An's two lecturers, separated by a comma. The chat gives them to visitors who ask for a referral. Without it, the chat says to ask An.
 
 To read the questions and answers, open the project in Neon, then **Tables > chat_messages**. `status` says whether a question was answered, refused, over the limit or failed, and `error` says why Gemini failed. The chat creates this table on the first question.
 
