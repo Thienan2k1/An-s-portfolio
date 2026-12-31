@@ -385,7 +385,7 @@ body:has(.quiet) .to-footer .waves path{fill:#4A1590!important}body:has(.quiet) 
 .note-why b{display:block;color:var(--accent)}
 /* The footer on a phone: closer together */
 @media (max-width:820px){.footer{gap:26px}.footer-grid{gap:4px;margin-top:0}.footer-cham{width:110px!important}.btn.mail{margin-top:4px}}
-@media (min-width:1024px){body:not(.home) .footer>.copy{justify-self:center;margin-left:0}}
+@media (min-width:1024px){body:not(.home) .footer>.copy{justify-self:start;margin-left:calc(min(100vw - 2*var(--pad),1320px)*.34)}body:not(.home) .footer>.footer-grid{justify-content:start;width:auto;margin-left:calc(min(100vw - 2*var(--pad),1320px)*.34)}}
 /* The cards of a room end with their words: the picture takes the spare height */
 @media (max-width:820px){.room-cards.best .card:not(.won) .card-pic{contain:size;flex:1 0 auto;aspect-ratio:auto;min-height:calc(min(84vw,50vh)*.625)}.room-cards.best .card:not(.won) .card-text{flex:none}}
 /* The medal of a small winner on one line, and its picture as tall as its neighbour's */
@@ -399,3 +399,11 @@ body:has(.quiet) .to-footer .waves path{fill:#4A1590!important}body:has(.quiet) 
 .site-go{background:linear-gradient(transparent calc(100% - 150px),#1F1552 calc(100% - 84px))}
 .story>.part+.part{margin-top:clamp(20px,2.6vw,40px)!important}
 @media (min-width:821px){.lead-pic>figure img[src*=mushroom-cover]{aspect-ratio:4/3;object-fit:cover}}
+.small-break{display:none}@media (max-width:620px){.small-break{display:inline}}
+/* A heading and its sentence start on one line */
+@media (min-width:821px){.story>.part:has(.copytext){align-items:start}.part .copytext{padding-top:.55em}}
+/* Cards of one row are equally tall, and their buttons stand on one line */
+@media (min-width:821px){.works .work:not(:is(.top:nth-of-type(1))){grid-row:span 2;grid-template-rows:subgrid;row-gap:18px}.works .work:not(:is(.top:nth-of-type(1))) .card{height:100%}}
+/* The lines wait until the picture stands in front of them */
+.melted .project-hero::before{animation:lines-in .5s .4s both}@keyframes lines-in{from{opacity:0}}
+@media (min-width:821px){.works .work:not(:is(.top:nth-of-type(1))) .work-text{align-content:space-between}}

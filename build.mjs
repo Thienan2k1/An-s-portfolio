@@ -127,7 +127,7 @@ const chat = `<div class="chat" data-email="${P.email}" hidden>
 // The message form in the footer. It stays hidden until static/contact.js has loaded: it cannot work without scripts.
 const said = (k) => esc(NOTE[k].replace('{email}', P.email));
 const note = (needs) => `<form class="note skin-haze" id="write" aria-label="Write to An" data-unfinished="${said('unfinished')}"${needs ? ` data-first="${esc(JSON.stringify(Object.fromEntries(Object.entries(NEEDS).map(([k, x]) => [k, x.first]))))}"` : ''} data-sent="${said('sent')}" data-busy="${said('busy')}" data-wrong="${said('wrong')}" data-failed="${said('failed')}" hidden>
-<p class="note-why"><b>${esc(NOTE.open).replace('full-time', '<span class="whole">$&</span>')}</b> ${esc(NOTE.why)}</p>
+<p class="note-why"><b>${esc(NOTE.open).replace('full-time ', 'full-time<br class="small-break"> ')}</b> ${esc(NOTE.why)}</p>
 <label>${esc(NOTE.name)}<input name="name" maxlength="100" autocomplete="name" required></label>
 <label>${esc(NOTE.email)}<input name="email" type="email" maxlength="200" autocomplete="email" required></label>
 <label class="note-wide">${esc(NOTE.message)}<textarea name="message" maxlength="3000" rows="5" required aria-describedby="note-help" data-lenis-prevent></textarea></label>
@@ -230,7 +230,7 @@ const hint = `<p class="hint" aria-hidden="true">${line('touch', 'Tap')}${line('
 // The three needs, as links into the folder (the hero) or as switches that stay beside it (the folder)
 const NEEDLIST = Object.entries(NEEDS);
 const span = (s) => esc(s).replace(/[A-Z][a-z]{2}(?: \d{4})? - (?:[A-Z][a-z]{2} \d{4}|Present)/g, '<span class="whole">$&</span>'); // a stretch of time never breaks
-const glance = (cls = '', list = GLANCE) => `<dl class="glance ${cls}">${list.map((g) => `<div><dt>${esc(g.k)}</dt><dd>${g.k === 'Languages' ? g.v.split(', ').map((x) => `<span class="own-line">${esc(x)}</span>`).join(' ') : span(cls === 'brief' ? g.short : g.v)}</dd></div>`).join('')}${cls === 'brief' ? '' : `<div><dt>Email</dt><dd><a href="mailto:${P.email}">${P.email}</a><span class="own-line"><a href="${P.linkedin}" target="_blank" rel="noopener">LinkedIn</a> <a href="${P.behance}" target="_blank" rel="noopener">Behance</a></span></dd></div>`}</dl>`;
+const glance = (cls = '', list = GLANCE) => `<dl class="glance ${cls}">${list.map((g) => `<div><dt>${esc(g.k)}</dt><dd>${g.k === 'Languages' ? g.v.split(', ').map((x) => `<span class="own-line">${esc(x)}</span>`).join(' ') : span(cls === 'brief' ? g.short : g.v)}</dd></div>`).join('')}${cls === 'brief' ? '' : `<div><dt>Contact</dt><dd><a href="mailto:${P.email}">${P.email}</a><span class="own-line"><a href="${P.linkedin}" target="_blank" rel="noopener">LinkedIn</a> <a href="${P.behance}" target="_blank" rel="noopener">Behance</a></span></dd></div>`}</dl>`;
 // What the Ads room says to each need. Scripts show one answer at a time; without them all three are there to read.
 const answers = `<div class="answer" data-for="none"><p>${esc(HOME.start)}</p></div>
 ${NEEDLIST.map(([k, n]) => `<div class="answer" id="need-${k}" data-for="${k}" tabindex="-1"><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p>${k === 'designer' ? glance('brief', GLANCE.filter((g) => g.short)) : ''}<ol class="picks">${n.picks.map((s) => `<li><a href="${s}.html">${esc(PROJECTS[s].title)}</a></li>`).join('')}</ol></div>`).join('\n')}`;
