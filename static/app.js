@@ -58,6 +58,12 @@
   const pathOf = (url) => url.pathname.replace(/\/index(\.html)?$/, '/').replace(/\.html$/, '');
   // Contact opens on the form, whole, just under the heading
   const landing = (goal) => { const f = goal.id === 'contact' && $('.note:not([hidden])'); return f ? topOf(f) - 40 : topOf(goal) - (parseFloat(getComputedStyle(goal).scrollMarginTop) || 0); };
+  // With the music on, a phone opens the page over the one that plays (sound.js). A page shown that way leaves it once the music is off.
+  const travel = (href) => {
+    const over = (() => { try { return window.parent !== window && window.parent.habitat; } catch { return null; } })();
+    if (over && !over.want) window.parent.location.href = href; else if (over || !window.habitat?.go(href)) location.href = href;
+  };
+  const stays = () => { try { return window.parent !== window && window.parent.habitat?.want; } catch { return false; } };
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href]');
     if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === '_blank') return;
@@ -71,17 +77,19 @@
       goTo(goal, goal === document.body ? 0 : landing(goal));
       return;
     }
-    if (!moves) return;
     e.preventDefault();
-    document.dispatchEvent(new CustomEvent('leaving')); // sound.js fades out behind the curtain
+    if (!moves) { travel(a.href); return; }
+    if (!stays() && !window.habitat?.stays) document.dispatchEvent(new CustomEvent('leaving')); // sound.js fades out behind the curtain
     // The curtain already wears the colours of the project behind it
     const { camo, hue } = $(`.card[data-slug="${pathOf(url).slice(1)}"]`)?.dataset || {};
     if (camo) camo.split(' ').forEach((c, i) => curtain.style.setProperty(`--l${i + 1}`, c));
     if (hue) curtain.style.setProperty('--h-loud', `${hue}deg`); // and its chameleon turns to the skin of the project
     curtain.style.animation = 'none'; curtain.style.visibility = 'visible';
-    sheet.animate({ transform: covers }, { duration: 340, easing: 'cubic-bezier(.45,0,.25,1)', fill: 'both' }).finished.then(() => { location.href = a.href; });
+    sheet.animate({ transform: covers }, { duration: 340, easing: 'cubic-bezier(.45,0,.25,1)', fill: 'both' }).finished.then(() => travel(a.href));
   });
   addEventListener('pageshow', (e) => { if (e.persisted) { setMenu(false); lift(); } });
+  document.addEventListener('shelved', () => { if (G) G.ticker.sleep(); });
+  document.addEventListener('unshelved', () => { if (G) G.ticker.wake(); setMenu(false); curtain.style.display = ''; lift(); });
 
   /* ---------- Videos and books load only when opened ---------- */
   $$('[data-embed]').forEach((el) => el.addEventListener('click', (e) => {
