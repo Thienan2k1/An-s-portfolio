@@ -58,7 +58,7 @@ export const CV = {
 // ask: the button. title, text: the answer. Women's Aid lies beside these titles: keep them calm. first: the prepared first line of a message. picks: the three projects to start with, in order.
 export const NEEDS = {
   concept: { ask: 'New ideas', title: 'Need a hand?', text: 'Close-Up got a hand, The North Face a skyline, Tinder an astronaut.', first: 'Hi An, our team needs ad ideas. The role is ', picks: ['close-up', 'creative-concepts', 'tinder-passport'] },
-  designer: { ask: 'New design', title: 'Idea included.', text: 'Signs for Red Bull, films for Adidas and Close-Up. I work on the idea and the design.', first: "Hi An, we're looking for a full-time designer. The role is ", picks: ['brand-screens', 'adidas-custom', 'close-up'] },
+  designer: { ask: 'New design', title: 'Idea included.', text: 'Signs for Red Bull, films for Adidas and Close-Up. Each one designed around what the brand needs.', first: "Hi An, we're looking for a full-time designer. The role is ", picks: ['brand-screens', 'adidas-custom', 'close-up'] },
 };
 export const HOME = {
   // The hero line is An's own idea for Tinder Passport. A press on the words shows it.
@@ -93,13 +93,13 @@ export const FIELDS = [
     projects: ['close-up', 'adidas-custom', 'brand-screens', 'tinder-passport', 'creative-concepts', 'womens-aid'],
   },
   {
-    slug: '3d', short: '3D', title: '3D worlds', tag: 'and characters', line: 'Two worlds and a walking rose', skin: 'blush', pic: 'central-perk-cover', hero: 'rozy-cover', heroFocus: '53% 30%', top: 1,
+    slug: '3d', short: '3D', title: '3D worlds', tag: 'and characters', line: 'Imagination brought to life', skin: 'blush', pic: 'central-perk-cover', hero: 'rozy-cover', heroFocus: '53% 30%', top: 1,
     sell: 'Make imagination happen. Players visited a café in VR, and a rose learned to walk.',
     desc: '3D worlds and characters: a café in VR, a ruined world and a rose that walks. 3D work by An Bui, Creative Designer.',
     projects: ['central-perk', 'post-apocalyptic', 'rozy-walks'],
   },
   {
-    slug: 'experimental', short: 'VJ', title: 'Live', tag: 'and loud', line: 'Music you can see', skin: 'cobalt', pic: 'glitch-cover', hero: 'rabbit-cover',
+    slug: 'experimental', short: 'VJ', title: 'Seen', tag: 'and felt', line: 'Music you can see', skin: 'cobalt', pic: 'glitch-cover', hero: 'rabbit-cover',
     sell: 'There is no undo in a live show. One of these ran for 26 minutes, with DJ Kiim.',
     desc: 'VJ sets and projection mapping by An Bui, with a glitch, a gummy mushroom, a rabbit and a butterfly.',
     projects: ['glitch-vj', 'mushroom-mapping', 'rabbit-vj', 'space-love-story'],
@@ -147,8 +147,8 @@ export const PROJECTS = {
     title: 'From Sports Fan to Cart', role: 'Web banners, TV screens, signage', kind: 'Made at TPF Vietnam', made: 'Client work', go: 'See the five brands', skin: 'cobalt', story: 'haze', cover: 'rb-store-1', focus: '70% 50%', front: 'rb-truefans-phone',
     alt: 'Fans walking past the Red Bull Ampol Racing store at the track',
     frontAlt: 'Phone banner: Only for the true fans',
-    desc: 'Five sports brands, one job: get fans to grab the merch.',
-    full: 'Made at TPF Vietnam for Red Bull, Holden, WAU, Penrite and Motorsport Outlet Store. Five sports brands, one job: get fans to grab the merch.',
+    desc: 'Fans love their team. I design what carries that love until the merch is theirs.',
+    full: 'Made at TPF Vietnam for Red Bull, Holden, WAU, Penrite and Motorsport Outlet Store. Fans love their team. I design what carries that love until the merch is theirs.',
     cta: ['See the banners', '#red-bull'],
     strip: { brief: 'Sell merch to the fans of five sports brands.', idea: 'For Red Bull: one look, from web banner to signage at the track.', part: 'The whole layout: where the price and the clothes go, and which colours fit the brand. The words and product pictures came from others.', proof: 'In use at the track, in the Red Bull Ampol Racing store.' },
     blocks: [
@@ -193,10 +193,10 @@ export const PROJECTS = {
     full: 'Pitched during my internship at Happiness Saigon. Tinder Passport matches young Vietnamese adults with astronauts.',
     cta: ['See the idea', '#idea'],
     // The words and pictures come from An's concept book, February 2025
-    strip: { brief: 'Show that connections truly have no borders, not even in space.', idea: "Find a match in the last place you'd look: space.", feedback: 'The creative director at Happiness Saigon gave feedback that helped shape it.' },
+    strip: { brief: 'Show that connections truly have no borders.', idea: "Find a match in the last place you'd look: space.", feedback: 'The creative director at Happiness Saigon gave feedback that helped shape it.' },
     credits: [['Pitched', 'During my internship at Happiness Saigon']],
     blocks: [
-      ['h', 'From orbit to first date', 'Tinder Passport matches young Vietnamese adults with astronauts.', 'idea'],
+      ['h', 'From orbit to first date', 'Young Vietnamese adults meet astronauts, and distance stops mattering.', 'idea'],
       ['row', [['tinder-astronaut', 'An astronaut looking at a phone in a space station', 'Astronauts use Tinder Passport from space.'], ['tinder-cafe', 'An astronaut and a young woman in a café', 'Back on Earth, over coffee.']]],
       ['skin', 'violet'],
       ['h', 'One idea, six places'],
@@ -232,8 +232,8 @@ export const PROJECTS = {
   'creative-concepts': {
     hue: 320, camo: '#FF5FA8 #FFB4D2 #FF6B6B #DDB6FF #8FC7FF',
     title: 'Creative Concepts for Advertising', role: 'Both ideas are mine', made: 'School project', go: 'See both print ads', skin: 'haze', story: 'cream', cover: 'haven', pair: 'north-face-drawing', whole: '#FFDDEB', alt: "Print ad for Women's Aid: one shoe on an empty chair, one on the floor. Home is not always haven.",
-    desc: "Two print ads: a shoe drawn as the Saigon skyline, and a poster for Women's Aid.",
-    full: "Individual school project. Two print ads: a shoe drawn as the Saigon skyline, and a poster for Women's Aid.",
+    desc: "One ad puts Saigon on a shoe. The other shows what a home can hide.",
+    full: "Individual school project. Print ads for The North Face and Women's Aid. One ad puts Saigon on a shoe. The other shows what a home can hide.",
     cta: ['See both print ads', '#ads'],
     credits: [['Project', 'Individual school project']],
     strip: { idea: [['The North Face', 'The shoe becomes the skyline.'], ["Women's Aid", 'Home is not always haven.']], part: 'Concept and drawing, in Illustrator.' },
@@ -262,8 +262,8 @@ export const PROJECTS = {
   'post-apocalyptic': {
     hue: 160, camo: '#8FC7FF #BFD7FF #DDB6FF #9FE8E0 #F7D9B0',
     title: 'Post-Apocalyptic World', role: '3D Modeller, VFX Artist', made: 'School project', go: 'Enter the ruins', skin: 'sky', cover: 'apocalypse-cover', close: [1.35, '62% 12%'],
-    desc: 'The end of the world, built in 3D for one VFX scene.',
-    full: 'Digital Media Studio 5 (school project) - A VFX scene - The Powerpuff Girls team. The end of the world, built in 3D for one VFX scene. I worked on the 3D and the VFX.',
+    desc: 'Imagine the day after the world ends. We built it in 3D.',
+    full: 'Digital Media Studio 5 (school project) - A VFX scene - The Powerpuff Girls team. Imagine the day after the world ends. We built it in 3D. I worked on the 3D and the VFX.',
     credits: [['Project', 'One VFX scene for Digital Media Studio 5']],
     strip: { idea: 'Wide shots for the scale. One ruined house to hold your eye.', part: '3D Modeller and VFX Artist, in The Powerpuff Girls team.' },
     blocks: [
@@ -301,8 +301,8 @@ export const PROJECTS = {
   'central-perk': {
     hue: 0, camo: '#FF8A3D #FFD166 #7EE2A0 #FF6F61 #F7B7A3',
     title: 'Central Perk\u00a0- The Experience', role: '3D, UX, Ideation', kind: 'JK Technologies', made: 'Internship', go: 'Visit the café', skin: 'cream', cover: 'central-perk-cover',
-    desc: 'A café you can visit in VR. The sofa is free.',
-    full: 'The PC/VR Experience - 3D Modeller Intern - JK Technologies. A café you can visit in VR. The sofa is free.',
+    desc: 'Every fan wants a seat on that sofa. In VR, it is yours.',
+    full: 'The PC/VR Experience - 3D Modeller Intern - JK Technologies. Central Perk from Friends, a café you can visit in VR. Every fan wants a seat on that sofa. In VR, it is yours.',
     strip: { brief: 'A coffee shop you can visit on PC or in VR.', idea: "You're the new waiter. Gunther left cryptic notes in a café full of secrets.", part: '3D, UX and ideation, in a team of four.', proof: 'Players tried it in user testing.' },
     credits: [['Project', 'The PC/VR Experience'], ['Role', '3D Modeller Intern, JK Technologies'], ['Team', ['An Bui - 3D, UX, ideation', 'Nhi Tran - UI/UX, sound, 2D graphics', 'Quan Nguyen - UX, interaction, 2D graphics', 'An Phan - 3D, visuals, DX (digital experience)']]],
     blocks: [
