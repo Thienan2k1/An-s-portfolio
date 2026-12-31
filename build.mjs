@@ -336,7 +336,7 @@ const headed = (h, p = '', id = '') => `<div class="part"${id ? ` id="${id}"` : 
 const kinds = {
   h: ([, h, p, id]) => headed(h, p, id),
   p: ([, t]) => `<p class="copytext">${esc(t)}</p>`,
-  video: ([, url, poster, label, focus]) => media(url, poster, label, 'video', focus),
+  video: ([, url, poster, label, focus, shape]) => media(url, poster, label, shape ? `video ${shape}` : 'video', focus),
   // The film plays on the page. Phones get the tall cut (see app.js).
   film: ([, wide, tall, poster]) => { used.add(`${poster}.webp`); used.add(`${poster}-phone.webp`); return `<div class="film"><video controls playsinline preload="none" src="video/${wide}.mp4" data-phone="video/${tall}.mp4" poster="img/${poster}.webp" data-phone-poster="img/${poster}-phone.webp" aria-label="The film"></video><button class="btn film-go" type="button" hidden>Play the film</button></div>`; },
   walk: ([, file, poster, label, h, p]) => { used.add(`${poster}.webp`); return `<div class="lead walk"><div class="film wide"><video controls muted playsinline preload="none" src="video/${file}.mp4" poster="img/${poster}.webp" aria-label="${esc(label)}"></video><button class="btn film-go" type="button" hidden>${esc(label)}</button></div><div class="lead-text">${title([h], 'h2', 'small')}<p>${esc(p)}</p></div></div>`; },
@@ -403,7 +403,7 @@ ${BYLINE}
 <p class="project-kind"><strong>${esc(p.role)}</strong>${!p.kind ? '' : esc(p.kind).replaceAll(' - ', `${NB}- `)}</p>
 <p class="project-desc">${intro(p)}</p>
 ${stage ? '' : p.cta ? btn(p.cta[1], p.cta[0], 'project-cta') : btn('#watch', label, 'project-cta')}</div>
-<div class="project-art${p.front ? ' fronted' : ''}"${stage ? ' id="watch"' : ''}>${stage ? block([...stage.slice(0, 4), stage[4] || p.close?.[1] || p.focus || ''], p) : `${p.close ? `<span class="close-crop" style="--close:${p.close[0]};--from:${p.close[1]}">` : ''}${img(hero, p.alt || '', { eager: true, focus: p.heroFocus }).replace(/>$/, p.heroRatio ? ` data-cut style="--cut:${p.heroRatio}">` : '>')}${p.close ? '</span>' : ''}${p.front ? `<span class="front">${img(p.front, p.frontAlt, { eager: true })}</span>` : ''}`}</div>
+<div class="project-art${p.front ? ' fronted' : ''}"${stage ? ' id="watch"' : ''}>${stage ? block([...stage.slice(0, 4), stage[4] || p.close?.[1] || p.focus || '', stage[5]], p) : `${p.close ? `<span class="close-crop" style="--close:${p.close[0]};--from:${p.close[1]}">` : ''}${img(hero, p.alt || '', { eager: true, focus: p.heroFocus }).replace(/>$/, p.heroRatio ? ` data-cut style="--cut:${p.heroRatio}">` : '>')}${p.close ? '</span>' : ''}${p.front ? `<span class="front">${img(p.front, p.frontAlt, { eager: true })}</span>` : ''}`}</div>
 </section>
 <section class="story skin-${p.story || against(p.skin, 'haze', 'violet')}" data-skin>
 ${strip(p)}

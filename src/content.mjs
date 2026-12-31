@@ -122,7 +122,7 @@ export const WALK = ['close-up', 'adidas-custom', 'brand-screens', 'tinder-passp
 // front: a phone banner that stands in front of the cover, on the card and on the project's page
 // whole: show the whole cover on this colour, never cropped. pair: a second drawing beside the cover on the short, wide card on Home. alt: describes the cover at the top of the project's page.
 // focus: which part of the cover stays in view when it is cropped, as 'x y'
-// blocks: ['h', heading, sentence] ['p', text] ['film', file, phone file, poster] ['video', url, poster, label] ['site', url, name, pictures] ['link', label, url]
+// blocks: ['h', heading, sentence] ['p', text] ['film', file, phone file, poster] ['video', url, poster, label, focus, 'upright' for a film shot on a phone held upright] ['site', url, name, pictures] ['link', label, url]
 //   ['row', [[file, alt]]] pictures of one height   ['banner', file, alt] a web banner with its phone version   ['phones', [[file, alt]], name] phone banners
 // kind: a short line under the role, only when it adds something. full: the whole story, for search engines and the chat
 //   ['grid', [files], label]   ['lead', { media, h, p, flip }] a picture, film or book with words beside it; media is ['img', file, alt], ['video', ...] or ['book', url, poster, label]
@@ -343,7 +343,7 @@ export const PROJECTS = {
     strip: { brief: 'A projection mapping show for a gummy brand.', idea: 'Skip the flat screen. Project onto a handmade mushroom.', part: 'Built the mushroom, made 3D assets and played the visuals, in a team of three.' },
     credits: [['Team', ['The Smurfs team', 'An Bui', 'Yen Linh', 'Hoai Nga']], ['Tools', 'Blender, After Effects and Resolume'], ['Music', 'PARADIGM - Finally Free (Linn Friberg)']],
     blocks: [
-      ['video', 'https://player.vimeo.com/video/865267863', 'mushroom-close', 'Play the projection', '50% 0%'],
+      ['video', 'https://player.vimeo.com/video/865267863', 'mushroom-close', 'Play the projection', '50% 0%', 'upright'],
       ['h', 'The projection', 'You can touch the mushroom. The rhythm is meant to be felt.'],
     ],
   },
