@@ -623,3 +623,10 @@ body:not(.home) .footer:not(.calm) .label{--over:.052em}.home .footer .label{--o
   .footer>canvas,.footer.footer.footer::before{--top:linear-gradient(#000 0 180px,transparent 420px);-webkit-mask:var(--calm,none) 0 0/100% 100% no-repeat,var(--top)!important;-webkit-mask-composite:source-in!important;mask:var(--calm,none) 0 0/100% 100% no-repeat,var(--top)!important;mask-composite:intersect!important}
 }
 @media (max-width:349px){.about-hero .glance>div{grid-template-columns:minmax(0,1fr);gap:2px}}
+/* Two public recommendations: plain text under the group's rule, side by side on a wide screen */
+.cv-voices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,4vw,60px);border-top:2px solid var(--fg);padding-top:28px}
+.cv-voices figure{margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:16px}.cv-voices blockquote{margin:0;max-width:34em;font-size:1.25rem;line-height:1.55;text-wrap:pretty}
+.cv-voices figcaption{font-size:1rem;line-height:1.5}.cv-voices b{display:block;font-weight:700;font-size:1.125rem}
+.cv-more.cv-more{margin:22px 0 0}.cv-more a{font-weight:700;color:var(--fg);text-underline-offset:5px}
+@media (max-width:820px){.cv-voices{grid-template-columns:minmax(0,1fr);gap:28px}.cv-voices figure{gap:12px}.cv-voices figure+figure{border-top:2px solid color-mix(in srgb,var(--fg) 28%,transparent);padding-top:28px}
+  .cv-voices blockquote{font-size:var(--t2);line-height:1.6}.cv-voices figcaption{font-size:var(--t1)}.cv-voices b{font-size:var(--t2)}.cv-more.cv-more{margin-top:14px}}

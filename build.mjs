@@ -291,6 +291,8 @@ ${glance()}
 <section class="cv skin-cream" id="cv" data-skin>
 ${cvAward()}
 ${timeline(CV.timeline[0])}
+<div class="cv-group"><h2>${esc(CV.voices.title)}</h2><div class="cv-voices">${CV.voices.list.map(([q, who, how]) => `<figure><blockquote>“${esc(q)}”</blockquote><figcaption><b>${esc(who)}</b>${esc(how)}</figcaption></figure>`).join('')}</div>
+<p class="cv-links cv-more"><a href="${P.linkedin}" target="_blank" rel="noopener">${esc(CV.voices.link)}</a></p></div>
 <div class="cv-group"><h2>What I bring</h2><dl class="cv-skills">${CV.skills.filter(([k]) => k !== 'Languages').map(([k, v]) => `<div><dt>${k}</dt><dd><ul>${v.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></dd></div>`).join('')}</dl></div>
 ${CV.timeline.slice(1).map(timeline).join('\n')}
 </section>
