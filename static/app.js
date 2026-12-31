@@ -355,6 +355,7 @@
       layer.className = 'bloom'; layer.setAttribute('aria-hidden', 'true');
       say.className = 'bloom-name'; say.innerHTML = '<span></span>'; say.firstChild.textContent = name;
       G.set(sheet, { clearProps: 'all' }); pen.size(W, H, dpr);
+      sheet.style.visibility = 'hidden'; // the sheet still holds the last picture, until it is drawn again
       layer.append(sheet, say); document.body.append(layer);
       const f = Math.max(W / picture.naturalWidth, H / picture.naturalHeight), w = picture.naturalWidth * f, h = picture.naturalHeight * f;
       const inks = palette().slice(0, 4).map(rgb), box = hero.getBoundingClientRect(), left = box.left, top = box.top;
@@ -374,6 +375,7 @@
         }
         const melt = Math.max(0, Math.min(1, (p - 0.72) / 0.16)); // the last islands of purple melt instead of closing like holes
         if (melt) { pen.whole(); passes.push({ mode: 2, alpha: melt, whole: true }); }
+        if (p) sheet.style.visibility = '';
         pen.draw(passes, { picture, box: [(W - w * z) / 2, (H - h * z) / 2, w * z, h * z], inks });
       };
       const state = { p: 0 }, first = !store.get('bloomed');
