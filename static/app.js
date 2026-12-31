@@ -330,6 +330,24 @@
     document.dispatchEvent(new CustomEvent('need')); // contact.js offers a first line
     camouflage();
   };
+  // The underlined words of the hero show the ad they talk about. It stands beside the title, or under the line where there is no room.
+  const peek = $('.peek'), proof = $('#peek');
+  if (peek) {
+    const show = (on) => {
+      proof.hidden = !on; peek.setAttribute('aria-expanded', on); root.classList.toggle('peeking', on);
+      if (!on) return;
+      const box = $('.hero').getBoundingClientRect(), p = $('.hero .lede').getBoundingClientRect(), t = $$('.hero .title span').pop().getBoundingClientRect(), w = proof.offsetWidth;
+      const beside = box.right - t.right > w + 24;
+      proof.style.left = `${beside ? t.right + (box.right - t.right - w) / 2 - box.left : p.left + p.width / 2 - w / 2 - box.left}px`;
+      proof.style.top = `${beside ? t.top - box.top - 110 : Math.min(p.bottom + 8, innerHeight - proof.offsetHeight - 14) - box.top}px`;
+    };
+    peek.setAttribute('role', 'button'); show(false);
+    peek.addEventListener('click', (e) => { e.preventDefault(); show(proof.hidden); });
+    peek.addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); show(proof.hidden); } });
+    document.addEventListener('click', (e) => { if (!proof.hidden && (e.target.closest('.peek-close') || !e.target.closest('.peek,#peek'))) show(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !proof.hidden) { show(false); peek.focus(); } });
+    addEventListener('resize', () => show(false));
+  }
   let glide = 0;
   const phoneLike = matchMedia('(hover: none)').matches;
   if (folder) {
