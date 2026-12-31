@@ -493,3 +493,5 @@ body:has(.quiet) .to-footer .waves path{fill:#4A1590!important}body:has(.quiet) 
   .habitat .label{--over:.163em}.about-top .label{--over:.115em}.brand-name .title .label{--over:.255em}}
 /* The label lies on the letters like a paper strip: a soft shadow falls to the bottom right */
 .title .label>span,.answer b{box-shadow:.05em .07em .14em rgb(16 9 48/.36)}
+/* On the deep skins the same shadow would drown: darker, a little further out */
+:is(.skin-violet,.skin-cobalt,.skin-ink):not(body) :is(.title .label>span,.answer b){box-shadow:.07em .09em .12em rgb(5 1 22/.62)}
