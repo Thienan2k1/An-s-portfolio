@@ -99,7 +99,7 @@
     if (choice.get() === 'on') { want = true; apply(); }
 
     /* ---------- The stage: the next pages open over this one, so the music never stops ---------- */
-    const root = document.documentElement, plain = (url) => url.pathname.replace(/\/index(\.html)?$/, '/').replace(/\.html$/, ''), home = plain(location);
+    const root = document.documentElement, plain = (url) => url.pathname.replace(/\/(index(\.html)?|an-bui-portfolio\/?)$/, '/').replace(/\.html$/, ''), home = plain(location);
     let stage, sync;
     const tell = (name) => document.dispatchEvent(new CustomEvent(name));
     const open = (href) => {

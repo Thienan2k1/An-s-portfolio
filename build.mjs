@@ -149,7 +149,8 @@ const page = ({ file, name, desc, skin, body }) => {
   const html = `<!doctype html>
 <html lang="en"${camo ? ` style="${camo.map((c, i) => `--l${i + 1}:${c}`).join(';')};--lines:url(lines-${file.replace('.html', '.svg')});--h-loud:${own.hue}deg;--h-soft:${own.hue % 320 ? 280 : own.hue}deg"` : ''}>
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8">${file === 'index.html' ? `
+<script>/* The home page also answers at /an-bui-portfolio. A slash at the end would send every file name on this page to a folder that is not there. */if (/^\\/an-bui-portfolio\\/+$/.test(location.pathname)) history.replaceState(null, '', '/an-bui-portfolio' + location.search + location.hash);</script>` : ''}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(name ? `${name} | An Bui` : 'An Bui | Creative Designer')}</title>
 <meta name="description" content="${esc(desc)}">
