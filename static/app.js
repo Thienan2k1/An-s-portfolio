@@ -321,23 +321,98 @@
     camouflage();
   };
   let glide = 0;
+  const phoneLike = matchMedia('(hover: none)').matches;
   if (folder) {
     const bar = $('.switch'), said = $('#need-said');
     const landingOf = () => (innerWidth > 820 ? topOf($('.rooms')) : topOf(bar) - 12);
     bar.hidden = false;
     if (root.dataset.need) wear(root.dataset.need); else $$('.chip[data-need-pick]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
-    // In the hero: the colour runs through the lines from the button, then the page glides to the answer
+    /* ---------- The lines become the ad ----------
+       An's own picture hides in the lines. An answer makes them swell until they are one picture; it holds, and lands in the folder as the first card. */
+    const hero = $('.hero'), lines = living[0], pictures = {};
+    const tall = () => innerWidth <= 820 && innerHeight > innerWidth;
+    const pictureOf = (a) => {
+      const src = tall() ? a.dataset.tall : a.dataset.wide;
+      if (!pictures[src]) { const p = pictures[src] = new Image(); p.src = src; p.decode().then(() => { p.ready = true; }, () => {}); }
+      return pictures[src];
+    };
+    let ending = null;
+    const become = (a, picture, done) => {
+      const slug = picks[a.dataset.needPick][0], name = $('strong', cards.find((c) => c.dataset.slug === slug)).textContent;
+      const W = innerWidth, H = innerHeight, dpr = Math.min(devicePixelRatio || 1, phoneLike ? 1.25 : 1.5);
+      const r = a.getBoundingClientRect(), x0 = r.left + r.width / 2, y0 = r.top + r.height / 2, far = Math.hypot(Math.max(x0, W - x0), Math.max(y0, H - y0));
+      const layer = document.createElement('div'), sheet = document.createElement('canvas'), say = document.createElement('p');
+      layer.className = 'bloom'; layer.setAttribute('aria-hidden', 'true');
+      sheet.width = Math.round(W * dpr); sheet.height = Math.round(H * dpr);
+      say.className = 'bloom-name'; say.innerHTML = '<span></span>'; say.firstChild.textContent = name;
+      layer.append(sheet, say); document.body.append(layer);
+      const pen = sheet.getContext('2d');
+      const f = Math.max(W / picture.naturalWidth, H / picture.naturalHeight), w = picture.naturalWidth * f, h = picture.naturalHeight * f;
+      const rim = pen.createLinearGradient(0, 0, W, H * 0.6), inks = palette();
+      [0, 1, 2, 3, 0, 1].forEach((k, i) => rim.addColorStop(i / 5, inks[k]));
+      const paint = (p) => {
+        const box = hero.getBoundingClientRect(), z = 1.06 - 0.06 * p; // the picture settles while it opens
+        pen.setTransform(dpr, 0, 0, dpr, 0, 0); pen.clearRect(0, 0, W, H); pen.save();
+        if (p < 0.985) {
+          pen.translate(box.left, box.top);
+          lines.trace(pen, (x, y, half) => {
+            const t = Math.max(0, Math.min(1, p * 1.7 - 0.7 * Math.hypot(x + box.left - x0, y + box.top - y0) / far));
+            return half * Math.min(1, t * 9) + t * t * t * H * 0.24;
+          });
+          pen.strokeStyle = rim; pen.lineWidth = 9 * (1 - p); pen.stroke(); // each window keeps a rim in the colours of the site
+          pen.clip(); pen.translate(-box.left, -box.top);
+        }
+        pen.drawImage(picture, (W - w * z) / 2, (H - h * z) / 2, w * z, h * z);
+        pen.restore();
+      };
+      const state = { p: 0 }, first = !store.get('bloomed');
+      store.set('bloomed', '1');
+      root.classList.add('blooming');
+      const t = G.timeline();
+      const events = ['wheel', 'touchstart', 'keydown', 'pointerdown', 'resize'];
+      const over = () => {
+        if (!ending) return;
+        ending = null; t.kill(); events.forEach((ev) => removeEventListener(ev, skip));
+        root.classList.remove('blooming'); layer.remove();
+      };
+      const skip = (e) => { if (e.type === 'keydown' && ['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) return; if (!landed) { landed = true; done(); } over(); };
+      let landed = false;
+      ending = over;
+      t.to(state, { p: 1, duration: tall() ? 0.85 : 1, ease: 'power1.inOut', onUpdate: () => paint(state.p) }, 0.12)
+        .add(() => { layer.classList.add('named'); }, '-=0.22')
+        .add(() => {
+          landed = true; done(); // behind the picture the page is already at the folder
+          const card = $('.card', best), pic = $('.card-pic', card), b = pic.getBoundingClientRect(), c = getComputedStyle(pic);
+          layer.classList.remove('named');
+          const cx = b.width / W, cy = b.height / H, k = Math.max(cx, cy); // the picture shrinks evenly and its frame closes to the card
+          const ix = (W - b.width / k) / 2, iy = (H - b.height / k) / 2;
+          t.fromTo(sheet, { clipPath: 'inset(0px 0px round 0px)' }, { clipPath: `inset(${iy}px ${ix}px round ${parseFloat(c.borderTopLeftRadius) / k}px)`, x: b.left + b.width / 2 - W / 2, y: b.top + b.height / 2 - H / 2, scale: k, duration: 0.62, ease: 'power3.inOut' })
+            .to(sheet, { opacity: 0, duration: 0.2, ease: 'none' }, '-=0.06')
+            .add(over);
+        }, `+=${first ? 0.75 : 0.35}`);
+      setTimeout(() => { if (ending === over) events.forEach((ev) => addEventListener(ev, skip, { passive: true })); }, 60);
+    };
+    if (!calm) addEventListener('load', () => setTimeout(() => $$('.need').forEach(pictureOf), 900));
+
+    // In the hero: the colour runs through the lines from the button, the lines open into the ad, and the page is at the answer
     $$('.need').forEach((a) => a.addEventListener('click', (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       const need = a.dataset.needPick, r = a.getBoundingClientRect();
-      root.style.setProperty('--late', '1000ms');
+      ending?.();
+      const picture = pictureOf(a), opens = moves && lines?.trace && picture.ready && scrollY < innerHeight * 0.3;
+      root.style.setProperty('--late', opens ? '1900ms' : '1000ms');
       wear(need); openRoom(0);
       recolour(r.left + r.width / 2, r.top + r.height / 2);
       if (!calm) glow(r.left + r.width / 2, r.top + r.height / 2);
       document.dispatchEvent(new CustomEvent('newcolour'));
       if (needOf(location.hash) !== need) history.pushState(null, '', a.hash);
       clearTimeout(glide);
+      if (opens) {
+        lines.shine(null);
+        become(a, picture, () => { const y = landingOf(); if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo({ top: y, behavior: 'instant' }); $(`#need-${need}`).focus({ preventScroll: true }); });
+        return;
+      }
       const go = () => goTo($(`#need-${need}`), landingOf(), 0.9);
       let still = false; const stop = () => { still = true; };
       for (const ev of ['wheel', 'touchstart']) addEventListener(ev, stop, { once: true, passive: true });
@@ -345,14 +420,14 @@
     }));
     // Resting on a need tries its skin on: the label and the chameleon turn, and turn back
     if (matchMedia('(hover: hover)').matches) {
-      const hero = $('.hero'), hues = { concept: 320, visuals: 160, designer: 80 };
+      const hues = { concept: 320, visuals: 160, designer: 80 };
       let trying;
       const tryOn = (b) => {
         clearTimeout(trying);
         trying = setTimeout(() => {
           const c = $('.cham', hero);
           c.style.removeProperty('--hue');
-          if (b) { hero.style.setProperty('--lb', getComputedStyle(b).backgroundColor); hero.style.setProperty('--hue', `${hues[b.dataset.needPick]}deg`); } else { hero.style.removeProperty('--lb'); hero.style.removeProperty('--hue'); }
+          if (b) { const p = pictureOf(b); if (p.ready) lines?.shine(p); hero.style.setProperty('--lb', getComputedStyle(b).backgroundColor); hero.style.setProperty('--hue', `${hues[b.dataset.needPick]}deg`); } else { lines?.shine(null); hero.style.removeProperty('--lb'); hero.style.removeProperty('--hue'); }
         }, b ? 120 : 150);
       };
       $$('.need', hero).forEach((b) => {

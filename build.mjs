@@ -234,6 +234,12 @@ const glance = (cls = '', list = GLANCE) => `<dl class="glance ${cls}">${list.ma
 // What the Ads room says to each need. Scripts show one answer at a time; without them all three are there to read.
 const answers = `<div class="answer" data-for="none"><p>${esc(HOME.start)}</p></div>
 ${NEEDLIST.map(([k, n]) => `<div class="answer" id="need-${k}" data-for="${k}" tabindex="-1"><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p>${k === 'designer' ? glance('brief', GLANCE.filter((g) => g.short)) : ''}<ol class="picks">${n.picks.map((s) => `<li><a href="${s}.html">${esc(PROJECTS[s].title)}</a></li>`).join('')}</ol></div>`).join('\n')}`;
+// The picture that hides in the lines behind an answer: the first project of that answer, wide and tall
+const bloom = (slug) => {
+  const wide = existsSync(`static/img/bloom-${slug}.webp`) ? `bloom-${slug}` : PROJECTS[slug].cover, tall = `bloom-${slug}-phone`;
+  used.add(`${wide}.webp`); used.add(`${tall}.webp`);
+  return `data-wide="img/${wide}.webp" data-tall="img/${tall}.webp"`;
+};
 const home = () => `
 <section class="hero skin-violet" data-skin data-living>
 <button class="hero-cham" type="button" aria-label="Change the chameleon's colours">${logo('', { eye: true })}</button>
@@ -242,7 +248,7 @@ ${title(["I'm An Bui", ['Creative Designer']], 'h1')}
 <p class="lede">${esc(HOME.offer)}</p>
 <div class="proofs"><a class="award" href="${AWARD.project}.html">${esc(AWARD.text)}</a><p class="names">${esc(HOME.names)}</p></div>
 <div class="ask" role="group" aria-labelledby="ask-q"><p class="open-to">${esc(P.open)}.</p><p class="ask-q" id="ask-q">${esc(HOME.ask)}</p>
-<ul class="needs">${NEEDLIST.map(([k, n]) => `<li><a class="btn need" href="#need-${k}" data-need-pick="${k}">${esc(n.ask)}</a></li>`).join('')}</ul></div>
+<ul class="needs">${NEEDLIST.map(([k, n]) => `<li><a class="btn need" href="#need-${k}" data-need-pick="${k}" ${bloom(n.picks[0])}>${esc(n.ask)}</a></li>`).join('')}</ul></div>
 </section>
 
 <section class="habitat skin-haze" id="work" data-skin>

@@ -14,9 +14,9 @@ export const PERSON = {
   motto: 'A chameleon, since I can adapt to any new challenge!',
   bio: 'Mockups, 2D, 3D and video, in whatever skin the idea needs.',
   closing: "Bring me a role, a team or a tricky brief. I'll bring the chameleon.",
-  // An looks for one thing only: a full-time job. The pages and the chat both say it from here.
+  // An looks for a full-time job. The pages and the chat both say it from here.
   open: 'Open to a full-time agency role',
-  goal: 'An is looking for a full-time job in an advertising agency, as a designer who also comes up with the concept (art-based advertising ideas). An is not taking freelance, part-time or one-off work now.',
+  goal: 'An is looking for a full-time job in an advertising agency, as a designer who also comes up with the concept (art-based advertising ideas).',
 };
 
 export const AWARD = { text: 'Bronze winner, Vietnam Young Lions 2023, Student league', project: 'close-up' };

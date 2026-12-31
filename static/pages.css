@@ -310,3 +310,11 @@ figcaption{margin-top:12px;font-size:1rem;line-height:1.4}
   /* The question is asked once. Beside the folder the answers stay for changing one's mind. */
   html:not([data-need]) .switch{display:none}}
 .hero .lede{font-size:clamp(1.12rem,1.6vw,1.5rem);font-weight:600}@media (max-width:374px){.hero .lede{font-size:1.02rem}}
+
+/* ---------- The lines become the ad (see app.js) ---------- */
+.bloom{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:clip}.bloom canvas{position:absolute;left:0;top:0;width:100vw;height:100%;will-change:transform,clip-path}
+.bloom-name{position:absolute;left:var(--pad);bottom:clamp(92px,13vh,130px);margin:0;max-width:min(86vw,13em);font:400 clamp(1.9rem,4.2vw,4rem)/1.16 Anton,Impact,sans-serif;text-transform:uppercase;rotate:-3deg;opacity:0;translate:-30px 0;transition:opacity .16s,translate .3s var(--ease)}
+.bloom-name>span{background:var(--amber,#FFC23D);color:#1F1552;padding:.04em .16em .08em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.bloom.named .bloom-name{opacity:1;translate:0 0}
+.hero>:not(canvas,.glow){transition:opacity .22s}.blooming .hero>:not(canvas,.glow){opacity:0}
+.blooming :is(.chat,.sound,.sound-hint){opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}

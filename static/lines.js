@@ -22,7 +22,7 @@
   window.livingLines = (section, { palette = PALETTE } = {}) => {
     const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
     let colours = read(palette);
-    if (!ctx) return { ripple() {} }; // the still drawing stays
+    if (!ctx) return { ripple() {}, shine() {} }; // the still drawing stays
     canvas.setAttribute('aria-hidden', 'true');
     canvas.style.cssText = 'position:absolute;left:0;top:0;z-index:-1;pointer-events:none;-webkit-mask:var(--calm,none) 0 0/100% 100% no-repeat;mask:var(--calm,none) 0 0/100% 100% no-repeat';
 
@@ -103,20 +103,45 @@
     };
 
     // A ribbon along the points: out along its upper edge, back along the lower one, both smooth
-    const ribbon = (thick) => {
-      ctx.beginPath();
+    const outline = (pen, thick) => {
       for (const side of [1, -1]) {
         let ax = 0, ay = 0;
         for (let s = 0; s < n; s++) {
           const j = side > 0 ? s : n - 1 - s, a = max(0, j - 1), b = min(n - 1, j + 1);
           const dx = px[b] - px[a], dy = py[b] - py[a], w = side * (thick ? half[j] + thick : half[j]) / (hypot(dx, dy) || 1);
           const x = px[j] + dy * w, y = py[j] - dx * w;
-          if (!s) { if (side > 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); } else ctx.quadraticCurveTo(ax, ay, (ax + x) / 2, (ay + y) / 2);
+          if (!s) { if (side > 0) pen.moveTo(x, y); else pen.lineTo(x, y); } else pen.quadraticCurveTo(ax, ay, (ax + x) / 2, (ay + y) / 2);
           ax = x; ay = y;
         }
-        ctx.lineTo(ax, ay);
+        pen.lineTo(ax, ay);
       }
-      ctx.fill();
+      pen.closePath();
+    };
+    const ribbon = (thick) => { ctx.beginPath(); outline(ctx, thick); ctx.fill(); };
+
+    // The lines as windows. trace() draws them into any pen, each point as much thicker as swell(x, y) says.
+    const trace = (pen, swell) => {
+      shape();
+      pen.beginPath();
+      for (const { c, i, k, width, lift } of rows) {
+        for (let j = 0; j < n; j++) {
+          px[j] = X[j]; py[j] = (mid[c][j] + (i - 2) * fan[c][j] + k * HIGH) * scale + lift[j];
+          half[j] = max(0, swell(px[j], py[j], width * scale / 2));
+        }
+        outline(pen, 0);
+      }
+    };
+    // While a pointer rests on an answer, a picture shines through the lines
+    let shown = null, glass = 0, goal = 0;
+    const shine = (picture) => { if (picture) shown = picture; goal = picture ? 1 : 0; };
+    const window_ = () => {
+      ctx.save();
+      trace(ctx, (x, y, w) => w * (1 + glass * 2.6) - 2.6); // a thin rim keeps the colour of the line
+      ctx.clip();
+      ctx.globalAlpha = glass;
+      const high = min(H, innerHeight), f = max(W / shown.naturalWidth, high / shown.naturalHeight), w = shown.naturalWidth * f, h = shown.naturalHeight * f;
+      ctx.drawImage(shown, (W - w) / 2, (high - h) / 2, w, h);
+      ctx.restore();
     };
 
     const draw = () => {
@@ -135,7 +160,7 @@
             x += dx * move; y += dy * move;
             grow *= 1 + max(-0.25, swell) * w.push / 38;
           }
-          px[j] = x; py[j] = y; half[j] = width * scale / 2 * grow;
+          px[j] = x; py[j] = y; half[j] = width * scale / 2 * grow * (1 + glass * 2.6);
           if (y < top) top = y;
           if (y > low) low = y;
         }
@@ -144,6 +169,7 @@
         ctx.globalAlpha = 0.13; ribbon((HALO - width) / 2 * scale);
         ctx.globalAlpha = 1; ribbon(0);
       }
+      if (shown && glass > 0.01) window_();
     };
 
     /* ---------- The pointer ---------- */
@@ -183,6 +209,7 @@
       life = min(1, life + dt / 3); // it starts from rest, so nobody sees the still drawing go
       time += dt * soft(life);
       waves.forEach((w) => { w.age += dt; });
+      glass += (goal - glass) * min(1, dt * 9);
       while (waves.length && waves[0].age >= WAVE) colours = waves.shift().colours || colours;
       if (!phone.matches) { part(dt / 2); part(dt / 2); }
       draw();
@@ -207,6 +234,6 @@
     section.classList.add('living');
     new ResizeObserver(() => { const w = W, h = H; measure(); if (W && (w !== W || h !== H)) draw(); }).observe(section);
     new IntersectionObserver(([x]) => { seen = x.isIntersecting; run(); }).observe(section);
-    return { ripple, canvas };
+    return { ripple, canvas, trace, shine };
   };
 })();
