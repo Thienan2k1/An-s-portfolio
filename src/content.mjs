@@ -205,8 +205,6 @@ export const PROJECTS = {
         ['tinder-reward', 'Matching reward', 'After a year of dating, the couple wins a trip to a space centre.', 'The couple in astronaut suits, laughing'],
       ]],
       ['p', 'The people in these pictures are made with AI.'],
-      ['skin', 'haze'],
-      ['jacket', 'https://online.fliphtml5.com/cfbdi/ptsr/', 'The Creative Concept', 'Open the concept book', 'cobalt', 'Match with an astronaut.'],
     ],
   },
   'close-up': {
