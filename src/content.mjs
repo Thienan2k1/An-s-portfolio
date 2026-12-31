@@ -13,7 +13,10 @@ export const PERSON = {
   linkedin: 'https://www.linkedin.com/in/an-bui-932877198/',
   motto: 'A chameleon, since I can adapt to any new challenge!',
   bio: 'Mockups, 2D, 3D and video, in whatever skin the idea needs.',
-  closing: "Bring me a brand, a brief or half an idea. I'll bring the picture.",
+  closing: "Bring me a role, a team or a tricky brief. I'll bring the chameleon.",
+  // An looks for one thing only: a full-time job. The pages and the chat both say it from here.
+  open: 'Open to a full-time agency role',
+  goal: 'An is looking for a full-time job in an advertising agency, as a designer who also comes up with the concept (art-based advertising ideas). An is not taking freelance, part-time or one-off work now.',
 };
 
 export const AWARD = { text: 'Bronze winner, Vietnam Young Lions 2023, Student league', project: 'close-up' };
@@ -41,7 +44,7 @@ export const CV = {
         text: ['Ideas for Dat Bike, Highland, Spotify and Tinder, pitched to the creative directors.', 'Research for the Phosphalugel recap video.'],
         links: [['See the Tinder idea', 'tinder-passport'], ['See the Phosphalugel post', 'https://www.linkedin.com/feed/update/urn:li:activity:7219196192449024001/']] },
       { what: 'JK Technologies', roles: [['3D Modeller Intern', 'Oct - Dec 2023']],
-        text: ['3D, UX and ideas for a coffee shop you visit in a headset.'],
+        text: ['A coffee shop you visit in a headset. I worked on the 3D, the UX and the ideas.'],
         links: [['See Central Perk', 'central-perk']] },
     ]],
     ['Education', [
@@ -54,20 +57,21 @@ export const CV = {
 // What a visitor may need. Picking one changes the site's skin (see "The three skins" in static/style.css) and marks three projects.
 // ask: the button. title, text: the answer. first: the prepared first line of a message. picks: the three projects to start with, in order.
 export const NEEDS = {
-  concept: { ask: 'An ad concept', title: 'You need an ad concept', text: 'You get one clear idea and the picture that carries it. Start with these three.', first: 'Hi An, I need an ad concept for ', picks: ['close-up', 'creative-concepts', 'tinder-passport'] },
-  visuals: { ask: 'Ad visuals', title: 'You need ad visuals', text: 'You get visuals made to sell, from film to web banner to signage. Start here.', first: 'Hi An, I need ad visuals for ', picks: ['adidas-custom', 'brand-screens', 'close-up'] },
-  designer: { ask: 'A designer', title: 'You need a designer', text: 'You get one designer for the banners, the film and the idea. Start here.', first: "Hi An, I'm looking for a designer for ", picks: ['brand-screens', 'adidas-custom', 'close-up'] },
+  concept: { ask: 'Ad ideas', title: "Ad ideas? I'm in.", text: 'You get the idea in one second, and the picture stays. See these three.', first: 'Hi An, our team needs ad ideas. The role is ', picks: ['close-up', 'creative-concepts', 'tinder-passport'] },
+  visuals: { ask: 'Ad visuals', title: "Ad visuals? I'm in.", text: 'On film, on a website, at the race track. All made to sell. See these three.', first: 'Hi An, our team needs ad visuals. The role is ', picks: ['adidas-custom', 'brand-screens', 'close-up'] },
+  designer: { ask: 'A designer', title: "A designer? I'm in.", text: 'One who brings the idea too. See these three.', first: "Hi An, we're looking for a full-time designer. The role is ", picks: ['brand-screens', 'adidas-custom', 'close-up'] },
 };
 export const HOME = {
-  offer: 'Advertising concepts and art design for agencies and brands.',
-  ask: 'What do you need?',
-  names: "I've worked on Adidas, Red Bull, Holden, WAU and Penrite at TPF Vietnam.",
-  start: 'New here? Start with Close-Up, the campaign that won Bronze.', // the folder, before anything is picked
+  offer: 'I come up with the ad. Then I design it.',
+  ask: "What's your team missing?",
+  names: 'At TPF Vietnam I design for Adidas, Red Bull, Holden, WAU and Penrite.',
+  start: 'Short on time? Start with Close-Up. It won Bronze.', // the folder, before anything is picked
   stamps: ['Start here', 'Then this', 'And this'],
-  clear: 'Clear my pick', more: 'More about me',
+  clear: 'Start over', more: 'More about me',
 };
 // The facts a recruiter looks for first. short: also shown on phones in the folder.
 export const GLANCE = [
+  { k: 'Open to', v: 'A full-time agency role: concept and design', short: 'A full-time agency role' },
   { k: 'Now', v: 'Junior Graphic Designer, TPF Vietnam, Jun 2025 - Present', short: 'Junior Graphic Designer, TPF Vietnam' },
   { k: 'Before', v: 'Concept Provider Intern, Happiness Saigon, May - Aug 2024', short: 'Concept Provider Intern, Happiness Saigon' },
   { k: 'Award', v: 'Bronze winner, Vietnam Young Lions 2023, Student league' },
@@ -137,7 +141,7 @@ export const PROJECTS = {
     alt: 'Fans walking past the Red Bull Ampol Racing store at the track',
     desc: 'Five sports brands, one job: get fans to grab the merch.',
     cta: ['See the banners', '#red-bull'],
-    strip: { brief: 'Turn the fans of five sports brands into merch buyers.', idea: 'For Red Bull: one look, from web banner to signage at the track.', part: 'The full layout: where the price and the clothes go, and which colours fit the brand. Copy and product pictures were supplied.', proof: 'See it at the track, in the Red Bull Ampol Racing store.' },
+    strip: { brief: 'Turn the fans of five sports brands into merch buyers.', idea: 'For Red Bull: one look, from web banner to signage at the track.', part: 'The whole layout: where the price and the clothes go, and which colours fit the brand. The words and product pictures came from others.', proof: 'See it at the track, in the Red Bull Ampol Racing store.' },
     blocks: [
       ['jump', [['Red Bull', 'red-bull'], ['Holden', 'holden'], ['WAU', 'wau'], ['Penrite', 'penrite'], ['Motorsport Outlet Store', 'mos']]],
       ['h', 'Red Bull', '', 'red-bull'],
@@ -176,18 +180,18 @@ export const PROJECTS = {
     desc: 'Long distance? Try 400 kilometres, straight up. Tinder Passport matches young Vietnamese adults with astronauts.',
     cta: ['See the idea', '#idea'],
     // The words and pictures come from An's concept book, February 2025
-    strip: { brief: 'Show that with Tinder Passport, a connection knows no borders.', idea: 'Find a connection in a place no one thought of before: space.', proof: 'Feedback from the creative director at Happiness Saigon helped shape it.' },
+    strip: { brief: 'Show that with Tinder Passport, a connection knows no borders.', idea: "Find a match in the last place you'd look: space.", feedback: 'The creative director at Happiness Saigon gave feedback that helped shape it.' },
     blocks: [
       ['h', 'Take it to the sky', '', 'idea'],
-      ['row', [['tinder-astronaut', 'An astronaut looking at a phone in a space station', 'Astronauts use Tinder Passport from space.'], ['tinder-cafe', 'An astronaut and a young woman in a café', 'Real connections bridge the greatest border.']]],
+      ['row', [['tinder-astronaut', 'An astronaut looking at a phone in a space station', 'Astronauts use Tinder Passport from space.'], ['tinder-cafe', 'An astronaut and a young woman in a café', 'A real connection crosses any border.']]],
       ['skin', 'violet'],
       ['h', 'One idea, six places'],
       ['steps', [
         ['tinder-filter', 'Space Match Filter', 'A profile filter that lets you match with astronauts.', 'Two phones: the Space Match Filter and the profile of Orion, 30, an astronaut'],
         ['tinder-live', 'A live swipe', 'Astronauts swipe from space in a live stream, and passers-by swipe back.', 'A live stream: an astronaut on a phone, next to a Tinder profile'],
         ['tinder-billboard', 'Billboard live stream', "The astronaut writes the match's name on a flag, live on a billboard.", 'A billboard at night: an astronaut plants a flag that says Linh and Ryan'],
-        ['tinder-post', 'User-generated content', 'Couples share their dating moments, and those become conversations.', 'A post: in a relationship with Orion Chase'],
-        ['tinder-series', 'YouTube Q&A series', "The couples' moments live on YouTube, so others try the filter.", 'A couple on YouTube: a young woman and an astronaut'],
+        ['tinder-post', 'User-generated content', 'Couples post their dates. People start talking.', 'A post: in a relationship with Orion Chase'],
+        ['tinder-series', 'YouTube Q&A series', 'The couples answer questions, and more people try the filter.', 'A couple on YouTube: a young woman and an astronaut'],
         ['tinder-reward', 'Matching reward', 'After a year of dating, the couple wins a trip to a space centre.', 'The couple in astronaut suits, laughing'],
       ]],
       ['p', 'The people in these pictures are made with AI.'],
@@ -353,15 +357,15 @@ export const BRAND = {
 export const CHAT = {
   button: 'Ask about An', title: 'Ask me about An', placeholder: 'Type your question',
   hello: "Hi! I'm An's chameleon. Ask me about An's work, skills or career, in English or Vietnamese.",
-  ideas: ['Who is An?', 'What has An won?', 'Dự án nào nổi bật nhất?'],
+  ideas: ['Who is An?', 'What job is An looking for?', 'Dự án nào nổi bật nhất?'],
   note: "Answers come from Google's Gemini AI and can be wrong. Questions are saved and shared with Google, so leave out private details.",
 };
 
 // The message form at the bottom of every page. {email} becomes the address above.
 export const NOTE = {
   name: 'Your name', email: 'Your email', message: 'Your message', send: 'Send to An',
-  why: PERSON.closing, whyDesigner: "Bring me a role, a team or a tricky brief. I'll bring the chameleon.",
-  help: 'A few words are enough: what it is, who it is for and when you need it.', helpDesigner: 'A few words are enough: the role, the team and where it is.', unfinished: 'Please finish the first line, then send it.',
+  why: PERSON.closing,
+  help: 'Two lines will do: the role, the team and the city.', unfinished: 'Please finish the first line, then send it.',
   sent: 'Thank you! Your message is on its way to An.',
   busy: 'That is a lot of messages. Please try again later, or email {email}.',
   wrong: 'Please check your email address and try again.',

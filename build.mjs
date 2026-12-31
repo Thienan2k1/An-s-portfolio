@@ -127,11 +127,11 @@ const chat = `<div class="chat" data-email="${P.email}" hidden>
 // The message form in the footer. It stays hidden until static/contact.js has loaded: it cannot work without scripts.
 const said = (k) => esc(NOTE[k].replace('{email}', P.email));
 const note = (needs) => `<form class="note skin-haze" id="write" aria-label="Write to An" data-unfinished="${said('unfinished')}"${needs ? ` data-first="${esc(JSON.stringify(Object.fromEntries(Object.entries(NEEDS).map(([k, x]) => [k, x.first]))))}"` : ''} data-sent="${said('sent')}" data-busy="${said('busy')}" data-wrong="${said('wrong')}" data-failed="${said('failed')}" hidden>
-<p class="note-why"><span class="why-any">${esc(NOTE.why)}</span>${needs ? `<span class="why-designer">${esc(NOTE.whyDesigner)}</span>` : ''}</p>
+<p class="note-why">${esc(NOTE.why)}</p>
 <label>${esc(NOTE.name)}<input name="name" maxlength="100" autocomplete="name" required></label>
 <label>${esc(NOTE.email)}<input name="email" type="email" maxlength="200" autocomplete="email" required></label>
 <label class="note-wide">${esc(NOTE.message)}<textarea name="message" maxlength="3000" rows="5" required aria-describedby="note-help" data-lenis-prevent></textarea></label>
-<p class="note-help" id="note-help"><span class="why-any">${esc(NOTE.help)}</span>${needs ? `<span class="why-designer">${esc(NOTE.helpDesigner)}</span>` : ''}</p>
+<p class="note-help" id="note-help">${esc(NOTE.help)}</p>
 <div class="note-extra" aria-hidden="true"><input name="extra" tabindex="-1" autocomplete="off"></div>
 <div class="note-end"><button class="btn" type="submit">${esc(NOTE.send)}</button><p class="note-said" role="status"></p></div>
 </form>`;
@@ -240,9 +240,9 @@ const home = () => `
 <div class="hints">${hint}${soundLine}</div>
 ${title(["I'm An Bui", ['Creative Designer']], 'h1')}
 <p class="lede">${esc(HOME.offer)}</p>
-<div class="ask" role="group" aria-labelledby="ask-q"><p class="ask-q" id="ask-q">${esc(HOME.ask)}</p>
-<ul class="needs">${NEEDLIST.map(([k, n]) => `<li><a class="btn need" href="#need-${k}" data-need-pick="${k}">${esc(n.ask)}</a></li>`).join('')}</ul></div>
 <div class="proofs"><a class="award" href="${AWARD.project}.html">${esc(AWARD.text)}</a><p class="names">${esc(HOME.names)}</p></div>
+<div class="ask" role="group" aria-labelledby="ask-q"><p class="open-to">${esc(P.open)}.</p><p class="ask-q" id="ask-q">${esc(HOME.ask)}</p>
+<ul class="needs">${NEEDLIST.map(([k, n]) => `<li><a class="btn need" href="#need-${k}" data-need-pick="${k}">${esc(n.ask)}</a></li>`).join('')}</ul></div>
 </section>
 
 <section class="habitat skin-haze" id="work" data-skin>
@@ -326,7 +326,7 @@ const kinds = {
   p: ([, t]) => `<p class="copytext">${esc(t)}</p>`,
   video: ([, url, poster, label, focus]) => media(url, poster, label, 'video', focus),
   // The film plays on the page. Phones get the tall cut (see app.js).
-  film: ([, wide, tall, poster]) => { used.add(`${poster}-phone.webp`); return `<div class="film"><video controls playsinline preload="none" src="video/${wide}.mp4" data-phone="video/${tall}.mp4" poster="img/${poster}.webp" data-phone-poster="img/${poster}-phone.webp" aria-label="The film"></video></div>`; },
+  film: ([, wide, tall, poster]) => { used.add(`${poster}.webp`); used.add(`${poster}-phone.webp`); return `<div class="film"><video controls playsinline preload="none" src="video/${wide}.mp4" data-phone="video/${tall}.mp4" poster="img/${poster}.webp" data-phone-poster="img/${poster}-phone.webp" aria-label="The film"></video></div>`; },
   site: ([, url, name, still]) => site(url, name, still),
   link: ([, label, url]) => `<p>${btn(url, label, 'ghost')}</p>`,
   // Pictures of one height, side by side: each takes the width its shape needs
@@ -354,7 +354,7 @@ const kinds = {
 const block = (b, p) => { if (!kinds[b[0]]) throw new Error(`Unknown block type: ${b[0]}`); return kinds[b[0]](b, p); };
 
 // The case in four lines, so nobody has to dig for what An did
-const STRIP = [['brief', 'Brief'], ['idea', 'Idea'], ['part', 'My part'], ['proof', 'Proof']];
+const STRIP = [['brief', 'Brief'], ['idea', 'Idea'], ['part', 'My part'], ['proof', 'Proof'], ['feedback', 'Feedback']];
 const strip = (p) => {
   if (!p.strip) return ''; // the first screen already says it all
   const cells = STRIP.filter(([k]) => p.strip[k]);
@@ -366,7 +366,7 @@ const credits = (p) => (p.credits ? `<dl class="credits">${p.credits.map(([k, v]
 const walkOf = (need) => (need ? [...NEEDS[need].picks, ...WALK.filter((s) => !NEEDS[need].picks.includes(s))] : WALK);
 const after = (slug, need) => { const w = walkOf(need); return w[w.indexOf(slug) + 1]; };
 const nextCard = (slug) => (slug ? `<div class="next-big">${card(slug, PROJECTS[slug].skin)}<div class="work-text"><p>${intro(PROJECTS[slug])}</p>${btn(`${slug}.html`, PROJECTS[slug].go)}</div></div>`
-  : `<div class="next-end"><p>${esc(P.closing)}</p>${btn('#contact', 'Send An a brief')}</div>`);
+  : `<div class="next-end"><p>${esc(P.closing)}</p>${btn('#contact', 'Write to An')}</div>`);
 
 const project = (slug, p) => {
   const f = FIELDS.findLast((x) => x.projects.includes(slug));
@@ -443,7 +443,7 @@ for (const [slug, p] of Object.entries(PROJECTS)) if (p.camo) writeFileSync(`dis
 for (const need of ['', 'concept', 'visuals', 'designer']) writeFileSync(`dist/lines${need && `-${need}`}.svg`, lines(coloursOf(need)));
 cpSync('staticwebapp.config.json', 'dist/staticwebapp.config.json');
 
-page({ file: 'index.html', desc: `${P.name}, ${P.role} in HCMC. Ad concepts and art design for agencies and brands. ${AWARD.text}.`, skin: 'violet', body: home() });
+page({ file: 'index.html', desc: `${P.name}, ${P.role} in HCMC. I come up with the ad, then I design it. ${P.open}. ${AWARD.text}.`, skin: 'violet', body: home() });
 page({ file: 'about.html', name: 'About', desc: `Meet ${P.name}, Junior Graphic Designer at TPF Vietnam and RMIT graduate. See the work, the award and the skills behind the chameleon.`, skin: 'haze', body: about() });
 FIELDS.forEach((f) => page({ file: `${f.slug}.html`, name: f.short, desc: f.desc, skin: f.skin, body: field(f) }));
 page({ file: `${BRAND.slug}.html`, name: BRAND.title, desc: BRAND.concept, skin: BRAND.skin, body: brand() });
@@ -455,6 +455,7 @@ const facts = () => {
   return [
     `${P.name} (full name Bui Vu Thien An). ${P.role}. ${P.degree}, ${P.school}, ${P.period}. Lives in ${P.place}.`,
     `${BRAND.about.flat(2).join(' ')} ${P.motto} ${P.bio} ${P.closing}`,
+    `What An is looking for: ${P.goal}`,
     `Contact: email {email}, phone {phone}, LinkedIn and Behance are linked at the bottom of every page.`,
     `Award: ${AWARD.text}. ${CV.award.role}, ${CV.award.when}. ${CV.award.text.join(' ')}`,
     `Skills:\n${list(CV.skills.map(([k, v]) => `${k}: ${v.join('; ')}`))}`,
@@ -477,4 +478,5 @@ const stamp = (file, pattern) => writeFileSync(`dist/${file}`, readFileSync(`dis
 stamp('style.css', /(url\()((?:lines[\w-]*|grain)\.\w+)/g);
 for (const f of readdirSync('dist').filter((x) => x.endsWith('.html'))) stamp(f, /(url\()(lines-[\w-]+\.svg)/g);
 for (const f of readdirSync('dist').filter((x) => x.endsWith('.html'))) stamp(f, new RegExp(`(="(?:${SITE}/)?)((?:(?:img|logo|video|share|vendor|sound)/)?[\\w.-]+\\.(?:webp|png|jpg|mp4|mp3|css|js))(?=")`, 'g'));
+for (const f of readdirSync('dist').filter((x) => x.endsWith('.html'))) for (const [, path] of readFileSync(`dist/${f}`, 'utf8').matchAll(/="((?:img|logo|video|share|vendor|sound|fonts)\/[^"?]+)/g)) if (!existsSync(`dist/${path}`)) throw new Error(`${f} needs ${path}, which is not on the site`);
 console.log(`Built ${3 + FIELDS.length + 1 + Object.keys(PROJECTS).length} pages into dist/`);
