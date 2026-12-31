@@ -366,7 +366,7 @@ export const BRAND = {
   // Headline, sentence, punchline. The sentence and the punchline break between their items.
   about: ['New brief, new skin.', ["I'm An.", 'I turn advertising ideas into art,', 'whether it is a poster, a video', 'or an experience you can see, hear and play.'], ['The style changes.', 'The idea leads.']],
   concept: 'New brief, new skin. Always the same two letters. Everything else can change.',
-  why: "It never asks the forest to change; it adapts its colour.\nI never ask a brief to fit me; I measure what the brand truly needs.", // About, under Why a chameleon?
+  why: "It never asks the forest to change, but adapts its colour.\nI never ask a brief to fit me, but measure what the brand truly needs.", // About, under Why a chameleon?
   parts: [
     ['A', "A is for An, and the chameleon's head."],
     ['B', 'B is for Bui, and the body that follows.'],
