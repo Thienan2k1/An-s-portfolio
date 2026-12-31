@@ -376,7 +376,7 @@ const strip = (p) => {
   const cells = STRIP.filter(([k]) => p.strip[k]).sort((a, b) => (b[0] === 'idea') - (a[0] === 'idea')); // the idea is the headline
   return `<dl class="strip n${cells.length}${p.quiet ? ' quiet' : ''}">${cells.map(([k, t]) => `<div class="is-${k}"><dt>${t}</dt><dd${/[^\x00-\x7f]/.test(p.strip[k]) ? ' class="accents"' : ''}>${Array.isArray(p.strip[k]) ? p.strip[k].map(([who, say]) => `<span><i>${esc(who)}</i>${esc(say)}</span>`).join(' ') : esc(p.strip[k])}</dd></div>`).join('')}</dl>`;
 };
-const credits = (p) => (p.credits ? `<dl class="credits">${p.credits.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${[].concat(v).map(esc).join('<br>')}</dd></div>`).join('')}</dl>` : '');
+const credits = (p) => (p.credits ? `<dl class="credits">${p.credits.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${[].concat(v).map((x) => (/ team$/i.test(x) ? `<b>${esc(x)}</b>` : esc(x))).join('<br>')}</dd></div>`).join('')}</dl>` : '');
 
 // The walk through all the work: which project comes after which, for every need (the picks first, then the rest)
 const walkOf = (need) => (need ? [...NEEDS[need].picks, ...WALK.filter((s) => !NEEDS[need].picks.includes(s))] : WALK);
