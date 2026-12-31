@@ -249,7 +249,7 @@ const home = () => `
 <div class="hints">${hint}${soundLine}</div>
 ${title(["I'm An Bui", ['Creative Designer']], 'h1')}
 <div class="bill"><p class="lede shout"><span>${esc(HOME.offer[0])}</span><a class="peek" href="${HOME.peek.to}" aria-controls="peek">${HOME.offer[1].replace(/^(\S+ )(.*)$/, (m, a, b) => `<span>${esc(a)}</span><span>${esc(b)}${HOME.offer[2]}</span>`)}</a></p>
-<div class="facts"><a class="award" href="${AWARD.project}.html">${AWARD.text.replace('Vietnam Young ', 'Vietnam <br class="tiny">Young <br class="slim">').replace('2023, ', '2023, <br class="wide tiny">')}</a><p class="names">${HOME.names.replace(', ', ', <br class="slim">')}</p></div></div>
+<div class="facts"><a class="award" href="${AWARD.project}.html">${AWARD.text.replace('Vietnam Young ', 'Vietnam <br class="tiny">Young <br class="slim">').replace('2023, ', '2023, <br class="wide tiny">')}</a><p class="names">${HOME.names.replace(' at ', ' <br class="slim">at ')}</p></div></div>
 <div class="peek-card" id="peek" hidden><button class="peek-close" type="button" aria-label="Close the picture">×</button>${img(HOME.peek.pic, HOME.peek.alt)}<p>${esc(HOME.peek.text)} <a href="${HOME.peek.to}">${esc(HOME.peek.link)}</a></p></div>
 <div class="ask" role="group" aria-labelledby="ask-q"><p class="open-to">${esc(P.open)}.</p><p class="ask-q" id="ask-q">${esc(HOME.ask)}</p>
 <ul class="needs">${NEEDLIST.map(([k, n]) => `<li><a class="btn need" href="#need-${k}" data-need-pick="${k}" ${bloom(n.picks[0])}>${esc(n.ask)}</a></li>`).join('')}</ul></div>
