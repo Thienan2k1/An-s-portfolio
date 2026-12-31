@@ -172,7 +172,7 @@ export const PROJECTS = {
   },
   'tinder-passport': {
     hue: 320, camo: '#FF6B8B #8FC7FF #FFC4D6 #5FE0F0 #FFB27A',
-    title: 'Tinder Passport in Space', role: 'My idea, my presentation', kind: 'Pitched at Happiness Saigon, as Concept Provider Intern', made: 'Internship pitch', go: 'Match with an astronaut', skin: 'cobalt', cover: 'tinder-cover', focus: '50% 25%',
+    title: 'Tinder Passport in Space', role: 'My idea, my presentation', kind: 'Pitched during my internship at Happiness Saigon', made: 'Personal idea', go: 'Match with an astronaut', skin: 'cobalt', cover: 'tinder-cover', focus: '50% 25%',
     desc: 'Long distance? Try 400 kilometres, straight up. Tinder Passport matches young Vietnamese adults with astronauts.',
     blocks: [
       ['jacket', 'https://online.fliphtml5.com/cfbdi/ptsr/', 'The Creative Concept', 'Open the concept book', 'cobalt', 'Match with an astronaut.'],
