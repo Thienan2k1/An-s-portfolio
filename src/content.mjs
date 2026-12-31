@@ -240,7 +240,7 @@ export const PROJECTS = {
     strip: { idea: [['The North Face', 'The shoe becomes Saigon.'], ["Women's Aid", 'Home is not always haven.']], part: 'Concept and drawing, in Illustrator.' },
     blocks: [ // Women's Aid is about abuse: calm colours, no lines
       ['h', 'The final outcome', '', 'ads'],
-      ['ads', [['concept-north-face', 'The North Face, print ad.', 'The North Face print ad: a shoe drawn as the Saigon skyline', "Don't just wear the shoes. Wear the view."], ['concept-womens-aid', "Women's Aid, print ad.", "Women's Aid print ad: Home is not always haven"]]],
+      ['ads', [['concept-north-face', 'The North Face, print ad.', 'The North Face print ad: a shoe drawn as the Saigon skyline', "Don't just wear the shoes. Wear the view."], ['concept-womens-aid', "Women's Aid, print ad.", "Women's Aid print ad: Home is not always haven", 'Home is not always haven.']]],
       ['jacket', 'https://online.fliphtml5.com/cfbdi/deyf/', 'The execution', 'Open the concept book', 'haze', 'Two brands, two print ads.'],
     ],
   },
@@ -256,7 +256,7 @@ export const PROJECTS = {
     blocks: [
       ['h', 'Carousel ads', '', 'ads'],
       ['grid', ['womens-aid-1', 'womens-aid-2', 'womens-aid-3', 'womens-aid-4', 'womens-aid-5', 'womens-aid-6'], 'Carousel ad'],
-      ['lead', { media: ['img', 'womens-aid-facebook', 'The carousel on Facebook'], h: 'In the feed', p: 'The carousel on Facebook.', button: ['Open the campaign book', 'https://online.fliphtml5.com/cfbdi/rzsu/'] }],
+      ['lead', { media: ['book', 'https://online.fliphtml5.com/cfbdi/rzsu/', 'womens-aid-facebook', 'Open the flip book'], h: 'The campaign book', p: 'The whole campaign, in one flip book.' }],
       ['lead', { media: ['video', 'https://www.youtube-nocookie.com/embed/x1vMnsjf9ew', 'womens-aid-3', 'Play the bumper ad'], h: 'Bumper ad', p: 'One short film for YouTube.', flip: true }],
     ],
   },
