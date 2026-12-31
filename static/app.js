@@ -530,6 +530,9 @@
 
   // Every chameleon changes colour each time the pointer or a finger lands on it, or its button is pressed.
   // Turning the hues keeps the 3D finish and the brightness. The steps skip hues too close to the background, and olive and muddy greens on soft ones.
+  // On a phone the small logo waits until the big chameleon of Home has scrolled away: one at a time
+  const big = $('.home .hero-cham');
+  if (big) new IntersectionObserver(([e]) => root.classList.toggle('big-cham', e.isIntersecting), { rootMargin: '-70px 0px 0px' }).observe(big);
   // The hint fades in on every page load, about a second after the opening curtain has gone. The first change turns it into its reward line.
   // Some phones claim to have a mouse, so phones and tablets are also recognised by name and always read "Tap me".
   const ua = navigator.userAgent;
@@ -591,7 +594,7 @@
     const tidy = () => {
       const y = scrollY, gone = y > opening.offsetHeight * 0.6;
       const wide = innerWidth >= 1100; // from here on the buttons have the margin to themselves
-      if (gone || (!document.body.matches('.home') && (!wide || $('.field-hero')))) chat.classList.add('small'); else if (y < 40) chat.classList.remove('small');
+      if (gone || !wide || (!document.body.matches('.home') && $('.field-hero'))) chat.classList.add('small'); else if (y < 40) chat.classList.remove('small');
       const aside = busy.some((b) => { const r = b.getBoundingClientRect(); return r.height && r.top < innerHeight - (wide ? 90 : 20) && r.bottom > (wide ? innerHeight - 90 : 80); })
         || (!wide && facts.some((f) => { const r = f.getBoundingClientRect(); return r.width && r.left < innerWidth - 60 && r.right > 20 && r.top < innerHeight - 12 && r.bottom > innerHeight - 66 && getComputedStyle(f).visibility !== 'hidden'; }));
       // On a phone they leave with the bar while someone reads on, and come back with it
