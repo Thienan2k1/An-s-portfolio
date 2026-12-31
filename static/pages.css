@@ -140,7 +140,7 @@ main:focus{outline:none}
 .story .title.small{align-items:flex-start;text-align:left;font-size:clamp(2rem,3.6vw,3.4rem)}
 .part{display:grid;gap:16px;justify-items:start;scroll-margin-top:84px}
 .copytext{max-width:42em;font-size:1.12em}
-@media (min-width:821px){.part:has(.copytext){grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:end;gap:12px var(--row)}}
+@media (min-width:821px){.part:has(.copytext){grid-template-columns:minmax(0,max-content) minmax(0,1fr);align-items:end;gap:12px clamp(24px,3vw,56px)}}
 .story>.part+*{margin-top:calc(-1*clamp(20px,2.4vw,40px))}.story+.story>.part+*,.story:has(.jump)>.part+*{margin-top:0}
 #watch,#page{scroll-margin-top:84px}
 
