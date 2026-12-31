@@ -234,8 +234,8 @@ const NEEDLIST = Object.entries(NEEDS);
 const span = (s) => esc(s).replace(/[A-Z][a-z]{2}(?: \d{4})? - (?:[A-Z][a-z]{2} \d{4}|Present)/g, '<span class="whole">$&</span>'); // a stretch of time never breaks
 const glance = (cls = '', list = GLANCE.filter((g) => !g.later)) => `<dl class="glance ${cls}">${list.map((g) => `<div><dt>${esc(g.k)}</dt><dd>${g.k === 'Languages' ? g.v.split(', ').map((x) => `<span class="own-line">${esc(x)}</span>`).join(' ') : span(cls === 'brief' ? g.short : g.v)}</dd></div>`).join('')}${cls === 'brief' ? '' : `<div><dt>Contact</dt><dd><a href="mailto:${P.email}">${P.email}</a><span class="own-line"><a href="${P.linkedin}" target="_blank" rel="noopener">LinkedIn</a> <a href="${P.behance}" target="_blank" rel="noopener">Behance</a></span></dd></div>`}</dl>`;
 // What the Ads room says to each need. Scripts show one answer at a time; without them all are there to read.
-const answers = `<div class="answer" data-for="none"><p>${esc(HOME.start)}</p></div>
-${NEEDLIST.map(([k, n]) => `<div class="answer" id="need-${k}" data-for="${k}" tabindex="-1"><h3><b>${esc(n.title)}</b></h3><p>${n.text.match(/[^.]+\./g).map((s) => `<span class="sent">${esc(s.trim())}</span>`).join(' ')}</p>${k === 'designer' ? glance('brief', GLANCE.filter((g) => g.short)) : ''}<ol class="picks">${n.picks.map((s) => `<li><a href="${s}.html">${esc(PROJECTS[s].title)}</a></li>`).join('')}</ol></div>`).join('\n')}`;
+const answers = `<div class="answer" data-for="none"><p>${esc(HOME.start).replace('Close-Up', '<span class="whole">$&</span>')}</p></div>
+${NEEDLIST.map(([k, n]) => `<div class="answer" id="need-${k}" data-for="${k}" tabindex="-1"><h3><span>${esc(n.title.split(' ')[0])}</span> <b>${esc(n.title.split(' ').slice(1).join(' '))}</b></h3><p>${n.text.match(/[^.]+\./g).map((s) => `<span class="sent">${esc(s.trim())}</span>`).join(' ')}</p>${k === 'designer' ? glance('brief', GLANCE.filter((g) => g.short)) : ''}<ol class="picks">${n.picks.map((s) => `<li><a href="${s}.html">${esc(PROJECTS[s].title)}</a></li>`).join('')}</ol></div>`).join('\n')}`;
 // The picture that hides in the lines behind an answer: the first project of that answer, wide and tall
 const bloom = (slug) => {
   const wide = existsSync(`static/img/bloom-${slug}.webp`) ? `bloom-${slug}` : PROJECTS[slug].cover, tall = `bloom-${slug}-phone`;
@@ -256,7 +256,7 @@ ${title(["I'm An Bui", ['Creative Designer']], 'h1')}
 
 <section class="habitat skin-haze" id="work" data-skin>
 ${title(['Welcome to', ['my habitat']])}
-<p>${esc(P.motto)}</p>
+<p>${P.motto.match(/[^.]+\./g).map((x) => `<span>${esc(x.trim())}</span>`).join(' ')}</p>
 </section>
 
 <div class="rooms skin-haze" id="rooms" data-skin>
@@ -381,7 +381,7 @@ const credits = (p) => (p.credits ? `<dl class="credits">${p.credits.map(([k, v]
 // The walk through all the work: which project comes after which, for every need (the picks first, then the rest)
 const walkOf = (need) => (need ? [...NEEDS[need].picks, ...WALK.filter((s) => !NEEDS[need].picks.includes(s))] : WALK);
 const after = (slug, need) => { const w = walkOf(need); return w[w.indexOf(slug) + 1]; };
-const nextCard = (slug) => (slug ? `<div class="next-big">${card(slug, PROJECTS[slug].skin)}<div class="work-text">${btn(`${slug}.html`, PROJECTS[slug].go)}</div></div>`
+const nextCard = (slug) => (slug ? `<div class="next-big">${card(slug, PROJECTS[slug].skin)}<div class="work-text skin-${PROJECTS[slug].skin}">${btn(`${slug}.html`, PROJECTS[slug].go)}</div></div>`
   : `<div class="next-end"><p>${esc(NOTE.again)}</p>${btn('#contact', 'Write to An')}</div>`);
 
 const project = (slug, p) => {
