@@ -245,8 +245,8 @@ const home = () => `
 <button class="hero-cham" type="button" aria-label="Change the chameleon's colours">${logo('', { eye: true })}</button>
 <div class="hints">${hint}${soundLine}</div>
 ${title(["I'm An Bui", ['Creative Designer']], 'h1')}
-<p class="lede">${esc(HOME.offer[0])}<a class="peek" href="creative-concepts.html#north-face" aria-controls="peek">${esc(HOME.offer[1])}</a>${HOME.offer[2]}<span class="plain">${esc(HOME.plain)}</span></p>
-<div class="peek-card" id="peek" hidden><button class="peek-close" type="button" aria-label="Close the picture">×</button>${img(HOME.peek.pic, HOME.peek.alt)}<p>${esc(HOME.peek.text)} <a href="creative-concepts.html#north-face">${esc(HOME.peek.link)}</a></p></div>
+<p class="lede">${esc(HOME.offer[0])}<a class="peek" href="${HOME.peek.to}" aria-controls="peek">${esc(HOME.offer[1])}</a>${HOME.offer[2]}<span class="plain">${esc(HOME.plain)}</span></p>
+<div class="peek-card" id="peek" hidden><button class="peek-close" type="button" aria-label="Close the picture">×</button>${img(HOME.peek.pic, HOME.peek.alt)}<p>${esc(HOME.peek.text)} <a href="${HOME.peek.to}">${esc(HOME.peek.link)}</a></p></div>
 <div class="proofs"><a class="award" href="${AWARD.project}.html">${esc(AWARD.text)}</a><p class="names">${esc(HOME.names)}</p></div>
 <div class="ask" role="group" aria-labelledby="ask-q"><p class="open-to">${esc(P.open)}.</p><p class="ask-q" id="ask-q">${esc(HOME.ask)}</p>
 <ul class="needs">${NEEDLIST.map(([k, n]) => `<li><a class="btn need" href="#need-${k}" data-need-pick="${k}" ${bloom(n.picks[0])}>${esc(n.ask)}</a></li>`).join('')}</ul></div>
