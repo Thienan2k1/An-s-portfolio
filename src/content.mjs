@@ -45,7 +45,7 @@ export const CV = {
   timeline: [
     ['Work', [
       { what: 'TPF Vietnam', roles: [['Junior Graphic Designer', 'Jun 2025 - Present'], ['Graphic Designer Intern', 'Mar - Jun 2025']],
-        text: ['Adidas: storyboard, edit and music for the main showcase film.', 'Red Bull, Holden, WAU, Penrite and Motorsport Outlet Store: web banners, TV screens and signage.', 'mber+: presentations restyled for rugby and football clubs in the UK.'],
+        text: ['Adidas: storyboard, edit and music for the main showcase film.', 'Red Bull, Holden, WAU, Penrite and Motorsport Outlet Store: web banners, TV screens and signage.', 'mber+: presentations reskinned for rugby and football clubs in the UK.'],
         links: [['See the Adidas film', 'adidas-custom'], ['See the banners', 'brand-screens']] },
       { what: 'Happiness Saigon', roles: [['Concept Provider Intern', 'May - Aug 2024']],
         text: ['Ideas for Dat Bike, Highlands Coffee, Spotify and Tinder, pitched to the creative directors.', 'I did the research for the Phosphalugel recap video.'],
