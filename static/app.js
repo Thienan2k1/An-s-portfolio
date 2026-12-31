@@ -648,7 +648,8 @@
   if ($('.hero-cham')) intro.from('.hero-cham', { scale: 0.7, opacity: 0, duration: 0.9, ease: 'power2.out', clearProps: 'transform,opacity' }, 0);
   $$('.project-art, .field-art, .about-art').forEach((a) => {
     intro.from(a.firstElementChild, { yPercent: 40, rotate: 14, opacity: 0, duration: 1.1, ease: 'expo.out' }, 0.15);
-    if (innerWidth > 820) G.to(a, { yPercent: -14, scale: 1.08, ease: 'none', scrollTrigger: { trigger: a.parentElement, start: 'top top', end: 'bottom top', scrub: true } });
+    // The chameleon on About stays where it is: facts stand right under it. '-=' because the pictures are centred with a translate, which GSAP counts in.
+    if (innerWidth > 820 && !a.matches('.about-art')) G.to(a, { yPercent: '-=14', scale: 1.08, ease: 'none', scrollTrigger: { trigger: a.parentElement, start: 'top top', end: 'bottom top', scrub: true } });
   });
 
   // The chameleon looks at the pointer
