@@ -11,7 +11,7 @@ export const PERSON = {
   place: 'District 7, HCMC, Viet Nam',
   behance: 'https://www.behance.net/thienanbuivu',
   linkedin: 'https://www.linkedin.com/in/an-bui-932877198/',
-  motto: 'It changes with every brief. Yesterday a VR café, today a race track.', // it: the habitat, named in the heading above. The café is Central Perk, the race track is Red Bull's store
+  motto: 'It changes with every brief, whether it is a VR café or a race track.', // it: the habitat, named in the heading above. The café is Central Perk, the race track is Red Bull's store
   bio: 'Mockups, 2D, 3D and video, in whatever skin the idea needs.',
   closing: "Bring me a role, a team or a tricky brief. I'll bring the chameleon.",
   // An looks for a full-time job. The pages and the chat both say it from here.
@@ -94,14 +94,14 @@ export const FIELDS = [
   },
   {
     slug: '3d', short: '3D', title: '3D worlds', tag: 'and characters', line: 'Two worlds and a walking rose', skin: 'blush', pic: 'central-perk-cover', hero: 'rozy-cover', heroFocus: '53% 30%', top: 1,
-    sell: 'Almost nothing here is real. Players still visited the café, and a rose learned to walk.',
+    sell: 'Make imagination happen. Players visited a café in VR, and a rose learned to walk.',
     desc: '3D worlds and characters: a café in VR, a ruined world and a rose that walks. 3D work by An Bui, Creative Designer.',
     projects: ['central-perk', 'post-apocalyptic', 'rozy-walks'],
   },
   {
     slug: 'experimental', short: 'VJ', title: 'Live', tag: 'and loud', line: 'Music you can see', skin: 'cobalt', pic: 'glitch-cover', hero: 'rabbit-cover',
-    sell: 'There is no undo in a live show. Three of these were played live.',
-    desc: 'Visuals made for live shows: VJ sets and projection mapping by An Bui, with a glitch, a gummy mushroom, a rabbit and a butterfly.',
+    sell: 'There is no undo in a live show. One of these ran for 26 minutes, with DJ Kiim.',
+    desc: 'VJ sets and projection mapping by An Bui, with a glitch, a gummy mushroom, a rabbit and a butterfly.',
     projects: ['glitch-vj', 'mushroom-mapping', 'rabbit-vj', 'space-love-story'],
   },
 ];
@@ -193,7 +193,7 @@ export const PROJECTS = {
     full: 'Pitched during my internship at Happiness Saigon. Tinder Passport matches young Vietnamese adults with astronauts.',
     cta: ['See the idea', '#idea'],
     // The words and pictures come from An's concept book, February 2025
-    strip: { brief: 'Show how far a Tinder Passport match can reach.', idea: "Find a match in the last place you'd look: space.", feedback: 'The creative director at Happiness Saigon gave feedback that helped shape it.' },
+    strip: { brief: 'Show that connections truly have no borders, not even in space.', idea: "Find a match in the last place you'd look: space.", feedback: 'The creative director at Happiness Saigon gave feedback that helped shape it.' },
     credits: [['Pitched', 'During my internship at Happiness Saigon']],
     blocks: [
       ['h', 'From orbit to first date', 'Tinder Passport matches young Vietnamese adults with astronauts.', 'idea'],
@@ -275,7 +275,7 @@ export const PROJECTS = {
   'space-love-story': {
     hue: 320, camo: '#FF4FB8 #C77DFF #5FE0F0 #FF9AD5 #8F9BFF',
     title: 'A Butterfly for the Moon', role: 'VJ visuals, Blender and Resolume', made: 'School project', go: 'Fly to the moon', skin: 'ink', cover: 'space-cover', close: [1.7, '50% 10%'],
-    desc: 'Cuội misses Hằng Nga, up on the moon. So I gave him wings.',
+    desc: 'Cuội misses Hằng Nga, up on the moon. So I gave him butterfly wings.',
     full: 'Realtime Events (individual school project). Cuội misses Hằng Nga, up on the moon. I retold their folk tale with a butterfly.',
     strip: { idea: 'Cuội becomes a butterfly and flies to the moon.', part: 'VJ visuals, made on my own in Blender and Resolume.' },
     credits: [['Project', 'Individual school project, Realtime Events course'], ['Music', '"LoveSigns" by Makaih Beats']],
@@ -328,25 +328,25 @@ export const PROJECTS = {
   'mushroom-mapping': {
     hue: 160, camo: '#FF4D6D #5F8BFF #5FE0F0 #FF8AD0 #C9A0FF',
     title: 'The Gummy Mushroom Show', role: '3D animation, VJ, model making', made: 'School project', go: 'See the mushroom glow', skin: 'violet', cover: 'mushroom-close', focus: '50% 0%',
-    desc: 'A handmade mushroom, lit up live for a gummy brand.',
-    full: 'Projection mapping - School project - The Smurfs team. A gummy brand, a handmade mushroom and a projector. I built the mushroom, animated in 3D and played the visuals live.',
-    strip: { brief: 'A projection mapping show for a gummy brand.', idea: 'Skip the flat screen. Project onto a handmade mushroom.', part: 'Built the mushroom, made 3D assets and played the visuals live, in a team of three.' },
+    desc: 'A handmade mushroom, lit up for a gummy brand.',
+    full: 'Projection mapping - School project - The Smurfs team. A gummy brand, a handmade mushroom and a projector. I built the mushroom, animated in 3D and played the visuals.',
+    strip: { brief: 'A projection mapping show for a gummy brand.', idea: 'Skip the flat screen. Project onto a handmade mushroom.', part: 'Built the mushroom, made 3D assets and played the visuals, in a team of three.' },
     credits: [['Team', ['The Smurfs team', 'An Bui', 'Yen Linh', 'Hoai Nga']], ['Tools', 'Blender, After Effects and Resolume'], ['Music', 'PARADIGM - Finally Free (Linn Friberg)']],
     blocks: [
       ['video', 'https://player.vimeo.com/video/865267863', 'mushroom-close', 'Play the projection', '50% 0%'],
-      ['h', 'The projection', 'You can touch the mushroom. The colours are only light.'],
+      ['h', 'The projection', 'You can touch the mushroom. The rhythm is meant to be felt.'],
     ],
   },
   'rabbit-vj': {
     hue: 160, camo: '#5FB0FF #5FE0F0 #BFD7FF #8F9BFF #FF8AD0',
     title: 'The Great Rabbit Escape', role: 'VJ player', made: 'School project', go: 'Follow the rabbit', skin: 'cobalt', cover: 'rabbit-cover', close: [1.8, '50% 45%'],
     desc: 'One rabbit, one lab capsule, five minutes to get home.',
-    full: 'Live VJ performance, 5 min - The Heli Team (school project). One rabbit, one lab capsule, five minutes to get home.',
-    credits: [['Project', 'A live VJ performance, 5 minutes long'], ['Team', 'The Heli Team']],
+    full: 'VJ performance, 5 min - The Heli Team (school project). One rabbit, one lab capsule, five minutes to get home.',
+    credits: [['Project', 'A VJ performance, 5 minutes long'], ['Team', 'The Heli Team']],
     strip: { idea: 'A rabbit breaks out of a lab capsule and heads home.', part: 'VJ player in Resolume Arena, in a team of five.' },
     blocks: [
       ['video', 'https://www.youtube-nocookie.com/embed/DTBeRpahZco', 'rabbit-cover', 'Play the performance'],
-      ['h', 'The set', 'Five of us picked the track, matched every asset to one look, then mixed the scenes live in Resolume Arena.'],
+      ['h', 'The set', 'Five of us picked the track, matched every asset to one look, then mixed the scenes in Resolume Arena.'],
     ],
   },
 };
@@ -356,7 +356,7 @@ export const BRAND = {
   // Headline, sentence, punchline. The sentence and the punchline break between their items.
   about: ['New brief, new skin.', ["I'm An.", 'I turn advertising ideas into art,', 'whether it is a poster, a video', 'or an experience you can see, hear and play.'], ['The style changes.', 'The idea leads.']],
   concept: 'New brief, new skin. Always the same two letters. Everything else can change.',
-  why: "It never asks the forest to change; it changes colour.\nI never ask a brief to fit me; I change style.", // About, under Why a chameleon?
+  why: "It never asks the forest to change; it changes colour.\nI never ask a brief to fit me; I adapt to what the brand truly needs.", // About, under Why a chameleon?
   parts: [
     ['A', "A is for An, and the chameleon's head."],
     ['B', 'B is for Bui, and the body that follows.'],
