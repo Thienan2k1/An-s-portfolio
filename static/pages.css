@@ -405,5 +405,5 @@ body:has(.quiet) .to-footer .waves path{fill:#4A1590!important}body:has(.quiet) 
 /* Cards of one row are equally tall, and their buttons stand on one line */
 @media (min-width:821px){.works .work:not(:is(.top:nth-of-type(1))){grid-row:span 2;grid-template-rows:subgrid;row-gap:18px}.works .work:not(:is(.top:nth-of-type(1))) .card{height:100%}}
 /* The lines wait until the picture stands in front of them */
-.melted .project-hero::before{animation:lines-in .5s .4s both}@keyframes lines-in{from{opacity:0}}
+.melted .project-hero::before{animation:lines-in .5s .6s both}@keyframes lines-in{from{opacity:0}}
 @media (min-width:821px){.works .work:not(:is(.top:nth-of-type(1))) .work-text{align-content:space-between}}
