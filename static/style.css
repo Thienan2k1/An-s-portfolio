@@ -38,6 +38,14 @@
 .skin-ink{--bg:#3A1585;--g:linear-gradient(140deg,#3A1585 40%,#2418A8 100%);--lb:var(--k3)}
 [class*="skin-"]{color:var(--text);background:url(grain.webp) 0 0/170px,var(--g),var(--bg)}
 
+/* Forced dark modes repaint a page that has no dark styles of its own. This site keeps its colours day and night, and it takes two different words to say so:
+   Samsung Internet only leaves a page alone when it declares dark support, so build.mjs writes <meta name="color-scheme" content="light dark"> and this query restates the colours.
+   Chrome listens to "only light" on the root, which build.mjs sets on <html> itself: it also keeps form fields and scrollbars light, and no dark page flashes before this file arrives. */
+@media (prefers-color-scheme:dark){
+  :root{color-scheme:only light}
+  [class*="skin-"]{color:var(--text);background-color:var(--bg)}
+}
+
 /* The hot lines. app.js draws --calm: one soft shape around all the words of a section, where the lines melt away slowly. No lines before that, so they never run through words.
    In the hero and the footer of the site lines.js makes them move on a canvas (.living), which melts them itself: no CSS mask over a moving canvas. */
 .hero,.about-hero,.field-hero,.project-hero,.fill,.why,.works,.story,.next,.others,.footer{position:relative;isolation:isolate;overflow:clip}
@@ -86,7 +94,9 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
 .sheet{position:absolute;inset:0;will-change:transform;background:#4A1590!important;display:grid;place-items:center}
 .sheet>.waves{position:absolute;left:0;width:200%;height:var(--h);animation:none}
 .sheet>.lead{bottom:calc(100% - 1px)}.sheet>.trail{top:calc(100% - 1px);transform:scaleY(-1)}
-.sheet>.cham{position:relative;z-index:1;width:min(38vw,190px)}
+/* One small finished picture, which build.mjs writes into this file. The logo elsewhere is six large layers that are decoded one by one: on a phone it came up in pieces here, and blinked between two pages.
+   Keep it under 512 KB once decoded (348 x 362 now): Chrome and Samsung Internet may draw larger pictures a moment late. */
+.rider{position:relative;z-index:1;width:min(38vw,190px);aspect-ratio:348/362;background:url(logo/rider.webp) 50%/contain no-repeat;filter:hue-rotate(var(--h-loud))}
 @keyframes bail{to{visibility:hidden}}
 
 /* Nav */
