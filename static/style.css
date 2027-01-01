@@ -46,6 +46,13 @@
   [class*="skin-"]{color:var(--text);background-color:var(--bg)}
 }
 
+/* Samsung Internet only, see samsung.js. --band: the colour of the bar over a loud section, made by a filter. */
+.samsung [data-vivid=box]{background:rgb(0 0 0/.5)!important;box-shadow:none!important}
+.samsung [data-vivid]{transition:transform .35s var(--ease),opacity .2s!important}
+.samsung .skin-violet{--band:url(#band-violet)}.samsung .skin-cobalt{--band:url(#band-cobalt)}.samsung .skin-ink{--band:url(#band-ink)}
+.samsung .nav:not(.soft)::before{filter:var(--band,none)}
+.samsung .chat-open{position:relative;isolation:isolate;background:none}.samsung .chat-open::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#000;filter:url(#band-amber)}
+
 /* The hot lines. app.js draws --calm: one soft shape around all the words of a section, where the lines melt away slowly. No lines before that, so they never run through words.
    In the hero and the footer of the site lines.js makes them move on a canvas (.living), which melts them itself: no CSS mask over a moving canvas. */
 .hero,.about-hero,.field-hero,.project-hero,.fill,.why,.works,.story,.next,.others,.footer{position:relative;isolation:isolate;overflow:clip}
@@ -109,7 +116,9 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
 /* The menu button is a tilted label, like the ones in the titles: light on loud sections, cobalt on soft ones */
 .burger{position:absolute;right:var(--pad);top:18px;width:58px;height:48px;padding:0;border:0;background:#DDE2FF;color:var(--ink);cursor:pointer;transform:rotate(-3deg);transition:transform .4s var(--ease),background-color .4s,color .4s}
 .nav.soft .burger,.menu-open .burger{background:var(--kd);color:var(--pale)}
-.burger i{position:absolute;left:15px;right:15px;top:13px;height:4px;border-radius:2px;background:currentColor;transition:transform .45s var(--ease),opacity .2s}
+.burger i{position:absolute;left:15px;right:15px;top:13px;height:4px;border-radius:2px;overflow:hidden;transition:transform .45s var(--ease),opacity .2s}
+/* The bars are a slice of a giant letter I, not a background: Samsung Internet's dark mode darkens backgrounds, so dark bars sank into a darkened button, but it turns dark words light */
+.burger i::before{content:"I";position:absolute;left:50%;top:50%;translate:-50% -50%;font:400 260px/1 Anton,Impact,sans-serif;color:inherit}
 .burger i:nth-child(2){top:22px}.burger i:nth-child(3){top:31px}
 .burger:focus-visible{outline:3px solid var(--amber);outline-offset:4px}.nav.soft .burger:focus-visible,.menu-open .burger:focus-visible{outline-color:var(--ink)}
 .nav.soft .nav-logo::before{opacity:0}
