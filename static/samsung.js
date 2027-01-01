@@ -13,6 +13,10 @@
     return c;
   };
 
+  const store = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  store.setAttribute('width', 0); store.setAttribute('height', 0); store.setAttribute('aria-hidden', 'true'); store.style.position = 'absolute';
+  document.body.prepend(store);
+
   /* ---------- Backgrounds ---------- */
   const hex = (c) => [1, 3, 5].map((i) => parseInt(c.trim().slice(i, i + 2), 16));
   const COLOUR = /#[\da-f]{6}/gi;
@@ -59,19 +63,44 @@
 
   /* ---------- The chameleon ---------- */
   const load = (src) => { const i = new Image(); i.src = src; return i.decode().then(() => i); };
-  const chameleon = (svg) => $$('g', svg).forEach((set) => { // one set of colours for soft sections, one for loud ones
-    const parts = $$('image', set);
-    Promise.all(parts.map((p) => load(p.getAttribute('href')))).then((pictures) => {
-      const wide = Math.min(760, Math.round((svg.clientWidth || 380) * (760 / svg.viewBox.baseVal.width) * Math.min(3, devicePixelRatio)));
-      const canvas = sheet(wide, Math.round(wide * 790 / 760), 'display:block;width:760px;height:790px'), pen = canvas.getContext('2d');
-      pen.imageSmoothingQuality = 'high'; pen.scale(wide / 760, wide / 760);
-      pictures.forEach((i, n) => pen.drawImage(i, ...['x', 'y', 'width', 'height'].map((k) => parts[n].getAttribute(k) - (/x|y/.test(k) ? 140 : 0))));
-      // Inside the svg, so its size, its colour changes and its entrance stay as they are
-      const frame = document.createElementNS('http://www.w3.org/2000/svg', 'foreignObject');
-      for (const [k, v] of [['x', 140], ['y', 140], ['width', 760], ['height', 790]]) frame.setAttribute(k, v);
-      frame.append(canvas); parts.forEach((p) => { p.style.display = 'none'; }); set.append(frame);
+  // A soft section is light by day and dark in the browser's dark mode, and nothing tells a page which. So its chameleon comes in two sets of colours, with a sign:
+  // ink words in an empty corner, too large to read, that the browser makes light in the dark. Two filters spread the sign over the whole picture:
+  // one shows its set only when the sign is dark, the other only when it is light. Neither shows the sign.
+  for (const [id, operator] of [['by-day', 'out'], ['by-night', 'in']]) store.insertAdjacentHTML('beforeend', `<filter id="${id}" x="0" y="0" width="1" height="1" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+    <feOffset in="SourceGraphic" x=".92" y=".03" width=".05" height=".05"/><feTile x="0" y="0" width="1" height="1"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 10 0 0 -4"/><feMorphology operator="dilate" radius=".012" result="night"/>
+    <feFlood x=".88" y="0" width=".12" height=".12" result="sign"/><feComposite in="SourceGraphic" in2="sign" operator="out"/><feComposite in2="night" operator="${operator}"/></filter>`);
+  const SIGN = '<i style="position:absolute;right:0;top:0;width:10.5%;height:10.5%;overflow:hidden;color:#1F1552"><b style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:400 900px/1 Anton,Impact,sans-serif">I</b></i>';
+  // The browser leaves the words in a large svg alone, so the chameleon becomes a box of the same size. (The two halves on the Brand page stay as they are: they are crops.)
+  const chameleon = (svg) => {
+    const [left, top, width, height] = svg.getAttribute('viewBox').split(' ').map(Number), whole = width === 760, box = whole ? document.createElement('div') : svg;
+    if (whole) {
+      for (const { name, value } of svg.attributes) if (name !== 'viewBox') box.setAttribute(name, value);
+      svg.replaceWith(box); svg.removeAttribute('class'); svg.style.cssText = 'width:100%;height:100%'; box.append(svg);
+    }
+    const wide = Math.min(760, Math.round((box.clientWidth || 380) * (760 / width) * Math.min(3, devicePixelRatio)));
+    const drawn = (set) => Promise.all($$('image', set).map((p) => load(p.getAttribute('href')).then((i) => [i, ...['x', 'y', 'width', 'height'].map((k) => p.getAttribute(k) - (/x|y/.test(k) ? 140 : 0))]))).then((pictures) => {
+      const canvas = sheet(wide, Math.round(wide * 790 / 760), 'display:block;width:100%;height:100%;object-fit:contain'), pen = canvas.getContext('2d');
+      pen.imageSmoothingQuality = 'high'; pen.scale(wide / 760, wide / 760); pictures.forEach((p) => pen.drawImage(...p));
+      return canvas;
+    });
+    const soft = $$('.set-soft', svg)[0], loud = $$('.set-loud', svg)[0];
+    Promise.all([drawn(soft), drawn(loud), drawn(loud)]).then(([day, bright, night]) => {
+      if (!whole) {
+        [[soft, day], [loud, bright]].forEach(([set, canvas]) => {
+          const frame = document.createElementNS('http://www.w3.org/2000/svg', 'foreignObject');
+          for (const [k, v] of [['x', 140], ['y', 140], ['width', 760], ['height', 790]]) frame.setAttribute(k, v);
+          frame.append(canvas); $$('image', set).forEach((p) => { p.style.display = 'none'; }); set.append(frame);
+        });
+        return;
+      }
+      night.style.filter = 'hue-rotate(calc(var(--h-loud) - var(--h-soft)))';
+      box.replaceChildren(...[['set-soft', day, 'day'], ['set-soft', night, 'night'], ['set-loud', bright]].map(([name, canvas, when]) => {
+        const layer = document.createElement('span'); layer.className = name; layer.append(canvas);
+        if (when) { layer.style.filter = `url(#by-${when})`; layer.insertAdjacentHTML('beforeend', SIGN); }
+        return layer;
+      }));
     }).catch(() => {});
-  });
+  };
   const badge = $$('.chat-open img')[0];
   if (badge) load(badge.src).then((i) => {
     const canvas = sheet(120, 120, 'display:block;width:40px;height:40px'), pen = canvas.getContext('2d'), fit = 90 / Math.max(i.naturalWidth, i.naturalHeight), w = i.naturalWidth * fit, h = i.naturalHeight * fit;
@@ -81,7 +110,7 @@
   }).catch(() => {});
 
   /* ---------- Pictures: a canvas takes the place of each one, with its name, its class and its rules ---------- */
-  const rules = (list) => { for (const rule of list) { if (rule.cssRules?.length) rules(rule.cssRules); if (rule.selectorText) { const to = rule.selectorText.replace(/(?<![\w.#-])img(?![\w-])/g, ':is(img,:where(canvas[data-still]))'); if (to !== rule.selectorText) rule.selectorText = to; } } };
+  const rules = (list) => { for (const rule of list) { if (rule.cssRules?.length) rules(rule.cssRules); if (/\.cham\b/.test(rule.selectorText) && rule.style.width === 'auto') rule.style.width = 'max-content'; if (rule.selectorText) { const to = rule.selectorText.replace(/(?<![\w.#-])img(?![\w-])/g, ':is(img,:where(canvas[data-still]))'); if (to !== rule.selectorText) rule.selectorText = to; } } };
   for (const s of document.styleSheets) { try { rules(s.cssRules); } catch { /* not ours */ } }
   const near = new IntersectionObserver((list) => list.forEach(({ target, isIntersecting }) => { if (isIntersecting) $$('canvas[data-still]', target.closest('.room-cards,.grid6,.steps,.reel,.phones,.next-more') || target.parentElement).forEach(draw); }), { rootMargin: '120% 60%', scrollMargin: '120% 120%' });
   const sources = new WeakMap();
@@ -107,9 +136,6 @@
 
   /* ---------- Labels, buttons and accent words ----------
      The background is half transparent and the words are not. The filter looks at nothing else: half becomes the first colour, whole the second. Whatever the browser made of the colours is gone. */
-  const store = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  store.setAttribute('width', 0); store.setAttribute('height', 0); store.setAttribute('aria-hidden', 'true'); store.style.position = 'absolute';
-  document.body.prepend(store);
   const filterFor = (back, ink) => {
     const id = `to-${(back || ['text']).join('-')}-${ink.join('-')}`;
     if (!document.getElementById(id)) {
@@ -150,7 +176,7 @@
   const judge = (el) => {
     if (el.dataset.vivid === 'soft' && isInk(rgb(getComputedStyle(el).color))) return;
     if (el.dataset.vivid) { delete el.dataset.vivid; el.style.removeProperty('filter'); }
-    if (el.closest('.curtain,.sound-hint') || el.matches('.ch,option') || el.matches(MEDIA) || el.closest('svg') || el.parentElement?.closest('[data-vivid]')) return;
+    if (el.closest('.curtain,.sound-hint') || el.matches('.ch,option') || el.matches(MEDIA) || el.closest('svg,.cham') || el.parentElement?.closest('[data-vivid]')) return;
     const cs = getComputedStyle(el), back = el.matches(LOUD) ? null : rgb(cs.backgroundColor), ink = rgb(cs.color);
     if (!ink || cs.filter !== 'none' || cs.backgroundImage !== 'none') return;
     const filled = back && (vivid(back) || el.matches('.burger')) && !el.matches('[class*="skin-"]');

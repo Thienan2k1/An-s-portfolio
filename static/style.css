@@ -79,6 +79,7 @@ a{color:inherit}ul{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,dl,dd{ma
 
 /* The chameleon */
 .cham{overflow:visible}
+:where(.samsung div.cham){position:relative;max-width:100%;aspect-ratio:760/790}div.cham>span{position:absolute;inset:0;overflow:hidden}.samsung .menu-art>div{grid-template:minmax(0,1fr)/minmax(0,1fr)}
 .cham{transition:--loud .45s,--hue .7s;filter:hue-rotate(var(--hue))}.set-soft{opacity:calc(1 - var(--loud))}.set-loud{opacity:var(--loud)}
 .cham-eye{transform-box:fill-box}
 
