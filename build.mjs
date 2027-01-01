@@ -476,7 +476,7 @@ const facts = () => {
   return [
     `${P.name} (full name Bui Vu Thien An). ${P.role}. ${P.degree}, ${P.school}, ${P.period}. Lives in ${P.place}.`,
     `${BRAND.about.flat(2).join(' ')} An's habitat: ${P.motto} ${P.bio} ${P.closing}`,
-    `What An loves doing, all three alike: ${P.loves}. This is what An enjoys; the job An is looking for comes next.`,
+    `What An loves doing, each as much as the others: ${P.loves}. This is what An enjoys; the job An is looking for comes next.`,
     `What An is looking for: ${P.goal}`,
     `Contact: email {email}, phone {phone}, LinkedIn and Behance are linked at the bottom of every page.`,
     `Award: ${AWARD.text}. ${CV.award.role}, ${CV.award.when}. ${CV.award.text.join(' ')}`,
