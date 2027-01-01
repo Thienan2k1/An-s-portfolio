@@ -144,13 +144,14 @@ const BYLINE = `<a class="byline" href="about.html"><strong>${esc(P.name)}</stro
 const NEED = Object.keys(NEEDS).join('|');
 const early = (calm) => `<script>document.documentElement.classList.add('js')${calm ? '' : `;try{const d=document.documentElement,h=/^#need-(${NEED})$/.exec(location.hash),n=h?h[1]:sessionStorage.need;if(/^(${NEED})$/.test(n))d.dataset.need=n}catch{}`}</script>`;
 // Samsung Internet dims pictures in its dark mode, never a canvas (static/samsung.js). Its chameleon on the curtain is drawn here, before anything shows:
-// from the pixels that the page before has kept, because a picture would come a moment late and blink.
+// from the pixels that an earlier page has kept, because a picture would come a moment late and blink. On the very first page there are none yet: it fades in.
+// #curtain-ready: browsers show nothing of a page before this point (see the link in the head), or the plain picture would show first, go, and come back.
 const rider = `<script>if (/SamsungBrowser/.test(navigator.userAgent)) { const r = document.querySelector('.rider'), c = document.createElement('canvas'), p = c.getContext('2d'), W = 348, H = 362, url = getComputedStyle(r).backgroundImage.slice(5, -2);
-c.width = W; c.height = H; c.style.cssText = 'display:block;width:100%;height:100%'; let kept; try { kept = sessionStorage.rider; } catch {}
+c.width = W; c.height = H; c.style.cssText = 'display:block;width:100%;height:100%'; const key = 'rider' + url.length; let kept; try { kept = localStorage[key]; } catch {}
 r.style.background = 'none'; r.append(c);
 const sheet = r.parentElement, v = document.createElement('canvas'), q = v.getContext('2d'); v.width = v.height = 2; q.fillStyle = '#4A1590'; q.fillRect(0, 0, 2, 2); v.style.cssText = 'position:absolute;inset:0;width:100%;height:100%'; sheet.style.setProperty('background', 'none', 'important'); sheet.prepend(v);
 if (kept && kept.length === W * H * 4) { const d = p.createImageData(W, H); for (let i = 0; i < kept.length; i++) d.data[i] = kept.charCodeAt(i); p.putImageData(d, 0, 0); }
-else { const i = new Image(); i.src = url; i.decode().then(() => { p.drawImage(i, 0, 0, W, H); const d = p.getImageData(0, 0, W, H).data; let s = ''; for (let k = 0; k < d.length; k += 8192) s += String.fromCharCode(...d.subarray(k, k + 8192)); sessionStorage.rider = s; }).catch(() => {}); } }</script>`;
+else { c.style.opacity = 0; const i = new Image(); i.src = url; i.decode().then(() => { p.drawImage(i, 0, 0, W, H); c.style.opacity = 1; c.animate({ opacity: [0, 1] }, 220); const d = p.getImageData(0, 0, W, H).data; let s = ''; for (let k = 0; k < d.length; k += 8192) s += String.fromCharCode(...d.subarray(k, k + 8192)); localStorage[key] = s; }).catch(() => {}); } }</script><i id="curtain-ready" hidden></i>`;
 const page = ({ file, name, desc, skin, body }) => {
   const calm = file === 'womens-aid.html';
   const here = menuOf(file), art = Math.max(here, 0);
@@ -178,6 +179,7 @@ const page = ({ file, name, desc, skin, body }) => {
 <link rel="preload" href="logo/body-loud.webp" as="image">
 <link rel="preload" href="fonts/lexend-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 ${early(calm)}
+<link rel="expect" href="#curtain-ready" blocking="render">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="pages.css">
 <link rel="stylesheet" href="chat.css">
