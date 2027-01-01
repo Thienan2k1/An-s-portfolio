@@ -482,6 +482,7 @@ const facts = () => {
     `Award: ${AWARD.text}. ${CV.award.role}, ${CV.award.when}. ${CV.award.text.join(' ')}`,
     `Skills:\n${list(CV.skills.map(([k, v]) => `${k}: ${v.join('; ')}`))}`,
     ...CV.timeline.map(([group, items]) => `${group}, newest first:\n${list(items.map((t) => `${t.what}: ${t.roles.map((x) => x.join(', ')).join('; ')}. ${(t.text || []).join(' ')}`))}`),
+    `Rooms, each a page with all its projects, with its id:\n${list(FIELDS.map((f) => `[${f.slug}] ${f.short}: ${f.projects.map((s) => PROJECTS[s].title).join(', ')}`))}`,
     `Projects, each with its id:\n${list(FIELDS.flatMap((f) => f.projects.map((s) => {
       const p = PROJECTS[s];
       return `[${s}] ${p.title}. Room: ${f.short}. An's role: ${p.role}. Type: ${p.made}, ${p.full}${p.badge ? ` Award: ${p.badge}.` : ''}${STRIP.filter(([k]) => p.strip?.[k]).map(([k, t]) => ` ${t === 'My part' ? "An's part" : t}: ${[p.strip[k]].flat().map((x) => [x].flat().join(': ')).join(' ')}`).join('')}${(p.credits || []).map(([k, v]) => ` ${k}: ${[].concat(v).join('; ')}.`).join('')}${p.blocks.filter((b) => b[0] === 'h' && b[2]).map((b) => ` ${b[2]}`).join('')}`;
@@ -489,7 +490,7 @@ const facts = () => {
     `This portfolio: ${BRAND.concept} Why a chameleon: ${BRAND.why.replaceAll(' |', '').replace('\n', ' ')} ${BRAND.parts.map((x) => x[1]).join(' ')} The identity behind it is shown on the page ${BRAND.title}.`,
   ].join('\n\n');
 };
-writeFileSync('api/chat/knowledge.json', JSON.stringify({ email: P.email, phone: P.phone, projects: Object.fromEntries(FIELDS.flatMap((f) => f.projects).map((s) => [s, PROJECTS[s].title])), text: facts() }));
+writeFileSync('api/chat/knowledge.json', JSON.stringify({ email: P.email, phone: P.phone, projects: Object.fromEntries(FIELDS.flatMap((f) => f.projects).map((s) => [s, PROJECTS[s].title])), rooms: Object.fromEntries(FIELDS.map((f) => [f.slug, f.short])), text: facts() }));
 
 // Copied last, so a picture that no page shows stays in the repository and off the site.
 cpSync('static', 'dist', { recursive: true, filter: (src) => !/^static[\\/]img[\\/]./.test(src) || used.has(src.slice('static/img/'.length)) });

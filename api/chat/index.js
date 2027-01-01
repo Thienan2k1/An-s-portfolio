@@ -3,12 +3,22 @@
 const store = require('./store.js');
 const gemini = require('./gemini.js');
 const { reply, visitorCode } = require('../http.js');
-const { REFUSE, SAY } = require('./replies.js');
+const { ALL, REFUSE, SAY } = require('./replies.js');
 const about = require('./knowledge.json'); // written by `npm run build` from src/content.mjs
 
 const MAX = 500; // characters in one question, the same as maxlength in build.mjs
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const VIETNAMESE = /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i;
+
+// The pages to link under an answer: the ones Gemini picked. When it picked none, the projects the answer names, or the room the question is about.
+const ROOM_WORDS = { experimental: /\b(vj|vjing|resolume|live visuals?|projection mapping)\b/i, '3d': /\b(3d|blender|substance|vr)\b/i, advertising: /\b(ads?|advertising|banners?|posters?|campaigns?)\b|quảng cáo/i };
+const linksFor = (picked, question, answer, lang) => {
+  const known = [...new Set(picked || [])].filter((id) => Object.hasOwn(about.projects, id) || Object.hasOwn(about.rooms, id));
+  const named = Object.keys(about.projects).filter((id) => answer.includes(about.projects[id]));
+  const room = Object.keys(ROOM_WORDS).filter((id) => ROOM_WORDS[id].test(question));
+  const ids = known.length ? known : named.length ? named : room.slice(0, 1);
+  return ids.slice(0, 3).map((id) => ({ href: `${id}.html`, title: about.projects[id] || ALL[lang](about.rooms[id]) }));
+};
 
 module.exports = async (context, req) => {
   const { question: q, session, page } = req.body || {};
@@ -34,7 +44,7 @@ module.exports = async (context, req) => {
     const lang = out.language === 'vi' ? 'vi' : 'en';
     // Off topic: the visitor gets our own words, never the model's.
     const answer = out.on_topic ? out.answer.replace(/\{email\}/gi, about.email).replace(/\{phone\}/gi, about.phone) : REFUSE[lang];
-    const projects = out.on_topic ? [...new Set(out.projects || [])].filter((s) => Object.hasOwn(about.projects, s)).slice(0, 2).map((s) => ({ href: `${s}.html`, title: about.projects[s] })) : [];
+    const projects = out.on_topic ? linksFor(out.links, question, answer, lang) : [];
     try { await store.close(id, { status: out.on_topic ? 'answered' : 'refused', answer, error: out.failed }); } catch (e) { context.log.error('The answer was not saved:', e.message); }
     context.res = reply(200, { answer, projects });
   } catch (e) {

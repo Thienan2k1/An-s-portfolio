@@ -28,7 +28,7 @@ const ask = async (question, session = '3f0f8a52-6d0e-4f0b-9a55-2f1a3b0c9d11') =
 };
 
 test('answers about An, fills in the address, links real projects and saves both sides', async () => {
-  says({ on_topic: true, language: 'en', answer: 'Email An at {email}.', projects: ['close-up', 'made-up', 'close-up'] });
+  says({ on_topic: true, language: 'en', answer: 'Email An at {email}.', links: ['close-up', 'made-up', 'close-up'] });
   const r = await ask('How do I hire An?');
   assert.equal(r.answer, 'Email An at thienan.buivu@gmail.com.');
   assert.deepEqual(r.projects, [{ href: 'close-up.html', title: 'Let Close-Up Be Your Second Chance' }]);
@@ -39,12 +39,21 @@ test('answers about An, fills in the address, links real projects and saves both
 });
 
 test('refuses anything else in our own words, in the language of the question', async () => {
-  says({ on_topic: false, language: 'vi', answer: 'Hà Nội', projects: ['close-up'] });
+  says({ on_topic: false, language: 'vi', answer: 'Hà Nội', links: ['close-up'] });
   const r = await ask('Thủ đô Việt Nam là gì?');
   assert.deepEqual([r.answer, r.projects], [REFUSE.vi, []]);
   assert.deepEqual(closed, [{ id: 7, status: 'refused', answer: REFUSE.vi, error: null }]);
-  says({ on_topic: false, language: 'other', answer: 'Paris', projects: [] });
+  says({ on_topic: false, language: 'other', answer: 'Paris', links: [] });
   assert.equal((await ask('Quelle est la capitale ?')).answer, REFUSE.en);
+});
+
+test('links the work an answer is about, also when Gemini picks no page', async () => {
+  const links = async (question, out) => { says({ on_topic: true, language: 'vi', answer: 'An làm live visuals.', links: [], ...out }); return (await ask(question)).projects; };
+  const room = { href: 'experimental.html', title: 'Tất cả dự án VJ' };
+  assert.deepEqual(await links('Vj là An làm gì'), [room]);
+  assert.deepEqual(await links('Vj là An làm gì', { links: ['glitch-vj', 'experimental'] }), [{ href: 'glitch-vj.html', title: 'Long Live the Glitch' }, room]);
+  assert.deepEqual((await links('An giỏi gì?', { answer: 'Bạn xem Rozy Walks nhé.' })).map((x) => x.href), ['rozy-walks.html']);
+  assert.deepEqual(await links('Email của An là gì?', { answer: '{email}' }), []);
 });
 
 test('a visitor over the limit never reaches Gemini', async () => {
@@ -62,7 +71,7 @@ test('keeps the question when Gemini is out of quota or sends nonsense', async (
 });
 
 test('an overloaded moment is tried again on the second model, and the reason is saved', async () => {
-  says({ on_topic: true, language: 'vi', answer: 'An là Junior Graphic Designer.', projects: [] });
+  says({ on_topic: true, language: 'vi', answer: 'An là Junior Graphic Designer.', links: [] });
   gemini = [new Response('overloaded', { status: 503 }), gemini];
   assert.equal((await ask('Career path của An')).answer, 'An là Junior Graphic Designer.');
   assert.deepEqual(models, ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite']);
