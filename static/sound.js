@@ -45,6 +45,8 @@
       g.linearRampToValueAtTime(to, t + secs);
     };
     const show = () => watchers.forEach((f) => f());
+    // Turned on, and the music is still on its way: the button already shows it, and another press calls it off
+    const coming = () => want && !buffer && !!ctx && ctx.state === 'running';
     // The jungle goes on where it stopped, on the last page or in this one
     let tape, buffer, stones;
     const get = async (src) => {
@@ -70,7 +72,9 @@
       if (want) {
         if (!ctx) { ctx = new Audio(); ctx.addEventListener('statechange', () => { if (ctx.state === 'running' && want && !on && !document.hidden) apply(); }); out = ctx.createGain(); out.gain.value = 0; out.connect(ctx.destination); }
         await Promise.race([ctx.resume(), new Promise((r) => { setTimeout(r, 500); })]);
+        show();
         try { if (ctx.state === 'running') await (loading ||= load()); } catch { loading = null; want = false; }
+        show();
       }
       const now = want && ctx.state === 'running';
       if (now !== on) { on = now; show(); fade(on ? rise : 0.3); }
@@ -135,8 +139,8 @@
 
     window.habitat = {
       get stays() { return !stage && want && matchMedia('(pointer: coarse)').matches; }, // the next page opens on the stage
-      get want() { return want; }, get on() { return on; }, film, strike, thank, watchers, show,
-      toggle: () => { want = !on; rise = 1; place.keep(); choice.set(want ? 'on' : 'off'); apply(); },
+      get want() { return want; }, get on() { return on; }, get lit() { return on || coming(); }, film, strike, thank, watchers, show,
+      toggle: () => { want = !(on || coming()); rise = 1; place.keep(); choice.set(want ? 'on' : 'off'); apply(); show(); },
       wake: () => { if (want && !on) apply(); },
       // Follows a link with the music on. False: the page may open in the usual way.
       go: (href) => {
@@ -170,10 +174,10 @@
 
   /* ---------- The button of this page ---------- */
   const show = () => {
-    const { on } = habitat;
+    const { on, lit } = habitat;
     document.documentElement.classList.toggle('singing', on);
-    button.setAttribute('aria-pressed', on);
-    button.title = on ? 'Turn the sound off' : 'Turn the sound on';
+    button.setAttribute('aria-pressed', lit);
+    button.title = lit ? 'Turn the sound off' : 'Turn the sound on';
   };
   habitat.watchers.set(window, show);
   if (inside) addEventListener('pagehide', () => inside.left(window));

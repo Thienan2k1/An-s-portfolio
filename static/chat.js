@@ -18,7 +18,7 @@
     const p = document.createElement('p');
     p.className = who;
     p.textContent = text;
-    projects.forEach(({ href, title }) => p.append(Object.assign(document.createElement('a'), { href, textContent: title })));
+    projects.forEach(({ href, title }) => p.append(Object.assign(document.createElement('a'), { href: `/${href}`, textContent: title })));
     log.append(p);
     log.scrollTop = who === 'bot' ? p.offsetTop - 12 : log.scrollHeight;
     return p;
@@ -29,7 +29,7 @@
     box.hidden = !on;
     open.setAttribute('aria-expanded', on);
     chat.classList.toggle('on', on);
-    if (on) { log.scrollTop = log.scrollHeight; input.focus({ preventScroll: true }); } else open.focus({ preventScroll: true });
+    if (on) { log.scrollTop = past.length ? log.scrollHeight : 0; input.focus({ preventScroll: true }); } else open.focus({ preventScroll: true });
   };
   open.addEventListener('click', () => setOpen(true));
   $('.chat-close').addEventListener('click', () => setOpen(false));

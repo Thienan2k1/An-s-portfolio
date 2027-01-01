@@ -77,7 +77,8 @@ const CARD_SKINS = { soft: ['blush', 'sky', 'cream', 'lilac', 'haze', 'sky'], lo
 
 // A project's description. A slogan that opens it stands on its own line and only breaks between sentences.
 // A short last sentence stays in one piece: it is the turn of the line
-const turned = (s) => { const [, a, b] = s.match(/^(.*[.?!]) ([^.?!]{3,30}[.?!])$/) || []; return b ? `${esc(a)} <span class="say">${esc(b)}</span>` : esc(s); };
+const clause = (s) => { const [, a, b] = s.match(/^(.*) (\S+, \S+ \S{1,12}[.?!])$/) || s.match(/^(.*,) ([^,]{3,16}[.?!])$/) || []; return b ? `${esc(a)} <span class="say">${esc(b)}</span>` : esc(s); }; // nor does a short end after a comma break
+const turned = (s) => { const [, a, b] = s.match(/^(.*[.?!]) ([^.?!]{3,30}[.?!])$/) || []; return b ? `${clause(a)} <span class="say">${esc(b)}</span>` : clause(s); };
 const intro = ({ desc, slogan }) => (slogan ? `${slogan.match(/[^.]+\./g).map((s) => `<span class="say">${esc(s.trim())}</span>`).join(' ')}${desc ? `<br>${turned(desc)}` : ''}` : turned(desc));
 // What kind of work it is, said on every card and at the top of every project
 const made = (p, tag = 'span') => `<${tag} class="made">${esc(p.made)}</${tag}>`;
@@ -150,8 +151,9 @@ const page = ({ file, name, desc, skin, body }) => {
 <html lang="en"${camo ? ` style="${camo.map((c, i) => `--l${i + 1}:${c}`).join(';')};--lines:url(lines-${file.replace('.html', '.svg')});--h-loud:${own.hue}deg;--h-soft:${own.hue % 320 ? 280 : own.hue}deg"` : ''}>
 <head>
 <meta charset="utf-8">${file === 'index.html' ? `
-<script>/* The home page also answers at /an-bui-portfolio. A slash at the end would send every file name on this page to a folder that is not there. */if (/^\\/an-bui-portfolio\\/+$/.test(location.pathname)) history.replaceState(null, '', '/an-bui-portfolio' + location.search + location.hash);</script>` : ''}
+<script>/* The home page also answers at /an-bui-portfolio. A slash at the end would send every file name on this page to a folder that is not there. What comes after it is a page of its own. */{const m = /^\\/an-bui-portfolio\\/+(.*)$/.exec(location.pathname); if (m && m[1]) location.replace('/' + m[1] + location.search + location.hash); else if (m) history.replaceState(null, '', '/an-bui-portfolio' + location.search + location.hash);}</script>` : ''}
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
 <title>${esc(name ? `${name} | An Bui` : 'An Bui | Creative Designer')}</title>
 <meta name="description" content="${esc(desc)}">
 <meta property="og:title" content="${esc(name ? `${name} | An Bui` : 'An Bui | Creative Designer')}">
@@ -326,7 +328,7 @@ const site = (url, name, still) => `<div class="site${still.pages ? ' paged' : '
   : still.top
   ? `<div class="site-page" tabindex="-1" role="region" aria-label="${esc(name)} page" data-lenis-prevent>${img(still.top, `Top of the ${name} site`)}<video muted loop playsinline preload="none" src="video/${still.loop}.mp4" poster="img/adidas-cover.webp" data-loop aria-hidden="true"></video>${img(still.rest, `The rest of the ${name} home page`)}</div>`
   : `<iframe src="${url}" title="${esc(name)} page" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin allow-popups" referrerpolicy="strict-origin-when-cross-origin"></iframe>${img(still.front, `The ${name} page`, { cls: 'site-front' })}`}
-<button class="site-go" type="button" aria-label="Scroll the ${esc(name)} page"><span class="btn">Scroll this page</span></button></div>
+<button class="site-go" type="button" aria-label="Scroll this page: ${esc(name)}"><span class="btn">Scroll this page</span></button></div>
 ${still.note ? `<p class="site-note">${esc(still.note)}</p>` : ''}</div>`;
 
 // A phone banner always sits in a phone frame
@@ -345,7 +347,7 @@ const kinds = {
   // Pictures of one height, side by side: each takes the width its shape needs
   moments: ([, list]) => `<div class="moments">${list.map(([f, at, cap, alt]) => `<figure><button type="button" data-at="${at}" aria-label="Play the film from: ${esc(cap.replace('.', ''))}">${img(f, alt)}</button><figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div>`,
   // One idea in several places: picture, name, one sentence
-  steps: ([, list]) => `<ol class="steps">${list.map(([f, name, say, alt]) => `<li>${img(f, alt)}<h3>${esc(name)}</h3><p>${esc(say)}</p></li>`).join('')}</ol>`,
+  steps: ([, list]) => `<ol class="steps" tabindex="0" aria-label="One idea, ${list.length} places">${list.map(([f, name, say, alt]) => `<li>${img(f, alt)}<h3>${esc(name)}</h3><p>${esc(say)}</p></li>`).join('')}</ol>`,
   row: ([, pics, cls = '']) => `<div class="row ${cls}">${pics.map(([f, alt, cap, ar, focus]) => `<figure${f.endsWith('-phone') ? ' class="phone"' : ''} style="--ar:${ar || ratio(f)}">${img(f, alt, { focus })}${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}</figure>`).join('')}</div>`,
   banner: ([, f, alt, cls = '']) => `<div class="row banner wide-only ${cls}"><figure style="--ar:${ratio(f)}">${img(f, alt)}</figure>${phone(f, 'The same banner on a phone').replace('<figure class="phone"', `<figure class="phone wide-only" style="--ar:${ratio(`${f}-phone`)}"`)}</div>`,
   // On phones: every phone banner, to swipe. On wide screens: only those that do not already stand beside their web banner.

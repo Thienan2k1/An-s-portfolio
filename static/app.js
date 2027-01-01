@@ -601,7 +601,7 @@
     const busy = [$('.note'), $('.btn.mail')].filter(Boolean);
     const facts = $$('.about-hero .glance, .room-cards .card-text, .field-hero .tabs a, .strip, .next-big .card-text, .next-big .work-text'); // on a phone these need the whole width
     // On the first screen of a project each button hides only if it would lie on the words themselves
-    const words = $$('.project-desc, .project-text .project-cta');
+    const words = $$('.project-desc, .project-text .project-cta, .brand-name>p');
     const covers = (b) => {
       const left = b === chat ? 0 : innerWidth - 76, right = b === chat ? 76 : innerWidth, top = innerHeight - 76;
       return words.some((w) => { const range = document.createRange(); range.selectNodeContents(w); return [...(w.matches('.btn') ? w : range).getClientRects()].some((q) => q.right > left && q.left < right && q.bottom > top && q.top < innerHeight - 10); });
