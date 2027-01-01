@@ -1,7 +1,7 @@
 // Samsung Internet's dark mode repaints every page, offers a page no way out and does not tell it either.
 // Tried on a phone (version 31, January 2027): it darkens CSS colours, pictures and SVG, and turns dark words light. It leaves a canvas alone, and what a filter makes of a colour.
 // So in that browser, by day and by night, the loud sections get their colours from a canvas, and their labels, buttons and accent words from a filter.
-// The soft sections are left to the browser: they turn dark, and their words light.
+// The soft sections are left to the browser: they turn dark, and their words light. Only the project cards on them keep their own colours, pale ones too, so that a row of cards stays one family.
 (() => {
   if (!/SamsungBrowser/.test(navigator.userAgent)) return;
   const LOUD = '.skin-violet,.skin-cobalt,.skin-ink', root = document.documentElement;
@@ -14,30 +14,34 @@
   };
 
   /* ---------- Backgrounds ---------- */
+  const hex = (c) => [1, 3, 5].map((i) => parseInt(c.trim().slice(i, i + 2), 16));
   const COLOUR = /#[\da-f]{6}/gi;
   const paint = (canvas, box) => { // the same gradient as --g: 140deg, one colour, then the other
     if (box.matches('.card-text,.card-pic')) { // one colour
       canvas.width = canvas.height = 2;
-      const pen = canvas.getContext('2d'); pen.fillStyle = box.matches('.card-pic') ? '#2418A8' : getComputedStyle(box).getPropertyValue('--bg'); pen.fillRect(0, 0, 2, 2);
+      const pen = canvas.getContext('2d'); pen.fillStyle = box.dataset.ground; pen.fillRect(0, 0, 2, 2);
       return;
     }
     const w = Math.max(2, Math.round(box.clientWidth / 4)), h = Math.max(2, Math.round(box.clientHeight / 4)), g = getComputedStyle(box).getPropertyValue('--g');
-    const [from, to] = g.match(COLOUR) || [], [angle, start] = (g.match(/([\d.]+)(?=deg|%)/g) || []).map(Number);
+    const [from, to] = g.match(COLOUR) || [], [angle, start, end] = (g.match(/([\d.]+)(?=deg|%)/g) || []).map(Number);
     if (!to) return;
     canvas.width = w; canvas.height = h;
     const a = angle * Math.PI / 180, x = Math.sin(a), y = -Math.cos(a), half = (Math.abs(w * x) + Math.abs(h * y)) / 2;
     const pen = canvas.getContext('2d'), blend = pen.createLinearGradient(w / 2 - x * half, h / 2 - y * half, w / 2 + x * half, h / 2 + y * half);
-    blend.addColorStop(start / 100, from); blend.addColorStop(1, to);
+    blend.addColorStop(start / 100, from); blend.addColorStop(end / 100, to);
     pen.fillStyle = blend; pen.fillRect(0, 0, w, h);
   };
   const grounds = new Map(), sizes = new ResizeObserver((all) => all.forEach(({ target }) => paint(grounds.get(target), target)));
   const ground = (box) => {
     if (grounds.has(box) || box === document.body || box.closest('.curtain,.nav,.skins')) return;
-    if (box.matches('.card')) { $$(':scope>.card-face,:scope>.card-text', box).forEach(ground); return; } // a card has no background of its own
+    if (box.matches('.card')) { // a card has no background of its own. --dash: the little stripe before its kind of work
+      box.dataset.ground = ''; box.style.setProperty('--dash', filterFor(null, hex(getComputedStyle(box).getPropertyValue('--accent'))));
+      $$(box.matches(LOUD) ? ':scope>.card-face,:scope>.card-text' : ':scope>.card-face', box).forEach(ground); return;
+    }
     const canvas = sheet(2, 2, 'position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;margin:0!important;z-index:-2!important;pointer-events:none;border-radius:inherit;transform:none!important');
     if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
     box.style.isolation = 'isolate';
-    box.dataset.ground = ''; grounds.set(box, canvas); box.append(canvas); sizes.observe(box);
+    box.dataset.ground = getComputedStyle(box).backgroundColor; grounds.set(box, canvas); box.append(canvas); sizes.observe(box);
   };
 
   /* ---------- The stripes above the footer and on the curtain ---------- */
@@ -134,7 +138,7 @@
     if (!ink || cs.filter !== 'none' || cs.backgroundImage !== 'none') return;
     const filled = back && (vivid(back) || el.matches('.burger')) && !el.matches('[class*="skin-"]');
     const ring = !back && /inset/.test(cs.boxShadow); // an outlined button: the line has the colour of the words
-    const link = pale(ink) && el.closest('a'); // pale links turn grey
+    const link = (pale(ink) && el.closest('a')) || el.closest('.card[data-ground]'); // pale links turn grey, and the dark words of a pale card light
     if (!filled) { // accent words, links and outlined buttons, straight on a loud section
       if (link && !back && (el.firstElementChild || !/^(none|normal)$/.test(getComputedStyle(el, '::before').content))) { // only its own words, not what stands beside them
         [...el.childNodes].forEach((n) => { if (n.nodeType === 3 && n.data.trim()) { const words = document.createElement('samsung-words'); n.replaceWith(words); words.append(n); refresh(words); } });
@@ -149,7 +153,7 @@
     el.dataset.vivid = filled ? 'box' : 'words';
   };
   const all = (top = document.body) => {
-    if (top.matches(LOUD)) ground(top); $$(LOUD, top).forEach(ground); $$('.won .card-pic', top).forEach(ground);
+    if (top.matches(LOUD)) ground(top); $$(LOUD, top).forEach(ground); $$('.card[class*="skin-"],.won .card-pic,.card-pic[style*=background]', top).forEach(ground);
     if (top.localName === 'img') { still(top); return; }
     $$('img', top).forEach(still); [top, ...$$('*', top)].forEach(refresh);
   };
