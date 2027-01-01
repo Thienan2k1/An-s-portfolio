@@ -7,3 +7,5 @@ exports.SAY = {
   en: { busy: 'I have had a lot of questions. Please try again a little later, or email An.', down: "I can't answer right now. Please try again later, or email An." },
   vi: { busy: 'Mình đang nhận nhiều câu hỏi quá. Bạn thử lại sau một chút, hoặc gửi email cho An nhé.', down: 'Hiện mình chưa trả lời được. Bạn thử lại sau, hoặc gửi email cho An nhé.' },
 };
+// The link to a whole room
+exports.ALL = { en: (room) => `All ${room} projects`, vi: (room) => `Tất cả dự án ${room}` };

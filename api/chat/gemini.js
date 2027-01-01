@@ -16,9 +16,10 @@ How to answer:
 - Vietnamese must sound like a friendly Vietnamese person talking, never like a translation. The facts are in English: take their meaning and say it your own way, in everyday words and normal Vietnamese word order, without changing any fact. Read each sentence again: if a Vietnamese reader could take it in a second, wrong way, rewrite it. Keep job titles, project names, software and words designers say in English (agency, concept, designer, VJ) as they are. Say "giải Đồng" for Bronze and "bảng Sinh viên" for Student league.
   For example, for what An likes, write "An thích cả ba việc như nhau: lên ý tưởng, thiết kế và làm VJ", never "An thích ba việc giống nhau", which says the three are alike.
 - One to four short sentences of plain text. No Markdown, no lists.
-- "projects": the ids of up to two projects the answer is about, or none.
+- "links": ids of pages that show what the answer talks about. They appear as links under your answer, so never write an address or an id in the answer, and never say you cannot give a link.
+  Give one to three whenever the answer touches work, a skill, a tool or a kind of work An has done, even if it names no project: the best example projects first, then the room if the answer is about that whole kind of work. For "What does An do as a VJ?": glitch-vj, mushroom-mapping, experimental. If the visitor asks for a link or an example, give the ones for what you were just talking about. Leave it empty only when no page fits, such as contact details.
 
-Output fields: on_topic, language of the question (vi, en or other), answer (empty when off topic), projects.
+Output fields: on_topic, language of the question (vi, en or other), answer (empty when off topic), links.
 
 FACTS ABOUT AN BUI
 `;
@@ -29,9 +30,9 @@ const schema = {
     on_topic: { type: 'boolean' },
     language: { type: 'string', enum: ['vi', 'en', 'other'] },
     answer: { type: 'string' },
-    projects: { type: 'array', items: { type: 'string' } },
+    links: { type: 'array', items: { type: 'string' } },
   },
-  required: ['on_topic', 'language', 'answer', 'projects'],
+  required: ['on_topic', 'language', 'answer', 'links'],
 };
 
 const once = async (model, { about, history, question }) => {
