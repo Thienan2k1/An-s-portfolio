@@ -1,0 +1,119 @@
+// Samsung Internet's dark mode repaints every page, offers a page no way out and does not tell it either.
+// Tried on a phone (version 31, January 2027): it darkens CSS colours, pictures and SVG, and turns dark words light. It leaves a canvas alone, and what a filter makes of a colour.
+// So in that browser, by day and by night, the loud sections get their colours from a canvas, and their labels, buttons and accent words from a filter.
+// The soft sections are left to the browser: they turn dark, and their words light.
+(() => {
+  if (!/SamsungBrowser/.test(navigator.userAgent)) return;
+  const LOUD = '.skin-violet,.skin-cobalt,.skin-ink', root = document.documentElement;
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  root.classList.add('samsung');
+  const sheet = (w, h, css) => {
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h; c.ariaHidden = 'true'; c.style.cssText = css;
+    return c;
+  };
+
+  /* ---------- Backgrounds ---------- */
+  const COLOUR = /#[\da-f]{6}/gi;
+  const paint = (canvas, box) => { // the same gradient as --g: 140deg, one colour, then the other
+    const w = Math.max(2, Math.round(box.clientWidth / 4)), h = Math.max(2, Math.round(box.clientHeight / 4)), g = getComputedStyle(box).getPropertyValue('--g');
+    const [from, to] = g.match(COLOUR) || [], [angle, start] = (g.match(/([\d.]+)(?=deg|%)/g) || []).map(Number);
+    if (!to) return;
+    canvas.width = w; canvas.height = h;
+    const a = angle * Math.PI / 180, x = Math.sin(a), y = -Math.cos(a), half = (Math.abs(w * x) + Math.abs(h * y)) / 2;
+    const pen = canvas.getContext('2d'), blend = pen.createLinearGradient(w / 2 - x * half, h / 2 - y * half, w / 2 + x * half, h / 2 + y * half);
+    blend.addColorStop(start / 100, from); blend.addColorStop(1, to);
+    pen.fillStyle = blend; pen.fillRect(0, 0, w, h);
+  };
+  const grounds = new Map(), sizes = new ResizeObserver((all) => all.forEach(({ target }) => paint(grounds.get(target), target)));
+  const ground = (box) => {
+    if (grounds.has(box) || box === document.body || box.closest('.curtain,.nav,.skins')) return;
+    const canvas = sheet(2, 2, 'position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;margin:0!important;z-index:-2!important;pointer-events:none;border-radius:inherit;transform:none!important');
+    if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
+    box.style.isolation = 'isolate';
+    grounds.set(box, canvas); box.append(canvas); sizes.observe(box);
+  };
+
+  /* ---------- The stripes above the footer and on the curtain ---------- */
+  const stripes = (svg) => {
+    const canvas = sheet(1200, 240, ''), pen = canvas.getContext('2d');
+    canvas.setAttribute('class', svg.getAttribute('class')); canvas.style.display = 'block';
+    const draw = () => {
+      pen.setTransform(1, 0, 0, 1, 0, 0); pen.clearRect(0, 0, 1200, 240); pen.setTransform(0.5, 0, 0, 1, 0, 0);
+      for (const p of $$('path', svg)) { pen.fillStyle = getComputedStyle(p).fill; pen.fill(new Path2D(p.getAttribute('d'))); }
+    };
+    svg.before(canvas); svg.style.cssText = 'position:absolute;visibility:hidden;animation:none;height:0'; // it stays, to be read again when the skin changes
+    draw(); document.addEventListener('need', draw);
+  };
+
+  /* ---------- The chameleon ---------- */
+  const chameleon = (svg) => {
+    const parts = $$('.set-loud image', svg);
+    if (parts.length !== 3 || svg.closest('.nav,.curtain,.menu,.skins,.sum') || !svg.closest('[class*="skin-"]')?.matches(LOUD)) return;
+    Promise.all(parts.map((p) => { const i = new Image(); i.src = p.getAttribute('href'); return i.decode().then(() => i); })).then((pictures) => {
+      const canvas = sheet(760, 790, 'display:block;width:760px;height:790px'), pen = canvas.getContext('2d');
+      pictures.forEach((i, n) => pen.drawImage(i, ...['x', 'y', 'width', 'height'].map((k) => parts[n].getAttribute(k) - (/x|y/.test(k) ? 140 : 0))));
+      // Inside the svg, so its size, its colour changes and its entrance stay as they are
+      const frame = document.createElementNS('http://www.w3.org/2000/svg', 'foreignObject');
+      for (const [k, v] of [['x', 140], ['y', 140], ['width', 760], ['height', 790]]) frame.setAttribute(k, v);
+      frame.append(canvas); $$('g', svg).forEach((g) => { g.style.display = 'none'; }); svg.append(frame);
+    }).catch(() => {});
+  };
+
+  /* ---------- Labels, buttons and accent words ----------
+     The background is half transparent and the words are not. The filter looks at nothing else: half becomes the first colour, whole the second. Whatever the browser made of the colours is gone. */
+  const store = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  store.setAttribute('width', 0); store.setAttribute('height', 0); store.setAttribute('aria-hidden', 'true'); store.style.position = 'absolute';
+  document.body.prepend(store);
+  const filterFor = (back, ink) => {
+    const id = `to-${(back || ['text']).join('-')}-${ink.join('-')}`;
+    if (!document.getElementById(id)) {
+      const n = (v) => (v / 255).toFixed(4);
+      store.insertAdjacentHTML('beforeend', `<filter id="${id}" color-interpolation-filters="sRGB">${back
+        ? `<feColorMatrix values="0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 2 0"/><feComponentTransfer>${['R', 'G', 'B'].map((c, i) => `<feFunc${c} type="table" tableValues="${n(back[i])} ${n(back[i])} ${n(ink[i])}"/>`).join('')}</feComponentTransfer>`
+        : `<feColorMatrix values="${ink.map((v) => `0 0 0 0 ${n(v)}`).join(' ')} 0 0 0 1 0"/>`}</filter>`);
+    }
+    return `url(#${id})`;
+  };
+  for (const [name, hex] of [['violet', '4A1590'], ['cobalt', '2418A8'], ['ink', '3A1585'], ['amber', 'FFC23D']]) { // used in style.css
+    const made = filterFor(null, [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16)));
+    document.getElementById(made.slice(5, -1)).id = `band-${name}`;
+  }
+  const rgb = (c) => { const v = (c.match(/[\d.]+/g) || []).map(Number); return /^rgb/.test(c) && (v[3] ?? 1) === 1 ? v.slice(0, 3) : null; };
+  const vivid = (c) => c && Math.max(...c) - Math.min(...c) > 70;
+  const MEDIA = 'img,svg,canvas,video,iframe,input,textarea,select';
+  const refresh = (el) => { // a colour on its way to another would be read wrong
+    const was = el.style.transition;
+    el.style.transition = 'none'; judge(el); el.style.transition = was;
+  };
+  const judge = (el) => {
+    if (el.dataset.vivid) { delete el.dataset.vivid; el.style.removeProperty('filter'); }
+    if (el.closest('.curtain,.sound-hint') || el.matches(MEDIA) || el.closest('svg') || el.parentElement?.closest('[data-vivid]')) return;
+    const cs = getComputedStyle(el), back = rgb(cs.backgroundColor), ink = rgb(cs.color);
+    if (!ink || cs.filter !== 'none' || cs.backgroundImage !== 'none') return;
+    const filled = back && (vivid(back) || el.matches('.burger')) && !el.matches('[class*="skin-"]');
+    const ring = !back && /inset/.test(cs.boxShadow); // an outlined button: the line has the colour of the words
+    if (!filled) { // accent words and outlined buttons, straight on a loud section
+      if (back || !(vivid(ink) || ring) || ![...el.childNodes].some((n) => n.nodeType === 3 && n.data.trim())) return;
+      for (let up = el.parentElement; ; up = up.parentElement) { if (!up || up === document.body) return; if (up.matches(LOUD)) break; if (up.matches('[class*="skin-"]') || rgb(getComputedStyle(up).backgroundColor)) return; }
+    }
+    if ((el.querySelector(MEDIA) && !el.matches('.sound')) || $$('*', el).some((x) => { const s = getComputedStyle(x); return s.color !== cs.color || rgb(s.backgroundColor); })) return;
+    const glow = filled && cs.boxShadow !== 'none' && !/inset/.test(cs.boxShadow);
+    el.style.filter = filterFor(filled ? back : null, ink) + (glow ? ' drop-shadow(0 6px 10px rgb(31 21 82/.35))' : '');
+    el.dataset.vivid = filled ? 'box' : 'words';
+  };
+  const all = (top = document.body) => { if (top.matches(LOUD)) ground(top); $$(LOUD, top).forEach(ground); [top, ...$$('*', top)].forEach(refresh); };
+
+  $$('.waves').forEach(stripes); $$('svg.cham').forEach(chameleon); all();
+  document.addEventListener('need', () => setTimeout(all, 50));
+  new MutationObserver(() => refresh(document.querySelector('.burger'))).observe(root, { attributes: true, attributeFilter: ['class'] }); // .menu-open
+  // What changes later: a pressed button, the menu label on another section, the next project
+  let changed = new Set();
+  new MutationObserver((list) => {
+    if (!changed.size) setTimeout(() => { const now = changed; changed = new Set(); now.forEach((el) => { if (el.isConnected) all(el); }); }, 60);
+    for (const m of list) {
+      if (m.type === 'childList') m.addedNodes.forEach((n) => { if (n.nodeType === 1 && !store.contains(n) && n.localName !== 'canvas' && !n.matches('.ch,.wd')) changed.add(n); });
+      else if (m.target !== document.body && !m.target.matches('main')) changed.add(m.target.matches('.nav') ? m.target.querySelector('.burger') : m.target);
+    }
+  }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'aria-pressed', 'aria-selected', 'aria-current'] });
+})();

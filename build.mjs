@@ -210,6 +210,7 @@ ${soundOf(file)}${file === 'index.html' ? soundHint : ''}
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/lenis.min.js" defer></script>
+<script src="samsung.js" defer></script>
 <script src="lines.js" defer></script>
 <script src="contact.js" defer></script>
 <script src="app.js" defer></script>
