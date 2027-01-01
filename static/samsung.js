@@ -158,6 +158,18 @@
     $$('img', top).forEach(still); [top, ...$$('*', top)].forEach(refresh);
   };
 
+  // The words of the message form, straight on a soft section. By day they are ink. In the dark the browser makes them lilac (233, 224, 255).
+  // This filter leaves ink as it is and turns that lilac into the white of the site.
+  const INK = [31, 21, 82], LILAC = [233, 224, 255], WHITE = [255, 247, 242];
+  store.insertAdjacentHTML('beforeend', `<filter id="lilac-to-white" color-interpolation-filters="sRGB"><feComponentTransfer>${['R', 'G', 'B'].map((c, i) => {
+    const slope = (WHITE[i] - INK[i]) / (LILAC[i] - INK[i]);
+    return `<feFunc${c} type="linear" slope="${slope}" intercept="${INK[i] * (1 - slope) / 255}"/>`;
+  }).join('')}</feComponentTransfer></filter>`);
+  $$('.note-why,.note label').forEach((el) => [...el.childNodes].forEach((n) => {
+    if (n.nodeType !== 3 || !n.data.trim()) return;
+    const words = document.createElement('samsung-words'); n.replaceWith(words); words.append(n);
+  }));
+
   $$('.waves').forEach(stripes); $$('svg.cham').forEach(chameleon); all();
   document.addEventListener('need', () => setTimeout(all, 50));
   new MutationObserver(() => refresh(document.querySelector('.burger'))).observe(root, { attributes: true, attributeFilter: ['class'] }); // .menu-open
