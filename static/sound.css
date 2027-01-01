@@ -41,4 +41,4 @@
 
 /* The page on the stage lies over the one that plays the music */
 .stage{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:1000}
-.shelved{overflow:hidden}.shelved body>:not(.stage){visibility:hidden!important}
+.shelved{overflow:hidden}.shelved body>:not(.stage,.curtain){visibility:hidden!important} /* the curtain stays down behind the stage: it shows between two pages there */

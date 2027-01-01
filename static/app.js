@@ -62,6 +62,7 @@
   // With the music on, a phone opens the page over the one that plays (sound.js). A page shown that way leaves it once the music is off.
   const travel = (href) => {
     const over = (() => { try { return window.parent !== window && window.parent.habitat; } catch { return null; } })();
+    if (over) window.parent.document.querySelector('.curtain')?.style.setProperty('--h-loud', getComputedStyle(curtain).getPropertyValue('--h-loud')); // the curtain behind the stage has the same chameleon
     if (over && !over.want) window.parent.location.href = href; else if (over || !window.habitat?.go(href)) location.href = href;
   };
   const stays = () => { try { return window.parent !== window && window.parent.habitat?.want; } catch { return false; } };
@@ -89,7 +90,10 @@
     sheet.animate({ transform: covers }, { duration: 340, easing: 'cubic-bezier(.45,0,.25,1)', fill: 'both' }).finished.then(() => travel(a.href));
   });
   addEventListener('pageshow', (e) => { if (e.persisted) { setMenu(false); lift(); } });
-  document.addEventListener('shelved', () => { if (G) G.ticker.sleep(); });
+  document.addEventListener('shelved', () => {
+    if (G) G.ticker.sleep();
+    if (moves) { covering = true; curtain.style.animation = 'none'; curtain.style.visibility = 'visible'; sheet.animate({ transform: ['none', 'none'] }, { duration: 1, fill: 'both' }); }
+  });
   document.addEventListener('unshelved', () => { if (G) G.ticker.wake(); setMenu(false); curtain.style.display = ''; lift(); });
 
   /* ---------- Videos and books load only when opened ---------- */
