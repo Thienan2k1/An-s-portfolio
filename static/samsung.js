@@ -16,6 +16,11 @@
   /* ---------- Backgrounds ---------- */
   const COLOUR = /#[\da-f]{6}/gi;
   const paint = (canvas, box) => { // the same gradient as --g: 140deg, one colour, then the other
+    if (box.matches('.card-text,.card-pic')) { // one colour
+      canvas.width = canvas.height = 2;
+      const pen = canvas.getContext('2d'); pen.fillStyle = box.matches('.card-pic') ? '#2418A8' : getComputedStyle(box).getPropertyValue('--bg'); pen.fillRect(0, 0, 2, 2);
+      return;
+    }
     const w = Math.max(2, Math.round(box.clientWidth / 4)), h = Math.max(2, Math.round(box.clientHeight / 4)), g = getComputedStyle(box).getPropertyValue('--g');
     const [from, to] = g.match(COLOUR) || [], [angle, start] = (g.match(/([\d.]+)(?=deg|%)/g) || []).map(Number);
     if (!to) return;
@@ -28,10 +33,11 @@
   const grounds = new Map(), sizes = new ResizeObserver((all) => all.forEach(({ target }) => paint(grounds.get(target), target)));
   const ground = (box) => {
     if (grounds.has(box) || box === document.body || box.closest('.curtain,.nav,.skins')) return;
+    if (box.matches('.card')) { $$(':scope>.card-face,:scope>.card-text', box).forEach(ground); return; } // a card has no background of its own
     const canvas = sheet(2, 2, 'position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;margin:0!important;z-index:-2!important;pointer-events:none;border-radius:inherit;transform:none!important');
     if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
     box.style.isolation = 'isolate';
-    grounds.set(box, canvas); box.append(canvas); sizes.observe(box);
+    box.dataset.ground = ''; grounds.set(box, canvas); box.append(canvas); sizes.observe(box);
   };
 
   /* ---------- The stripes above the footer and on the curtain ---------- */
@@ -69,6 +75,31 @@
     badge.replaceWith(canvas);
   }).catch(() => {});
 
+  /* ---------- Pictures: a canvas takes the place of each one, with its name, its class and its rules ---------- */
+  const rules = (list) => { for (const rule of list) { if (rule.cssRules?.length) rules(rule.cssRules); if (rule.selectorText) { const to = rule.selectorText.replace(/(?<![\w.#-])img(?![\w-])/g, ':is(img,:where(canvas[data-still]))'); if (to !== rule.selectorText) rule.selectorText = to; } } };
+  for (const s of document.styleSheets) { try { rules(s.cssRules); } catch { /* not ours */ } }
+  const near = new IntersectionObserver((list) => list.forEach(({ target, isIntersecting }) => { if (isIntersecting) $$('canvas[data-still]', target.closest('.room-cards,.grid6,.steps,.reel,.phones,.next-more') || target.parentElement).forEach(draw); }), { rootMargin: '120% 60%', scrollMargin: '120% 120%' });
+  const sources = new WeakMap();
+  const draw = (canvas) => { // a row that scrolls sideways comes as a whole
+    if (canvas.dataset.still) return;
+    canvas.dataset.still = 'drawn'; near.unobserve(canvas);
+    load(canvas.getAttribute('src')).then((i) => {
+      const pen = canvas.getContext('2d'); pen.imageSmoothingQuality = 'high'; pen.drawImage(i, 0, 0, canvas.width, canvas.height);
+    }).catch(() => { if (canvas.isConnected) canvas.replaceWith(sources.get(canvas)); }); // the picture itself, then
+  };
+  const still = (img) => {
+    const w = +img.getAttribute('width'), h = +img.getAttribute('height');
+    if (!img.getAttribute('src') || !w || !h || img.dataset.plain || img.closest('.chat')) return;
+    // As wide as the screen needs, never wider than the picture, and no more than 6 million points: a phone has to keep them all
+    const wide = Math.round(Math.min(w, innerWidth * Math.min(2.25, devicePixelRatio), Math.sqrt(6e6 * w / h)));
+    const canvas = sheet(wide, Math.round(wide * h / w), '');
+    for (const { name, value } of img.attributes) if (!/^(width|height|alt|loading|decoding|fetchpriority)$/.test(name)) canvas.setAttribute(name, value);
+    canvas.dataset.still = '';
+    if (img.alt) { canvas.removeAttribute('aria-hidden'); canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', img.alt); }
+    img.dataset.plain = 1; sources.set(canvas, img);
+    img.replaceWith(canvas); near.observe(canvas);
+  };
+
   /* ---------- Labels, buttons and accent words ----------
      The background is half transparent and the words are not. The filter looks at nothing else: half becomes the first colour, whole the second. Whatever the browser made of the colours is gone. */
   const store = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -90,6 +121,7 @@
   }
   const rgb = (c) => { const v = (c.match(/[\d.]+/g) || []).map(Number); return /^rgb/.test(c) && (v[3] ?? 1) === 1 ? v.slice(0, 3) : null; };
   const vivid = (c) => c && Math.max(...c) - Math.min(...c) > 70;
+  const pale = (c) => c && Math.min(...c) > 200;
   const MEDIA = 'img,svg,canvas,video,iframe,input,textarea,select';
   const refresh = (el) => { // a colour on its way to another would be read wrong
     const was = el.style.transition;
@@ -102,16 +134,25 @@
     if (!ink || cs.filter !== 'none' || cs.backgroundImage !== 'none') return;
     const filled = back && (vivid(back) || el.matches('.burger')) && !el.matches('[class*="skin-"]');
     const ring = !back && /inset/.test(cs.boxShadow); // an outlined button: the line has the colour of the words
-    if (!filled) { // accent words and outlined buttons, straight on a loud section
-      if (back || !(vivid(ink) || ring) || ![...el.childNodes].some((n) => n.nodeType === 3 && n.data.trim())) return;
-      for (let up = el.parentElement; ; up = up.parentElement) { if (!up || up === document.body) return; if (up.matches(LOUD)) break; if (up.matches('[class*="skin-"]') || rgb(getComputedStyle(up).backgroundColor)) return; }
+    const link = pale(ink) && el.closest('a'); // pale links turn grey
+    if (!filled) { // accent words, links and outlined buttons, straight on a loud section
+      if (link && !back && (el.firstElementChild || !/^(none|normal)$/.test(getComputedStyle(el, '::before').content))) { // only its own words, not what stands beside them
+        [...el.childNodes].forEach((n) => { if (n.nodeType === 3 && n.data.trim()) { const words = document.createElement('samsung-words'); n.replaceWith(words); words.append(n); refresh(words); } });
+        return;
+      }
+      if (back || !(vivid(ink) || ring || link) || ![...el.childNodes].some((n) => n.nodeType === 3 && n.data.trim())) return;
+      for (let up = el.parentElement; ; up = up.parentElement) { if (!up || up === document.body) return; if (up.matches(LOUD) || up.matches('.nav:not(.soft)') || 'ground' in up.dataset) break; if (up.matches('[class*="skin-"]') || rgb(getComputedStyle(up).backgroundColor)) return; }
     }
     if ((el.querySelector(MEDIA) && !el.matches('.sound')) || $$('*', el).some((x) => { const s = getComputedStyle(x); return s.color !== cs.color || rgb(s.backgroundColor); })) return;
     const glow = filled && cs.boxShadow !== 'none' && !/inset/.test(cs.boxShadow);
     el.style.filter = filterFor(filled ? back : null, ink) + (glow ? ' drop-shadow(0 6px 10px rgb(31 21 82/.35))' : '');
     el.dataset.vivid = filled ? 'box' : 'words';
   };
-  const all = (top = document.body) => { if (top.matches(LOUD)) ground(top); $$(LOUD, top).forEach(ground); [top, ...$$('*', top)].forEach(refresh); };
+  const all = (top = document.body) => {
+    if (top.matches(LOUD)) ground(top); $$(LOUD, top).forEach(ground); $$('.won .card-pic', top).forEach(ground);
+    if (top.localName === 'img') { still(top); return; }
+    $$('img', top).forEach(still); [top, ...$$('*', top)].forEach(refresh);
+  };
 
   $$('.waves').forEach(stripes); $$('svg.cham').forEach(chameleon); all();
   document.addEventListener('need', () => setTimeout(all, 50));
@@ -122,7 +163,7 @@
     if (!changed.size) setTimeout(() => { const now = changed; changed = new Set(); now.forEach((el) => { if (el.isConnected) all(el); }); }, 60);
     for (const m of list) {
       if (m.type === 'childList') m.addedNodes.forEach((n) => { if (n.nodeType === 1 && !store.contains(n) && n.localName !== 'canvas' && !n.matches('.ch,.wd')) changed.add(n); });
-      else if (m.target !== document.body && !m.target.matches('main')) changed.add(m.target.matches('.nav') ? m.target.querySelector('.burger') : m.target);
+      else if (m.target !== document.body && !m.target.matches('main')) (m.target.matches('.nav') ? $$('.burger,.byline', m.target) : [m.target]).forEach((n) => changed.add(n));
     }
   }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'aria-pressed', 'aria-selected', 'aria-current'] });
 })();
