@@ -47,18 +47,27 @@
   };
 
   /* ---------- The chameleon ---------- */
-  const chameleon = (svg) => {
-    const parts = $$('.set-loud image', svg);
-    if (parts.length !== 3 || svg.closest('.nav,.curtain,.menu,.skins,.sum') || !svg.closest('[class*="skin-"]')?.matches(LOUD)) return;
-    Promise.all(parts.map((p) => { const i = new Image(); i.src = p.getAttribute('href'); return i.decode().then(() => i); })).then((pictures) => {
-      const canvas = sheet(760, 790, 'display:block;width:760px;height:790px'), pen = canvas.getContext('2d');
+  const load = (src) => { const i = new Image(); i.src = src; return i.decode().then(() => i); };
+  const chameleon = (svg) => $$('g', svg).forEach((set) => { // one set of colours for soft sections, one for loud ones
+    const parts = $$('image', set);
+    Promise.all(parts.map((p) => load(p.getAttribute('href')))).then((pictures) => {
+      const wide = Math.min(760, Math.round((svg.clientWidth || 380) * (760 / svg.viewBox.baseVal.width) * Math.min(3, devicePixelRatio)));
+      const canvas = sheet(wide, Math.round(wide * 790 / 760), 'display:block;width:760px;height:790px'), pen = canvas.getContext('2d');
+      pen.imageSmoothingQuality = 'high'; pen.scale(wide / 760, wide / 760);
       pictures.forEach((i, n) => pen.drawImage(i, ...['x', 'y', 'width', 'height'].map((k) => parts[n].getAttribute(k) - (/x|y/.test(k) ? 140 : 0))));
       // Inside the svg, so its size, its colour changes and its entrance stay as they are
       const frame = document.createElementNS('http://www.w3.org/2000/svg', 'foreignObject');
       for (const [k, v] of [['x', 140], ['y', 140], ['width', 760], ['height', 790]]) frame.setAttribute(k, v);
-      frame.append(canvas); $$('g', svg).forEach((g) => { g.style.display = 'none'; }); svg.append(frame);
+      frame.append(canvas); parts.forEach((p) => { p.style.display = 'none'; }); set.append(frame);
     }).catch(() => {});
-  };
+  });
+  const badge = $$('.chat-open img')[0];
+  if (badge) load(badge.src).then((i) => {
+    const canvas = sheet(120, 120, 'display:block;width:40px;height:40px'), pen = canvas.getContext('2d'), fit = 90 / Math.max(i.naturalWidth, i.naturalHeight), w = i.naturalWidth * fit, h = i.naturalHeight * fit;
+    pen.fillStyle = '#4A1590'; pen.beginPath(); pen.arc(60, 60, 60, 0, 7); pen.fill();
+    pen.imageSmoothingQuality = 'high'; pen.drawImage(i, 60 - w / 2, 60 - h / 2, w, h);
+    badge.replaceWith(canvas);
+  }).catch(() => {});
 
   /* ---------- Labels, buttons and accent words ----------
      The background is half transparent and the words are not. The filter looks at nothing else: half becomes the first colour, whole the second. Whatever the browser made of the colours is gone. */

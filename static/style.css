@@ -51,7 +51,6 @@
 .samsung [data-vivid]{transition:transform .35s var(--ease),opacity .2s!important}
 .samsung .skin-violet{--band:url(#band-violet)}.samsung .skin-cobalt{--band:url(#band-cobalt)}.samsung .skin-ink{--band:url(#band-ink)}
 .samsung .nav:not(.soft)::before{filter:var(--band,none)}
-.samsung .sheet{background:none!important}.samsung .sheet::before{content:"";position:absolute;inset:0;background:#000;filter:url(#band-violet)}
 .samsung .chat-open{position:relative;isolation:isolate;background:none}.samsung .chat-open::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#000;filter:url(#band-amber)}
 
 /* The hot lines. app.js draws --calm: one soft shape around all the words of a section, where the lines melt away slowly. No lines before that, so they never run through words.

@@ -143,6 +143,14 @@ const BYLINE = `<a class="byline" href="about.html"><strong>${esc(P.name)}</stro
 // The visitor's skin is set before the first paint. The page about violence at home keeps its own calm colours.
 const NEED = Object.keys(NEEDS).join('|');
 const early = (calm) => `<script>document.documentElement.classList.add('js')${calm ? '' : `;try{const d=document.documentElement,h=/^#need-(${NEED})$/.exec(location.hash),n=h?h[1]:sessionStorage.need;if(/^(${NEED})$/.test(n))d.dataset.need=n}catch{}`}</script>`;
+// Samsung Internet dims pictures in its dark mode, never a canvas (static/samsung.js). Its chameleon on the curtain is drawn here, before anything shows:
+// from the pixels that the page before has kept, because a picture would come a moment late and blink.
+const rider = `<script>if (/SamsungBrowser/.test(navigator.userAgent)) { const r = document.querySelector('.rider'), c = document.createElement('canvas'), p = c.getContext('2d'), W = 348, H = 362, url = getComputedStyle(r).backgroundImage.slice(5, -2);
+c.width = W; c.height = H; c.style.cssText = 'display:block;width:100%;height:100%'; let kept; try { kept = sessionStorage.rider; } catch {}
+r.style.background = 'none'; r.append(c);
+const sheet = r.parentElement, v = document.createElement('canvas'), q = v.getContext('2d'); v.width = v.height = 2; q.fillStyle = '#4A1590'; q.fillRect(0, 0, 2, 2); v.style.cssText = 'position:absolute;inset:0;width:100%;height:100%'; sheet.style.setProperty('background', 'none', 'important'); sheet.prepend(v);
+if (kept && kept.length === W * H * 4) { const d = p.createImageData(W, H); for (let i = 0; i < kept.length; i++) d.data[i] = kept.charCodeAt(i); p.putImageData(d, 0, 0); }
+else { const i = new Image(); i.src = url; i.decode().then(() => { p.drawImage(i, 0, 0, W, H); const d = p.getImageData(0, 0, W, H).data; let s = ''; for (let k = 0; k < d.length; k += 8192) s += String.fromCharCode(...d.subarray(k, k + 8192)); sessionStorage.rider = s; }).catch(() => {}); } }</script>`;
 const page = ({ file, name, desc, skin, body }) => {
   const calm = file === 'womens-aid.html';
   const here = menuOf(file), art = Math.max(here, 0);
@@ -179,6 +187,7 @@ ${early(calm)}
 <body class="skin-${skin}${file === 'index.html' ? ' home' : file === 'about.html' ? ' about' : ''}">
 <a class="skip" href="#main">Skip to content</a>
 <div class="curtain" aria-hidden="true"><div class="sheet skin-violet">${waves('#4A1590', 'lead', 40)}<i class="rider"></i>${waves('#4A1590', 'trail', 40)}</div></div>
+${rider}
 <header class="nav">
 <a class="nav-logo" href="index.html" aria-label="An Bui, home">${logo()}</a>
 ${PROJECTS[file.replace('.html', '')] ? BYLINE : ''}
