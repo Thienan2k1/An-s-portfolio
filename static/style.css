@@ -53,7 +53,6 @@
 .samsung :is(.card-face,.card-pic,.card-text)[data-ground]{background:none!important}
 .samsung :is(:is(.skin-violet,.skin-cobalt,.skin-ink)>.card-face,.won .card-pic)[data-ground]::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--lines) 30% 20%/900px auto}.samsung .won .card-pic[data-ground]::before{background:var(--lines) 60% 8%/220% auto}
 .samsung .card[data-ground] .made::before{filter:var(--dash)}
-.samsung .note :is(samsung-words,.note-help,.note-said){filter:url(#lilac-to-white)}
 .samsung .nav:not(.soft)::before{filter:var(--band,none)}
 .samsung .chat-open{position:relative;isolation:isolate;background:none}.samsung .chat-open::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#000;filter:url(#band-amber)}
 

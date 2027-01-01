@@ -38,6 +38,7 @@
       box.dataset.ground = ''; box.style.setProperty('--dash', filterFor(null, hex(getComputedStyle(box).getPropertyValue('--accent'))));
       $$(box.matches(LOUD) ? ':scope>.card-face,:scope>.card-text' : ':scope>.card-face', box).forEach(ground); return;
     }
+    const look = getComputedStyle(box); if (!rgb(look.backgroundColor) && look.backgroundImage === 'none') return; // nothing to paint, as round the button under Next
     const canvas = sheet(2, 2, 'position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;margin:0!important;z-index:-2!important;pointer-events:none;border-radius:inherit;transform:none!important');
     if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
     box.style.isolation = 'isolate';
@@ -123,6 +124,21 @@
     const made = filterFor(null, [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16)));
     document.getElementById(made.slice(5, -1)).id = `band-${name}`;
   }
+  // Ink words on a soft section. In the dark the browser makes them lilac, and links a deeper lilac (the numbers come from a phone).
+  // These filters leave ink as it is, by day, and turn that lilac into the white of the site.
+  const INK = [31, 21, 82], WHITE = [255, 247, 242];
+  for (const [id, lilac] of [['words-to-white', [233, 224, 255]], ['links-to-white', [188, 178, 239]]]) store.insertAdjacentHTML('beforeend', `<filter id="${id}" color-interpolation-filters="sRGB"><feComponentTransfer>${['R', 'G', 'B'].map((c, i) => {
+    const slope = (WHITE[i] - INK[i]) / (lilac[i] - INK[i]);
+    return `<feFunc${c} type="linear" slope="${slope}" intercept="${INK[i] * (1 - slope) / 255}"/>`;
+  }).join('')}</feComponentTransfer></filter>`);
+  const hasWords = (el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.data.trim());
+  // Only its own words, not what stands beside them
+  const split = (el) => [...el.childNodes].forEach((n) => {
+    if (n.nodeType !== 3 || !n.data.trim()) return;
+    const words = document.createElement('samsung-words'); n.replaceWith(words); words.append(n); refresh(words);
+  });
+  const mixed = (el) => el.firstElementChild || !/^(none|normal)$/.test(getComputedStyle(el, '::before').content);
+  const isInk = (c) => c && c.every((v, i) => v === INK[i]);
   const rgb = (c) => { const v = (c.match(/[\d.]+/g) || []).map(Number); return /^rgb/.test(c) && (v[3] ?? 1) === 1 ? v.slice(0, 3) : null; };
   const vivid = (c) => c && Math.max(...c) - Math.min(...c) > 70;
   const pale = (c) => c && Math.min(...c) > 200;
@@ -132,20 +148,24 @@
     el.style.transition = 'none'; judge(el); el.style.transition = was;
   };
   const judge = (el) => {
+    if (el.dataset.vivid === 'soft' && isInk(rgb(getComputedStyle(el).color))) return;
     if (el.dataset.vivid) { delete el.dataset.vivid; el.style.removeProperty('filter'); }
-    if (el.closest('.curtain,.sound-hint') || el.matches(MEDIA) || el.closest('svg') || el.parentElement?.closest('[data-vivid]')) return;
-    const cs = getComputedStyle(el), back = rgb(cs.backgroundColor), ink = rgb(cs.color);
+    if (el.closest('.curtain,.sound-hint') || el.matches('.ch,option') || el.matches(MEDIA) || el.closest('svg') || el.parentElement?.closest('[data-vivid]')) return;
+    const cs = getComputedStyle(el), back = el.matches(LOUD) ? null : rgb(cs.backgroundColor), ink = rgb(cs.color);
     if (!ink || cs.filter !== 'none' || cs.backgroundImage !== 'none') return;
     const filled = back && (vivid(back) || el.matches('.burger')) && !el.matches('[class*="skin-"]');
+    if (!filled && isInk(ink) && !el.closest('.card[data-ground]')) {
+      if (!hasWords(el)) return;
+      if (back || el.querySelector(MEDIA) || $$('*', el).some((x) => { const s = getComputedStyle(x); return s.color !== cs.color || rgb(s.backgroundColor); })) { split(el); return; }
+      el.style.filter = `url(#${el.closest('a') ? 'links' : 'words'}-to-white)`; el.dataset.vivid = 'soft';
+      return;
+    }
     const ring = !back && /inset/.test(cs.boxShadow); // an outlined button: the line has the colour of the words
     const link = (pale(ink) && el.closest('a')) || el.closest('.card[data-ground]'); // pale links turn grey, and the dark words of a pale card light
     if (!filled) { // accent words, links and outlined buttons, straight on a loud section
-      if (link && !back && (el.firstElementChild || !/^(none|normal)$/.test(getComputedStyle(el, '::before').content))) { // only its own words, not what stands beside them
-        [...el.childNodes].forEach((n) => { if (n.nodeType === 3 && n.data.trim()) { const words = document.createElement('samsung-words'); n.replaceWith(words); words.append(n); refresh(words); } });
-        return;
-      }
-      if (back || !(vivid(ink) || ring || link) || ![...el.childNodes].some((n) => n.nodeType === 3 && n.data.trim())) return;
-      for (let up = el.parentElement; ; up = up.parentElement) { if (!up || up === document.body) return; if (up.matches(LOUD) || up.matches('.nav:not(.soft)') || 'ground' in up.dataset) break; if (up.matches('[class*="skin-"]') || rgb(getComputedStyle(up).backgroundColor)) return; }
+      if (link && !back && mixed(el)) { split(el); return; }
+      if (back || !(vivid(ink) || ring || link) || !hasWords(el)) return;
+      for (let up = el; ; up = up.parentElement) { if (!up || up === document.body) return; if (up.matches(LOUD) || up.matches('.nav:not(.soft)') || 'ground' in up.dataset) break; if (up.matches('[class*="skin-"]') || rgb(getComputedStyle(up).backgroundColor)) return; }
     }
     if ((el.querySelector(MEDIA) && !el.matches('.sound')) || $$('*', el).some((x) => { const s = getComputedStyle(x); return s.color !== cs.color || rgb(s.backgroundColor); })) return;
     const glow = filled && cs.boxShadow !== 'none' && !/inset/.test(cs.boxShadow);
@@ -158,18 +178,6 @@
     $$('img', top).forEach(still); [top, ...$$('*', top)].forEach(refresh);
   };
 
-  // The words of the message form, straight on a soft section. By day they are ink. In the dark the browser makes them lilac (233, 224, 255).
-  // This filter leaves ink as it is and turns that lilac into the white of the site.
-  const INK = [31, 21, 82], LILAC = [233, 224, 255], WHITE = [255, 247, 242];
-  store.insertAdjacentHTML('beforeend', `<filter id="lilac-to-white" color-interpolation-filters="sRGB"><feComponentTransfer>${['R', 'G', 'B'].map((c, i) => {
-    const slope = (WHITE[i] - INK[i]) / (LILAC[i] - INK[i]);
-    return `<feFunc${c} type="linear" slope="${slope}" intercept="${INK[i] * (1 - slope) / 255}"/>`;
-  }).join('')}</feComponentTransfer></filter>`);
-  $$('.note-why,.note label').forEach((el) => [...el.childNodes].forEach((n) => {
-    if (n.nodeType !== 3 || !n.data.trim()) return;
-    const words = document.createElement('samsung-words'); n.replaceWith(words); words.append(n);
-  }));
-
   $$('.waves').forEach(stripes); $$('svg.cham').forEach(chameleon); all();
   document.addEventListener('need', () => setTimeout(all, 50));
   new MutationObserver(() => refresh(document.querySelector('.burger'))).observe(root, { attributes: true, attributeFilter: ['class'] }); // .menu-open
@@ -178,7 +186,7 @@
   new MutationObserver((list) => {
     if (!changed.size) setTimeout(() => { const now = changed; changed = new Set(); now.forEach((el) => { if (el.isConnected) all(el); }); }, 60);
     for (const m of list) {
-      if (m.type === 'childList') m.addedNodes.forEach((n) => { if (n.nodeType === 1 && !store.contains(n) && n.localName !== 'canvas' && !n.matches('.ch,.wd')) changed.add(n); });
+      if (m.type === 'childList') m.addedNodes.forEach((n) => { if (n.nodeType === 1 && !store.contains(n) && n.localName !== 'canvas' && !n.matches('.ch,.wd')) changed.add(n); else if (n.nodeType === 3 && n.data.trim() && !m.target.matches('samsung-words,.ch')) changed.add(m.target); });
       else if (m.target !== document.body && !m.target.matches('main')) (m.target.matches('.nav') ? $$('.burger,.byline', m.target) : [m.target]).forEach((n) => changed.add(n));
     }
   }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'aria-pressed', 'aria-selected', 'aria-current'] });
