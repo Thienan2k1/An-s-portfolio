@@ -26,32 +26,51 @@
   const ribbons = (canvas) => {
     const gl = canvas.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: true, failIfMajorPerformanceCaveat: true });
     if (!gl) return null;
-    const VERTEX = `attribute vec2 p, d; attribute vec2 e; attribute vec3 c; uniform vec2 size; uniform float grow, dpr;
+    const VERTEX = `attribute vec2 p, d; attribute vec2 e; attribute vec3 c; uniform highp vec2 size; uniform float grow, dpr;
       varying vec2 at, v; varying vec3 ink;
       void main() { float h = e.y + grow * min(1., e.y * .6); at = p + d * e.x * (h + 1. / dpr); v = vec2(e.x * (h + 1. / dpr), h); ink = c;
         gl_Position = vec4(at.x / size.x * 2. - 1., 1. - at.y / size.y * 2., 0., 1.); }`;
-    const PIXEL = `precision highp float; varying vec2 at, v; varying vec3 ink; uniform float dpr, alpha, mode; uniform sampler2D picture;
+    const PIXEL = `precision highp float; varying vec2 at, v; varying vec3 ink; uniform float dpr, alpha, mode; uniform sampler2D picture, calm; uniform vec2 size;
       uniform vec4 box; uniform vec2 way; uniform vec3 a, b, c2, d2;
       void main() {
+        if (mode > 2.5) { gl_FragColor = vec4(0., 0., 0., texture2D(calm, at / size).a); return; }
         float edge = clamp((v.y - abs(v.x)) * dpr + .5, 0., 1.) * clamp(v.y * 4., 0., 1.);
         vec3 col = ink;
         if (mode > 1.5) col = texture2D(picture, (at - box.xy) / box.zw).rgb;
         else if (mode > .5) { float t = dot(at, way) / dot(way, way) * 5.;
           col = mix(a, b, clamp(t, 0., 1.)); col = mix(col, c2, clamp(t - 1., 0., 1.)); col = mix(col, d2, clamp(t - 2., 0., 1.)); col = mix(col, a, clamp(t - 3., 0., 1.)); col = mix(col, b, clamp(t - 4., 0., 1.)); }
         gl_FragColor = vec4(col, 1.) * edge * alpha; }`;
-    let at, buffer, textures = new Map(), W = 1, H = 1, dpr = 1, data = new Float32Array(9 * 4096), size = 0, strips = [];
+    let at, buffer, calm = null, textures = new Map(), W = 1, H = 1, dpr = 1, data = new Float32Array(9 * 4096), size = 0, strips = [];
     const start = () => {
       const program = gl.createProgram();
       for (const [kind, text] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, PIXEL]]) { const x = gl.createShader(kind); gl.shaderSource(x, text); gl.compileShader(x); gl.attachShader(program, x); }
       gl.linkProgram(program);
       if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return false;
       gl.useProgram(program);
-      at = Object.fromEntries(['size', 'grow', 'dpr', 'alpha', 'mode', 'box', 'way', 'a', 'b', 'c2', 'd2'].map((x) => [x, gl.getUniformLocation(program, x)]));
+      at = Object.fromEntries(['size', 'grow', 'dpr', 'alpha', 'mode', 'box', 'way', 'a', 'b', 'c2', 'd2', 'calm'].map((x) => [x, gl.getUniformLocation(program, x)]));
       buffer = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
       [['p', 2, 0], ['d', 2, 2], ['e', 2, 4], ['c', 3, 6]].forEach(([x, n, from]) => { const i = gl.getAttribLocation(program, x); gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 36, from * 4); });
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       textures = new Map();
+      gl.uniform1i(at.calm, 1);
+      shadeOf = null;
+      if (calm) shade(calm);
       return true;
+    };
+    const load = (picture, kind) => {
+      const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+      for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+      gl.texImage2D(gl.TEXTURE_2D, 0, kind, kind, gl.UNSIGNED_BYTE, picture);
+      return t;
+    };
+    // The shape around the words waits in the card's second place for a picture, apart from the pictures of the big scene
+    let shadeOf = null;
+    const shade = (picture) => {
+      calm = picture;
+      gl.activeTexture(gl.TEXTURE1);
+      if (shadeOf) gl.deleteTexture(shadeOf);
+      shadeOf = load(picture, gl.RGBA);
+      gl.activeTexture(gl.TEXTURE0);
     };
     if (!start()) return null;
     let gone = false;
@@ -66,6 +85,7 @@
     };
     return {
       get gone() { return gone; },
+      shade: (picture) => { if (gone) calm = picture; else shade(picture); },
       size: (w, h, sharp) => { W = w; H = h; dpr = sharp; canvas.width = Math.round(w * sharp); canvas.height = Math.round(h * sharp); },
       clear: () => { size = 0; strips = []; },
       // px, py: the points. half: half of the width at each. colour: r, g, b at each, 0 to 255. halo: how much wider its glow is
@@ -94,17 +114,17 @@
         if (picture) { gl.bindTexture(gl.TEXTURE_2D, textures.get(picture)); gl.uniform4f(at.box, ...box); }
         if (inks) { gl.uniform2f(at.way, W, H * 0.6); ['a', 'b', 'c2', 'd2'].forEach((x, i) => gl.uniform3f(at[x], ...inks[i].map((v) => v / 255))); }
         const one = (s, p) => { gl.uniform1f(at.mode, p.mode); gl.uniform1f(at.alpha, p.alpha); gl.uniform1f(at.grow, (p.grow || 0) + (p.halo ? s.halo : 0)); gl.drawArrays(gl.TRIANGLE_STRIP, s.from, s.count); };
-        if (passes[0].mode) passes.forEach((p) => strips.filter((s) => !!s.whole === !!p.whole).forEach((s) => one(s, p))); else strips.forEach((s) => passes.forEach((p) => one(s, p)));
+        if (passes[0].mode) passes.forEach((p) => strips.filter((s) => !!s.whole === !!p.whole).forEach((s) => one(s, p))); else strips.filter((s) => !s.whole).forEach((s) => passes.forEach((p) => one(s, p)));
+        // Last, the shape around the words wipes the lines away, in the same picture
+        const all = calm && strips.find((s) => s.whole);
+        if (all && !passes[0].mode) { gl.blendFunc(gl.ZERO, gl.SRC_ALPHA); one(all, { mode: 3, alpha: 1 }); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); }
       },
       // One strip as large as the screen
       whole: () => { const from = size / 9; put(0, H / 2, 0, -1, 1, H, 0, 0, 0); put(0, H / 2, 0, -1, -1, H, 0, 0, 0); put(W, H / 2, 0, -1, 1, H, 0, 0, 0); put(W, H / 2, 0, -1, -1, H, 0, 0, 0); strips.push({ from, count: 4, halo: 0, whole: true }); },
       // The picture goes to the card once, before anybody needs it
       keep: (picture) => {
         if (gone || textures.has(picture)) return;
-        const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
-        for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, picture);
-        textures.set(picture, t);
+        textures.set(picture, load(picture, gl.RGB));
       },
       has: (picture) => !gone && textures.has(picture),
     };
@@ -118,9 +138,9 @@
   window.livingLines = (section, { palette = PALETTE } = {}) => {
     const canvas = document.createElement('canvas'), card = ribbons(canvas), ctx = card ? null : canvas.getContext('2d');
     let colours = read(palette);
-    if (!card && !ctx) return { ripple() {}, lean() {} }; // the still drawing stays
+    if (!card && !ctx) return { ripple() {}, lean() {}, melt() {} }; // the still drawing stays
     canvas.setAttribute('aria-hidden', 'true');
-    canvas.style.cssText = 'position:absolute;left:0;top:0;z-index:-1;pointer-events:none;-webkit-mask:var(--calm,none) 0 0/100% 100% no-repeat;mask:var(--calm,none) 0 0/100% 100% no-repeat';
+    canvas.style.cssText = 'position:absolute;left:0;top:0;z-index:-1;pointer-events:none';
 
     let W = 0, H = 0, scale = 1, step = 0, n = 0; // the section, and the points along each line
     let X, mid, fan, px, py, half, tint, rows = [];
@@ -261,8 +281,13 @@
         ctx.globalAlpha = 0.13; ribbon((HALO - width) / 2 * scale);
         ctx.globalAlpha = 1; ribbon(0);
       }
-      card?.draw([{ mode: 0, alpha: 0.13, halo: true }, { mode: 0, alpha: 1 }]);
+      if (card) { if (calm) card.whole(); card.draw([{ mode: 0, alpha: 0.13, halo: true }, { mode: 0, alpha: 1 }]); }
+      else if (calm) { ctx.globalCompositeOperation = 'destination-in'; ctx.drawImage(calm, 0, 0, W, H); ctx.globalCompositeOperation = 'source-over'; }
     };
+    // The shape around the words (app.js draws it). It is part of every picture, never a CSS mask over the canvas:
+    // Chrome on Windows left that mask out of single pictures, and the lines flashed behind the words.
+    let calm = null;
+    const melt = (shape) => { calm = shape; card?.shade(shape); if (W) draw(); };
 
     /* ---------- The pointer ---------- */
     // Each point of a line hangs on a soft spring. Near the pointer it is pushed up or down, away from it.
@@ -329,6 +354,6 @@
     new ResizeObserver(() => { const w = W, h = H; measure(); if (W && (w !== W || h !== H)) draw(); }).observe(section);
     new IntersectionObserver(([x]) => { seen = x.isIntersecting; run(); }).observe(section);
     canvas.addEventListener('webglcontextrestored', () => { if (W) draw(); });
-    return { ripple, canvas, trace, lean, rest };
+    return { ripple, canvas, trace, lean, rest, melt };
   };
 })();

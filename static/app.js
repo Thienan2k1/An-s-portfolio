@@ -238,6 +238,7 @@
     return [x + (getComputedStyle(el).textAlign === 'center' ? free / 2 : 0), y, w, el.offsetHeight];
   };
   const shapes = new Map(); // the shape each section wears: it is drawn again only when a word has moved
+  const sheets = new Map(), moving = new Map(); // the same shape as a picture, and the moving lines that wear it
   const melt = () => {
     bands.forEach((box) => {
       const W = box.offsetWidth, H = box.offsetHeight, home = box.matches('.home .hero'), reach = Math.max(90, Math.min(360, W * 0.21)), clear = reach * (home ? 0.3 : 0.08);
@@ -247,7 +248,8 @@
       if (innerWidth <= 820 && box.matches('.why')) { const c = $('.why-art .cham', box), [x, y, w, h] = place(c, box); box.style.setProperty('--lift', `${Math.round(y + h / 2 - 562)}px`); boxes.push([x, y, w, H - y], [W / 2 - 20, 0, 40, 40]); } // the lines keep to the two sides: none passes under the chameleon or over the title. One bunch lies 562 px down the drawing: it is lifted to the middle of the chameleon
       // A line never ends on a ruler edge: it fades out under the bar and under the wave of the footer
       const from = innerWidth > 820 && box === $('[data-skin]') && box.offsetTop < 40 ? 64 : box.matches('.footer') ? 0 : -1;
-      const shape = [W, H, from, ...boxes].join();
+      const low = innerWidth <= 820 && box.matches('.footer'); // on a phone the lines of the footer stay above its form
+      const shape = [W, H, from, low, ...boxes].join();
       if (shapes.get(box) === shape) return;
       shapes.set(box, shape);
       const step = 8, w = Math.ceil(W / step), h = Math.ceil(H / step); // a small picture is enough, it is all blur
@@ -257,6 +259,7 @@
         let left = 1;
         if (from >= 0) { const t = ((y + 0.5) * step - from) / 90; if (t < 1) left = t <= 0 ? 0 : t * t * (3 - 2 * t); }
         const px = (x + 0.5) * step, py = (y + 0.5) * step;
+        if (low) left *= Math.max(0, Math.min(1, (420 - py) / 240));
         for (const [bx, by, bw, bh] of boxes) {
           const t = (Math.hypot(Math.max(0, bx - px, px - bx - bw), Math.max(0, by - py, py - by - bh)) - clear) / reach;
           if (t <= 0) { left = 0; break; }
@@ -265,7 +268,8 @@
         pic.data[i] = 255 * left;
       }
       ctx.putImageData(pic, 0, 0);
-      box.style.setProperty('--calm', `url(${c.toDataURL()})`);
+      sheets.set(box, c);
+      if (moving.has(box)) moving.get(box).melt(c); else box.style.setProperty('--calm', `url(${c.toDataURL()})`);
     });
     root.classList.add('melted');
   };
@@ -309,7 +313,11 @@
   const needOf = (hash) => (/^#need-(\w+)$/.exec(hash) || [])[1];
   const folder = $('.folder'), picks = folder && JSON.parse(folder.dataset.picks), stamps = folder && JSON.parse(folder.dataset.stamps);
   const best = $('.room-cards.best'), cards = best ? $$('.card', best) : [], order = [...cards]; // An's own order
-  const living = $$('[data-living]').map((el) => window.livingLines && window.livingLines(el)).filter(Boolean);
+  const living = $$('[data-living]').map((el) => {
+    const l = window.livingLines && window.livingLines(el);
+    if (l?.canvas) { moving.set(el, l); if (sheets.has(el)) l.melt(sheets.get(el)); }
+    return l;
+  }).filter(Boolean);
   const palette = () => { const c = getComputedStyle(root); return [1, 2, 3, 4, 2, 5].map((i) => c.getPropertyValue(`--l${i}`).trim()); };
   const recolour = (x, y) => living.forEach((l) => l.ripple(x, y, palette()));
   if (root.dataset.need) recolour(0, 0);
