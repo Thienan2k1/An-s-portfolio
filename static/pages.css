@@ -622,7 +622,6 @@ body:not(.home) .footer:not(.calm) .label{--over:.052em}.home .footer .label{--o
   .to-footer .waves{height:64px}.to-footer{margin-top:-64px}
   .footer{padding-top:72px;gap:32px}.home .footer{gap:30px}.footer-cham{display:none!important}
   .footer .note{padding:24px;gap:22px}.footer .note textarea{min-height:0;height:112px}.note-help{margin-top:-10px}
-  .footer>canvas,.footer.footer.footer::before{--top:linear-gradient(#000 0 180px,transparent 420px);-webkit-mask:var(--calm,none) 0 0/100% 100% no-repeat,var(--top)!important;-webkit-mask-composite:source-in!important;mask:var(--calm,none) 0 0/100% 100% no-repeat,var(--top)!important;mask-composite:intersect!important}
 }
 @media (max-width:349px){.about-hero .glance>div{grid-template-columns:minmax(0,1fr);gap:2px}}
 /* Two public recommendations: plain text under the group's rule, side by side on a wide screen */

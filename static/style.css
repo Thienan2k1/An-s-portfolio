@@ -39,7 +39,7 @@
 [class*="skin-"]{color:var(--text);background:url(grain.webp) 0 0/170px,var(--g),var(--bg)}
 
 /* The hot lines. app.js draws --calm: one soft shape around all the words of a section, where the lines melt away slowly. No lines before that, so they never run through words.
-   In the hero and the footer of the site lines.js makes them move on a canvas (.living). */
+   In the hero and the footer of the site lines.js makes them move on a canvas (.living), which melts them itself: no CSS mask over a moving canvas. */
 .hero,.about-hero,.field-hero,.project-hero,.fill,.why,.works,.story,.next,.others,.footer{position:relative;isolation:isolate;overflow:clip}
 .melted :is(.hero,.field-hero,.project-hero,.fill,.why,.works,.story,.next,.others,.footer):is(.skin-violet,.skin-cobalt,.skin-ink)::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--lines) 50% 0/max(100vw,1100px) auto;-webkit-mask:var(--calm,none) 0 0/100% 100% no-repeat;mask:var(--calm,none) 0 0/100% 100% no-repeat}
 .melted .living.living.living::before{content:none}html:not(.melted) .living>canvas{visibility:hidden}
