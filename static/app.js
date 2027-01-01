@@ -43,10 +43,11 @@
   /* ---------- Curtain between pages ---------- */
   // Stripes lead, violet follows, stripes trail: one sheet that moves once
   const sheet = $('.sheet'), covers = ['translateY(calc(100% + 26svh))', 'none'], clears = ['none', 'translateY(calc(-100% - 26svh))'];
+  let covering = false; // a tap while the curtain still lifts must not hide it once it is down again
   const lift = () => {
-    invite();
+    covering = false; invite();
     if (!moves) { curtain.style.display = 'none'; return; }
-    sheet.animate({ transform: clears }, { duration: 420, easing: 'cubic-bezier(.6,0,.3,1)', fill: 'both' }).finished.then(() => { curtain.style.visibility = 'hidden'; });
+    sheet.animate({ transform: clears }, { duration: 420, easing: 'cubic-bezier(.6,0,.3,1)', fill: 'both' }).finished.then(() => { if (!covering) curtain.style.visibility = 'hidden'; });
   };
   // Goes to a part of this page, and takes the keyboard along
   const goTo = (goal, y = topOf(goal), secs = 1.1) => {
@@ -84,7 +85,7 @@
     const { camo, hue } = $(`.card[data-slug="${pathOf(url).slice(1)}"]`)?.dataset || {};
     if (camo) camo.split(' ').forEach((c, i) => curtain.style.setProperty(`--l${i + 1}`, c));
     if (hue) curtain.style.setProperty('--h-loud', `${hue}deg`); // and its chameleon turns to the skin of the project
-    curtain.style.animation = 'none'; curtain.style.visibility = 'visible';
+    covering = true; curtain.style.animation = 'none'; curtain.style.visibility = 'visible';
     sheet.animate({ transform: covers }, { duration: 340, easing: 'cubic-bezier(.45,0,.25,1)', fill: 'both' }).finished.then(() => travel(a.href));
   });
   addEventListener('pageshow', (e) => { if (e.persisted) { setMenu(false); lift(); } });
