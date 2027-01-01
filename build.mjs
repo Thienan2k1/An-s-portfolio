@@ -148,12 +148,12 @@ const page = ({ file, name, desc, skin, body }) => {
   const here = menuOf(file), art = Math.max(here, 0);
   const own = PROJECTS[file.replace('.html', '')], camo = own?.camo?.split(' '); // a project's page wears the colours of the project
   const html = `<!doctype html>
-<html lang="en"${camo ? ` style="${camo.map((c, i) => `--l${i + 1}:${c}`).join(';')};--lines:url(lines-${file.replace('.html', '.svg')});--h-loud:${own.hue}deg;--h-soft:${own.hue % 320 ? 280 : own.hue}deg"` : ''}>
+<html lang="en" style="color-scheme:only light${camo ? `;${camo.map((c, i) => `--l${i + 1}:${c}`).join(';')};--lines:url(lines-${file.replace('.html', '.svg')});--h-loud:${own.hue}deg;--h-soft:${own.hue % 320 ? 280 : own.hue}deg` : ''}">
 <head>
 <meta charset="utf-8">${file === 'index.html' ? `
 <script>/* The home page also answers at /an-bui-portfolio. A slash at the end would send every file name on this page to a folder that is not there. What comes after it is a page of its own. */{const m = /^\\/an-bui-portfolio\\/+(.*)$/.exec(location.pathname); if (m && m[1]) location.replace('/' + m[1] + location.search + location.hash); else if (m) history.replaceState(null, '', '/an-bui-portfolio' + location.search + location.hash);}</script>` : ''}
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="only light">
+<meta name="color-scheme" content="light dark">
 <title>${esc(name ? `${name} | An Bui` : 'An Bui | Creative Designer')}</title>
 <meta name="description" content="${esc(desc)}">
 <meta property="og:title" content="${esc(name ? `${name} | An Bui` : 'An Bui | Creative Designer')}">
@@ -178,7 +178,7 @@ ${early(calm)}
 </head>
 <body class="skin-${skin}${file === 'index.html' ? ' home' : file === 'about.html' ? ' about' : ''}">
 <a class="skip" href="#main">Skip to content</a>
-<div class="curtain" aria-hidden="true"><div class="sheet skin-violet">${waves('#4A1590', 'lead', 40)}${logo('', { eye: true })}${waves('#4A1590', 'trail', 40)}</div></div>
+<div class="curtain" aria-hidden="true"><div class="sheet skin-violet">${waves('#4A1590', 'lead', 40)}<i class="rider"></i>${waves('#4A1590', 'trail', 40)}</div></div>
 <header class="nav">
 <a class="nav-logo" href="index.html" aria-label="An Bui, home">${logo()}</a>
 ${PROJECTS[file.replace('.html', '')] ? BYLINE : ''}
@@ -504,6 +504,8 @@ for (const f of readdirSync('dist')) {
 // Every file address carries a mark of its contents, so a browser can never pair an old page with a new stylesheet or picture.
 const mark = (path) => `${path}?v=${createHash('sha256').update(readFileSync(`dist/${path}`)).digest('hex').slice(0, 8)}`;
 const stamp = (file, pattern) => writeFileSync(`dist/${file}`, readFileSync(`dist/${file}`, 'utf8').replace(pattern, (all, before, path) => (existsSync(`dist/${path}`) ? before + mark(path) : all)));
+// The chameleon on the curtain is part of the style sheet, so it is there, whole, in the very first picture of every page (see .rider)
+writeFileSync('dist/style.css', readFileSync('dist/style.css', 'utf8').replace('url(logo/rider.webp)', `url(data:image/webp;base64,${readFileSync('static/logo/rider.webp').toString('base64')})`));
 stamp('style.css', /(url\()((?:lines[\w-]*|grain)\.\w+)/g);
 for (const f of readdirSync('dist').filter((x) => x.endsWith('.html'))) stamp(f, /(url\()(lines-[\w-]+\.svg)/g);
 for (const f of readdirSync('dist').filter((x) => x.endsWith('.html'))) stamp(f, new RegExp(`(="(?:${SITE}/)?)((?:(?:img|logo|video|share|vendor|sound)/)?[\\w.-]+\\.(?:webp|png|jpg|mp4|mp3|css|js))(?=")`, 'g'));

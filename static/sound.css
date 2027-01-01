@@ -1,5 +1,5 @@
 /* The sound button, bottom right, across from the chat */
-.sound{position:fixed;right:clamp(12px,2vw,28px);bottom:max(clamp(12px,2vw,24px),env(safe-area-inset-bottom));z-index:45;display:grid;place-items:center;width:52px;height:52px;padding:0;border:2px solid var(--pale);border-radius:50%;background:#4A1590;color:var(--pale);cursor:pointer;box-shadow:0 6px 22px rgb(31 21 82/.4);transition:translate .35s var(--ease),scale .3s var(--ease)}
+.sound{position:fixed;right:clamp(12px,2vw,28px);bottom:max(clamp(12px,2vw,24px),env(safe-area-inset-bottom));z-index:45;display:grid;place-items:center;width:52px;height:52px;padding:0;border:2px solid var(--pale);border-radius:50%;background:#4A1590;color:var(--pale);cursor:pointer;box-shadow:0 6px 22px rgb(31 21 82/.4);transition:translate .35s var(--ease),scale .3s var(--ease),opacity .25s}
 .sound[hidden]{display:none}.menu-open .sound{visibility:hidden}
 .sound:hover{scale:1.06}.sound:focus-visible{outline:3px solid var(--ink);box-shadow:0 0 0 7px var(--pale)}
 .sound svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
@@ -37,7 +37,7 @@
 
 
 
-.chat.aside,.sound.aside[aria-pressed=false]{visibility:hidden} /* playing music always keeps its off button in reach */
+.chat.aside,.sound.aside[aria-pressed=false]{visibility:hidden;opacity:0;transition:opacity .2s,visibility 0s .2s} /* playing music always keeps its off button in reach */
 
 /* The page on the stage lies over the one that plays the music */
 .stage{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:1000}

@@ -579,10 +579,7 @@
       if (c.closest('.hero') && living[0]) { const r = c.getBoundingClientRect(); living[0].ripple(r.left + r.width / 2, r.top + r.height / 2); } // the lines feel the touch too
     };
     if (c.closest('.footer')) document.addEventListener('sent', change); // a message has arrived
-    const next = () => {
-      change();
-      if (!c.closest('.curtain')) { learned(); document.dispatchEvent(new CustomEvent('newcolour')); }
-    };
+    const next = () => { change(); learned(); document.dispatchEvent(new CustomEvent('newcolour')); };
     const button = c.closest('button');
     c.addEventListener('pointerenter', (e) => { if (!button || e.pointerType === 'mouse') next(); });
     if (button) button.addEventListener('click', next);
@@ -606,20 +603,24 @@
       const left = b === chat ? 0 : innerWidth - 76, right = b === chat ? 76 : innerWidth, top = innerHeight - 76;
       return words.some((w) => { const range = document.createRange(); range.selectNodeContents(w); return [...(w.matches('.btn') ? w : range).getClientRects()].some((q) => q.right > left && q.left < right && q.bottom > top && q.top < innerHeight - 10); });
     };
+    // On a phone a button that has left comes back only once the page is at rest. During a scroll the free spots pass by in a blink, and the button flashed on and off.
+    let moved = 0, rest;
+    const put = (b, name, on) => { if (on || wideScreen() || performance.now() - moved > 200) b.classList.toggle(name, !!on); };
+    const wideScreen = () => innerWidth >= 1100; // from here on the buttons have the margin to themselves
     const tidy = () => {
       const y = scrollY, gone = y > opening.offsetHeight * 0.6;
-      const wide = innerWidth >= 1100; // from here on the buttons have the margin to themselves
+      const wide = wideScreen();
       if (gone || !wide || (!document.body.matches('.home') && $('.field-hero'))) chat.classList.add('small'); else if (y < 40) chat.classList.remove('small');
       const aside = busy.some((b) => { const r = b.getBoundingClientRect(); return r.height && r.top < innerHeight - (wide ? 90 : 20) && r.bottom > (wide ? innerHeight - 90 : 80); })
         || (!wide && facts.some((f) => { const r = f.getBoundingClientRect(); return r.width && r.left < innerWidth - 60 && r.right > 20 && r.top < innerHeight - 12 && r.bottom > innerHeight - 66 && getComputedStyle(f).visibility !== 'hidden'; }));
       // On a phone they leave with the bar while someone reads on, and come back with it
       const reading = !wide && nav.classList.contains('away');
-      for (const b of [chat, sound]) b?.classList.toggle('reading', reading && !chat.classList.contains('on') && !b.contains(document.activeElement));
-      chat.classList.toggle('aside', (aside || (!wide && covers(chat))) && !chat.classList.contains('on') && !chat.contains(document.activeElement));
-      if (sound) sound.classList.toggle('aside', !wide && (aside || covers(sound)) && sound !== document.activeElement);
+      for (const b of [chat, sound]) if (b) put(b, 'reading', reading && !chat.classList.contains('on') && !b.contains(document.activeElement));
+      put(chat, 'aside', (aside || (!wide && covers(chat))) && !chat.classList.contains('on') && !chat.contains(document.activeElement));
+      if (sound) put(sound, 'aside', !wide && (aside || covers(sound)) && sound !== document.activeElement);
     };
     let due = 0; const soon = () => { due ||= requestAnimationFrame(() => { due = 0; tidy(); }); };
-    addEventListener('scroll', soon, { passive: true }); addEventListener('resize', soon); chat.addEventListener('focusout', soon);
+    addEventListener('scroll', () => { moved = performance.now(); clearTimeout(rest); rest = setTimeout(soon, 260); soon(); }, { passive: true }); addEventListener('resize', soon); chat.addEventListener('focusout', soon);
     document.addEventListener('need', () => setTimeout(soon, 700)); $$('.tab').forEach((t) => t.addEventListener('click', () => setTimeout(soon, 700))); soon();
   }
 
